@@ -6,7 +6,38 @@
 <title>MH Speedrun Leaderboards – Monster Hunter Time Attack Rankings &amp; Weapon Tier Lists</title>
 <link rel="icon" href="icons/UI/favicon.png?v=2">
 <meta name="description" content="Monster Hunter time attack (TA) speedrun leaderboards for Wilds, Rise / Sunbreak and World / Iceborne: top 3 per quest and weapon, separate Heroics rankings and automatic weapon tier lists per title update. モンハン タイムアタック ランキング・武器ティア表。">
-<link rel="canonical" href="https://foxinvictus.github.io/mh-time-attack/">
+<!-- language versions for Google: ?lang=ja = Japanese site, ?lang=ko = Korean title/description (page in English).
+     Canonical is set by the script below (one per language), so there is deliberately none in the HTML. -->
+<link rel="alternate" hreflang="en" href="https://foxinvictus.github.io/mh-time-attack/">
+<link rel="alternate" hreflang="ja" href="https://foxinvictus.github.io/mh-time-attack/?lang=ja">
+<link rel="alternate" hreflang="ko" href="https://foxinvictus.github.io/mh-time-attack/?lang=ko">
+<link rel="alternate" hreflang="x-default" href="https://foxinvictus.github.io/mh-time-attack/">
+<script>
+/* search-engine language: title, description and canonical per ?lang= (runs before anything else) */
+(function () {
+  var BASE = "https://foxinvictus.github.io/mh-time-attack/";
+  var l = new URLSearchParams(location.search).get("lang");
+  var SEO = {
+    ja: { t: "モンハンワイルズ TAランキング｜タイムアタック 武器別・クエスト別 最速記録 – MH Speedrun Leaderboards",
+          d: "モンハンワイルズ・ライズ・ワールドのTA（タイムアタック）ランキング。クエスト別・武器別に上位3記録を掲載し、火事場あり／なしも分けて表示。アップデートごとの武器の強さ（ティアリスト）や新着記録もチェックできます。フリースタイルの記録をまとめたサイトです（TA wikiとは別ルール）。",
+          o: "ja_JP" },
+    ko: { t: "몬헌 와일즈 TA 랭킹 · 타임어택 사이트 – MH Speedrun Leaderboards",
+          d: "몬스터헌터 와일즈·라이즈·월드 TA(타임어택) 랭킹 사이트. 퀘스트별·무기별 상위 3기록, Heroics 유무 구분, 업데이트별 무기 티어 리스트와 최신 기록을 볼 수 있습니다. 프리스타일 기록 모음 (TA wiki와는 다른 규칙). 화면은 영어/일본어입니다.",
+          o: "ko_KR" }
+  };
+  var x = SEO[l];
+  var link = document.createElement("link");
+  link.rel = "canonical"; link.href = BASE + (x ? "?lang=" + l : "");
+  document.head.appendChild(link);
+  if (!x) return;
+  document.title = x.t;
+  var set = function (sel, v) { var m = document.querySelector(sel); if (m) m.setAttribute("content", v); };
+  document.addEventListener("DOMContentLoaded", function () {   // the meta tags below are not parsed yet
+    set('meta[name="description"]', x.d); set('meta[property="og:title"]', x.t); set('meta[property="og:description"]', x.d);
+    set('meta[property="og:url"]', link.href); set('meta[property="og:locale"]', x.o);
+  });
+})();
+</script>
 <!-- link previews (X, Discord, Reddit …) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MH Speedrun Leaderboards">
@@ -16,11 +47,12 @@
 <meta property="og:image" content="https://foxinvictus.github.io/mh-time-attack/icons/UI/favicon.png">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@fox_invictus">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebSite", "name": "MH Speedrun Leaderboards",
- "alternateName": ["Monster Hunter Time Attack Leaderboards", "モンハン タイムアタック ランキング"],
+ "alternateName": ["Monster Hunter Time Attack Leaderboards", "モンハン タイムアタック ランキング", "モンハンワイルズ TAランキング", "몬헌 와일즈 TA 랭킹"],
  "url": "https://foxinvictus.github.io/mh-time-attack/", "inLanguage": ["en", "ja"],
  "description": "Monster Hunter time attack speedrun leaderboards with automatic weapon tier lists.",
  "author": {"@type": "Person", "name": "Fox Invictus", "url": "https://x.com/fox_invictus"}}
@@ -1794,7 +1826,7 @@ const JA = {
   "Light mode": "ライトモード", "Dark mode": "ダークモード", "Close": "閉じる", "Version {v}": "バージョン {v}", "Extreme is made for TA runners / speedrunners only.": "火事場モードはTA走者・スピードランナー向けです。",
   "It shows how weapons compare when played to absolute perfection. Not a speedrunner or new to the game? Please use “Realistic” – Extreme needs near-perfect play and can give you a very wrong picture of the weapons.": "完璧に近いプレイをした場合の武器の比較です。スピードランをしない方や初心者の方は「安定」をご利用ください。極めて高い練度が前提のため、武器の印象を大きく誤る恐れがあります。",
   "Switch to Realistic": "「安定」に切り替え",
-  "For safety, the green <b class=\"g\">▼</b> in every bar still shows the weapon's value without Heroics – so a shared chart is not misread.": "念のため、各バーの緑の<b class=\"g\">▼</b>で火事場なしの値も表示しています。画像を共有しても誤解されないようにするためです。", "NEW": "新機能", "Hide": "非表示", "Weapon Strength reworked – new Extreme mode": "武器の強さを刷新 – 新しい火事場モード", "Best without Heroics: {v}": "火事場なしの最速：{v}", "▼ = best without Heroics": "▼ = 火事場なし最速", "Faint part = best without Heroics": "薄い部分 = 火事場なし最速", "Quest forms (experimental)": "クエスト形式（試験的）", "Quest type & target": "クエスト種別と目標", "Weapon Strength: Extreme mode": "武器の強さ：火事場モード",
+  "For safety, the green <b class=\"g\">▼</b> in every bar still shows the weapon's value without Heroics – so a shared chart is not misread.": "念のため、各バーの緑の<b class=\"g\">▼</b>で火事場なしの値も表示しています。画像を共有しても誤解されないようにするためです。", "NEW": "新機能", "Hide": "非表示", "Weapon Strength reworked – new Extreme mode": "武器の強さを刷新 – 新しい火事場モード", "Best without Heroics: {v}": "火事場なしの最速：{v}", "▼ = best without Heroics": "▼ = 火事場なし最速", "Faint part = best without Heroics": "薄い部分 = 火事場なし最速", "Quest forms (experimental)": "クエスト形式（試験的）", "Quest type & target": "クエスト種別と目標", "Weapon Strength: Extreme mode": "武器の強さ：火事場モード", "Japanese & Korean search versions": "日本語・韓国語の検索対応",
   "Optional quest": "任意クエスト", "Event quest": "イベントクエスト", "Investigation": "調査クエスト", "Free challenge quest": "フリーチャレンジクエスト",
   "Target: slay": "目標：討伐", "Target: capture": "目標：捕獲", "Build {n}": "ビルド {n}", "Builds": "ビルド",
   "visitors": "訪問者", "last 7 days": "直近7日間", "Visitors since the site started": "サイト開設以来の訪問者数", "Visitors in the last 7 days": "直近7日間の訪問者数", "Visitor counter": "訪問者数の表示",
@@ -2084,6 +2116,7 @@ const JA = {
   "Declined: checked but not added – usually a faster run was added in the meantime, or the run was already listed. In queue: not checked yet.": "見送り：確認のうえ掲載しなかった記録です。多くの場合、その間により速い記録が追加されたか、すでに掲載済みでした。確認待ち：まだ確認していない記録です。",
 };
 let LANG = "en";
+const SEARCH_LANG = new URLSearchParams(location.search).get("lang");   // ?lang=ja / ?lang=ko (Google versions)
 /* "English text" (with {placeholders}) -> text in the active language */
 function tr(s, vars) {
   let out = LANG === "ja" && JA[s] != null ? JA[s] : s;
@@ -2400,6 +2433,7 @@ function writeHash() {
     if (state.wsMinW !== 10) p.set("minw", state.wsMinW);
   }
   if (LANG === "ja") p.set("lang", "ja");
+  else if (SEARCH_LANG === "ja") p.set("lang", "en");   // opened as ?lang=ja but switched to English: keep English on reload
   history.replaceState(null, "", "#" + p.toString());
 }
 
@@ -4214,6 +4248,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V160", when: "06.12.2026 23:10", items: [
+    "Search engines: Japanese version under ?lang=ja (Japanese title and description) and a Korean title and description under ?lang=ko, linked with hreflang; new sitemap.xml." ] },
   { v: "V159", when: "19.11.2026 22:10", items: [
     "Submit / report texts: Heroics is now checked by hand (the automatic HP bar check was removed)." ] },
   { v: "V158", when: "19.11.2026 22:00", items: [
@@ -4618,6 +4654,7 @@ const RELEASES = [
   { ver: "3.10", from: 138, title: "Quest type & target" },
   { ver: "3.10.1", from: 140, title: "Fixes" },
   { ver: "3.11", from: 146, title: "Weapon Strength: Extreme mode" },
+  { ver: "3.12", from: 160, title: "Japanese & Korean search versions" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
@@ -5002,7 +5039,7 @@ function setUiStyle(st) {
 /* language: "lang=ja" in the link wins, otherwise the last choice in this browser, otherwise English */
 document.getElementById("langBtn").onclick = () => { setLang(LANG === "ja" ? "en" : "ja"); gcEvent("lang-" + LANG, "Language: " + LANG); };
 {
-  let l = readHash().lang;
+  let l = readHash().lang || (SEARCH_LANG === "ja" ? "ja" : "");   // ?lang=ja (from Google) wins over the last choice
   if (!l) try { l = localStorage.getItem("mhlb-lang"); } catch (e) {}
   setLang(l || "en", false);
 }
