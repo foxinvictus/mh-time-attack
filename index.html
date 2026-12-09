@@ -1017,6 +1017,19 @@
   /* FAQ */
   dialog.faq { width: min(560px, calc(100vw - 32px)); }
   .faq-list { display: grid; gap: 8px; }
+  /* Rules */
+  .rules-lead { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: var(--paper); }
+  .rules-body { background: var(--ink); border: 1px solid var(--ink-3); border-radius: 8px; padding: 4px 14px 10px; }
+  .rules-body h3 { margin: 12px 0 4px; font: 700 18px/1.2 "Barlow Condensed", "Noto Sans JP", sans-serif; color: var(--gold); }
+  .rules-body h4 { margin: 8px 0 2px; font: 700 15px/1.2 "Barlow", "Noto Sans JP", sans-serif; }
+  .rules-body h4.ok { color: #3cbf6c; } .rules-body h4.no { color: #e2625a; }
+  :root[data-theme="light"] .rules-body h4.ok { color: #23864a; } :root[data-theme="light"] .rules-body h4.no { color: #b0302a; }
+  .rules-body ul { margin: 0 0 4px; padding-left: 20px; font-size: 14px; line-height: 1.5; color: var(--paper); }
+  .rules-body ul ul { margin: 2px 0; color: var(--muted); }
+  .rules-body li { margin: 2px 0; }
+  .rules-body p { margin: 4px 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .rules-body .rules-foot { margin-top: 12px; color: var(--paper); font-weight: 600; }
+  .issue-faq + .issue-faq { margin-top: -6px; }
   .faq-q { background: var(--ink); border: 1px solid var(--ink-3); border-radius: 8px; padding: 0 12px; }
   .faq-q summary { cursor: pointer; padding: 10px 0; font: 700 17px/1.25 "Barlow Condensed", "Noto Sans JP", sans-serif; color: var(--paper); }
   .faq-q[open] summary { color: var(--gold); }
@@ -1544,6 +1557,7 @@
         <button class="style-opt" type="button" role="menuitemradio" data-style="glossy" aria-checked="false"><span>Glossy<small>Classic glass look</small></span><span class="sm-prev gl"><i></i></span></button>
       </div>
     </span>
+    <button class="theme-btn" id="rulesBtn" type="button" aria-haspopup="dialog"><img class="bicon" src="icons/UI/rules.png" alt="" onerror="this.replaceWith('📋')"><span>Rules</span></button>
     <button class="theme-btn" id="faqBtn" type="button" aria-haspopup="dialog"><img class="bicon" src="icons/UI/faq.png" alt="" onerror="this.replaceWith('❓')"><span>FAQ</span></button>
     <button class="theme-btn ta-icon" id="infoBtn" type="button" aria-haspopup="dialog" title="Info &amp; changelog" aria-label="Info &amp; changelog"><img class="bicon" src="icons/UI/changelog.png" alt="" onerror="this.replaceWith('📜')"></button>
     <button class="theme-btn" id="aboutBtn" type="button" aria-haspopup="dialog"><img class="bicon" src="icons/UI/support.png" alt="" onerror="this.replaceWith('♥')"><span>Contact / Support the project</span></button>
@@ -1663,6 +1677,7 @@
     <button class="theme-btn about-x" id="submitClose" type="button" aria-label="Close">✕</button>
   </div>
   <div class="sub-stats" id="sStats" hidden></div>
+  <p class="issue-faq">📋 <span>Please read the rules before submitting a run.</span> <button type="button" data-rules>Open rules</button></p>
   <div class="sub-how">
     <p>New runs are found automatically by an API script that reads YouTube. Heroics is checked by hand.</p>
     <p>If Heroics is missed, an extra ratio check catches these suspiciously fast runs. If a run is still listed wrongly, please tell me on X: <a href="https://x.com/fox_invictus" target="_blank" rel="noopener">@fox_invictus</a></p>
@@ -1706,12 +1721,54 @@
     <details class="faq-q"><summary>Why does the same runner sometimes appear more than once in a weapon's top 3?</summary><p>Many other leaderboards list each runner only once, with their personal best, no matter how strong their other clear times are.</p><p>On this site, the top priority is collecting as much data as possible for the Weapon Strength tier list. That's why the top 3 is sorted purely by clear time, and one runner can hold several spots. Otherwise, many spots would stay completely empty and the reference values would be much weaker.</p><p>This matters most for weapon types with only a few speedrunners, such as Hammer or Lance. There, every additional time from the same runner adds data and makes the Weapon Strength ranking more accurate.</p><p>This is nothing unusual: in athletics, the all-time lists of the best performances show the same athlete several times – Usain Bolt holds several of the fastest 100 m times ever. And in Japanese game centers, the in-store ranking of an arcade game often shows the same regular player in several spots.</p></details>
   </div>
 </dialog>
+<dialog class="about submit faq rules" id="rulesDlg" aria-labelledby="rulesTitle">
+  <div class="about-head">
+    <h2 id="rulesTitle" class="sub-title"><img src="icons/UI/rules.png" alt="" onerror="this.remove()"><span>Rules</span></h2>
+    <button class="theme-btn about-x" id="rulesClose" type="button" aria-label="Close">✕</button>
+  </div>
+  <p class="rules-lead">These rules apply to every run on this site – including runs that are already listed.</p>
+  <div class="rules-body">
+    <h3>Run</h3>
+    <ul>
+      <li>Solo runs only. Your Palico is allowed – NPC hunters, Support Hunters and other players are not.</li>
+      <li>The video must show the whole quest, from the start to the end.</li>
+      <li>The quest clear time must be visible in the video.</li>
+      <li>All platforms are allowed (PC, PlayStation, Xbox) and ranked together.</li>
+    </ul>
+    <h3>UI</h3>
+    <ul>
+      <li>Key UI elements must always be on: HP, stamina, damage numbers, sharpness, ammo pouch and weapon-related UI.</li>
+    </ul>
+    <h3>Mods (PC)</h3>
+    <p>Mods are common on PC and can't all be detected. They don't have to be disclosed.</p>
+    <h4 class="ok">Allowed</h4>
+    <ul class="ok">
+      <li>Cosmetic mods that don't change physics or weapon hitboxes.</li>
+      <li>Fixing the monster's starting position, if that position is possible in normal gameplay.</li>
+      <li>Changing a monster's HP or size to values that are possible in normal gameplay.</li>
+      <li>Editing charms to charms that are possible in normal gameplay (check the charm tables).</li>
+    </ul>
+    <h4 class="no">Counts as cheating</h4>
+    <ul class="no">
+      <li>Changing the physics or movement of characters that take part in the hunt.</li>
+      <li>Changing data to values that are not possible in normal gameplay, for example:
+        <ul>
+          <li>mods that use motion values from an older game version</li>
+          <li>charms that are impossible in normal gameplay</li>
+          <li>monster HP outside the 5 normal HP rolls, or a monster size that is not possible in normal gameplay</li>
+        </ul>
+      </li>
+    </ul>
+    <p class="rules-foot">Runs that break these rules are removed. If you notice one, please report it.</p>
+  </div>
+</dialog>
 <dialog class="about submit" id="issueDlg" aria-labelledby="issueTitle">
   <div class="about-head">
     <h2 id="issueTitle" class="sub-title"><span class="sub-emoji" aria-hidden="true">⚠️</span><span>Report an issue</span></h2>
     <button class="theme-btn about-x" id="issueClose" type="button" aria-label="Close">✕</button>
   </div>
   <p class="issue-faq">📖 <span>Please read the FAQ first before reporting a run – many questions are already answered there.</span> <button type="button" id="issueFaq">Open FAQ</button></p>
+  <p class="issue-faq">📋 <span>Please read the rules before reporting a run.</span> <button type="button" data-rules>Open rules</button></p>
   <div class="sub-how">
     <p>Runs are collected semi-automatically: an API script reads the videos from YouTube, Heroics and everything else is checked by hand.</p>
     <p>If something still doesn't add up with an existing run – wrong time, wrong quest, NPC hunters or additional players in the quest – I'm very grateful for every report!</p>
@@ -2061,6 +2118,7 @@ const JA = {
   "Report an issue": "問題を報告", "Run": "記録", "Problem": "問題", "Send report": "報告を送信",
   "Runs are collected semi-automatically: an API script reads the videos from YouTube, Heroics and everything else is checked by hand.": "記録は半自動で集めています。APIスクリプトがYouTubeの動画を読み取り、火事場などは手動で確認しています。",
   "If something still doesn't add up with an existing run – wrong time, wrong quest, NPC hunters or additional players in the quest – I'm very grateful for every report!": "それでも掲載中の記録におかしな点があれば（タイムの違い、クエストの違い、クエストにNPCハンターや他のプレイヤーが参加しているなど）、ぜひ教えてください！",
+  "Rules": "ルール", "These rules apply to every run on this site – including runs that are already listed.": "このルールはサイトに掲載されるすべての記録に適用されます（掲載済みの記録も含みます）。", "Run": "記録", "Solo runs only. Your Palico is allowed – NPC hunters, Support Hunters and other players are not.": "ソロのみ。オトモアイルーは可、NPCハンター・救援ハンター・他のプレイヤーは不可。", "The video must show the whole quest, from the start to the end.": "動画はクエスト開始から終了まですべて映っていること。", "The quest clear time must be visible in the video.": "クエストのクリアタイムが動画内で確認できること。", "All platforms are allowed (PC, PlayStation, Xbox) and ranked together.": "全機種（PC・PlayStation・Xbox）可。ランキングは共通です。", "Key UI elements must always be on: HP, stamina, damage numbers, sharpness, ammo pouch and weapon-related UI.": "主要なUIは常に表示すること：体力、スタミナ、ダメージ表示、斬れ味、弾ポーチ、武器関連のUI。", "Mods (PC)": "MOD（PC）", "Mods are common on PC and can't all be detected. They don't have to be disclosed.": "PCではMODが一般的で、すべてを見分けることはできません。使用を申告する必要はありません。", "Allowed": "許可", "Cosmetic mods that don't change physics or weapon hitboxes.": "物理挙動や武器の当たり判定を変えない見た目のMOD。", "Fixing the monster's starting position, if that position is possible in normal gameplay.": "モンスターの初期位置の固定（通常プレイで起こり得る位置に限る）。", "Changing a monster's HP or size to values that are possible in normal gameplay.": "モンスターの体力やサイズを、通常プレイで起こり得る値に変更すること。", "Editing charms to charms that are possible in normal gameplay (check the charm tables).": "通常プレイで入手可能な護石への編集（護石テーブルを確認してください）。", "Counts as cheating": "チート扱い", "Changing the physics or movement of characters that take part in the hunt.": "狩猟に参加するキャラクターの物理挙動や動きを変えること。", "Changing data to values that are not possible in normal gameplay, for example:": "通常プレイではあり得ない値にデータを変更すること。例：", "mods that use motion values from an older game version": "旧バージョンのモーション値を使うMOD", "charms that are impossible in normal gameplay": "通常プレイでは入手できない護石", "monster HP outside the 5 normal HP rolls, or a monster size that is not possible in normal gameplay": "通常の5段階の体力以外の体力、または通常プレイではあり得ないモンスターのサイズ", "Runs that break these rules are removed. If you notice one, please report it.": "ルール違反の記録は削除します。見つけた場合はご報告ください。", "Open rules": "ルールを開く", "Please read the rules before reporting a run.": "記録を報告する前に、ルールをお読みください。", "Please read the rules before submitting a run.": "記録を申請する前に、ルールをお読みください。", "Breaks the rules (UI off, mods, edited video …)": "ルール違反（UI非表示・MOD・動画の編集など）",
   "Please read the FAQ first before reporting a run – many questions are already answered there.": "記録を報告する前に、まずFAQをお読みください。多くの質問にはすでに回答しています。",
   "Open FAQ": "FAQを開く",
   "ℹ️ Reports are possible for Monster Hunter Wilds and newer games.": "ℹ️ 報告できるのはモンスターハンターワイルズ以降のタイトルです。",
@@ -2153,7 +2211,7 @@ const qTitle = q => LANG === "ja" && q.jp ? `${qn(q)}\n${q.quest}` : q.quest;
 
 /* static texts in the HTML (header, view switcher, controls, dialogs, footer): translated in place,
    the English original is kept so switching back works */
-const I18N_STATIC = "header .brand, header .top-actions, .viewbar, #quickbar,.board-head .controls, #aboutDlg, #submitDlg, #issueDlg, #faqDlg, #voteDlg, #infoDlg .info-head, #infoDlg .info-lead, footer";
+const I18N_STATIC = "header .brand, header .top-actions, .viewbar, #quickbar,.board-head .controls, #aboutDlg, #submitDlg, #issueDlg, #faqDlg, #rulesDlg, #voteDlg, #infoDlg .info-head, #infoDlg .info-lead, footer";
 const i18nOrig = new WeakMap();
 function translateStatic() {
   document.querySelectorAll(I18N_STATIC).forEach(root => {
@@ -2182,7 +2240,7 @@ const FLAG_GB = `<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipP
 /* ---------- announcement (big changes only) ----------
    One entry: id (new id = shown again to everyone), text (EN, JA in the dictionary), view to open, shown until "until".
    ✕ hides it for this browser. */
-const NEWS = { id: "ws-extreme", text: "Weapon Strength reworked – new Extreme mode", view: "strength", hash: { wsRuns: "hero" }, until: "2026-12-09" };
+const NEWS = { id: "ws-extreme", text: "",   /* was: "Weapon Strength reworked – new Extreme mode" */ view: "strength", hash: { wsRuns: "hero" }, until: "2026-12-09" };
 function renderNews() {
   const el = document.getElementById("news");
   if (!el) return;
@@ -4248,6 +4306,10 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V161", when: "09.12.2026 21:30", items: [
+    "New \"Rules\" button next to FAQ: solo only, full quest with clear time in the video, key UI always on, which mods are allowed and what counts as cheating.",
+    "Submit a run / Report an issue: hint with \"Open rules\"; new report reason \"Breaks the rules\".",
+    "The announcement next to \"Quick tour\" is gone." ] },
   { v: "V160", when: "06.12.2026 23:10", items: [
     "Search engines: Japanese version under ?lang=ja (Japanese title and description) and a Korean title and description under ?lang=ko, linked with hreflang; new sitemap.xml." ] },
   { v: "V159", when: "19.11.2026 22:10", items: [
@@ -4655,6 +4717,7 @@ const RELEASES = [
   { ver: "3.10.1", from: 140, title: "Fixes" },
   { ver: "3.11", from: 146, title: "Weapon Strength: Extreme mode" },
   { ver: "3.12", from: 160, title: "Japanese & Korean search versions" },
+  { ver: "3.13", from: 161, title: "Rules" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
@@ -4828,6 +4891,7 @@ const ISSUE_PROBLEMS = [
   ["turf", "NPC hunters in quest or additional players"],
   ["heroics", "Heroics label is wrong"],
   ["weapon", "Wrong weapon"],
+  ["rules", "Breaks the rules (UI off, mods, edited video …)"],
   ["other", "Something else (please add a note)"],
 ];
 function issueGames() {
@@ -4978,6 +5042,20 @@ const VOTE_GAMES = {
   document.getElementById("faqBtn").onclick = () => dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
   document.getElementById("faqClose").onclick = () => dlg.close();
   document.getElementById("issueFaq").onclick = () => { document.getElementById("issueDlg").close(); document.getElementById("faqBtn").click(); };
+  dlg.addEventListener("click", e => {
+    if (e.target !== dlg) return;
+    const r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+  });
+})();
+
+(function setupRules() {
+  const dlg = document.getElementById("rulesDlg");
+  const open = () => dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
+  document.getElementById("rulesBtn").onclick = open;
+  document.getElementById("rulesClose").onclick = () => dlg.close();
+  // "Open rules" in Submit a run / Report an issue: close that dialog first, then show the rules
+  document.querySelectorAll("[data-rules]").forEach(b => b.onclick = () => { b.closest("dialog")?.close(); open(); });
   dlg.addEventListener("click", e => {
     if (e.target !== dlg) return;
     const r = dlg.getBoundingClientRect();
