@@ -1271,6 +1271,9 @@
   .newest .qbtn { display: inline-flex; align-items: center; gap: 8px; }
   .newest .wbtn { display: inline-flex; align-items: center; gap: 8px; width: auto; padding: 0; font: 600 17px/1.1 "Barlow Condensed", sans-serif; text-align: left; }
   .newest .n-time { position: relative; text-align: center; width: 110px; }
+  /* "outer glow" on the time: green = No Heroics, red = Heroics (the Rank column already has the icons) */
+  .newest .n-time.glow-n .cell { text-shadow: 0 0 3px #2fe07a, 0 0 7px #2fe07a, 0 0 12px rgba(47,224,122,.7); }
+  .newest .n-time.glow-h .cell { text-shadow: 0 0 3px #ff3b30, 0 0 7px #ff3b30, 0 0 12px rgba(255,59,48,.7); }
   .newest .n-rank { text-align: center; width: 70px; font: 600 18px/1 "Barlow Condensed", sans-serif; color: var(--muted); }
   .newest .n-ch-m { display: none; }
   /* phones: no star label next to the quest icon, channel moves under the date,
@@ -3492,7 +3495,7 @@ function renderNewestView() {
       <td class="n-date">${relDate(r.date)}${r.channel ? `<span class="n-ch-m">${channelTag(r)}</span>` : ""}</td>
       <td class="n-quest"><button class="qbtn" data-q="${esc(q.quest)}" data-short="${esc(qp.stars || qn(q))}" title="${esc(qTitle(q))}">${monsterIcons(q, "ov")}<span class="qname-full">${esc(qn(q))}</span></button></td>
       <td class="n-weapon"><button class="wbtn" data-w="${r.weapon}">${weaponIcon(r.weapon, "small")}<span class="wname">${wn(r.weapon)}</span></button></td>
-      <td class="n-time" style="background:${t.bg};color:${t.fg};--fg:${t.fg}">${videoLink(r, "cell", r.time, what)}${r.heroics ? `<span class="hmark himg" title="${esc(tr("Heroics run"))}">${heroIcon()}</span>` : ""}</td>
+      <td class="n-time ${r.heroics ? "glow-h" : "glow-n"}" style="background:${t.bg};color:${t.fg};--fg:${t.fg}" title="${esc(cat)}">${videoLink(r, "cell", r.time, what)}</td>
       <td class="n-watch">${watchLink(r, what)}</td>
       <td class="n-ch">${channelTag(r)}</td>
       <td class="n-rank">${medal}</td>
@@ -4318,6 +4321,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V164", when: "09.12.2026 22:10", items: [
+    "Newest Runs: no more Heroics icon next to the time (the Rank column already shows it) – instead a green glow for No Heroics and a red glow for Heroics." ] },
   { v: "V163", when: "09.12.2026 21:50", items: [
     "Rules: \"Legal, but still removed\" with a short explanation (Weapon Strength), turf wars added; note on the ban list for videos that break the rules." ] },
   { v: "V162", when: "09.12.2026 21:40", items: [
