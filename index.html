@@ -1022,12 +1022,14 @@
   .rules-body { background: var(--ink); border: 1px solid var(--ink-3); border-radius: 8px; padding: 4px 14px 10px; }
   .rules-body h3 { margin: 12px 0 4px; font: 700 18px/1.2 "Barlow Condensed", "Noto Sans JP", sans-serif; color: var(--gold); }
   .rules-body h4 { margin: 8px 0 2px; font: 700 15px/1.2 "Barlow", "Noto Sans JP", sans-serif; }
-  .rules-body h4.ok { color: #3cbf6c; } .rules-body h4.no { color: #e2625a; }
+  .rules-body h4.ok { color: #3cbf6c; } .rules-body h4.no { color: #e2625a; } .rules-body h4.warn { color: #e8a33c; }
+  :root[data-theme="light"] .rules-body h4.warn { color: #a8650a; }
   :root[data-theme="light"] .rules-body h4.ok { color: #23864a; } :root[data-theme="light"] .rules-body h4.no { color: #b0302a; }
   .rules-body ul { margin: 0 0 4px; padding-left: 20px; font-size: 14px; line-height: 1.5; color: var(--paper); }
   .rules-body ul ul { margin: 2px 0; color: var(--muted); }
   .rules-body li { margin: 2px 0; }
   .rules-body p { margin: 4px 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .rules-body .rules-note { font-style: italic; }
   .rules-body .rules-foot { margin-top: 12px; color: var(--paper); font-weight: 600; }
   .issue-faq + .issue-faq { margin-top: -6px; }
   .faq-q { background: var(--ink); border: 1px solid var(--ink-3); border-radius: 8px; padding: 0 12px; }
@@ -1726,7 +1728,8 @@
     <h2 id="rulesTitle" class="sub-title"><img src="icons/UI/rules.png" alt="" onerror="this.remove()"><span>Rules</span></h2>
     <button class="theme-btn about-x" id="rulesClose" type="button" aria-label="Close">✕</button>
   </div>
-  <p class="rules-lead">These rules apply to every run on this site – including runs that are already listed.</p>
+  <p class="rules-lead">These rules are a compilation from many well-known leaderboards – I picked the rules that appear most often.</p>
+  <p class="rules-lead">They apply to every run on this site – including runs that are already listed.</p>
   <div class="rules-body">
     <h3>Run</h3>
     <ul>
@@ -1745,7 +1748,7 @@
     <ul class="ok">
       <li>Cosmetic mods that don't change physics or weapon hitboxes.</li>
       <li>Fixing the monster's starting position, if that position is possible in normal gameplay.</li>
-      <li>Changing a monster's HP or size to values that are possible in normal gameplay.</li>
+      <li>Lowest HP roll mod, or changing a monster's size to values that are possible in normal gameplay.</li>
       <li>Editing charms to charms that are possible in normal gameplay (check the charm tables).</li>
     </ul>
     <h4 class="no">Counts as cheating</h4>
@@ -1759,7 +1762,14 @@
         </ul>
       </li>
     </ul>
-    <p class="rules-foot">Runs that break these rules are removed. If you notice one, please report it.</p>
+    <h4 class="warn">Legal, but still removed</h4>
+    <p class="rules-note">The main goal of this site is calculating Weapon Strength. A strong influence of the environment distorts these values too much, so the corresponding runs are removed.</p>
+    <ul class="warn">
+      <li>Rock spamming.</li>
+      <li>Turf wars or very strong use of the environment against relatively weak monsters or monsters with low HP.</li>
+    </ul>
+    <p class="rules-note">This is my own judgement, made as objectively as possible for each run – you are welcome to judge such runs yourselves and report them.</p>
+    <p class="rules-foot">Runs that break these rules are removed. The video is put on a ban list, so the link can never be submitted again. If you notice a run like this, please report it.</p>
   </div>
 </dialog>
 <dialog class="about submit" id="issueDlg" aria-labelledby="issueTitle">
@@ -2119,6 +2129,8 @@ const JA = {
   "Runs are collected semi-automatically: an API script reads the videos from YouTube, Heroics and everything else is checked by hand.": "記録は半自動で集めています。APIスクリプトがYouTubeの動画を読み取り、火事場などは手動で確認しています。",
   "If something still doesn't add up with an existing run – wrong time, wrong quest, NPC hunters or additional players in the quest – I'm very grateful for every report!": "それでも掲載中の記録におかしな点があれば（タイムの違い、クエストの違い、クエストにNPCハンターや他のプレイヤーが参加しているなど）、ぜひ教えてください！",
   "Rules": "ルール", "These rules apply to every run on this site – including runs that are already listed.": "このルールはサイトに掲載されるすべての記録に適用されます（掲載済みの記録も含みます）。", "Run": "記録", "Solo runs only. Your Palico is allowed – NPC hunters, Support Hunters and other players are not.": "ソロのみ。オトモアイルーは可、NPCハンター・救援ハンター・他のプレイヤーは不可。", "The video must show the whole quest, from the start to the end.": "動画はクエスト開始から終了まですべて映っていること。", "The quest clear time must be visible in the video.": "クエストのクリアタイムが動画内で確認できること。", "All platforms are allowed (PC, PlayStation, Xbox) and ranked together.": "全機種（PC・PlayStation・Xbox）可。ランキングは共通です。", "Key UI elements must always be on: HP, stamina, damage numbers, sharpness, ammo pouch and weapon-related UI.": "主要なUIは常に表示すること：体力、スタミナ、ダメージ表示、斬れ味、弾ポーチ、武器関連のUI。", "Mods (PC)": "MOD（PC）", "Mods are common on PC and can't all be detected. They don't have to be disclosed.": "PCではMODが一般的で、すべてを見分けることはできません。使用を申告する必要はありません。", "Allowed": "許可", "Cosmetic mods that don't change physics or weapon hitboxes.": "物理挙動や武器の当たり判定を変えない見た目のMOD。", "Fixing the monster's starting position, if that position is possible in normal gameplay.": "モンスターの初期位置の固定（通常プレイで起こり得る位置に限る）。", "Changing a monster's HP or size to values that are possible in normal gameplay.": "モンスターの体力やサイズを、通常プレイで起こり得る値に変更すること。", "Editing charms to charms that are possible in normal gameplay (check the charm tables).": "通常プレイで入手可能な護石への編集（護石テーブルを確認してください）。", "Counts as cheating": "チート扱い", "Changing the physics or movement of characters that take part in the hunt.": "狩猟に参加するキャラクターの物理挙動や動きを変えること。", "Changing data to values that are not possible in normal gameplay, for example:": "通常プレイではあり得ない値にデータを変更すること。例：", "mods that use motion values from an older game version": "旧バージョンのモーション値を使うMOD", "charms that are impossible in normal gameplay": "通常プレイでは入手できない護石", "monster HP outside the 5 normal HP rolls, or a monster size that is not possible in normal gameplay": "通常の5段階の体力以外の体力、または通常プレイではあり得ないモンスターのサイズ", "Runs that break these rules are removed. If you notice one, please report it.": "ルール違反の記録は削除します。見つけた場合はご報告ください。", "Open rules": "ルールを開く", "Please read the rules before reporting a run.": "記録を報告する前に、ルールをお読みください。", "Please read the rules before submitting a run.": "記録を申請する前に、ルールをお読みください。", "Breaks the rules (UI off, mods, edited video …)": "ルール違反（UI非表示・MOD・動画の編集など）",
+  "These rules are a compilation from many well-known leaderboards – I picked the rules that appear most often.": "このルールは、多くの有名なランキングサイトのルールをまとめたものです。特によく採用されているルールを選んでいます。", "They apply to every run on this site – including runs that are already listed.": "サイトに掲載されるすべての記録に適用されます（掲載済みの記録も含みます）。", "Lowest HP roll mod, or changing a monster's size to values that are possible in normal gameplay.": "体力を最低値に固定するMOD、またはモンスターのサイズを通常プレイで起こり得る値に変更すること。", "Allowed, but still removed": "許可されているが削除する", "So the Weapon Strength values are not distorted:": "「武器の強さ」の値が偏らないようにするため：", "Rock spamming.": "岩（落石など）を連続で使う戦法。", "Very strong use of the environment against monsters with low HP.": "体力の少ないモンスターに対して、環境を極端に利用すること。",
+  "Legal, but still removed": "ルール上は問題ないが削除する", "The main goal of this site is calculating Weapon Strength. A strong influence of the environment distorts these values too much, so the corresponding runs are removed.": "このサイトの主な目的は「武器の強さ」の算出です。環境の影響が強いと値が大きく偏るため、該当する記録は削除します。", "Turf wars or very strong use of the environment against relatively weak monsters or monsters with low HP.": "比較的弱いモンスターや体力の少ないモンスターに対する縄張り争い、または環境の極端な利用。", "This is my own judgement, made as objectively as possible for each run – you are welcome to judge such runs yourselves and report them.": "これは記録ごとにできるだけ客観的に行う私自身の判断です。皆さんが自分で判断して報告していただいても構いません。", "Runs that break these rules are removed. The video is put on a ban list, so the link can never be submitted again. If you notice a run like this, please report it.": "ルール違反の記録は削除し、動画はBANリストに登録します。そのリンクは二度と申請できません。見つけた場合はご報告ください。",
   "Please read the FAQ first before reporting a run – many questions are already answered there.": "記録を報告する前に、まずFAQをお読みください。多くの質問にはすでに回答しています。",
   "Open FAQ": "FAQを開く",
   "ℹ️ Reports are possible for Monster Hunter Wilds and newer games.": "ℹ️ 報告できるのはモンスターハンターワイルズ以降のタイトルです。",
@@ -4306,6 +4318,10 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V163", when: "09.12.2026 21:50", items: [
+    "Rules: \"Legal, but still removed\" with a short explanation (Weapon Strength), turf wars added; note on the ban list for videos that break the rules." ] },
+  { v: "V162", when: "09.12.2026 21:40", items: [
+    "Rules: note that they are a compilation of the most common rules from well-known leaderboards; \"Lowest HP roll mod\"; new section \"Allowed, but still removed\" (rock spamming, very strong use of the environment against low-HP monsters)." ] },
   { v: "V161", when: "09.12.2026 21:30", items: [
     "New \"Rules\" button next to FAQ: solo only, full quest with clear time in the video, key UI always on, which mods are allowed and what counts as cheating.",
     "Submit a run / Report an issue: hint with \"Open rules\"; new report reason \"Breaks the rules\".",
