@@ -936,6 +936,18 @@
   .ta-cap { font: 600 10px/1 "Barlow", "Noto Sans JP", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); opacity: .75; padding-left: 4px; }
   .ta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .ta-grp:not(:has(.theme-btn:not([hidden]))) { display: none; }   /* Contribute before the data has loaded */
+  /* phones: the main menu (Overview, By quest …) should be visible without scrolling */
+  @media (max-width: 820px) {
+    .brand .tagline { display: none; }                       /* the description is in the quick tour / FAQ */
+    .brand .by { margin-right: 8px; }
+    .brand .intro-link { margin-top: 4px; padding: 2px 10px 2px 6px; font-size: 12px; }
+    .brand .intro-yt { width: 17px; height: 17px; }
+    .ta-tools { gap: 6px 10px; margin-left: 0; }
+    .ta-tools .ta-row { gap: 5px; }
+    .ta-tools .theme-btn { padding-inline: 9px; }
+    header .top-actions { row-gap: 6px; }
+    .ta-tools .ta-cap[aria-hidden="true"] { display: none; }   /* empty caption above Support */
+  }
   .ta-tools { margin-left: auto; }
   .ta-tools .theme-btn { height: 30px; }
   .ta-tools .ta-icon { width: 30px; padding: 0; justify-content: center; }
@@ -4343,6 +4355,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V166", when: "10.12.2026 07:00", items: [
+    "Phone: shorter header (no description, smaller quick tour link, Settings and Info side by side), so the main menu is visible without scrolling." ] },
   { v: "V165", when: "10.12.2026 06:45", items: [
     "Top buttons grouped with small captions: Contribute (Submit, Report, Vote) · Settings (language, design) · Info (Rules, FAQ, changelog) · Support.",
     "Rules: mods don't have to be listed, but naming them in the video description helps a lot; platform line removed." ] },
