@@ -930,7 +930,12 @@
   .top-actions .theme-btn { display: inline-flex; align-items: center; gap: 6px; }
   /* header: actions with text on the left, small tools on the right */
   header .top-actions { justify-content: space-between; align-items: center; row-gap: 8px; }
-  .ta-main, .ta-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .ta-main, .ta-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 14px; }
+  /* groups with a small caption: Contribute · Settings · Info · Support */
+  .ta-grp, .ta-main.ta-grp { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+  .ta-cap { font: 600 10px/1 "Barlow", "Noto Sans JP", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); opacity: .75; padding-left: 4px; }
+  .ta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .ta-grp:not(:has(.theme-btn:not([hidden]))) { display: none; }   /* Contribute before the data has loaded */
   .ta-tools { margin-left: auto; }
   .ta-tools .theme-btn { height: 30px; }
   .ta-tools .ta-icon { width: 30px; padding: 0; justify-content: center; }
@@ -1547,12 +1552,18 @@
     <button class="gscroll gr" type="button" tabindex="-1" aria-hidden="true">›</button>
   </div>
   <div class="top-actions">
-    <div class="ta-main">
+    <div class="ta-grp ta-main">
+      <span class="ta-cap">Contribute</span>
+      <div class="ta-row">
     <button class="theme-btn submit-btn" id="submitBtn" type="button" aria-haspopup="dialog" hidden><img class="bicon" src="icons/UI/submit-run.png" alt="" onerror="this.remove()"><span>Submit a run</span></button>
     <button class="theme-btn issue-btn" id="issueBtn" type="button" aria-haspopup="dialog" hidden><span class="bicon-emoji" aria-hidden="true">⚠️</span><span>Report</span></button>
     <button class="theme-btn vote-btn" id="voteBtn" type="button" aria-haspopup="dialog" hidden><img class="bicon" src="icons/UI/vote.png" alt="" onerror="this.replaceWith('🗳️')"><span>Vote</span></button>
+      </div>
     </div>
     <div class="ta-tools">
+    <div class="ta-grp">
+      <span class="ta-cap">Settings</span>
+      <div class="ta-row">
     <button class="theme-btn lang-btn" id="langBtn" type="button"></button>
     <span class="ta-style">
       <button class="theme-btn" id="styleBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="styleMenu" title="Design style"><img class="bicon" src="icons/UI/ui-design.png" alt="" onerror="this.replaceWith('🎨')"><span>UI</span></button>
@@ -1562,10 +1573,22 @@
         <button class="style-opt" type="button" role="menuitemradio" data-style="glossy" aria-checked="false"><span>Glossy<small>Classic glass look</small></span><span class="sm-prev gl"><i></i></span></button>
       </div>
     </span>
+      </div>
+    </div>
+    <div class="ta-grp">
+      <span class="ta-cap">Info</span>
+      <div class="ta-row">
     <button class="theme-btn" id="rulesBtn" type="button" aria-haspopup="dialog"><img class="bicon" src="icons/UI/rules.png" alt="" onerror="this.replaceWith('📋')"><span>Rules</span></button>
     <button class="theme-btn" id="faqBtn" type="button" aria-haspopup="dialog"><img class="bicon" src="icons/UI/faq.png" alt="" onerror="this.replaceWith('❓')"><span>FAQ</span></button>
     <button class="theme-btn ta-icon" id="infoBtn" type="button" aria-haspopup="dialog" title="Info &amp; changelog" aria-label="Info &amp; changelog"><img class="bicon" src="icons/UI/changelog.png" alt="" onerror="this.replaceWith('📜')"></button>
+      </div>
+    </div>
+    <div class="ta-grp">
+      <span class="ta-cap" aria-hidden="true">&nbsp;</span>
+      <div class="ta-row">
     <button class="theme-btn" id="aboutBtn" type="button" aria-haspopup="dialog"><img class="bicon" src="icons/UI/support.png" alt="" onerror="this.replaceWith('♥')"><span>Contact / Support the project</span></button>
+      </div>
+    </div>
     </div>
   </div>
 </header>
@@ -1739,14 +1762,13 @@
       <li>Solo runs only. Your Palico is allowed – NPC hunters, Support Hunters and other players are not.</li>
       <li>The video must show the whole quest, from the start to the end.</li>
       <li>The quest clear time must be visible in the video.</li>
-      <li>All platforms are allowed (PC, PlayStation, Xbox) and ranked together.</li>
     </ul>
     <h3>UI</h3>
     <ul>
       <li>Key UI elements must always be on: HP, stamina, damage numbers, sharpness, ammo pouch and weapon-related UI.</li>
     </ul>
     <h3>Mods (PC)</h3>
-    <p>Mods are common on PC and can't all be detected. They don't have to be disclosed.</p>
+    <p>Mods are common on PC and can't all be detected. Listing them is not required, but it helps a lot: please name the mods you used in the video description.</p>
     <h4 class="ok">Allowed</h4>
     <ul class="ok">
       <li>Cosmetic mods that don't change physics or weapon hitboxes.</li>
@@ -1904,7 +1926,7 @@ const JA = {
   "Fixes": "修正", "Search engines & game logo in images": "検索エンジン対応と画像のタイトルロゴ",
   "FAQ addition": "FAQの追加", "Submission numbers": "投稿数の表示", "New top bar & Glossy style": "新しいトップバーとグロッシー表示",
   "Design style": "デザイン", "Flat": "フラット", "Standard": "標準", "Glossy": "グロッシー", "Classic glass look": "クラシックなガラス風",
-  "Leaderboards": "ランキング", "Analysis": "分析", "Community": "コミュニティ",
+  "Leaderboards": "ランキング", "Analysis": "分析", "Community": "コミュニティ", "Contribute": "参加", "Settings": "設定", "Info": "情報",
   "Overview": "一覧", "Every quest and weapon in one table": "全クエスト・全武器をひとつの表で",
   "By quest": "クエスト別", "Pick a quest, compare all 14 weapons": "クエストを選び、14武器を比較",
   "By weapon": "武器別", "Pick a weapon, see it in every quest": "武器を選び、全クエストで確認",
@@ -2131,7 +2153,7 @@ const JA = {
   "Report an issue": "問題を報告", "Run": "記録", "Problem": "問題", "Send report": "報告を送信",
   "Runs are collected semi-automatically: an API script reads the videos from YouTube, Heroics and everything else is checked by hand.": "記録は半自動で集めています。APIスクリプトがYouTubeの動画を読み取り、火事場などは手動で確認しています。",
   "If something still doesn't add up with an existing run – wrong time, wrong quest, NPC hunters or additional players in the quest – I'm very grateful for every report!": "それでも掲載中の記録におかしな点があれば（タイムの違い、クエストの違い、クエストにNPCハンターや他のプレイヤーが参加しているなど）、ぜひ教えてください！",
-  "Rules": "ルール", "These rules apply to every run on this site – including runs that are already listed.": "このルールはサイトに掲載されるすべての記録に適用されます（掲載済みの記録も含みます）。", "Run": "記録", "Solo runs only. Your Palico is allowed – NPC hunters, Support Hunters and other players are not.": "ソロのみ。オトモアイルーは可、NPCハンター・救援ハンター・他のプレイヤーは不可。", "The video must show the whole quest, from the start to the end.": "動画はクエスト開始から終了まですべて映っていること。", "The quest clear time must be visible in the video.": "クエストのクリアタイムが動画内で確認できること。", "All platforms are allowed (PC, PlayStation, Xbox) and ranked together.": "全機種（PC・PlayStation・Xbox）可。ランキングは共通です。", "Key UI elements must always be on: HP, stamina, damage numbers, sharpness, ammo pouch and weapon-related UI.": "主要なUIは常に表示すること：体力、スタミナ、ダメージ表示、斬れ味、弾ポーチ、武器関連のUI。", "Mods (PC)": "MOD（PC）", "Mods are common on PC and can't all be detected. They don't have to be disclosed.": "PCではMODが一般的で、すべてを見分けることはできません。使用を申告する必要はありません。", "Allowed": "許可", "Cosmetic mods that don't change physics or weapon hitboxes.": "物理挙動や武器の当たり判定を変えない見た目のMOD。", "Fixing the monster's starting position, if that position is possible in normal gameplay.": "モンスターの初期位置の固定（通常プレイで起こり得る位置に限る）。", "Changing a monster's HP or size to values that are possible in normal gameplay.": "モンスターの体力やサイズを、通常プレイで起こり得る値に変更すること。", "Editing charms to charms that are possible in normal gameplay (check the charm tables).": "通常プレイで入手可能な護石への編集（護石テーブルを確認してください）。", "Counts as cheating": "チート扱い", "Changing the physics or movement of characters that take part in the hunt.": "狩猟に参加するキャラクターの物理挙動や動きを変えること。", "Changing data to values that are not possible in normal gameplay, for example:": "通常プレイではあり得ない値にデータを変更すること。例：", "mods that use motion values from an older game version": "旧バージョンのモーション値を使うMOD", "charms that are impossible in normal gameplay": "通常プレイでは入手できない護石", "monster HP outside the 5 normal HP rolls, or a monster size that is not possible in normal gameplay": "通常の5段階の体力以外の体力、または通常プレイではあり得ないモンスターのサイズ", "Runs that break these rules are removed. If you notice one, please report it.": "ルール違反の記録は削除します。見つけた場合はご報告ください。", "Open rules": "ルールを開く", "Please read the rules before reporting a run.": "記録を報告する前に、ルールをお読みください。", "Please read the rules before submitting a run.": "記録を申請する前に、ルールをお読みください。", "Breaks the rules (UI off, mods, edited video …)": "ルール違反（UI非表示・MOD・動画の編集など）",
+  "Rules": "ルール", "These rules apply to every run on this site – including runs that are already listed.": "このルールはサイトに掲載されるすべての記録に適用されます（掲載済みの記録も含みます）。", "Run": "記録", "Solo runs only. Your Palico is allowed – NPC hunters, Support Hunters and other players are not.": "ソロのみ。オトモアイルーは可、NPCハンター・救援ハンター・他のプレイヤーは不可。", "The video must show the whole quest, from the start to the end.": "動画はクエスト開始から終了まですべて映っていること。", "The quest clear time must be visible in the video.": "クエストのクリアタイムが動画内で確認できること。", "All platforms are allowed (PC, PlayStation, Xbox) and ranked together.": "全機種（PC・PlayStation・Xbox）可。ランキングは共通です。", "Key UI elements must always be on: HP, stamina, damage numbers, sharpness, ammo pouch and weapon-related UI.": "主要なUIは常に表示すること：体力、スタミナ、ダメージ表示、斬れ味、弾ポーチ、武器関連のUI。", "Mods (PC)": "MOD（PC）", "Mods are common on PC and can't all be detected. Listing them is not required, but it helps a lot: please name the mods you used in the video description.": "PCではMODが一般的で、すべてを見分けることはできません。記載は必須ではありませんが、使用したMODを動画の説明欄に書いていただけるととても助かります。", "Allowed": "許可", "Cosmetic mods that don't change physics or weapon hitboxes.": "物理挙動や武器の当たり判定を変えない見た目のMOD。", "Fixing the monster's starting position, if that position is possible in normal gameplay.": "モンスターの初期位置の固定（通常プレイで起こり得る位置に限る）。", "Changing a monster's HP or size to values that are possible in normal gameplay.": "モンスターの体力やサイズを、通常プレイで起こり得る値に変更すること。", "Editing charms to charms that are possible in normal gameplay (check the charm tables).": "通常プレイで入手可能な護石への編集（護石テーブルを確認してください）。", "Counts as cheating": "チート扱い", "Changing the physics or movement of characters that take part in the hunt.": "狩猟に参加するキャラクターの物理挙動や動きを変えること。", "Changing data to values that are not possible in normal gameplay, for example:": "通常プレイではあり得ない値にデータを変更すること。例：", "mods that use motion values from an older game version": "旧バージョンのモーション値を使うMOD", "charms that are impossible in normal gameplay": "通常プレイでは入手できない護石", "monster HP outside the 5 normal HP rolls, or a monster size that is not possible in normal gameplay": "通常の5段階の体力以外の体力、または通常プレイではあり得ないモンスターのサイズ", "Runs that break these rules are removed. If you notice one, please report it.": "ルール違反の記録は削除します。見つけた場合はご報告ください。", "Open rules": "ルールを開く", "Please read the rules before reporting a run.": "記録を報告する前に、ルールをお読みください。", "Please read the rules before submitting a run.": "記録を申請する前に、ルールをお読みください。", "Breaks the rules (UI off, mods, edited video …)": "ルール違反（UI非表示・MOD・動画の編集など）",
   "These rules are a compilation from many well-known leaderboards – I picked the rules that appear most often.": "このルールは、多くの有名なランキングサイトのルールをまとめたものです。特によく採用されているルールを選んでいます。", "They apply to every run on this site – including runs that are already listed.": "サイトに掲載されるすべての記録に適用されます（掲載済みの記録も含みます）。", "Lowest HP roll mod, or changing a monster's size to values that are possible in normal gameplay.": "体力を最低値に固定するMOD、またはモンスターのサイズを通常プレイで起こり得る値に変更すること。", "Allowed, but still removed": "許可されているが削除する", "So the Weapon Strength values are not distorted:": "「武器の強さ」の値が偏らないようにするため：", "Rock spamming.": "岩（落石など）を連続で使う戦法。", "Very strong use of the environment against monsters with low HP.": "体力の少ないモンスターに対して、環境を極端に利用すること。",
   "Legal, but still removed": "ルール上は問題ないが削除する", "The main goal of this site is calculating Weapon Strength. A strong influence of the environment distorts these values too much, so the corresponding runs are removed.": "このサイトの主な目的は「武器の強さ」の算出です。環境の影響が強いと値が大きく偏るため、該当する記録は削除します。", "Turf wars or very strong use of the environment against relatively weak monsters or monsters with low HP.": "比較的弱いモンスターや体力の少ないモンスターに対する縄張り争い、または環境の極端な利用。", "This is my own judgement, made as objectively as possible for each run – you are welcome to judge such runs yourselves and report them.": "これは記録ごとにできるだけ客観的に行う私自身の判断です。皆さんが自分で判断して報告していただいても構いません。", "Runs that break these rules are removed. The video is put on a ban list, so the link can never be submitted again. If you notice a run like this, please report it.": "ルール違反の記録は削除し、動画はBANリストに登録します。そのリンクは二度と申請できません。見つけた場合はご報告ください。",
   "Please read the FAQ first before reporting a run – many questions are already answered there.": "記録を報告する前に、まずFAQをお読みください。多くの質問にはすでに回答しています。",
@@ -4321,6 +4343,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V165", when: "10.12.2026 06:45", items: [
+    "Top buttons grouped with small captions: Contribute (Submit, Report, Vote) · Settings (language, design) · Info (Rules, FAQ, changelog) · Support.",
+    "Rules: mods don't have to be listed, but naming them in the video description helps a lot; platform line removed." ] },
   { v: "V164", when: "09.12.2026 22:10", items: [
     "Newest Runs: no more Heroics icon next to the time (the Rank column already shows it) – instead a green glow for No Heroics and a red glow for Heroics." ] },
   { v: "V163", when: "09.12.2026 21:50", items: [
