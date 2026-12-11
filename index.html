@@ -2040,6 +2040,7 @@ const JA = {
   "ΣHP: total HP of all monsters in the quest": "ΣHP：クエスト内の全モンスターの体力の合計",
   "ΔHP: HP removed by the weapon alone (capture threshold and other damage sources excluded). DPS uses this value.":
     "ΔHP：武器だけで削った体力（捕獲ラインやその他のダメージ源を除く）。DPSはこの値で計算します。",
+  "HP rolls for these monsters haven't been datamined yet. If you know them, or know someone who does, please contact me on X (@fox_invictus) and I'll unlock DPS. Until then the bars only show the inverted time: shorter time = longer bar.": "これらのモンスターの体力値はまだ解析されていません。ご存じの方、または知っている方をご存じの方は X（@fox_invictus）までご連絡ください。DPS 表示を解放します。それまではバーはタイムを反転して表示しています（タイムが短いほどバーが長い）。",
   "DPS is a rough value: besides the weapon, damage also comes from artillery, the environment and other passive sources. Ratio is the fairer comparison between weapons.":
     "DPSは目安です。武器以外にも、設置兵器・環境・その他の受動的なダメージがあります。武器同士の比較にはレシオの方が公平です。",
   "Ratio = average best time of all weapons in this quest ÷ this time. 1.00 is the quest average, 2.00 is twice as fast, 0.50 takes twice as long.":
@@ -2408,6 +2409,7 @@ const KO = {
   "Check your internet connection and reload the page. If it keeps failing, the Google Sheet may no longer be shared as “Anyone with the link: Viewer”.": "인터넷 연결을 확인하고 페이지를 새로고침해 주세요. 계속 실패한다면 Google 스프레드시트가 더 이상 “링크가 있는 모든 사용자: 뷰어”로 공유되어 있지 않을 수 있습니다.",
   "ΣHP: total HP of all monsters in the quest": "ΣHP: 퀘스트에 나오는 모든 몬스터의 체력 합계",
   "ΔHP: HP removed by the weapon alone (capture threshold and other damage sources excluded). DPS uses this value.": "ΔHP: 무기만으로 깎은 체력 (포획 기준치와 기타 대미지 제외). DPS는 이 값을 사용합니다.",
+  "HP rolls for these monsters haven't been datamined yet. If you know them, or know someone who does, please contact me on X (@fox_invictus) and I'll unlock DPS. Until then the bars only show the inverted time: shorter time = longer bar.": "이 몬스터들의 체력 수치는 아직 데이터마이닝되지 않았습니다. 알고 계시거나 아는 분이 있다면 X(@fox_invictus)로 연락 주세요. DPS 표시를 열겠습니다. 그때까지 막대는 시간을 반대로 보여줍니다: 시간이 짧을수록 막대가 깁니다.",
   "DPS is a rough value: besides the weapon, damage also comes from artillery, the environment and other passive sources. Ratio is the fairer comparison between weapons.": "DPS는 대략적인 값입니다. 무기 외에도 설치 병기, 환경, 기타 수동적인 대미지가 들어갑니다. 무기끼리는 비율이 더 공정한 비교입니다.",
   "Ratio = average best time of all weapons in this quest ÷ this time. 1.00 is the quest average, 2.00 is twice as fast, 0.50 takes twice as long.": "비율 = 이 퀘스트의 모든 무기 평균 최고 기록 ÷ 이 타임. 1.00은 퀘스트 평균, 2.00은 두 배 빠름, 0.50은 두 배 걸림.",
   "ΣHP = total monster HP, ΔHP = HP removed by the weapon alone": "ΣHP = 몬스터 체력 합계, ΔHP = 무기만으로 깎은 체력",
@@ -2895,6 +2897,7 @@ const DE = {
   "Check your internet connection and reload the page. If it keeps failing, the Google Sheet may no longer be shared as “Anyone with the link: Viewer”.": "Prüfe deine Internetverbindung und lade die Seite neu. Wenn es weiter nicht klappt, ist das Google Sheet eventuell nicht mehr als „Jeder mit dem Link: Betrachter“ freigegeben.",
   "ΣHP: total HP of all monsters in the quest": "ΣHP: Gesamt-HP aller Monster in der Quest",
   "ΔHP: HP removed by the weapon alone (capture threshold and other damage sources excluded). DPS uses this value.": "ΔHP: HP, die nur die Waffe abzieht (Fangschwelle und andere Schadensquellen herausgerechnet). DPS nutzt diesen Wert.",
+  "HP rolls for these monsters haven't been datamined yet. If you know them, or know someone who does, please contact me on X (@fox_invictus) and I'll unlock DPS. Until then the bars only show the inverted time: shorter time = longer bar.": "Die HP-Rolls dieser Monster wurden noch nicht gedatamined. Wenn du sie kennst oder jemanden kennst, der sie kennt, melde dich bitte auf X (@fox_invictus), dann schalte ich DPS frei. Bis dahin zeigen die Balken nur die umgekehrte Zeit: kürzere Zeit = längerer Balken.",
   "DPS is a rough value: besides the weapon, damage also comes from artillery, the environment and other passive sources. Ratio is the fairer comparison between weapons.": "DPS ist ein grober Wert: Außer von der Waffe kommt Schaden auch von Geschützen, der Umgebung und anderen passiven Quellen. Die Ratio ist der fairere Vergleich zwischen Waffen.",
   "Ratio = average best time of all weapons in this quest ÷ this time. 1.00 is the quest average, 2.00 is twice as fast, 0.50 takes twice as long.": "Ratio = durchschnittliche Bestzeit aller Waffen in dieser Quest ÷ diese Zeit. 1.00 ist der Quest-Durchschnitt, 2.00 doppelt so schnell, 0.50 dauert doppelt so lange.",
   "ΣHP = total monster HP, ΔHP = HP removed by the weapon alone": "ΣHP = Gesamt-HP der Monster, ΔHP = HP, die nur die Waffe abzieht",
@@ -3585,7 +3588,7 @@ function writeHash() {
   if (state.metric !== "time") p.set("bars", state.metric);
   if (state.sort !== "release") p.set("order", state.sort);
   if (state.view === "strength") {
-    if (state.wsMode !== "updates") p.set("compare", state.wsMode);
+    if (state.wsMode !== wsDefault()) p.set("compare", state.wsMode);
     if (state.trim !== TRIM_DEFAULT) p.set("trim", state.trim);
     if (state.wsCol) p.set("col", state.wsCol);
     if (state.wsRuns !== "top3") p.set("runs", state.wsRuns);
@@ -3730,7 +3733,9 @@ function init() {
   state.wsHero = "no";   // Weapon Strength: Heroics runs are always ignored
   state.metric = ["dps", "ratio"].includes(h.metric) ? h.metric : "time";
   state.quest = h.quest;
-  state.wsMode = ["titles", "obt"].includes(h.wsMode) ? h.wsMode : "updates";
+  // no "compare" in the link → the game decides (betas start on OBT, see wsDefault)
+  state.wsAuto = !["updates", "titles", "obt"].includes(h.wsMode);
+  state.wsMode = state.wsAuto ? "updates" : h.wsMode;
   state.trim = h.trim != null && !isNaN(+h.trim) ? Math.min(25, Math.max(0, Math.round(+h.trim))) : TRIM_DEFAULT;
   state.wsCol = h.wsCol || null;
   state.wsRuns = ["best", "hero"].includes(h.wsRuns) ? h.wsRuns : "top3";
@@ -3913,7 +3918,14 @@ function hpPair(q, compact = false) {
 const fmtRatio = x => x.toFixed(2);
 
 /* explanation shown under the title for the active unit */
+/* betas: HP rolls not datamined yet → DPS shows an inverted-time bar and this notice */
+function dpsMissing() {
+  if (state.metric !== "dps" || !/β/.test(state.game)) return false;
+  if (state.view === "quest") { const q = state.quests.find(x => x.game === state.game && x.quest === state.quest); return !!q && !q.hp; }
+  return state.quests.some(x => x.game === state.game && !x.hp);
+}
 function metricHints() {
+  if (dpsMissing()) return [tr("HP rolls for these monsters haven't been datamined yet. If you know them, or know someone who does, please contact me on X (@fox_invictus) and I'll unlock DPS. Until then the bars only show the inverted time: shorter time = longer bar.")];
   if (state.metric === "dps") return [tr("DPS is a rough value: besides the weapon, damage also comes from artillery, the environment and other passive sources. Ratio is the fairer comparison between weapons.")];
   if (state.metric === "ratio") return [tr("Ratio = average best time of all weapons in this quest ÷ this time. 1.00 is the quest average, 2.00 is twice as fast, 0.50 takes twice as long.")];
   return [];
@@ -3937,6 +3949,7 @@ function videoLink(r, cls, txt, what) {
 
 /* ---------- game + sidebar ---------- */
 function selectGame(game, wantedQuest) {
+  if (state.game && game !== state.game) state.wsAuto = true;   // not on the first load (the link decides then)
   state.game = game;
   const nav = document.getElementById("games");
   const keep = nav.scrollLeft;   // rebuilding the tabs must not jump the bar back to the start
@@ -4103,7 +4116,7 @@ function syncControls() {
 const onSeg = (id, fn) => document.getElementById(id).addEventListener("click", e => {
   const b = e.target.closest("button"); if (b) { fn(b.dataset); render(); }
 });
-onSeg("viewSeg",   d => { state.view = d.view; window.scrollTo({ top: 0 }); });
+onSeg("viewSeg",   d => { if (d.view === "strength" && state.view !== "strength") state.wsAuto = true; state.view = d.view; window.scrollTo({ top: 0 }); });
 /* quick bar: switch view and land at the start of the content, just below the pinned bar */
 onSeg("quickbar",  d => {
   state.view = d.view;
@@ -4139,13 +4152,16 @@ onSeg("depthSeg",  d => { state.depth = Number(d.depth); });
 onSeg("heroSeg",   d => { if (state.view !== "strength") state.hero = d.hero; });
 onSeg("metricSeg", d => { state.metric = d.metric; });
 onSeg("sortSeg",   d => { state.sort = d.sort; });
-onSeg("wsModeSeg", d => { state.wsMode = d.wsmode; state.wsCol = null; });
+onSeg("wsModeSeg", d => { state.wsMode = d.wsmode; state.wsCol = null; state.wsAuto = false; });
 onSeg("wsRunsSeg", d => { state.wsRuns = d.wsruns; state.wsHero = d.wsruns === "hero" ? "only" : "no"; });
 onSeg("wsDispSeg", d => { state.wsDisp = d.wsdisp; });
 document.getElementById("trimRange").addEventListener("input", e => { state.trim = Number(e.target.value); render(); });
 
 /* ---------- main render ---------- */
+/* Weapon Strength default comparison: OBT for beta games, By update otherwise */
+function wsDefault() { return /\u03b2/.test(state.game) ? "obt" : "updates"; }
 function render() {
+  if (state.wsAuto) state.wsMode = wsDefault();
   syncControls();
   renderSidebar();
   writeHash();
@@ -4348,7 +4364,7 @@ function renderWeaponView() {
     rank: e.rank, rankHtml: rankLabel(e.rank), top: e.rank === 1, name: monsterIcons(e.q, "wrow") + esc(qn(e.q)),
     sub: `${monsterTags(e.q, "small")}${hpPair(e.q, true)}<span class="hpv">${trn(e.board.total, "{n} run", "{n} runs")}</span>`,
     list: e.list, q: e.q, avg: e.board.avg, delay: i * 35, what: `${wn(w.k)} ${qn(e.q)}`,
-    scale: state.metric === "dps" ? (r, dps) => (dps ? dps / maxDps : 0)
+    scale: state.metric === "dps" ? (r, dps, ratio) => (dps ? dps / maxDps : ratio / maxRatio)
          : state.metric === "ratio" ? (r, dps, ratio) => ratio / maxRatio
          : r => r.sec / maxSec,
     color: (r, ratio, j) => ({ k: w.k, a: strength(ratio) * (j ? 0.7 : 1) }),
@@ -5415,6 +5431,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V175", when: "11.12.2026 22:40", items: [
+    "Open betas: DPS bars show the inverted time (shorter time = longer bar) until the HP rolls are datamined, with a short notice.",
+    "Weapon Strength opens on “OBT” when an open beta is selected." ] },
   { v: "V174", when: "11.12.2026 18:25", items: [
     "Phone: no more swiping in the game bar – all full games in one row, open betas below (dashed, “OBT”), quest and run count of the chosen game underneath." ] },
   { v: "V173", when: "11.12.2026 18:40", items: [
