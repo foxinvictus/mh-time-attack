@@ -11,6 +11,7 @@
 <link rel="alternate" hreflang="en" href="https://foxinvictus.github.io/mh-time-attack/">
 <link rel="alternate" hreflang="ja" href="https://foxinvictus.github.io/mh-time-attack/?lang=ja">
 <link rel="alternate" hreflang="ko" href="https://foxinvictus.github.io/mh-time-attack/?lang=ko">
+<link rel="alternate" hreflang="de" href="https://foxinvictus.github.io/mh-time-attack/?lang=de">
 <link rel="alternate" hreflang="x-default" href="https://foxinvictus.github.io/mh-time-attack/">
 <script>
 /* search-engine language: title, description and canonical per ?lang= (runs before anything else) */
@@ -21,6 +22,9 @@
     ja: { t: "モンハンワイルズ TAランキング｜タイムアタック 武器別・クエスト別 最速記録 – MH Speedrun Leaderboards",
           d: "モンハンワイルズ・ライズ・ワールドのTA（タイムアタック）ランキング。クエスト別・武器別に上位3記録を掲載し、火事場あり／なしも分けて表示。アップデートごとの武器の強さ（ティアリスト）や新着記録もチェックできます。フリースタイルの記録をまとめたサイトです（TA wikiとは別ルール）。",
           o: "ja_JP" },
+    de: { t: "MH Speedrun Leaderboards – Monster Hunter TA-Ranglisten & Waffen-Tierlisten",
+          d: "Speedrun-Rekorde für Monster Hunter Wilds, Rise und World: Top 3 pro Quest und Waffe, getrennt mit und ohne Heroics, automatische Waffen-Tierlisten pro Title Update und neueste Runs. Freestyle-Runs (andere Regeln als das TA Wiki). Auf Deutsch verfügbar.",
+          o: "de_DE" },
     ko: { t: "몬헌 와일즈 TA 랭킹 · 타임어택 사이트 – MH Speedrun Leaderboards",
           d: "몬스터헌터 와일즈·라이즈·월드 TA(타임어택) 랭킹 사이트. 퀘스트별·무기별 상위 3기록, 재난대처능력 유무 구분, 업데이트별 무기 티어 리스트와 최신 기록을 볼 수 있습니다. 프리스타일 기록 모음 (TA wiki와는 다른 규칙). 한국어로 이용할 수 있습니다.",
           o: "ko_KR" }
@@ -48,6 +52,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="de_DE">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@fox_invictus">
 <script type="application/ld+json">
@@ -1936,7 +1941,10 @@ const WEAPONS = [
 /* Korean weapon names (common short forms) */
 const WEAPON_KO = { GS: "대검", LS: "태도", SnS: "한손검", DB: "쌍검", LA: "랜스", GL: "건랜스", HA: "해머", HH: "수렵피리",
   SA: "슬래시액스", CB: "차지액스", IG: "조충곤", LBG: "라이트보우건", HBG: "헤비보우건", Bow: "활" };
-const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko: WEAPON_KO[k] || en, i }]));
+/* German weapon names (official German game names) */
+const WEAPON_DE = { GS: "Großschwert", LS: "Langschwert", SnS: "Schwert & Schild", DB: "Doppelklingen", LA: "Lanze", GL: "Gewehrlanze",
+  HA: "Hammer", HH: "Jagdhorn", SA: "Morph-Axt", CB: "Energieklinge", IG: "Insektengleve", LBG: "Leichtes Bogengewehr", HBG: "Schweres Bogengewehr", Bow: "Bogen" };
+const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko: WEAPON_KO[k] || en, de: WEAPON_DE[k] || en, i }]));
 
 /* =========================================================
    LANGUAGE
@@ -2736,8 +2744,495 @@ const KO = {
   "Submitted in the last 7 days, checked but not added – usually a faster run was added in the meantime, or the run was already listed.": "최근 7일 동안 제출되어 확인했지만 추가하지 않은 기록 – 보통 그사이 더 빠른 기록이 추가되었거나 이미 등록된 기록이었습니다.",
   "Declined: checked but not added – usually a faster run was added in the meantime, or the run was already listed. In queue: not checked yet.": "보류: 확인했지만 추가하지 않음 – 보통 그사이 더 빠른 기록이 추가되었거나 이미 등록된 기록이었습니다. 대기 중: 아직 확인하지 않음."
 };
-const DICTS = { ja: JA, ko: KO };
-const LANGS = ["en", "ja", "ko"];
+/* German: same keys as JA / KO. Quest and monster names stay English. */
+const DE = {
+  "collected by": "gesammelt von",
+  "Changelog": "Änderungsprotokoll",
+  "Info & changelog": "Info & Änderungsprotokoll",
+  "Contact / Support the project": "Kontakt / Projekt unterstützen",
+  "Light mode": "Heller Modus",
+  "Dark mode": "Dunkler Modus",
+  "Close": "Schließen",
+  "Version {v}": "Version {v}",
+  "Extreme is made for TA runners / speedrunners only.": "Extrem ist nur für TA-Runner / Speedrunner gedacht.",
+  "It shows how weapons compare when played to absolute perfection. Not a speedrunner or new to the game? Please use “Realistic” – Extreme needs near-perfect play and can give you a very wrong picture of the weapons.": "Er zeigt, wie die Waffen im Vergleich abschneiden, wenn man sie in absoluter Perfektion spielt. Kein Speedrunner oder neu im Spiel? Dann nutze bitte „Realistisch“ – Extrem setzt nahezu perfektes Spiel voraus und kann dir ein stark verzerrtes Bild der Waffen vermitteln.",
+  "Switch to Realistic": "Zu „Realistisch“ wechseln",
+  "For safety, the green <b class=\"g\">▼</b> in every bar still shows the weapon's value without Heroics – so a shared chart is not misread.": "Zur Sicherheit zeigt das grüne <b class=\"g\">▼</b> in jedem Balken trotzdem den Wert der Waffe ohne Heroics – damit ein geteiltes Diagramm nicht falsch verstanden wird.",
+  "NEW": "NEU",
+  "Hide": "Ausblenden",
+  "Weapon Strength reworked – new Extreme mode": "Waffenstärke überarbeitet – neuer Extrem-Modus",
+  "Monster Hunter Wilds: Ascendance OBT added": "Monster Hunter Wilds: Ascendance OBT hinzugefügt",
+  "Best without Heroics: {v}": "Bestwert ohne Heroics: {v}",
+  "▼ = best without Heroics": "▼ = Bestwert ohne Heroics",
+  "Faint part = best without Heroics": "Heller Teil = Bestwert ohne Heroics",
+  "Quest forms (experimental)": "Quest-Formen (experimentell)",
+  "Quest type & target": "Questtyp & Ziel",
+  "Weapon Strength: Extreme mode": "Waffenstärke: Extrem-Modus",
+  "Japanese & Korean search versions": "Japanische & koreanische Suchversionen",
+  "Optional quest": "Optionale Quest",
+  "Event quest": "Event-Quest",
+  "Investigation": "Untersuchung",
+  "Free challenge quest": "Freie Herausforderungsquest",
+  "Target: slay": "Ziel: erlegen",
+  "Target: capture": "Ziel: fangen",
+  "Build {n}": "Build {n}",
+  "Builds": "Builds",
+  "visitors": "Besucher",
+  "last 7 days": "letzte 7 Tage",
+  "Visitors since the site started": "Besucher seit Start der Seite",
+  "Visitors in the last 7 days": "Besucher in den letzten 7 Tagen",
+  "Visitor counter": "Besucherzähler",
+  "Community: submit a run & vote": "Community: Run einreichen & abstimmen",
+  "Realistic Weapon Strength & image export": "Realistische Waffenstärke & Bildexport",
+  "Fixes": "Korrekturen",
+  "Search engines & game logo in images": "Suchmaschinen & Spiel-Logo in Bildern",
+  "FAQ addition": "FAQ-Ergänzung",
+  "Submission numbers": "Einreichungszahlen",
+  "New top bar & Glossy style": "Neue obere Leiste & Glossy-Stil",
+  "Design style": "Design-Stil",
+  "Flat": "Flat",
+  "Standard": "Standard",
+  "Glossy": "Glossy",
+  "Classic glass look": "Klassischer Glas-Look",
+  "Leaderboards": "Ranglisten",
+  "Analysis": "Analyse",
+  "Community": "Community",
+  "Contribute": "Mitmachen",
+  "Settings": "Einstellungen",
+  "Info": "Info",
+  "Overview": "Übersicht",
+  "Every quest and weapon in one table": "Alle Quests und Waffen in einer Tabelle",
+  "By quest": "Nach Quest",
+  "Pick a quest, compare all 14 weapons": "Quest wählen, alle 14 Waffen vergleichen",
+  "By weapon": "Nach Waffe",
+  "Pick a weapon, see it in every quest": "Waffe wählen, in jeder Quest ansehen",
+  "Newest Runs": "Neueste Runs",
+  "The latest recorded runs": "Die zuletzt eingetragenen Runs",
+  "Weapon Strength": "Waffenstärke",
+  "Average ratio per title update": "Durchschnittliche Ratio pro Title Update",
+  "Hall of Fame": "Ruhmeshalle",
+  "Medal table and most active runners": "Medaillenspiegel und aktivste Runner",
+  "Game": "Spiel",
+  "View": "Ansicht",
+  "List": "Liste",
+  "Select": "Auswählen",
+  "Quests": "Quests",
+  "Release": "Release",
+  "Popularity": "Beliebtheit",
+  "Quest order": "Quest-Reihenfolge",
+  "Newest quests first; quests released on the same day: most recorded runs first": "Neueste Quests zuerst; Quests vom selben Tag: meiste Runs zuerst",
+  "Quests with the most recorded runs first": "Quests mit den meisten Runs zuerst",
+  "Ranking depth": "Ranglisten-Tiefe",
+  "Best time": "Bestzeit",
+  "Top 3": "Top 3",
+  "Bar length": "Balkenlänge",
+  "Bars": "Balken",
+  "Show": "Anzeigen",
+  "Time": "Zeit",
+  "Ratio": "Ratio",
+  "Shorter bar = faster clear": "Kürzerer Balken = schnellerer Clear",
+  "Longer bar = more damage per second": "Längerer Balken = mehr Schaden pro Sekunde",
+  "Average best time of all weapons ÷ this time. 1.00 = average, higher = faster": "Durchschnittliche Bestzeit aller Waffen ÷ diese Zeit. 1.00 = Durchschnitt, höher = schneller",
+  "Compare": "Vergleichen",
+  "By update": "Nach Update",
+  "By title": "Nach Titel",
+  "By OBT": "Nach OBT",
+  "Title updates of the selected game": "Title Updates des gewählten Spiels",
+  "All full games side by side": "Alle Vollversionen nebeneinander",
+  "All open beta tests side by side": "Alle Open-Beta-Tests nebeneinander",
+  "Runs per quest": "Runs pro Quest",
+  "Runs": "Runs",
+  "Best": "Bestzeit",
+  "Only the fastest run per quest and weapon": "Nur der schnellste Run pro Quest und Waffe",
+  "The 3 fastest runs (different channels) per quest and weapon": "Die 3 schnellsten Runs (verschiedene Kanäle) pro Quest und Waffe",
+  "Ignore extremes": "Extremwerte ignorieren",
+  "Share of runs ignored at the top and at the bottom of every weapon": "Anteil der Runs, die oben und unten bei jeder Waffe ignoriert werden",
+  "Heroics": "Heroics",
+  "All runs": "Alle Runs",
+  "No Heroics": "Ohne Heroics",
+  "Heroics only": "Nur Heroics",
+  "Made by Fox Invictus": "Erstellt von Fox Invictus",
+  "Support on PayPal": "Über PayPal unterstützen",
+  "Donate via PayPal": "Über PayPal spenden",
+  "Unofficial fan project.": "Inoffizielles Fanprojekt.",
+  "Speedrun world records per weapon, collected by Fox Invictus. Data comes live from a Google Sheet. Current version:": "Speedrun-Weltrekorde pro Waffe, gesammelt von Fox Invictus. Die Daten kommen live aus einem Google Sheet. Aktuelle Version:",
+  "The YouTube / Bilibili icons open the run videos (in the Overview, click the time). DPS = quest HP ÷ clear time in seconds. Ratio = average best time of all weapons in the quest ÷ clear time.": "Die YouTube- / Bilibili-Icons öffnen die Run-Videos (in der Übersicht auf die Zeit klicken). DPS = Quest-HP ÷ Clear-Zeit in Sekunden. Ratio = durchschnittliche Bestzeit aller Waffen in der Quest ÷ Clear-Zeit.",
+  "TAGLINE": "Mobilfreundliche Speedrun-Rekorde für mehrere Monster-Hunter-Spiele – mit <b>berechnetem DPS</b>, <b>Aufteilung nach Title Updates</b> und <b>getrennten Heroics-Ranglisten</b>. Frei anpassbar.",
+  "Upload date unknown": "Upload-Datum unbekannt",
+  "today": "heute",
+  "yesterday": "gestern",
+  "{n} day ago": "vor {n} Tag",
+  "{n} days ago": "vor {n} Tagen",
+  "{n} week ago": "vor {n} Woche",
+  "{n} weeks ago": "vor {n} Wochen",
+  "{n} month ago": "vor {n} Monat",
+  "{n} months ago": "vor {n} Monaten",
+  "{n} year ago": "vor {n} Jahr",
+  "{n} years ago": "vor {n} Jahren",
+  "The runs could not be loaded.": "Die Runs konnten nicht geladen werden.",
+  "Check your internet connection and reload the page. If it keeps failing, the Google Sheet may no longer be shared as “Anyone with the link: Viewer”.": "Prüfe deine Internetverbindung und lade die Seite neu. Wenn es weiter nicht klappt, ist das Google Sheet eventuell nicht mehr als „Jeder mit dem Link: Betrachter“ freigegeben.",
+  "ΣHP: total HP of all monsters in the quest": "ΣHP: Gesamt-HP aller Monster in der Quest",
+  "ΔHP: HP removed by the weapon alone (capture threshold and other damage sources excluded). DPS uses this value.": "ΔHP: HP, die nur die Waffe abzieht (Fangschwelle und andere Schadensquellen herausgerechnet). DPS nutzt diesen Wert.",
+  "DPS is a rough value: besides the weapon, damage also comes from artillery, the environment and other passive sources. Ratio is the fairer comparison between weapons.": "DPS ist ein grober Wert: Außer von der Waffe kommt Schaden auch von Geschützen, der Umgebung und anderen passiven Quellen. Die Ratio ist der fairere Vergleich zwischen Waffen.",
+  "Ratio = average best time of all weapons in this quest ÷ this time. 1.00 is the quest average, 2.00 is twice as fast, 0.50 takes twice as long.": "Ratio = durchschnittliche Bestzeit aller Waffen in dieser Quest ÷ diese Zeit. 1.00 ist der Quest-Durchschnitt, 2.00 doppelt so schnell, 0.50 dauert doppelt so lange.",
+  "ΣHP = total monster HP, ΔHP = HP removed by the weapon alone": "ΣHP = Gesamt-HP der Monster, ΔHP = HP, die nur die Waffe abzieht",
+  "ΣHP / ΔHP not entered yet": "ΣHP / ΔHP noch nicht eingetragen",
+  "Clear time": "Clear-Zeit",
+  "{x} ratio": "{x} Ratio",
+  "Quest average best time ÷ this time": "Durchschnittliche Bestzeit der Quest ÷ diese Zeit",
+  "No HP value for this quest": "Kein HP-Wert für diese Quest",
+  "Watch the {what} run on {site}": "Den {what}-Run auf {site} ansehen",
+  "Watch the {what} run": "Den {what}-Run ansehen",
+  "{n} quest": "{n} Quest",
+  "{n} quests": "{n} Quests",
+  "{n} run": "{n} Run",
+  "{n} runs": "{n} Runs",
+  " (open beta test)": " (Open-Beta-Test)",
+  "{n} recorded run": "{n} eingetragener Run",
+  "{n} recorded runs": "{n} eingetragene Runs",
+  "Weapons": "Waffen",
+  "No Heroics in this beta – the skill does not exist here.": "Kein Heroics in dieser Beta – den Skill gibt es hier nicht.",
+  "⚠️ Important: for games released before Monster Hunter Rise, Heroics runs are detected automatically from the YouTube video title (YouTube API). Some runs may be marked incorrectly.": "⚠️ Wichtig: Bei Spielen vor Monster Hunter Rise werden Heroics-Runs automatisch am YouTube-Videotitel erkannt (YouTube API). Einige Runs können falsch markiert sein.",
+  "Rank {n} in this quest": "Platz {n} in dieser Quest",
+  "Rank {n}": "Platz {n}",
+  "Heroics run": "Heroics-Run",
+  "No run recorded": "Kein Run eingetragen",
+  "No quests for this game yet.": "Für dieses Spiel gibt es noch keine Quests.",
+  "This quest has no Heroics runs.": "Diese Quest hat keine Heroics-Runs.",
+  "Every run on this quest uses Heroics.": "Jeder Run dieser Quest nutzt Heroics.",
+  "Weapon": "Waffe",
+  "Quest": "Quest",
+  "{q} – open this quest": "{q} – diese Quest öffnen",
+  "Open this quest": "Diese Quest öffnen",
+  "Newest quests come first.": "Neueste Quests zuerst.",
+  "Quests with the most recorded runs come first.": "Quests mit den meisten Runs zuerst.",
+  "Top 3 runs of this weapon in every quest. {order} Stronger colour = higher ratio, H = Heroics.": "Top-3-Runs dieser Waffe in jeder Quest. {order} Kräftigere Farbe = höhere Ratio, H = Heroics.",
+  "#4 = this weapon's rank in that quest, 🥇🥈🥉 = places 1 to 3. {order} Stronger colour = higher ratio. ΣHP = total monster HP, ΔHP = HP removed by the weapon alone.": "#4 = Platz dieser Waffe in der Quest, 🥇🥈🥉 = Plätze 1 bis 3. {order} Kräftigere Farbe = höhere Ratio. ΣHP = Gesamt-HP der Monster, ΔHP = HP, die nur die Waffe abzieht.",
+  "All quests": "Alle Quests",
+  "Best run per weapon. Stronger colour = higher ratio. Hover a quest for its full name, click to open it.": "Bester Run pro Waffe. Kräftigere Farbe = höhere Ratio. Mit der Maus über eine Quest für den vollen Namen, Klick öffnet sie.",
+  "{w}: all quests": "{w}: alle Quests",
+  "30 days": "30 Tage",
+  "90 days": "90 Tage",
+  "1 year": "1 Jahr",
+  "All time": "Gesamt",
+  "{g}: every quest awards {m} to the 3 fastest runners with this weapon.": "{g}: Jede Quest vergibt {m} an die 3 schnellsten Runner mit dieser Waffe.",
+  "Heroics and non-Heroics runs count together. Each runner counts once per quest (best run); equal times share a place. Runners are taken from the YouTube channel.": "Heroics- und Nicht-Heroics-Runs zählen zusammen. Jeder Runner zählt einmal pro Quest (bester Run); gleiche Zeiten teilen sich einen Platz. Runner werden über den YouTube-Kanal bestimmt.",
+  "{n} medal went to a run without a known channel and is not listed.": "{n} Medaille ging an einen Run ohne bekannten Kanal und wird nicht aufgeführt.",
+  "{n} medals went to runs without a known channel and are not listed.": "{n} Medaillen gingen an Runs ohne bekannten Kanal und werden nicht aufgeführt.",
+  "Runner": "Runner",
+  "Total": "Gesamt",
+  "Medal table": "Medaillenspiegel",
+  "Most active runners": "Aktivste Runner",
+  "No medals yet for {w} in {g}.": "Noch keine Medaillen für {w} in {g}.",
+  "last upload {d}": "letzter Upload {d}",
+  "{n} video": "{n} Video",
+  "{n} videos": "{n} Videos",
+  "No uploads in the last {p}.": "Keine Uploads in den letzten {p}.",
+  "No uploads with a known date.": "Keine Uploads mit bekanntem Datum.",
+  "{qs} · up to {n} medal of each colour per runner · most medals first": "{qs} · bis zu {n} Medaille jeder Farbe pro Runner · meiste Medaillen zuerst",
+  "{qs} · up to {n} medals of each colour per runner · most medals first": "{qs} · bis zu {n} Medaillen jeder Farbe pro Runner · meiste Medaillen zuerst",
+  "in the last {p}": "in den letzten {p}",
+  "in total": "insgesamt",
+  "Videos uploaded {when}, placings ignored, {scope}.": "Videos hochgeladen {when}, Platzierungen egal, {scope}.",
+  "all weapons": "alle Waffen",
+  "{w} only": "nur {w}",
+  "Period": "Zeitraum",
+  "All weapons": "Alle Waffen",
+  "Newest runs": "Neueste Runs",
+  " of the selected weapons": " der gewählten Waffen",
+  "The {n} most recently recorded runs{sel}. Rank = place of the run among all runs of that weapon in the quest, counted separately for Heroics and No Heroics (small icon on the medal). Stronger colour = higher ratio.": "Die {n} zuletzt eingetragenen Runs{sel}. Platz = Platz des Runs unter allen Runs dieser Waffe in der Quest, getrennt gezählt für Heroics und ohne Heroics (kleines Icon an der Medaille). Kräftigere Farbe = höhere Ratio.",
+  "Weapons: {list}": "Waffen: {list}",
+  "Show only certain weapons": "Nur bestimmte Waffen zeigen",
+  "Show all weapons": "Alle Waffen zeigen",
+  "No runs for the selected weapons yet.": "Noch keine Runs für die gewählten Waffen.",
+  "No runs recorded yet.": "Noch keine Runs eingetragen.",
+  "Date": "Datum",
+  "Video": "Video",
+  "Channel": "Kanal",
+  "Rank": "Platz",
+  "{u} – released {d}": "{u} – erschienen am {d}",
+  " Runs without Heroics only.": " Nur Runs ohne Heroics.",
+  " Heroics runs only.": " Nur Heroics-Runs.",
+  "Weapon Strength · {g}": "Waffenstärke · {g}",
+  "Weapon Strength · open betas": "Waffenstärke · Open Betas",
+  "Weapon Strength · all titles": "Waffenstärke · alle Titel",
+  "Average ratio of every weapon after each title update. Click a column to see its ranking.": "Durchschnittliche Ratio jeder Waffe nach jedem Title Update. Klick auf eine Spalte zeigt ihre Rangliste.",
+  "Average ratio of every weapon per open beta test (OBT). Click a column to see its ranking.": "Durchschnittliche Ratio jeder Waffe pro Open-Beta-Test (OBT). Klick auf eine Spalte zeigt ihre Rangliste.",
+  "Average ratio of every weapon per game (without open betas). Click a column to see its ranking.": "Durchschnittliche Ratio jeder Waffe pro Spiel (ohne Open Betas). Klick auf eine Spalte zeigt ihre Rangliste.",
+  "Best: only the fastest run per quest and weapon counts.": "Bestzeit: Nur der schnellste Run pro Quest und Waffe zählt.",
+  "Top 3: the 3 fastest runs per quest and weapon count.": "Top 3: Die 3 schnellsten Runs pro Quest und Waffe zählen.",
+  "If only a few runs have been submitted for a weapon in a quest, their clear times have a very strong effect on the average (the weapon's ratio). To avoid this, these extreme values can be ignored: the slider removes the top and bottom {p} % of each weapon's runs.": "Wurden für eine Waffe in einer Quest nur wenige Runs eingereicht, haben ihre Clear-Zeiten einen sehr starken Einfluss auf den Durchschnitt (die Ratio der Waffe). Um das zu vermeiden, können diese Extremwerte ignoriert werden: Der Regler entfernt die obersten und untersten {p} % der Runs jeder Waffe.",
+  "Ratio = average best time of all weapons in the quest ÷ clear time; 1.00 = quest average, higher = faster.": "Ratio = durchschnittliche Bestzeit aller Waffen in der Quest ÷ Clear-Zeit; 1.00 = Quest-Durchschnitt, höher = schneller.",
+  "Runs are assigned to a title update by their YouTube upload date.": "Runs werden über ihr YouTube-Upload-Datum einem Title Update zugeordnet.",
+  "{n} run without upload date is not counted here (but in “By title”).": "{n} Run ohne Upload-Datum wird hier nicht gezählt (aber in „Nach Titel“).",
+  "{n} runs without upload date are not counted here (but in “By title”).": "{n} Runs ohne Upload-Datum werden hier nicht gezählt (aber in „Nach Titel“).",
+  "No runs yet for: {list}.": "Noch keine Runs für: {list}.",
+  "Faded cells marked * are based on fewer than {n} runs.": "Blasse Zellen mit * beruhen auf weniger als {n} Runs.",
+  "⚠️ Top 3 is active: the 3 fastest runs (different channels) per quest and weapon count. These values can be very misleading – often a weapon has only one run in a quest, and if that single run is very good or very bad, the result becomes unrealistic. Use Top 3 for a rough look only, not as an exact ranking.": "⚠️ Top 3 ist aktiv: Die 3 schnellsten Runs (verschiedene Kanäle) pro Quest und Waffe zählen. Diese Werte können sehr irreführend sein – oft hat eine Waffe in einer Quest nur einen Run, und ist dieser sehr gut oder sehr schlecht, wird das Ergebnis unrealistisch. Top 3 nur für einen groben Eindruck nutzen, nicht als genaue Rangliste.",
+  "❗ Heroics is included: Heroics is a 30 % damage buff and strongly changes the natural damage output of the weapons. The skill is used only by speedrunners and is not recommended for a realistic comparison. Choose “No Heroics” for a fair view.": "❗ Heroics ist eingerechnet: Heroics ist ein Schadensbuff von 30 % und verändert den natürlichen Schaden der Waffen stark. Der Skill wird nur von Speedrunnern genutzt und ist für einen realistischen Vergleich nicht empfohlen. Wähle „Ohne Heroics“ für eine faire Ansicht.",
+  "No title updates for {g} in the “Updates” tab yet.": "Noch keine Title Updates für {g} im Tab „Updates“.",
+  "No open beta with runs yet.": "Noch keine Open Beta mit Runs.",
+  "No game with runs yet.": "Noch kein Spiel mit Runs.",
+  "rank {r}, {runs}": "Platz {r}, {runs}",
+  "vs. {p}": "vs. {p}",
+  "Ranking · {x}": "Rangliste · {x}",
+  " · arrows: change vs. {p}": " · Pfeile: Änderung vs. {p}",
+  "No runs in {x} yet.": "Noch keine Runs in {x}.",
+  "{g}, title update {u}": "{g}, Title Update {u}",
+  "top 3 runs per quest and weapon": "Top-3-Runs pro Quest und Waffe",
+  "best run per quest and weapon": "bester Run pro Quest und Waffe",
+  "without Heroics": "ohne Heroics",
+  "Heroics runs only": "nur Heroics-Runs",
+  "with and without Heroics": "mit und ohne Heroics",
+  "top and bottom {p} % ignored": "oberste und unterste {p} % ignoriert",
+  "no values ignored": "keine Werte ignoriert",
+  "Active filters: {x}.": "Aktive Filter: {x}.",
+  "Maximum performance": "Maximale Leistung",
+  "Realistic": "Realistisch",
+  "Extreme": "Extrem",
+  "Top 3 No Heroics runs per weapon.": "Top-3-Runs ohne Heroics pro Waffe.",
+  "Fastest No Heroics run per weapon.": "Schnellster Run ohne Heroics pro Waffe.",
+  "Fastest Heroics run per weapon.": "Schnellster Heroics-Run pro Waffe.",
+  "No Heroics data for this game": "Keine Heroics-Daten für dieses Spiel",
+  "<b>Best</b> – only the fastest run per quest and weapon": "<b>Bestzeit</b> – nur der schnellste Run pro Quest und Waffe",
+  "<b>Extreme</b> – only the fastest Heroics run per quest and weapon": "<b>Extrem</b> – nur der schnellste Heroics-Run pro Quest und Waffe",
+  "<b>Heroics only</b> – values are not comparable with Realistic / Best": "<b>Nur Heroics</b> – Werte sind nicht mit Realistisch / Bestzeit vergleichbar",
+  "Extreme: only Heroics runs (+30 % damage at low HP) – a ranking of its own, not comparable with Realistic / Best.": "Extrem: nur Heroics-Runs (+30 % Schaden bei wenig HP) – eine eigene Rangliste, nicht mit Realistisch / Bestzeit vergleichbar.",
+  "Up to 3 runs per quest and weapon – recommended": "Bis zu 3 Runs pro Quest und Waffe – empfohlen",
+  "Recommended: “Realistic” + “No Heroics”.": "Empfohlen: „Realistisch“ + „Ohne Heroics“.",
+  "Recommended: “Realistic”.": "Empfohlen: „Realistisch“.",
+  "Heroics runs are ignored here: the Heroics damage buff (+30 %) distorts the results too much and is not realistic for normal play.": "Heroics-Runs werden hier ignoriert: Der Heroics-Schadensbuff (+30 %) verzerrt die Ergebnisse zu stark und ist für normales Spielen nicht realistisch.",
+  "<b>No Heroics</b> – Heroics runs are ignored (they distort the results and are not realistic)": "<b>Ohne Heroics</b> – Heroics-Runs werden ignoriert (sie verzerren die Ergebnisse und sind nicht realistisch)",
+  "Ratio = average best time of all weapons in the quest ÷ clear time (1.00 = average, higher = faster).": "Ratio = durchschnittliche Bestzeit aller Waffen in der Quest ÷ Clear-Zeit (1.00 = Durchschnitt, höher = schneller).",
+  "Ratio = average time of the same place (1st, 2nd, 3rd) of all weapons in the quest ÷ clear time, normalised so that the weapon average is 1.00 (higher = faster).": "Ratio = Durchschnittszeit desselben Platzes (1., 2., 3.) aller Waffen in der Quest ÷ Clear-Zeit, so normiert, dass der Waffendurchschnitt 1.00 ist (höher = schneller).",
+  "Ignore extremes: removes the top and bottom {p} % of each weapon's values, so single outliers count less.": "Extremwerte ignorieren: entfernt die obersten und untersten {p} % der Werte jeder Waffe, damit einzelne Ausreißer weniger zählen.",
+  "Accuracy = how well the ranking is backed by runs: per quest and weapon the 1st run counts 60 %, the 2nd 25 %, the 3rd 15 %. The dot after each bar shows the accuracy of that weapon (green = high, yellow = medium, red = low).": "Genauigkeit = wie gut die Rangliste durch Runs belegt ist: pro Quest und Waffe zählt der 1. Run 60 %, der 2. 25 %, der 3. 15 %. Der Punkt hinter jedem Balken zeigt die Genauigkeit dieser Waffe (grün = hoch, gelb = mittel, rot = niedrig).",
+  "{w}: accuracy {p} %": "{w}: Genauigkeit {p} %",
+  "d = damping per quest: if a weapon has only 1 or 2 of its top-3 runs in a quest, its value there is pulled 40 % or 15 % towards its own average V̄ (all its quests, undamped) – so a single lucky run cannot carry a weapon into S tier, and a weak weapon does not gain just because few runs exist.": "d = Dämpfung pro Quest: Hat eine Waffe in einer Quest nur 1 oder 2 ihrer Top-3-Runs, wird ihr Wert dort um 40 % bzw. 15 % zu ihrem eigenen Durchschnitt V̄ (alle ihre Quests, ungedämpft) gezogen – so bringt ein einzelner Glücks-Run keine Waffe in die S-Tier, und eine schwache Waffe profitiert nicht davon, dass es wenige Runs gibt.",
+  "Few runs: if a weapon has only 1 or 2 runs in a quest, its value there is pulled 40 % or 15 % towards the weapon's own average – missing runs never make a weak weapon look better.": "Wenige Runs: Hat eine Waffe in einer Quest nur 1 oder 2 Runs, wird ihr Wert dort um 40 % bzw. 15 % zum eigenen Durchschnitt der Waffe gezogen – fehlende Runs lassen eine schwache Waffe nie besser aussehen.",
+  "quest average": "Quest-Durchschnitt",
+  "time": "Zeit",
+  "quest average of place k": "Quest-Durchschnitt von Platz k",
+  "Same place: each weapon's 1st run is compared with the quest's average 1st-place time, the 2nd with the 2nd, the 3rd with the 3rd – so having more or fewer runs gives no advantage.": "Gleicher Platz: Der 1. Run jeder Waffe wird mit der durchschnittlichen Zeit von Platz 1 in der Quest verglichen, der 2. mit Platz 2, der 3. mit Platz 3 – mehr oder weniger Runs bringen also keinen Vorteil.",
+  "Normalised: the average of all weapons is always 1.00 – above 1.00 = stronger than average.": "Normiert: Der Durchschnitt aller Waffen ist immer 1.00 – über 1.00 = stärker als der Durchschnitt.",
+  "with automatic weapon tier lists": "mit automatischen Waffen-Tierlisten",
+  "Quantity": "Menge",
+  "Quality": "Qualität",
+  "Save image": "Bild speichern",
+  "Post on X": "Auf X posten",
+  "Weapon ranking": "Waffen-Rangliste",
+  "Share": "Teilen",
+  "Weapon tier list": "Waffen-Tierliste",
+  "The image could not be created. Please try again.": "Das Bild konnte nicht erstellt werden. Bitte versuche es erneut.",
+  "Exclusive": "Exklusiv",
+  "No quests with at least {n} weapons yet – move the slider to the left.": "Noch keine Quests mit mindestens {n} Waffen – schiebe den Regler nach links.",
+  "run": "Run",
+  "runs": "Runs",
+  "Recommended: 10": "Empfohlen: 10",
+  "min. {n} weapons per quest": "mind. {n} Waffen pro Quest",
+  "Left: every quest counts (more runs). Right: only quests where many weapons have a run (higher accuracy). The curve is highest where many runs and a high accuracy come together.": "Links: jede Quest zählt (mehr Runs). Rechts: nur Quests, in denen viele Waffen einen Run haben (höhere Genauigkeit). Die Kurve ist dort am höchsten, wo viele Runs und hohe Genauigkeit zusammenkommen.",
+  "Peak = best balance of runs and accuracy (here: {n})": "Spitze = beste Balance aus Runs und Genauigkeit (hier: {n})",
+  "<b>Quality {n}/14</b> – only quests where at least {n} weapons have a run": "<b>Qualität {n}/14</b> – nur Quests, in denen mindestens {n} Waffen einen Run haben",
+  "Example": "Beispiel",
+  "Example 2 – one run vs. three runs in the same quest (average times of place 1 / 2 / 3: 300 / 320 / 340 s):": "Beispiel 2 – ein Run vs. drei Runs in derselben Quest (Durchschnittszeiten von Platz 1 / 2 / 3: 300 / 320 / 340 s):",
+  "LBG, 1 run (250 s), own average V̄ = 1.05: 300 ÷ 250 = 1.20 → damped 40 %: 0.6 · 1.20 + 0.4 · 1.05 = <b>1.14</b>": "LBG, 1 Run (250 s), eigener Durchschnitt V̄ = 1.05: 300 ÷ 250 = 1.20 → 40 % gedämpft: 0.6 · 1.20 + 0.4 · 1.05 = <b>1.14</b>",
+  "Weak weapon, 1 run, ratio 0.80, own average V̄ = 0.85: 0.6 · 0.80 + 0.4 · 0.85 = <b>0.82</b> (pulled towards 1.00 it would have been 0.88 – a reward for missing runs).": "Schwache Waffe, 1 Run, Ratio 0.80, eigener Durchschnitt V̄ = 0.85: 0.6 · 0.80 + 0.4 · 0.85 = <b>0.82</b> (zu 1.00 gezogen wären es 0.88 gewesen – eine Belohnung für fehlende Runs).",
+  "GS, 3 runs (270 / 290 / 310 s): 300 ÷ 270, 320 ÷ 290, 340 ÷ 310 = 1.11 / 1.10 / 1.10 → full top 3, not damped: <b>1.10</b>": "GS, 3 Runs (270 / 290 / 310 s): 300 ÷ 270, 320 ÷ 290, 340 ÷ 310 = 1.11 / 1.10 / 1.10 → volle Top 3, nicht gedämpft: <b>1.10</b>",
+  "Old way (only best times as reference, no damping): LBG 1.20 vs. GS 1.04 – the single lucky run looked much stronger than three consistent runs. Now: LBG 1.14 vs. GS 1.10.": "Alte Methode (nur Bestzeiten als Referenz, keine Dämpfung): LBG 1.20 vs. GS 1.04 – der einzelne Glücks-Run wirkte viel stärker als drei konstante Runs. Jetzt: LBG 1.14 vs. GS 1.10.",
+  "Quest A: only 4 of 14 weapons have a run, Dual Blades ratio 1.80 → weight (4 ÷ 14)² ≈ 0.08.": "Quest A: nur 4 von 14 Waffen haben einen Run, Doppelklingen-Ratio 1.80 → Gewicht (4 ÷ 14)² ≈ 0.08.",
+  "Quests B–J: all 14 weapons, Dual Blades ratio 1.00 → weight 1 each.": "Quests B–J: alle 14 Waffen, Doppelklingen-Ratio 1.00 → je Gewicht 1.",
+  "Weighted: (0.08 · 1.80 + 9 · 1.00) ÷ 9.08 ≈ <b>1.01</b> · simple average: (1.80 + 9 · 1.00) ÷ 10 = <b>1.08</b>": "Gewichtet: (0.08 · 1.80 + 9 · 1.00) ÷ 9.08 ≈ <b>1.01</b> · einfacher Durchschnitt: (1.80 + 9 · 1.00) ÷ 10 = <b>1.08</b>",
+  "Other leaderboards usually use the simple average, so one thinly covered quest can push a weapon up several places. The weighting used here keeps the ranking realistic.": "Andere Ranglisten nutzen meist den einfachen Durchschnitt, sodass eine dünn besetzte Quest eine Waffe mehrere Plätze nach oben schieben kann. Die hier verwendete Gewichtung hält die Rangliste realistisch.",
+  "n<sub>q</sub> = weapons with a run in quest q · a<sub>1–3</sub> = 1st / 2nd / 3rd run exists (1 or 0)": "n<sub>q</sub> = Waffen mit einem Run in Quest q · a<sub>1–3</sub> = 1. / 2. / 3. Run vorhanden (1 oder 0)",
+  "Quests count by how many weapons have a run there: fully covered quests count fully, quests with only a few weapons count very little.": "Quests zählen danach, wie viele Waffen dort einen Run haben: voll besetzte Quests zählen voll, Quests mit nur wenigen Waffen zählen sehr wenig.",
+  "Active filters:": "Aktive Filter:",
+  "<b>Realistic</b> – up to 3 runs per quest and weapon, so more runs are used": "<b>Realistisch</b> – bis zu 3 Runs pro Quest und Waffe, es fließen also mehr Runs ein",
+  "<b>Maximum performance</b> – only the fastest run per quest and weapon": "<b>Maximale Leistung</b> – nur der schnellste Run pro Quest und Waffe",
+  "<b>No Heroics</b> – runs without the Heroics damage buff": "<b>Ohne Heroics</b> – Runs ohne den Heroics-Schadensbuff",
+  "<b>Heroics only</b> – only runs with the Heroics damage buff": "<b>Nur Heroics</b> – nur Runs mit dem Heroics-Schadensbuff",
+  "<b>All runs</b> – with and without Heroics": "<b>Alle Runs</b> – mit und ohne Heroics",
+  "<b>Ignore extremes {p} %</b> – outliers at the top and bottom are left out": "<b>Extremwerte ignorieren {p} %</b> – Ausreißer oben und unten werden weggelassen",
+  "<b>Ignore extremes off</b> – every value counts": "<b>Extremwerte ignorieren aus</b> – jeder Wert zählt",
+  "run analysed": "Run ausgewertet",
+  "runs analysed": "Runs ausgewertet",
+  "Accuracy": "Genauigkeit",
+  "High": "Hoch",
+  "Medium": "Mittel",
+  "Low": "Niedrig",
+  "arrows: change vs. {p}": "Pfeile: Änderung vs. {p}",
+  "arrows / <b class=\"g\">▼</b>: Best (No Heroics)": "Pfeile / <b class=\"g\">▼</b>: Bestzeit (ohne Heroics)",
+  "vs. Best (No Heroics)": "vs. Bestzeit (ohne Heroics)",
+  "Extreme: fastest runs, nothing is ignored": "Extrem: schnellste Runs, nichts wird ignoriert",
+  "<b>Ignore extremes off</b> – Extreme uses the fastest runs as they are": "<b>Extremwerte ignorieren aus</b> – Extrem nutzt die schnellsten Runs so, wie sie sind",
+  "Submit a run": "Run einreichen",
+  "Submit a missing run": "Fehlenden Run einreichen",
+  "Submit": "Einreichen",
+  "Video link": "Video-Link",
+  "Note (optional)": "Notiz (optional)",
+  "New runs are found automatically by an API script that reads YouTube. Heroics is checked by hand.": "Neue Runs findet ein API-Skript automatisch, das YouTube ausliest. Heroics wird von Hand geprüft.",
+  "If Heroics is missed, an extra ratio check catches these suspiciously fast runs. If a run is still listed wrongly, please tell me on X:": "Wird Heroics übersehen, fängt ein zusätzlicher Ratio-Check diese verdächtig schnellen Runs ab. Ist ein Run trotzdem falsch eingetragen, sag mir bitte auf X Bescheid:",
+  "Every run is checked by hand – in this order of priority:": "Jeder Run wird von Hand geprüft – in dieser Reihenfolge:",
+  "Weapons with no run yet in the quest": "Waffen, die in der Quest noch keinen Run haben",
+  "New best times": "Neue Bestzeiten",
+  "Remaining top-3 places without Heroics": "Übrige Top-3-Plätze ohne Heroics",
+  "Heroics runs (not used for the tier list)": "Heroics-Runs (nicht für die Tierliste genutzt)",
+  "Runs submitted here are checked first.": "Hier eingereichte Runs werden zuerst geprüft.",
+  "Thank you for every missing run you send in!": "Danke für jeden fehlenden Run, den du einreichst!",
+  "ℹ️ Upload date and runner name are detected automatically from the video – you only need to enter the time and the link.": "ℹ️ Upload-Datum und Runner-Name werden automatisch aus dem Video erkannt – du musst nur die Zeit und den Link eingeben.",
+  "Sending…": "Wird gesendet…",
+  "Please select: was Heroics active during the run?": "Bitte auswählen: War Heroics während des Runs aktiv?",
+  "Please select Heroics or No Heroics.": "Bitte Heroics oder Ohne Heroics auswählen.",
+  "FAQ": "FAQ",
+  "Why are TA Wiki rule runs not listed separately?": "Warum werden Runs nach TA-Wiki-Regeln nicht getrennt aufgeführt?",
+  "I've been running Monster Hunter leaderboards since 2021 and have always focused on freestyle rankings. This site won't get a separate TA Wiki section: checking every new video in detail against the full ruleset would take far too much time, and with the number of runs coming in every day it isn't technically feasible right now.": "Ich betreibe seit 2021 Monster-Hunter-Ranglisten und habe mich immer auf Freestyle-Ranglisten konzentriert. Diese Seite bekommt keinen eigenen TA-Wiki-Bereich: Jedes neue Video im Detail gegen das komplette Regelwerk zu prüfen, würde viel zu viel Zeit kosten, und bei der Zahl an Runs, die täglich reinkommen, ist das technisch gerade nicht machbar.",
+  "Why is a well-known or popular quest missing?": "Warum fehlt eine bekannte oder beliebte Quest?",
+  "The main goal of this site is a weapon tier list that is as realistic as possible. That only works with quests that get a lot of uploads on YouTube, including long after their release.": "Hauptziel dieser Seite ist eine möglichst realistische Waffen-Tierliste. Das klappt nur mit Quests, zu denen es viele Uploads auf YouTube gibt, auch lange nach ihrem Release.",
+  "A YouTube API script tracks every quest of each game and checks two things: how many runs have been uploaded, and how well the different weapon types are represented. Some quests have plenty of runs, but certain weapons have none at all. This often happens with Gunlance, Hammer or Lance, or with ranged weapons without Heroics, since those are mostly played with Heroics.": "Ein YouTube-API-Skript verfolgt jede Quest jedes Spiels und prüft zwei Dinge: wie viele Runs hochgeladen wurden und wie gut die verschiedenen Waffentypen vertreten sind. Manche Quests haben viele Runs, aber bestimmte Waffen gar keine. Das passiert oft bei Gewehrlanze, Hammer oder Lanze oder bei Fernkampfwaffen ohne Heroics, da diese meist mit Heroics gespielt werden.",
+  "Without enough weapon types, no meaningful ratio can be calculated. Such quests stay in a queue until there is enough data.": "Ohne genug Waffentypen lässt sich keine aussagekräftige Ratio berechnen. Solche Quests bleiben in einer Warteschlange, bis genug Daten da sind.",
+  "Why are some quests combined into one?": "Warum sind manche Quests zu einer zusammengefasst?",
+  "If two or more quests share the same basic conditions (same map, same monster HP and same modifiers), they are merged into a single entry. More runs per quest give a more reliable DPS ratio.": "Haben zwei oder mehr Quests dieselben Grundbedingungen (gleiche Karte, gleiche Monster-HP und gleiche Modifikatoren), werden sie zu einem Eintrag zusammengelegt. Mehr Runs pro Quest ergeben eine verlässlichere DPS-Ratio.",
+  "One example is the Wilds Challenge Quests. The only difference to the regular quest is the HP roll: the Challenge Quest has one fixed HP value, while the regular quest has five possible rolls. Since the site always uses the middle roll for its calculations anyway, the HP in both quests matches exactly.": "Ein Beispiel sind die Challenge-Quests in Wilds. Der einzige Unterschied zur normalen Quest ist der HP-Roll: Die Challenge-Quest hat einen festen HP-Wert, die normale Quest fünf mögliche Rolls. Da die Seite für ihre Berechnungen ohnehin immer den mittleren Roll nutzt, stimmen die HP in beiden Quests genau überein.",
+  "Why does the same runner sometimes appear more than once in a weapon's top 3?": "Warum taucht derselbe Runner manchmal mehrmals in den Top 3 einer Waffe auf?",
+  "Many other leaderboards list each runner only once, with their personal best, no matter how strong their other clear times are.": "Viele andere Ranglisten führen jeden Runner nur einmal auf, mit seiner persönlichen Bestzeit, egal wie stark seine anderen Clear-Zeiten sind.",
+  "On this site, the top priority is collecting as much data as possible for the Weapon Strength tier list. That's why the top 3 is sorted purely by clear time, and one runner can hold several spots. Otherwise, many spots would stay completely empty and the reference values would be much weaker.": "Auf dieser Seite hat es oberste Priorität, so viele Daten wie möglich für die Waffenstärke-Tierliste zu sammeln. Deshalb sind die Top 3 rein nach Clear-Zeit sortiert, und ein Runner kann mehrere Plätze belegen. Sonst blieben viele Plätze komplett leer und die Referenzwerte wären deutlich schwächer.",
+  "This matters most for weapon types with only a few speedrunners, such as Hammer or Lance. There, every additional time from the same runner adds data and makes the Weapon Strength ranking more accurate.": "Das ist vor allem bei Waffentypen mit nur wenigen Speedrunnern wichtig, etwa Hammer oder Lanze. Dort bringt jede zusätzliche Zeit desselben Runners mehr Daten und macht die Waffenstärke-Rangliste genauer.",
+  "This is nothing unusual: in athletics, the all-time lists of the best performances show the same athlete several times – Usain Bolt holds several of the fastest 100 m times ever. And in Japanese game centers, the in-store ranking of an arcade game often shows the same regular player in several spots.": "Das ist nichts Ungewöhnliches: In der Leichtathletik zeigen die ewigen Bestenlisten denselben Athleten mehrmals – Usain Bolt hält mehrere der schnellsten 100-m-Zeiten aller Zeiten. Und in japanischen Spielhallen zeigt die Ranglisten-Anzeige eines Arcade-Spiels oft denselben Stammspieler auf mehreren Plätzen.",
+  "All versions": "Alle Versionen",
+  "Report an issue": "Problem melden",
+  "Run": "Run",
+  "Problem": "Problem",
+  "Send report": "Meldung senden",
+  "Runs are collected semi-automatically: an API script reads the videos from YouTube, Heroics and everything else is checked by hand.": "Runs werden halbautomatisch gesammelt: Ein API-Skript liest die Videos von YouTube, Heroics und alles andere wird von Hand geprüft.",
+  "If something still doesn't add up with an existing run – wrong time, wrong quest, NPC hunters or additional players in the quest – I'm very grateful for every report!": "Wenn bei einem vorhandenen Run trotzdem etwas nicht stimmt – falsche Zeit, falsche Quest, NPC-Jäger oder weitere Spieler in der Quest – bin ich für jede Meldung sehr dankbar!",
+  "Rules": "Regeln",
+  "These rules apply to every run on this site – including runs that are already listed.": "Diese Regeln gelten für jeden Run auf dieser Seite – auch für Runs, die schon eingetragen sind.",
+  "Solo runs only. Your Palico is allowed – NPC hunters, Support Hunters and other players are not.": "Nur Solo-Runs. Dein Palico ist erlaubt – NPC-Jäger, Support-Jäger und andere Spieler nicht.",
+  "The video must show the whole quest, from the start to the end.": "Das Video muss die ganze Quest zeigen, vom Anfang bis zum Ende.",
+  "The quest clear time must be visible in the video.": "Die Abschlusszeit der Quest muss im Video zu sehen sein.",
+  "All platforms are allowed (PC, PlayStation, Xbox) and ranked together.": "Alle Plattformen sind erlaubt (PC, PlayStation, Xbox) und werden gemeinsam gewertet.",
+  "Key UI elements must always be on: HP, stamina, damage numbers, sharpness, ammo pouch and weapon-related UI.": "Wichtige UI-Elemente müssen immer an sein: HP, Ausdauer, Schadenszahlen, Schärfe, Munitionsbeutel und waffenbezogene UI.",
+  "Mods (PC)": "Mods (PC)",
+  "Mods are common on PC and can't all be detected. Listing them is not required, but it helps a lot: please name the mods you used in the video description.": "Mods sind auf dem PC verbreitet und lassen sich nicht alle erkennen. Angeben ist keine Pflicht, hilft aber sehr: Bitte nenne die genutzten Mods in der Videobeschreibung.",
+  "Allowed": "Erlaubt",
+  "Cosmetic mods that don't change physics or weapon hitboxes.": "Kosmetische Mods, die weder Physik noch Waffen-Hitboxen verändern.",
+  "Fixing the monster's starting position, if that position is possible in normal gameplay.": "Die Startposition des Monsters festlegen, wenn diese Position im normalen Spiel möglich ist.",
+  "Changing a monster's HP or size to values that are possible in normal gameplay.": "HP oder Größe eines Monsters auf Werte ändern, die im normalen Spiel möglich sind.",
+  "Editing charms to charms that are possible in normal gameplay (check the charm tables).": "Talismane zu Talismanen bearbeiten, die im normalen Spiel möglich sind (Talisman-Tabellen prüfen).",
+  "Counts as cheating": "Gilt als Cheaten",
+  "Changing the physics or movement of characters that take part in the hunt.": "Physik oder Bewegung von Charakteren verändern, die an der Jagd teilnehmen.",
+  "Changing data to values that are not possible in normal gameplay, for example:": "Daten auf Werte ändern, die im normalen Spiel nicht möglich sind, zum Beispiel:",
+  "mods that use motion values from an older game version": "Mods, die Motion Values einer älteren Spielversion nutzen",
+  "charms that are impossible in normal gameplay": "Talismane, die im normalen Spiel unmöglich sind",
+  "monster HP outside the 5 normal HP rolls, or a monster size that is not possible in normal gameplay": "Monster-HP außerhalb der 5 normalen HP-Rolls oder eine Monstergröße, die im normalen Spiel nicht möglich ist",
+  "Runs that break these rules are removed. If you notice one, please report it.": "Runs, die gegen diese Regeln verstoßen, werden entfernt. Wenn dir einer auffällt, melde ihn bitte.",
+  "Open rules": "Regeln öffnen",
+  "Please read the rules before reporting a run.": "Bitte lies die Regeln, bevor du einen Run meldest.",
+  "Please read the rules before submitting a run.": "Bitte lies die Regeln, bevor du einen Run einreichst.",
+  "Breaks the rules (UI off, mods, edited video …)": "Verstößt gegen die Regeln (UI aus, Mods, geschnittenes Video …)",
+  "These rules are a compilation from many well-known leaderboards – I picked the rules that appear most often.": "Diese Regeln sind eine Zusammenstellung aus vielen bekannten Ranglisten – ich habe die Regeln ausgewählt, die dort am häufigsten vorkommen.",
+  "They apply to every run on this site – including runs that are already listed.": "Sie gelten für jeden Run auf dieser Seite – auch für Runs, die schon eingetragen sind.",
+  "Lowest HP roll mod, or changing a monster's size to values that are possible in normal gameplay.": "Mod für den niedrigsten HP-Roll oder die Größe eines Monsters auf Werte ändern, die im normalen Spiel möglich sind.",
+  "Allowed, but still removed": "Erlaubt, wird aber trotzdem entfernt",
+  "So the Weapon Strength values are not distorted:": "Damit die Werte der Waffenstärke nicht verfälscht werden:",
+  "Rock spamming.": "Rock Spamming.",
+  "Very strong use of the environment against monsters with low HP.": "Sehr starker Einsatz der Umgebung gegen Monster mit wenig HP.",
+  "Legal, but still removed": "Legal, wird aber trotzdem entfernt",
+  "The main goal of this site is calculating Weapon Strength. A strong influence of the environment distorts these values too much, so the corresponding runs are removed.": "Hauptziel dieser Seite ist die Berechnung der Waffenstärke. Ein starker Einfluss der Umgebung verfälscht diese Werte zu sehr, daher werden die betreffenden Runs entfernt.",
+  "Turf wars or very strong use of the environment against relatively weak monsters or monsters with low HP.": "Revierkämpfe oder sehr starker Einsatz der Umgebung gegen verhältnismäßig schwache Monster oder Monster mit wenig HP.",
+  "This is my own judgement, made as objectively as possible for each run – you are welcome to judge such runs yourselves and report them.": "Das ist meine eigene Einschätzung, für jeden Run so objektiv wie möglich – ihr könnt solche Runs gern selbst beurteilen und melden.",
+  "Runs that break these rules are removed. The video is put on a ban list, so the link can never be submitted again. If you notice a run like this, please report it.": "Runs, die gegen diese Regeln verstoßen, werden entfernt. Das Video kommt auf eine Sperrliste, sodass der Link nie wieder eingereicht werden kann. Wenn dir so ein Run auffällt, melde ihn bitte.",
+  "Please read the FAQ first before reporting a run – many questions are already answered there.": "Bitte lies zuerst die FAQ, bevor du einen Run meldest – viele Fragen werden dort schon beantwortet.",
+  "Open FAQ": "FAQ öffnen",
+  "ℹ️ Reports are possible for Monster Hunter Wilds and newer games.": "ℹ️ Meldungen sind für Monster Hunter Wilds und neuere Spiele möglich.",
+  "Clear time doesn't match the video": "Clear-Zeit passt nicht zum Video",
+  "Wrong quest": "Falsche Quest",
+  "NPC hunters in quest or additional players": "NPC-Jäger in der Quest oder weitere Spieler",
+  "Heroics label is wrong": "Heroics-Angabe ist falsch",
+  "Wrong weapon": "Falsche Waffe",
+  "Something else (please add a note)": "Etwas anderes (bitte Notiz hinzufügen)",
+  "Please select a problem": "Bitte ein Problem auswählen",
+  "Please select a run": "Bitte einen Run auswählen",
+  "Please select a run.": "Bitte einen Run auswählen.",
+  "Please select a problem.": "Bitte ein Problem auswählen.",
+  "Please describe the problem in the note.": "Bitte beschreibe das Problem in der Notiz.",
+  "This run could not be found – maybe it was already changed.": "Dieser Run wurde nicht gefunden – vielleicht wurde er schon geändert.",
+  "This problem has already been reported – thank you!": "Dieses Problem wurde schon gemeldet – danke!",
+  "Thank you! Your report was sent and will be checked soon.": "Danke! Deine Meldung wurde gesendet und wird bald geprüft.",
+  "Thank you! Your run was submitted and will be checked soon.": "Danke! Dein Run wurde eingereicht und wird bald geprüft.",
+  "Please enter the time as mm:ss, e.g. 03:24.": "Bitte gib die Zeit als mm:ss ein, z. B. 03:24.",
+  "Format mm:ss – milliseconds are not needed.": "Format mm:ss – Millisekunden sind nicht nötig.",
+  "Please select a weapon": "Bitte eine Waffe auswählen",
+  "Vote for the next game": "Für das nächste Spiel abstimmen",
+  "Vote next game": "Nächstes Spiel wählen",
+  "Report": "Melden",
+  "Vote": "Abstimmen",
+  "Voted ✓": "Abgestimmt ✓",
+  "{n} votes": "{n} Stimmen",
+  "{n} vote": "{n} Stimme",
+  "Loading votes…": "Stimmen werden geladen…",
+  "No games to vote for right now.": "Gerade gibt es keine Spiele zum Abstimmen.",
+  "Thanks for your vote!": "Danke für deine Stimme!",
+  "DM on X: @fox_invictus ↗": "DM auf X: @fox_invictus ↗",
+  "Which game should be added next? Vote for it – you can vote for several games.": "Welches Spiel soll als Nächstes dazukommen? Stimm ab – du kannst für mehrere Spiele stimmen.",
+  "Important: no matter how many votes a game gets, someone first has to contact me via DM and take care of that game. I would program everything for them – automatic quest detection, Heroics detection and weapon detection. The only thing they would have to do is quickly watch the found videos and approve them. As long as a game is still in this list, nobody has volunteered yet.": "Wichtig: Egal wie viele Stimmen ein Spiel bekommt – zuerst muss mich jemand per DM kontaktieren und sich um dieses Spiel kümmern. Ich würde alles für diese Person programmieren: automatische Quest-, Heroics- und Waffenerkennung. Sie müsste nur kurz die gefundenen Videos ansehen und freigeben. Solange ein Spiel noch in dieser Liste steht, hat sich noch niemand dafür gemeldet.",
+  "⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).": "⚠️ Der Run muss schneller sein als der aktuelle 3. Platz dieser Waffe und Kategorie (mit / ohne Heroics).",
+  "Current 3rd place ({w}): <strong>{t}</strong> – your time must be faster.": "Aktueller 3. Platz ({w}): <strong>{t}</strong> – deine Zeit muss schneller sein.",
+  "The top 3 for {w} is not full yet – every time counts.": "Die Top 3 für {w} sind noch nicht voll – jede Zeit zählt.",
+  "Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.": "Aktueller 3. Platz ({w}, {c}): <strong>{t}</strong> – deine Zeit muss schneller sein.",
+  "The top 3 for {w} ({c}) is not full yet – every time counts.": "Die Top 3 für {w} ({c}) sind noch nicht voll – jede Zeit zählt.",
+  "Please select a weapon.": "Bitte eine Waffe auswählen.",
+  "Please enter a YouTube or Niconico link to the run.": "Bitte gib einen YouTube- oder Niconico-Link zum Run ein.",
+  "This run is already on the leaderboard.": "Dieser Run steht schon in der Rangliste.",
+  "This run can't be submitted.": "Dieser Run kann nicht eingereicht werden.",
+  "Reason: {r}": "Grund: {r}",
+  "This run has already been submitted – thank you!": "Dieser Run wurde schon eingereicht – danke!",
+  "Too many submissions right now. Please try again later.": "Gerade gibt es zu viele Einreichungen. Bitte versuche es später noch einmal.",
+  "Something went wrong. Please try again later.": "Etwas ist schiefgelaufen. Bitte versuche es später noch einmal.",
+  "Sheet": "Tabelle",
+  "Bar chart": "Balkendiagramm",
+  "Tier list": "Tierliste",
+  "Display": "Darstellung",
+  "Column": "Spalte",
+  "Tier list · {x}": "Tierliste · {x}",
+  "Tiers are set automatically by ratio (1.00 = quest average).": "Tiers werden automatisch nach Ratio festgelegt (1.00 = Quest-Durchschnitt).",
+  "The line in each bar spans the lowest to the highest ratio that still counts.": "Die Linie in jedem Balken reicht von der niedrigsten bis zur höchsten Ratio, die noch zählt.",
+  "Counted runs: ratio {a} to {b}": "Gezählte Runs: Ratio {a} bis {b}",
+  "Loading submission numbers…": "Einreichungszahlen werden geladen…",
+  "Last 7 days": "Letzte 7 Tage",
+  "Added": "Aufgenommen",
+  "Declined": "Abgelehnt",
+  "In queue": "In Warteschlange",
+  "Added in the last 7 days: <b>{n}</b>": "In den letzten 7 Tagen aufgenommen: <b>{n}</b>",
+  "{a} submitted by visitors": "{a} von Besuchern eingereicht",
+  "{a} added manually": "{a} von Hand hinzugefügt",
+  "{a} in queue": "{a} in Warteschlange",
+  "Upload activity": "Upload-Aktivität",
+  "loading archive…": "Archiv wird geladen…",
+  "Title update": "Title Update",
+  "runs in the last 7 days": "Runs in den letzten 7 Tagen",
+  "busiest day · {d}": "aktivster Tag · {d}",
+  "busiest day": "aktivster Tag",
+  "runs since release": "Runs seit Release",
+  "Zoom": "Zoom",
+  "All": "Alle",
+  "From": "Von",
+  "To": "Bis",
+  "Runs per day · up to yesterday": "Runs pro Tag · bis gestern",
+  "Runs per week · up to the last full week": "Runs pro Woche · bis zur letzten vollen Woche",
+  "Click to move the visible range": "Klicken, um den sichtbaren Bereich zu verschieben",
+  "Only record-breaking runs": "Nur Rekord-Runs",
+  "Counts only runs that beat an earlier top-3 time – not the total number of speedrun videos uploaded.": "Zählt nur Runs, die eine frühere Top-3-Zeit geschlagen haben – nicht die Gesamtzahl hochgeladener Speedrun-Videos.",
+  "Weapon filter active: only {list}": "Waffenfilter aktiv: nur {list}",
+  "Quest release": "Quest-Release",
+  "New quest: {q}": "Neue Quest: {q}",
+  "Uploads per weekday · since release ({d})": "Uploads pro Wochentag · seit Release ({d})",
+  "Upload date of the video. Includes runs that have since dropped out of the top 3.": "Upload-Datum des Videos. Enthält auch Runs, die inzwischen aus den Top 3 gefallen sind.",
+  "{n} declined": "{n} abgelehnt",
+  "Submitted in the last 7 days, checked but not added – usually a faster run was added in the meantime, or the run was already listed.": "In den letzten 7 Tagen eingereicht, geprüft, aber nicht aufgenommen – meist wurde inzwischen ein schnellerer Run aufgenommen, oder der Run war schon eingetragen.",
+  "Declined: checked but not added – usually a faster run was added in the meantime, or the run was already listed. In queue: not checked yet.": "Abgelehnt: geprüft, aber nicht aufgenommen – meist wurde inzwischen ein schnellerer Run aufgenommen, oder der Run war schon eingetragen. In Warteschlange: noch nicht geprüft."
+};
+const DICTS = { ja: JA, ko: KO, de: DE };
+const LANGS = ["en", "de", "ja", "ko"];
 let LANG = "en";
 const SEARCH_LANG = new URLSearchParams(location.search).get("lang");   // ?lang=ja / ?lang=ko (Google versions)
 /* "English text" (with {placeholders}) -> text in the active language */
@@ -2750,10 +3245,10 @@ function tr(s, vars) {
 /* singular / plural: trn(3, "{n} run", "{n} runs") -> "3 runs" / "3記録" */
 const trn = (n, one, many, vars = {}) => tr(n === 1 ? one : many, { n, ...vars });
 /* weapon name in the active language */
-const wn = k => LANG === "ja" ? W[k].jp : LANG === "ko" ? W[k].ko : W[k].en;
+const wn = k => LANG === "ja" ? W[k].jp : LANG === "ko" ? W[k].ko : LANG === "de" ? W[k].de : W[k].en;
 /* narrow places (Weapon Strength): the common short forms of the long Japanese names */
 const JA_SHORT = {};   // all Japanese weapon names are the short common forms now (WEAPONS list)
-const wnShort = k => LANG === "ja" ? JA_SHORT[k] || W[k].jp : LANG === "ko" ? W[k].ko : W[k].en;
+const wnShort = k => LANG === "ja" ? JA_SHORT[k] || W[k].jp : LANG === "ko" ? W[k].ko : LANG === "de" ? W[k].de : W[k].en;
 /* game names: English from the "Spiele" tab, Japanese from this list */
 const GAME_JA = {
   "MHWs": "モンスターハンターワイルズ", "MHWsβ": "モンスターハンターワイルズ ベータテスト",
@@ -2794,7 +3289,7 @@ function translateStatic() {
     for (let n; (n = walker.nextNode());) {
       if (!i18nOrig.has(n)) { if (!n.nodeValue.trim()) continue; i18nOrig.set(n, n.nodeValue); }
       const orig = i18nOrig.get(n), key = orig.trim(), D = DICTS[LANG];
-      if (JA[key] == null && KO[key] == null) continue;
+      if (JA[key] == null && KO[key] == null && DE[key] == null) continue;
       n.nodeValue = D && D[key] != null ? orig.replace(key, D[key]) : orig;
     }
     root.querySelectorAll("[title], [aria-label]").forEach(el => {
@@ -2803,7 +3298,7 @@ function translateStatic() {
         if (!(d in el.dataset)) el.dataset[d] = el.getAttribute(a);
         const o = el.dataset[d];
         const D = DICTS[LANG];
-        if (JA[o] != null || KO[o] != null) el.setAttribute(a, D && D[o] != null ? D[o] : o);
+        if (JA[o] != null || KO[o] != null || DE[o] != null) el.setAttribute(a, D && D[o] != null ? D[o] : o);
       }
     });
   });
@@ -2812,8 +3307,9 @@ const TAGLINE_EN = "Mobile-friendly speedrun records for several Monster Hunter 
 /* small inline flags for the language button (flag emojis are not shown on Windows) */
 const FLAG_JP = `<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>`;
 const FLAG_KR = `<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><path d="M15 6a4 4 0 0 1 0 8a2 2 0 0 1 0-4a2 2 0 0 0 0-4z" fill="#003478"/><path d="M15 6a4 4 0 0 0 0 8a2 2 0 0 0 0-4a2 2 0 0 1 0-4z" fill="#cd2e3a"/><g stroke="#000" stroke-width="1"><path d="M5 4.5l3 -2M5.6 5.4l3 -2M6.2 6.3l3 -2M21 2.5l3 2M21.6 1.6l3 2M20.4 3.4l3 2M5 15.5l3 2M5.6 14.6l3 2M6.2 13.7l3 2M21 17.5l3-2M21.6 18.4l3-2M20.4 16.6l3-2"/></g></svg>`;
-const LANG_INFO = { en: { code: "EN", name: "English" }, ja: { code: "JP", name: "日本語" }, ko: { code: "KR", name: "한국어" } };
-const langFlag = l => l === "ja" ? FLAG_JP : l === "ko" ? FLAG_KR : FLAG_GB;
+const FLAG_DE = `<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#ffce00"/><rect width="30" height="13.34" fill="#dd0000"/><rect width="30" height="6.67" fill="#000"/></svg>`;
+const LANG_INFO = { en: { code: "EN", name: "English" }, de: { code: "DE", name: "Deutsch" }, ja: { code: "JP", name: "日本語" }, ko: { code: "KR", name: "한국어" } };
+const langFlag = l => l === "ja" ? FLAG_JP : l === "ko" ? FLAG_KR : l === "de" ? FLAG_DE : FLAG_GB;
 const FLAG_GB = `<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fgS"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="fgT"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#fgS)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#fgT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg>`;
 /* "Version 129" under the subtitle: number of the newest CHANGELOG entry (updates itself with every new entry) */
 /* ---------- announcement (big changes only) ----------
@@ -2879,11 +3375,11 @@ function setLang(l, rerender = true) {
   b.title = `${LANGS.length} languages: ` + LANGS.map(x => LANG_INFO[x].name).join(" · ");
   b.setAttribute("aria-label", b.title);
   document.querySelectorAll("#langMenu .lang-opt").forEach(o => o.setAttribute("aria-checked", String(o.dataset.lang === LANG)));
-  document.getElementById("tagline").innerHTML = LANG === "ja" ? JA.TAGLINE : LANG === "ko" ? KO.TAGLINE : TAGLINE_EN;
+  document.getElementById("tagline").innerHTML = LANG === "en" ? TAGLINE_EN : DICTS[LANG].TAGLINE;
   // introduction video: own video per language
   document.getElementById("introLink").href = LANG === "ja" ? "https://youtu.be/JpbHDOzmr_8" : "https://youtu.be/axVBnouN450";
-  document.getElementById("introText").textContent = LANG === "ja" ? "サイト紹介" : LANG === "ko" ? "사이트 소개" : "Quick tour";
-  document.getElementById("introLen").textContent = LANG === "ja" ? "（1分）" : LANG === "ko" ? "(1분)" : "(1 min)";
+  document.getElementById("introText").textContent = { ja: "サイト紹介", ko: "사이트 소개", de: "Kurzvorstellung" }[LANG] || "Quick tour";
+  document.getElementById("introLen").textContent = { ja: "（1分）", ko: "(1분)", de: "(1 Min.)" }[LANG] || "(1 min)";
   translateStatic();
   if (typeof themeLabel === "function") themeLabel();
   siteVerLabel();
@@ -3075,7 +3571,7 @@ function writeHash() {
     if (state.wsMinW !== 10) p.set("minw", state.wsMinW);
   }
   if (LANG !== "en") p.set("lang", LANG);
-  else if (SEARCH_LANG === "ja" || SEARCH_LANG === "ko") p.set("lang", "en");   // opened as ?lang=ja/ko but switched to English: keep English on reload
+  else if (SEARCH_LANG === "ja" || SEARCH_LANG === "ko" || SEARCH_LANG === "de") p.set("lang", "en");   // opened as ?lang=ja/ko but switched to English: keep English on reload
   history.replaceState(null, "", "#" + p.toString());
 }
 
@@ -4110,7 +4606,7 @@ function renderNewBar() {
 let calArchive = null;          // null = not loaded, "loading", or a list of runs
 let calOpen = false;
 try { calOpen = localStorage.getItem("mhlb-cal") === "1"; } catch (e) {}
-const CAL_WD_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], CAL_WD_JA = ["月", "火", "水", "木", "金", "土", "日"], CAL_WD_KO = ["월", "화", "수", "목", "금", "토", "일"];
+const CAL_WD_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], CAL_WD_JA = ["月", "火", "水", "木", "金", "土", "日"], CAL_WD_KO = ["월", "화", "수", "목", "금", "토", "일"], CAL_WD_DE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const CAL_MON_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const wdIdx = iso => { const [y, m, d] = iso.split("-").map(Number); return (new Date(y, m - 1, d).getDay() + 6) % 7; };   // 0 = Monday
@@ -4134,8 +4630,9 @@ async function loadCalArchive() {
   renderCal();
 }
 const CH_SPANS = [["7d", 7], ["1m", 30], ["3m", 91], ["6m", 182], ["1y", 365], ["All", 0]];
-const monShort = (m, y) => LANG === "ja" ? `${y}/${m + 1}` : LANG === "ko" ? `${String(y).slice(2)}년 ${m + 1}월` : `${CAL_MON_EN[m]} '${String(y).slice(2)}`;
-const dayShort = iso => { const [y, m, d] = iso.split("-").map(Number); return LANG === "ja" || LANG === "ko" ? `${m}/${d}` : `${d} ${CAL_MON_EN[m - 1]}`; };
+const CAL_MON_DE = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
+const monShort = (m, y) => LANG === "ja" ? `${y}/${m + 1}` : LANG === "ko" ? `${String(y).slice(2)}년 ${m + 1}월` : `${(LANG === "de" ? CAL_MON_DE : CAL_MON_EN)[m]} '${String(y).slice(2)}`;
+const dayShort = iso => { const [y, m, d] = iso.split("-").map(Number); return LANG === "ja" || LANG === "ko" ? `${m}/${d}` : LANG === "de" ? `${d}. ${CAL_MON_DE[m - 1]}` : `${d} ${CAL_MON_EN[m - 1]}`; };
 const addDays = (iso, n) => { const [y, m, d] = iso.split("-").map(Number); return isoDay(new Date(y, m - 1, d + n)); };
 const dayDiff = (a, b) => { const p = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); }; return Math.round((p(b) - p(a)) / 864e5); };
 /* smooth line through the points without overshooting below 0 (monotone cubic) */
@@ -4230,7 +4727,7 @@ function renderCal() {
   const nPos = d => Math.min(100, Math.max(0, dayDiff(nFrom, d) / nDays * 100));
   let years = ""; for (let y = +rel.slice(0, 4) + 1; y <= +today.slice(0, 4); y++) years += `<span class="ch-yr" style="left:${nPos(y + "-01-01")}%">${y}</span>`;
   // weekday share since release (unchanged)
-  const wdNames = LANG === "ja" ? CAL_WD_JA : LANG === "ko" ? CAL_WD_KO : CAL_WD_EN;
+  const wdNames = LANG === "ja" ? CAL_WD_JA : LANG === "ko" ? CAL_WD_KO : LANG === "de" ? CAL_WD_DE : CAL_WD_EN;
   const wd = [0, 0, 0, 0, 0, 0, 0]; let tot = 0;
   Object.entries(per).forEach(([d, n]) => { wd[wdIdx(d)] += n; tot += n; });
   const wmax = Math.max(1, ...wd), top = wd.indexOf(Math.max(...wd));
@@ -4890,6 +5387,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V173", when: "11.12.2026 18:40", items: [
+    "German (Deutsch): the whole interface, official German weapon names, dates, rules and FAQ – quest and monster names stay English. Language menu: English · Deutsch · 日本語 · 한국어; ?lang=de for search engines." ] },
   { v: "V172", when: "11.12.2026 18:00", items: [
     "Korean: Heroics = 재난대처능력, Palico = 동반자." ] },
   { v: "V171", when: "11.12.2026 17:50", items: [
@@ -5748,11 +6247,10 @@ function setUiStyle(st) {
 })();
 /* language: #lang= in the link > ?lang=ja/ko (Google) > last choice in this browser > browser language (first visit) > English */
 {
-  let l = readHash().lang || (SEARCH_LANG === "ja" || SEARCH_LANG === "ko" ? SEARCH_LANG : "");
+  let l = readHash().lang || (LANGS.includes(SEARCH_LANG) && SEARCH_LANG !== "en" ? SEARCH_LANG : "");
   if (!l) try { l = localStorage.getItem("mhlb-lang"); } catch (e) {}
   if (!l) { const nav = (navigator.languages || [navigator.language || ""]).map(x => String(x).toLowerCase());
-    l = nav.find(x => x.startsWith("ja")) ? "ja" : nav.find(x => x.startsWith("ko")) ? "ko" : "en";
-    if (nav[0] && !nav[0].startsWith("ja") && !nav[0].startsWith("ko")) l = "en"; }   // only the browser's FIRST language counts
+    l = LANGS.find(x => x !== "en" && (nav[0] || "").startsWith(x)) || "en"; }   // only the browser's FIRST language counts
   setLang(l || "en", false);
 }
 
