@@ -6,7 +6,7 @@
 <title>MH Speedrun Leaderboards – Monster Hunter Time Attack Rankings &amp; Weapon Tier Lists</title>
 <link rel="icon" href="icons/UI/favicon.png?v=2">
 <meta name="description" content="Monster Hunter time attack (TA) speedrun leaderboards for Wilds, Rise / Sunbreak and World / Iceborne: top 3 per quest and weapon, separate Heroics rankings and automatic weapon tier lists per title update. モンハン タイムアタック ランキング・武器ティア表。">
-<!-- language versions for Google: ?lang=ja = Japanese site, ?lang=ko = Korean title/description (page in English).
+<!-- language versions for Google: ?lang=ja = Japanese site, ?lang=ko = Korean site (quest names stay English).
      Canonical is set by the script below (one per language), so there is deliberately none in the HTML. -->
 <link rel="alternate" hreflang="en" href="https://foxinvictus.github.io/mh-time-attack/">
 <link rel="alternate" hreflang="ja" href="https://foxinvictus.github.io/mh-time-attack/?lang=ja">
@@ -22,7 +22,7 @@
           d: "モンハンワイルズ・ライズ・ワールドのTA（タイムアタック）ランキング。クエスト別・武器別に上位3記録を掲載し、火事場あり／なしも分けて表示。アップデートごとの武器の強さ（ティアリスト）や新着記録もチェックできます。フリースタイルの記録をまとめたサイトです（TA wikiとは別ルール）。",
           o: "ja_JP" },
     ko: { t: "몬헌 와일즈 TA 랭킹 · 타임어택 사이트 – MH Speedrun Leaderboards",
-          d: "몬스터헌터 와일즈·라이즈·월드 TA(타임어택) 랭킹 사이트. 퀘스트별·무기별 상위 3기록, Heroics 유무 구분, 업데이트별 무기 티어 리스트와 최신 기록을 볼 수 있습니다. 프리스타일 기록 모음 (TA wiki와는 다른 규칙). 화면은 영어/일본어입니다.",
+          d: "몬스터헌터 와일즈·라이즈·월드 TA(타임어택) 랭킹 사이트. 퀘스트별·무기별 상위 3기록, 재난대처능력 유무 구분, 업데이트별 무기 티어 리스트와 최신 기록을 볼 수 있습니다. 프리스타일 기록 모음 (TA wiki와는 다른 규칙). 한국어로 이용할 수 있습니다.",
           o: "ko_KR" }
   };
   var x = SEO[l];
@@ -958,6 +958,19 @@
   .ta-tools .ta-icon { width: 30px; padding: 0; justify-content: center; }
   .ta-tools .ta-icon .bicon { margin: 0; }
   .lang-btn span { font: 700 13px/1 "Barlow", sans-serif; letter-spacing: .04em; }
+  /* language menu: current language + ▾ + number of languages */
+  .ta-lang { position: relative; display: inline-flex; }
+  .lang-btn .lang-caret { font-style: normal; font-size: 10px; margin-left: -2px; opacity: .8; }
+  .lang-btn .lang-n { font: 700 10px/1 "Barlow", sans-serif; color: var(--muted); background: var(--ink-3); border-radius: 999px; padding: 2px 5px; margin-left: 1px; }
+  .lang-menu { position: absolute; z-index: 71; top: calc(100% + 6px); left: 0; min-width: 160px; padding: 6px; display: grid; gap: 3px;
+    background: var(--ink-2); border: 1px solid var(--ink-3); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  .lang-menu[hidden] { display: none; }
+  .lang-opt { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 10px; border: 1px solid transparent; border-radius: 7px;
+    background: none; color: var(--paper); font: 500 14px/1.2 "Barlow", "Noto Sans JP", "Noto Sans KR", sans-serif; cursor: pointer; text-align: left; }
+  .lang-opt .flag { width: 20px; height: 13px; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+  .lang-opt:hover { background: var(--ink-3); }
+  .lang-opt[aria-checked="true"] { border-color: var(--gold); }
+  .lang-opt[aria-checked="true"]::after { content: "✓"; margin-left: auto; color: var(--gold); font-weight: 700; }
   /* light / dark: floating button, bottom right */
   .theme-fab { position: fixed; z-index: 60; right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px));
     width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--gold); background: var(--ink-2); color: var(--gold);
@@ -1582,7 +1595,10 @@
     <div class="ta-grp">
       <span class="ta-cap">Settings</span>
       <div class="ta-row">
-    <button class="theme-btn lang-btn" id="langBtn" type="button"></button>
+    <span class="ta-lang">
+      <button class="theme-btn lang-btn" id="langBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu"></button>
+      <div class="lang-menu" id="langMenu" role="menu" aria-label="Language" hidden></div>
+    </span>
     <span class="ta-style">
       <button class="theme-btn" id="styleBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="styleMenu" title="Design style"><img class="bicon" src="icons/UI/ui-design.png" alt="" onerror="this.replaceWith('🎨')"><span>UI</span></button>
       <div class="style-menu" id="styleMenu" role="menu" aria-label="Design style" hidden>
@@ -1917,7 +1933,10 @@ const WEAPONS = [
   ["HBG", "Heavy Bowgun",   "ヘビィ"],
   ["Bow", "Bow",            "弓"],
 ];
-const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, i }]));
+/* Korean weapon names (common short forms) */
+const WEAPON_KO = { GS: "대검", LS: "태도", SnS: "한손검", DB: "쌍검", LA: "랜스", GL: "건랜스", HA: "해머", HH: "수렵피리",
+  SA: "슬래시액스", CB: "차지액스", IG: "조충곤", LBG: "라이트보우건", HBG: "헤비보우건", Bow: "활" };
+const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko: WEAPON_KO[k] || en, i }]));
 
 /* =========================================================
    LANGUAGE
@@ -2230,21 +2249,511 @@ const JA = {
   "Submitted in the last 7 days, checked but not added – usually a faster run was added in the meantime, or the run was already listed.": "直近7日間に投稿され、確認のうえ見送った記録です。多くの場合、その間により速い記録が追加されたか、すでに掲載済みでした。",
   "Declined: checked but not added – usually a faster run was added in the meantime, or the run was already listed. In queue: not checked yet.": "見送り：確認のうえ掲載しなかった記録です。多くの場合、その間により速い記録が追加されたか、すでに掲載済みでした。確認待ち：まだ確認していない記録です。",
 };
+/* Korean: same keys as JA (English text → Korean). Quest and monster names stay English. */
+const KO = {
+  "collected by": "수집:",
+  "Changelog": "변경 내역",
+  "Info & changelog": "정보 & 변경 내역",
+  "Contact / Support the project": "연락 / 프로젝트 후원",
+  "Light mode": "라이트 모드",
+  "Dark mode": "다크 모드",
+  "Close": "닫기",
+  "Version {v}": "버전 {v}",
+  "Extreme is made for TA runners / speedrunners only.": "익스트림 모드는 TA 러너 / 스피드러너 전용입니다.",
+  "It shows how weapons compare when played to absolute perfection. Not a speedrunner or new to the game? Please use “Realistic” – Extreme needs near-perfect play and can give you a very wrong picture of the weapons.": "완벽에 가까운 플레이를 했을 때 무기끼리 어떻게 비교되는지를 보여줍니다. 스피드러너가 아니거나 게임을 처음 시작했다면 “현실”을 이용해 주세요. 익스트림은 거의 완벽한 플레이가 전제이므로 무기에 대한 인상이 크게 왜곡될 수 있습니다.",
+  "Switch to Realistic": "“현실”로 전환",
+  "For safety, the green <b class=\"g\">▼</b> in every bar still shows the weapon's value without Heroics – so a shared chart is not misread.": "만일을 위해 각 막대의 초록색 <b class=\"g\">▼</b>로 재난대처능력 없는 값도 표시합니다. 이미지를 공유해도 오해가 없도록 하기 위해서입니다.",
+  "NEW": "NEW",
+  "Hide": "숨기기",
+  "Weapon Strength reworked – new Extreme mode": "무기 강도 개편 – 새로운 익스트림 모드",
+  "Monster Hunter Wilds: Ascendance OBT added": "몬스터 헌터 와일즈: 어센던스 OBT 추가",
+  "Best without Heroics: {v}": "재난대처능력 없는 최고 기록: {v}",
+  "▼ = best without Heroics": "▼ = 재난대처능력 없는 최고 기록",
+  "Faint part = best without Heroics": "옅은 부분 = 재난대처능력 없는 최고 기록",
+  "Quest forms (experimental)": "퀘스트 형태 (실험적)",
+  "Quest type & target": "퀘스트 종류 & 목표",
+  "Weapon Strength: Extreme mode": "무기 강도: 익스트림 모드",
+  "Japanese & Korean search versions": "일본어·한국어 검색 대응",
+  "Optional quest": "선택 퀘스트",
+  "Event quest": "이벤트 퀘스트",
+  "Investigation": "조사 퀘스트",
+  "Free challenge quest": "프리 챌린지 퀘스트",
+  "Target: slay": "목표: 토벌",
+  "Target: capture": "목표: 포획",
+  "Build {n}": "빌드 {n}",
+  "Builds": "빌드",
+  "visitors": "방문자",
+  "last 7 days": "최근 7일",
+  "Visitors since the site started": "사이트 시작 이후 방문자",
+  "Visitors in the last 7 days": "최근 7일 방문자",
+  "Visitor counter": "방문자 카운터",
+  "Community: submit a run & vote": "커뮤니티: 기록 제출 & 투표",
+  "Realistic Weapon Strength & image export": "현실적인 무기 강도 & 이미지 저장",
+  "Fixes": "수정",
+  "Search engines & game logo in images": "검색 엔진 & 이미지의 게임 로고",
+  "FAQ addition": "FAQ 추가",
+  "Submission numbers": "제출 통계",
+  "New top bar & Glossy style": "새 상단 바 & Glossy 스타일",
+  "Design style": "디자인 스타일",
+  "Flat": "Flat",
+  "Standard": "기본",
+  "Glossy": "Glossy",
+  "Classic glass look": "클래식 유리 느낌",
+  "Leaderboards": "랭킹",
+  "Analysis": "분석",
+  "Community": "커뮤니티",
+  "Contribute": "참여",
+  "Settings": "설정",
+  "Info": "정보",
+  "Overview": "개요",
+  "Every quest and weapon in one table": "모든 퀘스트와 무기를 한 표로",
+  "By quest": "퀘스트별",
+  "Pick a quest, compare all 14 weapons": "퀘스트를 골라 14개 무기 비교",
+  "By weapon": "무기별",
+  "Pick a weapon, see it in every quest": "무기를 골라 모든 퀘스트에서 보기",
+  "Newest Runs": "최신 기록",
+  "The latest recorded runs": "가장 최근에 등록된 기록",
+  "Weapon Strength": "무기 강도",
+  "Average ratio per title update": "타이틀 업데이트별 평균 비율",
+  "Hall of Fame": "명예의 전당",
+  "Medal table and most active runners": "메달 순위와 가장 활발한 러너",
+  "Game": "게임",
+  "View": "보기",
+  "List": "목록",
+  "Select": "선택",
+  "Quests": "퀘스트",
+  "Release": "출시",
+  "Popularity": "인기",
+  "Quest order": "퀘스트 순서",
+  "Newest quests first; quests released on the same day: most recorded runs first": "최신 퀘스트 우선, 같은 날 출시된 퀘스트는 기록이 많은 순",
+  "Quests with the most recorded runs first": "기록이 많은 퀘스트 우선",
+  "Ranking depth": "순위 깊이",
+  "Best time": "최고 기록",
+  "Top 3": "Top 3",
+  "Bar length": "막대 길이",
+  "Bars": "막대",
+  "Show": "표시",
+  "Time": "타임",
+  "Ratio": "비율",
+  "Shorter bar = faster clear": "막대가 짧을수록 = 더 빠른 클리어",
+  "Longer bar = more damage per second": "막대가 길수록 = 초당 대미지가 큼",
+  "Average best time of all weapons ÷ this time. 1.00 = average, higher = faster": "모든 무기의 평균 최고 기록 ÷ 이 타임. 1.00 = 평균, 높을수록 빠름",
+  "Compare": "비교",
+  "By update": "업데이트별",
+  "By title": "타이틀별",
+  "By OBT": "OBT별",
+  "Title updates of the selected game": "선택한 게임의 타이틀 업데이트",
+  "All full games side by side": "모든 정식 게임 나란히",
+  "All open beta tests side by side": "모든 오픈 베타 테스트 나란히",
+  "Runs per quest": "퀘스트당 기록",
+  "Runs": "기록",
+  "Best": "최속",
+  "Only the fastest run per quest and weapon": "퀘스트·무기별 가장 빠른 기록만",
+  "The 3 fastest runs (different channels) per quest and weapon": "퀘스트·무기별 가장 빠른 3개 기록 (서로 다른 채널)",
+  "Ignore extremes": "극단값 제외",
+  "Share of runs ignored at the top and at the bottom of every weapon": "각 무기의 상위·하위에서 제외할 기록의 비율",
+  "Heroics": "재난대처능력",
+  "All runs": "모든 기록",
+  "No Heroics": "재난대처능력 없음",
+  "Heroics only": "재난대처능력만",
+  "Made by Fox Invictus": "제작: Fox Invictus",
+  "Support on PayPal": "PayPal로 후원",
+  "Donate via PayPal": "PayPal로 기부",
+  "Unofficial fan project.": "비공식 팬 프로젝트입니다.",
+  "Speedrun world records per weapon, collected by Fox Invictus. Data comes live from a Google Sheet. Current version:": "무기별 스피드런 세계 기록, Fox Invictus가 수집. 데이터는 Google 스프레드시트에서 실시간으로 불러옵니다. 현재 버전:",
+  "The YouTube / Bilibili icons open the run videos (in the Overview, click the time). DPS = quest HP ÷ clear time in seconds. Ratio = average best time of all weapons in the quest ÷ clear time.": "YouTube / Bilibili 아이콘을 누르면 기록 영상이 열립니다 (개요에서는 타임을 클릭). DPS = 퀘스트 체력 ÷ 클리어 타임(초). 비율 = 퀘스트 내 모든 무기의 평균 최고 기록 ÷ 클리어 타임.",
+  "TAGLINE": "모바일 대응·여러 몬스터 헌터 작품의 스피드런 기록 모음. <b>DPS 자동 계산</b>, <b>업데이트별 집계</b>, <b>재난대처능력 유무별 랭킹</b>. 자유롭게 설정 가능.",
+  "Upload date unknown": "업로드 날짜 알 수 없음",
+  "today": "오늘",
+  "yesterday": "어제",
+  "{n} day ago": "{n}일 전",
+  "{n} days ago": "{n}일 전",
+  "{n} week ago": "{n}주 전",
+  "{n} weeks ago": "{n}주 전",
+  "{n} month ago": "{n}개월 전",
+  "{n} months ago": "{n}개월 전",
+  "{n} year ago": "{n}년 전",
+  "{n} years ago": "{n}년 전",
+  "The runs could not be loaded.": "기록을 불러올 수 없습니다.",
+  "Check your internet connection and reload the page. If it keeps failing, the Google Sheet may no longer be shared as “Anyone with the link: Viewer”.": "인터넷 연결을 확인하고 페이지를 새로고침해 주세요. 계속 실패한다면 Google 스프레드시트가 더 이상 “링크가 있는 모든 사용자: 뷰어”로 공유되어 있지 않을 수 있습니다.",
+  "ΣHP: total HP of all monsters in the quest": "ΣHP: 퀘스트에 나오는 모든 몬스터의 체력 합계",
+  "ΔHP: HP removed by the weapon alone (capture threshold and other damage sources excluded). DPS uses this value.": "ΔHP: 무기만으로 깎은 체력 (포획 기준치와 기타 대미지 제외). DPS는 이 값을 사용합니다.",
+  "DPS is a rough value: besides the weapon, damage also comes from artillery, the environment and other passive sources. Ratio is the fairer comparison between weapons.": "DPS는 대략적인 값입니다. 무기 외에도 설치 병기, 환경, 기타 수동적인 대미지가 들어갑니다. 무기끼리는 비율이 더 공정한 비교입니다.",
+  "Ratio = average best time of all weapons in this quest ÷ this time. 1.00 is the quest average, 2.00 is twice as fast, 0.50 takes twice as long.": "비율 = 이 퀘스트의 모든 무기 평균 최고 기록 ÷ 이 타임. 1.00은 퀘스트 평균, 2.00은 두 배 빠름, 0.50은 두 배 걸림.",
+  "ΣHP = total monster HP, ΔHP = HP removed by the weapon alone": "ΣHP = 몬스터 체력 합계, ΔHP = 무기만으로 깎은 체력",
+  "ΣHP / ΔHP not entered yet": "ΣHP / ΔHP 아직 미입력",
+  "Clear time": "클리어 타임",
+  "{x} ratio": "{x} 비율",
+  "Quest average best time ÷ this time": "퀘스트 평균 최고 기록 ÷ 이 타임",
+  "No HP value for this quest": "이 퀘스트의 체력 값 없음",
+  "Watch the {what} run on {site}": "{site}에서 {what} 기록 보기",
+  "Watch the {what} run": "{what} 기록 보기",
+  "{n} quest": "퀘스트 {n}개",
+  "{n} quests": "퀘스트 {n}개",
+  "{n} run": "기록 {n}개",
+  "{n} runs": "기록 {n}개",
+  " (open beta test)": " (오픈 베타 테스트)",
+  "{n} recorded run": "등록된 기록 {n}개",
+  "{n} recorded runs": "등록된 기록 {n}개",
+  "Weapons": "무기",
+  "No Heroics in this beta – the skill does not exist here.": "이 베타에는 재난대처능력가 없습니다 – 스킬 자체가 존재하지 않습니다.",
+  "⚠️ Important: for games released before Monster Hunter Rise, Heroics runs are detected automatically from the YouTube video title (YouTube API). Some runs may be marked incorrectly.": "⚠️ 중요: 몬스터 헌터 라이즈 이전 작품은 재난대처능력 기록을 YouTube 영상 제목에서 자동으로 판별합니다 (YouTube API). 일부 기록이 잘못 표시되어 있을 수 있습니다.",
+  "Rank {n} in this quest": "이 퀘스트 {n}위",
+  "Rank {n}": "{n}위",
+  "Heroics run": "재난대처능력 기록",
+  "No run recorded": "기록 없음",
+  "No quests for this game yet.": "이 게임에는 아직 퀘스트가 없습니다.",
+  "This quest has no Heroics runs.": "이 퀘스트에는 재난대처능력 기록이 없습니다.",
+  "Every run on this quest uses Heroics.": "이 퀘스트의 모든 기록이 재난대처능력를 사용합니다.",
+  "Weapon": "무기",
+  "Quest": "퀘스트",
+  "{q} – open this quest": "{q} – 이 퀘스트 열기",
+  "Open this quest": "이 퀘스트 열기",
+  "Newest quests come first.": "최신 퀘스트가 먼저 표시됩니다.",
+  "Quests with the most recorded runs come first.": "기록이 많은 퀘스트가 먼저 표시됩니다.",
+  "Top 3 runs of this weapon in every quest. {order} Stronger colour = higher ratio, H = Heroics.": "모든 퀘스트에서 이 무기의 상위 3개 기록. {order} 색이 진할수록 비율이 높음, H = 재난대처능력.",
+  "#4 = this weapon's rank in that quest, 🥇🥈🥉 = places 1 to 3. {order} Stronger colour = higher ratio. ΣHP = total monster HP, ΔHP = HP removed by the weapon alone.": "#4 = 그 퀘스트에서 이 무기의 순위, 🥇🥈🥉 = 1~3위. {order} 색이 진할수록 비율이 높음. ΣHP = 몬스터 체력 합계, ΔHP = 무기만으로 깎은 체력.",
+  "All quests": "모든 퀘스트",
+  "Best run per weapon. Stronger colour = higher ratio. Hover a quest for its full name, click to open it.": "무기별 최고 기록. 색이 진할수록 비율이 높음. 퀘스트에 마우스를 올리면 전체 이름, 클릭하면 열립니다.",
+  "{w}: all quests": "{w}: 모든 퀘스트",
+  "30 days": "30일",
+  "90 days": "90일",
+  "1 year": "1년",
+  "All time": "전체 기간",
+  "{g}: every quest awards {m} to the 3 fastest runners with this weapon.": "{g}: 각 퀘스트에서 이 무기로 가장 빠른 3명의 러너에게 {m}을(를) 수여합니다.",
+  "Heroics and non-Heroics runs count together. Each runner counts once per quest (best run); equal times share a place. Runners are taken from the YouTube channel.": "재난대처능력 기록과 일반 기록을 함께 집계합니다. 각 러너는 퀘스트당 한 번(최고 기록)만 집계되며, 같은 타임은 같은 순위입니다. 러너는 YouTube 채널 기준입니다.",
+  "{n} medal went to a run without a known channel and is not listed.": "메달 {n}개는 채널을 알 수 없는 기록에 수여되어 표시되지 않습니다.",
+  "{n} medals went to runs without a known channel and are not listed.": "메달 {n}개는 채널을 알 수 없는 기록에 수여되어 표시되지 않습니다.",
+  "Runner": "러너",
+  "Total": "합계",
+  "Medal table": "메달 순위",
+  "Most active runners": "가장 활발한 러너",
+  "No medals yet for {w} in {g}.": "{g}의 {w}에는 아직 메달이 없습니다.",
+  "last upload {d}": "마지막 업로드 {d}",
+  "{n} video": "영상 {n}개",
+  "{n} videos": "영상 {n}개",
+  "No uploads in the last {p}.": "최근 {p} 동안 업로드 없음.",
+  "No uploads with a known date.": "날짜가 확인된 업로드가 없습니다.",
+  "{qs} · up to {n} medal of each colour per runner · most medals first": "{qs} · 러너당 색깔별 최대 {n}개 메달 · 메달이 많은 순",
+  "{qs} · up to {n} medals of each colour per runner · most medals first": "{qs} · 러너당 색깔별 최대 {n}개 메달 · 메달이 많은 순",
+  "in the last {p}": "최근 {p}",
+  "in total": "전체",
+  "Videos uploaded {when}, placings ignored, {scope}.": "{when} 업로드된 영상, 순위 무관, {scope}.",
+  "all weapons": "모든 무기",
+  "{w} only": "{w}만",
+  "Period": "기간",
+  "All weapons": "모든 무기",
+  "Newest runs": "최신 기록",
+  " of the selected weapons": " (선택한 무기)",
+  "The {n} most recently recorded runs{sel}. Rank = place of the run among all runs of that weapon in the quest, counted separately for Heroics and No Heroics (small icon on the medal). Stronger colour = higher ratio.": "가장 최근에 등록된 기록 {n}개{sel}. 순위 = 그 퀘스트에서 해당 무기의 모든 기록 중 순위이며, 재난대처능력와 재난대처능력 없음은 따로 집계합니다 (메달의 작은 아이콘). 색이 진할수록 비율이 높음.",
+  "Weapons: {list}": "무기: {list}",
+  "Show only certain weapons": "특정 무기만 표시",
+  "Show all weapons": "모든 무기 표시",
+  "No runs for the selected weapons yet.": "선택한 무기의 기록이 아직 없습니다.",
+  "No runs recorded yet.": "아직 등록된 기록이 없습니다.",
+  "Date": "날짜",
+  "Video": "영상",
+  "Channel": "채널",
+  "Rank": "순위",
+  "{u} – released {d}": "{u} – {d} 출시",
+  " Runs without Heroics only.": " 재난대처능력 없는 기록만.",
+  " Heroics runs only.": " 재난대처능력 기록만.",
+  "Weapon Strength · {g}": "무기 강도 · {g}",
+  "Weapon Strength · open betas": "무기 강도 · 오픈 베타",
+  "Weapon Strength · all titles": "무기 강도 · 전체 타이틀",
+  "Average ratio of every weapon after each title update. Click a column to see its ranking.": "타이틀 업데이트마다 모든 무기의 평균 비율. 열을 클릭하면 순위가 표시됩니다.",
+  "Average ratio of every weapon per open beta test (OBT). Click a column to see its ranking.": "오픈 베타 테스트(OBT)별 모든 무기의 평균 비율. 열을 클릭하면 순위가 표시됩니다.",
+  "Average ratio of every weapon per game (without open betas). Click a column to see its ranking.": "게임별 모든 무기의 평균 비율 (오픈 베타 제외). 열을 클릭하면 순위가 표시됩니다.",
+  "Best: only the fastest run per quest and weapon counts.": "최속: 퀘스트·무기별 가장 빠른 기록만 집계합니다.",
+  "Top 3: the 3 fastest runs per quest and weapon count.": "Top 3: 퀘스트·무기별 가장 빠른 3개 기록을 집계합니다.",
+  "If only a few runs have been submitted for a weapon in a quest, their clear times have a very strong effect on the average (the weapon's ratio). To avoid this, these extreme values can be ignored: the slider removes the top and bottom {p} % of each weapon's runs.": "어떤 퀘스트에서 무기의 기록이 몇 개뿐이면 그 클리어 타임이 평균(무기의 비율)에 아주 큰 영향을 줍니다. 이를 막기 위해 극단값을 제외할 수 있습니다: 슬라이더는 각 무기 기록의 상위·하위 {p} %를 제외합니다.",
+  "Ratio = average best time of all weapons in the quest ÷ clear time; 1.00 = quest average, higher = faster.": "비율 = 퀘스트 내 모든 무기의 평균 최고 기록 ÷ 클리어 타임. 1.00 = 퀘스트 평균, 높을수록 빠름.",
+  "Runs are assigned to a title update by their YouTube upload date.": "기록은 YouTube 업로드 날짜로 타이틀 업데이트에 배정됩니다.",
+  "{n} run without upload date is not counted here (but in “By title”).": "업로드 날짜가 없는 기록 {n}개는 여기서 집계되지 않습니다 (“타이틀별”에서는 집계).",
+  "{n} runs without upload date are not counted here (but in “By title”).": "업로드 날짜가 없는 기록 {n}개는 여기서 집계되지 않습니다 (“타이틀별”에서는 집계).",
+  "No runs yet for: {list}.": "아직 기록 없음: {list}.",
+  "Faded cells marked * are based on fewer than {n} runs.": "*가 붙은 옅은 칸은 기록이 {n}개 미만입니다.",
+  "⚠️ Top 3 is active: the 3 fastest runs (different channels) per quest and weapon count. These values can be very misleading – often a weapon has only one run in a quest, and if that single run is very good or very bad, the result becomes unrealistic. Use Top 3 for a rough look only, not as an exact ranking.": "⚠️ Top 3 사용 중: 퀘스트·무기별 가장 빠른 3개 기록(서로 다른 채널)을 집계합니다. 이 값은 크게 오해를 부를 수 있습니다 – 한 퀘스트에 무기 기록이 하나뿐인 경우가 많고, 그 하나가 아주 좋거나 나쁘면 결과가 비현실적이 됩니다. Top 3는 대략적인 참고용으로만 쓰고 정확한 순위로 보지 마세요.",
+  "❗ Heroics is included: Heroics is a 30 % damage buff and strongly changes the natural damage output of the weapons. The skill is used only by speedrunners and is not recommended for a realistic comparison. Choose “No Heroics” for a fair view.": "❗ 재난대처능력 포함: 재난대처능력는 30 % 대미지 버프로 무기 본래의 화력을 크게 바꿉니다. 이 스킬은 스피드러너만 사용하므로 현실적인 비교에는 권장하지 않습니다. 공정하게 보려면 “재난대처능력 없음”을 선택하세요.",
+  "No title updates for {g} in the “Updates” tab yet.": "“Updates” 탭에 아직 {g}의 타이틀 업데이트가 없습니다.",
+  "No open beta with runs yet.": "아직 기록이 있는 오픈 베타가 없습니다.",
+  "No game with runs yet.": "아직 기록이 있는 게임이 없습니다.",
+  "rank {r}, {runs}": "{r}위, {runs}",
+  "vs. {p}": "vs. {p}",
+  "Ranking · {x}": "순위 · {x}",
+  " · arrows: change vs. {p}": " · 화살표: {p} 대비 변화",
+  "No runs in {x} yet.": "{x}에는 아직 기록이 없습니다.",
+  "{g}, title update {u}": "{g}, 타이틀 업데이트 {u}",
+  "top 3 runs per quest and weapon": "퀘스트·무기별 상위 3개 기록",
+  "best run per quest and weapon": "퀘스트·무기별 최고 기록",
+  "without Heroics": "재난대처능력 없음",
+  "Heroics runs only": "재난대처능력 기록만",
+  "with and without Heroics": "재난대처능력 포함·미포함",
+  "top and bottom {p} % ignored": "상위·하위 {p} % 제외",
+  "no values ignored": "제외한 값 없음",
+  "Active filters: {x}.": "적용 중인 필터: {x}.",
+  "Maximum performance": "최대 성능",
+  "Realistic": "현실",
+  "Extreme": "익스트림",
+  "Top 3 No Heroics runs per weapon.": "무기별 재난대처능력 없는 상위 3개 기록.",
+  "Fastest No Heroics run per weapon.": "무기별 재난대처능력 없는 가장 빠른 기록.",
+  "Fastest Heroics run per weapon.": "무기별 재난대처능력 가장 빠른 기록.",
+  "No Heroics data for this game": "이 게임에는 재난대처능력 데이터가 없습니다",
+  "<b>Best</b> – only the fastest run per quest and weapon": "<b>최속</b> – 퀘스트·무기별 가장 빠른 기록만",
+  "<b>Extreme</b> – only the fastest Heroics run per quest and weapon": "<b>익스트림</b> – 퀘스트·무기별 가장 빠른 재난대처능력 기록만",
+  "<b>Heroics only</b> – values are not comparable with Realistic / Best": "<b>재난대처능력만</b> – 현실 / 최속과 비교할 수 없습니다",
+  "Extreme: only Heroics runs (+30 % damage at low HP) – a ranking of its own, not comparable with Realistic / Best.": "익스트림: 재난대처능력 기록만 (체력이 낮을 때 대미지 +30 %) – 별도 순위이며 현실 / 최속과 비교할 수 없습니다.",
+  "Up to 3 runs per quest and weapon – recommended": "퀘스트·무기별 최대 3개 기록 – 추천",
+  "Recommended: “Realistic” + “No Heroics”.": "추천: “현실” + “재난대처능력 없음”.",
+  "Recommended: “Realistic”.": "추천: “현실”.",
+  "Heroics runs are ignored here: the Heroics damage buff (+30 %) distorts the results too much and is not realistic for normal play.": "여기서는 재난대처능력 기록을 제외합니다: 재난대처능력 대미지 버프(+30 %)는 결과를 너무 크게 왜곡하고 일반 플레이에는 현실적이지 않습니다.",
+  "<b>No Heroics</b> – Heroics runs are ignored (they distort the results and are not realistic)": "<b>재난대처능력 없음</b> – 재난대처능력 기록은 제외 (결과를 왜곡하고 현실적이지 않음)",
+  "Ratio = average best time of all weapons in the quest ÷ clear time (1.00 = average, higher = faster).": "비율 = 퀘스트 내 모든 무기의 평균 최고 기록 ÷ 클리어 타임 (1.00 = 평균, 높을수록 빠름).",
+  "Ratio = average time of the same place (1st, 2nd, 3rd) of all weapons in the quest ÷ clear time, normalised so that the weapon average is 1.00 (higher = faster).": "비율 = 퀘스트 내 모든 무기의 같은 순위(1위, 2위, 3위) 평균 타임 ÷ 클리어 타임. 무기 평균이 1.00이 되도록 정규화 (높을수록 빠름).",
+  "Ignore extremes: removes the top and bottom {p} % of each weapon's values, so single outliers count less.": "극단값 제외: 각 무기 값의 상위·하위 {p} %를 제외하여 튀는 값의 영향을 줄입니다.",
+  "Accuracy = how well the ranking is backed by runs: per quest and weapon the 1st run counts 60 %, the 2nd 25 %, the 3rd 15 %. The dot after each bar shows the accuracy of that weapon (green = high, yellow = medium, red = low).": "정확도 = 순위가 기록으로 얼마나 뒷받침되는지: 퀘스트·무기별 1번째 기록 60 %, 2번째 25 %, 3번째 15 %. 각 막대 뒤의 점은 그 무기의 정확도입니다 (초록 = 높음, 노랑 = 보통, 빨강 = 낮음).",
+  "{w}: accuracy {p} %": "{w}: 정확도 {p} %",
+  "d = damping per quest: if a weapon has only 1 or 2 of its top-3 runs in a quest, its value there is pulled 40 % or 15 % towards its own average V̄ (all its quests, undamped) – so a single lucky run cannot carry a weapon into S tier, and a weak weapon does not gain just because few runs exist.": "d = 퀘스트별 보정: 어떤 퀘스트에서 무기의 상위 3개 기록 중 1~2개만 있으면, 그 값을 무기 자신의 평균 V̄(모든 퀘스트, 보정 없음) 쪽으로 40 % 또는 15 % 당깁니다 – 운 좋은 기록 하나로 S 티어가 되지 않고, 약한 무기가 기록이 적다는 이유로 이득을 보지도 않습니다.",
+  "Few runs: if a weapon has only 1 or 2 runs in a quest, its value there is pulled 40 % or 15 % towards the weapon's own average – missing runs never make a weak weapon look better.": "기록이 적을 때: 어떤 퀘스트에서 무기의 기록이 1~2개뿐이면, 그 값을 무기 자신의 평균 쪽으로 40 % 또는 15 % 당깁니다 – 기록이 없다고 약한 무기가 더 좋아 보이지 않습니다.",
+  "quest average": "퀘스트 평균",
+  "time": "타임",
+  "quest average of place k": "k위의 퀘스트 평균",
+  "Same place: each weapon's 1st run is compared with the quest's average 1st-place time, the 2nd with the 2nd, the 3rd with the 3rd – so having more or fewer runs gives no advantage.": "같은 순위끼리: 각 무기의 1번째 기록은 퀘스트의 1위 평균 타임과, 2번째는 2위와, 3번째는 3위와 비교합니다 – 기록이 많든 적든 유불리가 없습니다.",
+  "Normalised: the average of all weapons is always 1.00 – above 1.00 = stronger than average.": "정규화: 모든 무기의 평균은 항상 1.00 – 1.00보다 높으면 평균보다 강함.",
+  "with automatic weapon tier lists": "무기 티어 리스트 자동 생성",
+  "Quantity": "양",
+  "Quality": "질",
+  "Save image": "이미지 저장",
+  "Post on X": "X에 게시",
+  "Weapon ranking": "무기 순위",
+  "Share": "공유",
+  "Weapon tier list": "무기 티어 리스트",
+  "The image could not be created. Please try again.": "이미지를 만들 수 없습니다. 다시 시도해 주세요.",
+  "Exclusive": "독점",
+  "No quests with at least {n} weapons yet – move the slider to the left.": "아직 무기 {n}개 이상인 퀘스트가 없습니다 – 슬라이더를 왼쪽으로 옮기세요.",
+  "run": "기록",
+  "runs": "기록",
+  "Recommended: 10": "추천: 10",
+  "min. {n} weapons per quest": "퀘스트당 최소 {n}개 무기",
+  "Left: every quest counts (more runs). Right: only quests where many weapons have a run (higher accuracy). The curve is highest where many runs and a high accuracy come together.": "왼쪽: 모든 퀘스트 집계 (기록 많음). 오른쪽: 많은 무기에 기록이 있는 퀘스트만 (정확도 높음). 곡선은 기록 수와 정확도가 함께 높은 곳에서 가장 높습니다.",
+  "Peak = best balance of runs and accuracy (here: {n})": "정점 = 기록 수와 정확도의 최적 균형 (여기: {n})",
+  "<b>Quality {n}/14</b> – only quests where at least {n} weapons have a run": "<b>질 {n}/14</b> – 무기 {n}개 이상에 기록이 있는 퀘스트만",
+  "Example": "예시",
+  "Example 2 – one run vs. three runs in the same quest (average times of place 1 / 2 / 3: 300 / 320 / 340 s):": "예시 2 – 같은 퀘스트에서 기록 1개 vs. 3개 (1 / 2 / 3위 평균 타임: 300 / 320 / 340초):",
+  "LBG, 1 run (250 s), own average V̄ = 1.05: 300 ÷ 250 = 1.20 → damped 40 %: 0.6 · 1.20 + 0.4 · 1.05 = <b>1.14</b>": "라이트보우건, 기록 1개 (250초), 자신의 평균 V̄ = 1.05: 300 ÷ 250 = 1.20 → 40 % 보정: 0.6 · 1.20 + 0.4 · 1.05 = <b>1.14</b>",
+  "Weak weapon, 1 run, ratio 0.80, own average V̄ = 0.85: 0.6 · 0.80 + 0.4 · 0.85 = <b>0.82</b> (pulled towards 1.00 it would have been 0.88 – a reward for missing runs).": "약한 무기, 기록 1개, 비율 0.80, 자신의 평균 V̄ = 0.85: 0.6 · 0.80 + 0.4 · 0.85 = <b>0.82</b> (1.00 쪽으로 당겼다면 0.88 – 기록이 없는 것에 대한 보상이 됨).",
+  "GS, 3 runs (270 / 290 / 310 s): 300 ÷ 270, 320 ÷ 290, 340 ÷ 310 = 1.11 / 1.10 / 1.10 → full top 3, not damped: <b>1.10</b>": "대검, 기록 3개 (270 / 290 / 310초): 300 ÷ 270, 320 ÷ 290, 340 ÷ 310 = 1.11 / 1.10 / 1.10 → 상위 3개 완비, 보정 없음: <b>1.10</b>",
+  "Old way (only best times as reference, no damping): LBG 1.20 vs. GS 1.04 – the single lucky run looked much stronger than three consistent runs. Now: LBG 1.14 vs. GS 1.10.": "기존 방식 (최고 기록만 기준, 보정 없음): 라이트보우건 1.20 vs. 대검 1.04 – 운 좋은 기록 하나가 안정적인 기록 3개보다 훨씬 강해 보였습니다. 현재: 라이트보우건 1.14 vs. 대검 1.10.",
+  "Quest A: only 4 of 14 weapons have a run, Dual Blades ratio 1.80 → weight (4 ÷ 14)² ≈ 0.08.": "퀘스트 A: 14개 무기 중 4개만 기록 있음, 쌍검 비율 1.80 → 가중치 (4 ÷ 14)² ≈ 0.08.",
+  "Quests B–J: all 14 weapons, Dual Blades ratio 1.00 → weight 1 each.": "퀘스트 B–J: 14개 무기 모두, 쌍검 비율 1.00 → 각 가중치 1.",
+  "Weighted: (0.08 · 1.80 + 9 · 1.00) ÷ 9.08 ≈ <b>1.01</b> · simple average: (1.80 + 9 · 1.00) ÷ 10 = <b>1.08</b>": "가중 평균: (0.08 · 1.80 + 9 · 1.00) ÷ 9.08 ≈ <b>1.01</b> · 단순 평균: (1.80 + 9 · 1.00) ÷ 10 = <b>1.08</b>",
+  "Other leaderboards usually use the simple average, so one thinly covered quest can push a weapon up several places. The weighting used here keeps the ranking realistic.": "다른 리더보드는 보통 단순 평균을 쓰기 때문에, 기록이 적은 퀘스트 하나가 무기를 몇 계단이나 끌어올릴 수 있습니다. 여기서 쓰는 가중치는 순위를 현실적으로 유지합니다.",
+  "n<sub>q</sub> = weapons with a run in quest q · a<sub>1–3</sub> = 1st / 2nd / 3rd run exists (1 or 0)": "n<sub>q</sub> = 퀘스트 q에서 기록이 있는 무기 수 · a<sub>1–3</sub> = 1 / 2 / 3번째 기록 유무 (1 또는 0)",
+  "Quests count by how many weapons have a run there: fully covered quests count fully, quests with only a few weapons count very little.": "퀘스트는 기록이 있는 무기 수에 따라 반영됩니다: 모든 무기가 있는 퀘스트는 온전히, 무기가 적은 퀘스트는 아주 조금만 반영됩니다.",
+  "Active filters:": "적용 중인 필터:",
+  "<b>Realistic</b> – up to 3 runs per quest and weapon, so more runs are used": "<b>현실</b> – 퀘스트·무기별 최대 3개 기록, 더 많은 기록을 사용",
+  "<b>Maximum performance</b> – only the fastest run per quest and weapon": "<b>최대 성능</b> – 퀘스트·무기별 가장 빠른 기록만",
+  "<b>No Heroics</b> – runs without the Heroics damage buff": "<b>재난대처능력 없음</b> – 재난대처능력 대미지 버프 없는 기록",
+  "<b>Heroics only</b> – only runs with the Heroics damage buff": "<b>재난대처능력만</b> – 재난대처능력 대미지 버프가 있는 기록만",
+  "<b>All runs</b> – with and without Heroics": "<b>모든 기록</b> – 재난대처능력 포함·미포함",
+  "<b>Ignore extremes {p} %</b> – outliers at the top and bottom are left out": "<b>극단값 제외 {p} %</b> – 상위·하위의 튀는 값을 뺌",
+  "<b>Ignore extremes off</b> – every value counts": "<b>극단값 제외 끔</b> – 모든 값을 집계",
+  "run analysed": "분석한 기록",
+  "runs analysed": "분석한 기록",
+  "Accuracy": "정확도",
+  "High": "높음",
+  "Medium": "보통",
+  "Low": "낮음",
+  "arrows: change vs. {p}": "화살표: {p} 대비 변화",
+  "arrows / <b class=\"g\">▼</b>: Best (No Heroics)": "화살표 / <b class=\"g\">▼</b>: 최속 (재난대처능력 없음)",
+  "vs. Best (No Heroics)": "최속 (재난대처능력 없음) 대비",
+  "Extreme: fastest runs, nothing is ignored": "익스트림: 가장 빠른 기록, 제외 없음",
+  "<b>Ignore extremes off</b> – Extreme uses the fastest runs as they are": "<b>극단값 제외 끔</b> – 익스트림은 가장 빠른 기록을 그대로 사용",
+  "Submit a run": "기록 제출",
+  "Submit a missing run": "누락된 기록 제출",
+  "Submit": "제출",
+  "Video link": "영상 링크",
+  "Note (optional)": "메모 (선택)",
+  "New runs are found automatically by an API script that reads YouTube. Heroics is checked by hand.": "새 기록은 YouTube를 읽는 API 스크립트가 자동으로 찾습니다. 재난대처능력는 직접 확인합니다.",
+  "If Heroics is missed, an extra ratio check catches these suspiciously fast runs. If a run is still listed wrongly, please tell me on X:": "재난대처능력를 놓치더라도, 수상할 만큼 빠른 기록은 별도의 비율 검사로 걸러냅니다. 그래도 잘못 표시된 기록이 있다면 X로 알려 주세요:",
+  "Every run is checked by hand – in this order of priority:": "모든 기록은 직접 확인합니다 – 우선순위는 다음과 같습니다:",
+  "Weapons with no run yet in the quest": "아직 그 퀘스트에 기록이 없는 무기",
+  "New best times": "새 최고 기록",
+  "Remaining top-3 places without Heroics": "나머지 재난대처능력 없는 Top 3 자리",
+  "Heroics runs (not used for the tier list)": "재난대처능력 기록 (티어 리스트에는 사용 안 함)",
+  "Runs submitted here are checked first.": "여기서 제출한 기록을 먼저 확인합니다.",
+  "Thank you for every missing run you send in!": "누락된 기록을 보내 주셔서 감사합니다!",
+  "ℹ️ Upload date and runner name are detected automatically from the video – you only need to enter the time and the link.": "ℹ️ 업로드 날짜와 러너 이름은 영상에서 자동으로 가져옵니다 – 타임과 링크만 입력하면 됩니다.",
+  "Sending…": "보내는 중…",
+  "Please select: was Heroics active during the run?": "선택해 주세요: 기록 중에 재난대처능력가 발동했나요?",
+  "Please select Heroics or No Heroics.": "재난대처능력 또는 재난대처능력 없음을 선택해 주세요.",
+  "FAQ": "FAQ",
+  "Why are TA Wiki rule runs not listed separately?": "TA Wiki 규칙 기록은 왜 따로 표시하지 않나요?",
+  "I've been running Monster Hunter leaderboards since 2021 and have always focused on freestyle rankings. This site won't get a separate TA Wiki section: checking every new video in detail against the full ruleset would take far too much time, and with the number of runs coming in every day it isn't technically feasible right now.": "저는 2021년부터 몬스터 헌터 리더보드를 운영해 왔고 항상 프리스타일 랭킹에 집중해 왔습니다. 이 사이트에는 TA Wiki 섹션을 따로 만들지 않습니다: 새 영상마다 전체 규칙에 맞는지 자세히 확인하는 데 너무 많은 시간이 들고, 매일 들어오는 기록 수를 생각하면 지금은 기술적으로 불가능합니다.",
+  "Why is a well-known or popular quest missing?": "잘 알려진 인기 퀘스트가 왜 없나요?",
+  "The main goal of this site is a weapon tier list that is as realistic as possible. That only works with quests that get a lot of uploads on YouTube, including long after their release.": "이 사이트의 주목적은 최대한 현실적인 무기 티어 리스트입니다. 이는 출시 후 오랫동안에도 YouTube에 업로드가 많은 퀘스트로만 가능합니다.",
+  "A YouTube API script tracks every quest of each game and checks two things: how many runs have been uploaded, and how well the different weapon types are represented. Some quests have plenty of runs, but certain weapons have none at all. This often happens with Gunlance, Hammer or Lance, or with ranged weapons without Heroics, since those are mostly played with Heroics.": "YouTube API 스크립트가 각 게임의 모든 퀘스트를 추적하며 두 가지를 확인합니다: 업로드된 기록 수와 무기 종류가 얼마나 고르게 있는지. 기록은 많지만 특정 무기가 전혀 없는 퀘스트도 있습니다. 건랜스, 해머, 랜스, 또는 대부분 재난대처능력로 플레이되는 원거리 무기의 재난대처능력 없는 기록에서 자주 생깁니다.",
+  "Without enough weapon types, no meaningful ratio can be calculated. Such quests stay in a queue until there is enough data.": "무기 종류가 충분하지 않으면 의미 있는 비율을 계산할 수 없습니다. 그런 퀘스트는 데이터가 충분해질 때까지 대기열에 남습니다.",
+  "Why are some quests combined into one?": "왜 일부 퀘스트는 하나로 합쳐져 있나요?",
+  "If two or more quests share the same basic conditions (same map, same monster HP and same modifiers), they are merged into a single entry. More runs per quest give a more reliable DPS ratio.": "두 개 이상의 퀘스트가 같은 기본 조건(같은 맵, 같은 몬스터 체력, 같은 보정)이면 하나로 합칩니다. 퀘스트당 기록이 많을수록 DPS 비율이 더 믿을 만해집니다.",
+  "One example is the Wilds Challenge Quests. The only difference to the regular quest is the HP roll: the Challenge Quest has one fixed HP value, while the regular quest has five possible rolls. Since the site always uses the middle roll for its calculations anyway, the HP in both quests matches exactly.": "예를 들어 와일즈의 챌린지 퀘스트가 있습니다. 일반 퀘스트와의 유일한 차이는 체력 롤입니다: 챌린지 퀘스트는 체력이 하나로 고정이고, 일반 퀘스트는 다섯 가지 롤이 있습니다. 사이트는 어차피 항상 중간 롤로 계산하므로 두 퀘스트의 체력은 정확히 같습니다.",
+  "Why does the same runner sometimes appear more than once in a weapon's top 3?": "왜 같은 러너가 한 무기의 Top 3에 여러 번 나오나요?",
+  "Many other leaderboards list each runner only once, with their personal best, no matter how strong their other clear times are.": "다른 리더보드는 대부분 러너마다 개인 최고 기록 하나만 올리고, 다른 클리어 타임이 아무리 좋아도 표시하지 않습니다.",
+  "On this site, the top priority is collecting as much data as possible for the Weapon Strength tier list. That's why the top 3 is sorted purely by clear time, and one runner can hold several spots. Otherwise, many spots would stay completely empty and the reference values would be much weaker.": "이 사이트는 무기 강도 티어 리스트를 위해 가능한 한 많은 데이터를 모으는 것을 최우선으로 합니다. 그래서 Top 3는 순수하게 클리어 타임으로 정렬되고, 한 러너가 여러 자리를 차지할 수 있습니다. 그렇지 않으면 많은 자리가 비어 버려 기준값이 훨씬 약해집니다.",
+  "This matters most for weapon types with only a few speedrunners, such as Hammer or Lance. There, every additional time from the same runner adds data and makes the Weapon Strength ranking more accurate.": "이는 해머나 랜스처럼 스피드러너가 적은 무기에서 특히 중요합니다. 같은 러너의 기록이라도 하나 더 있으면 데이터가 늘고 무기 강도 순위가 더 정확해집니다.",
+  "This is nothing unusual: in athletics, the all-time lists of the best performances show the same athlete several times – Usain Bolt holds several of the fastest 100 m times ever. And in Japanese game centers, the in-store ranking of an arcade game often shows the same regular player in several spots.": "특별한 일이 아닙니다: 육상의 역대 기록 목록에도 같은 선수가 여러 번 나옵니다 – 우사인 볼트는 역대 가장 빠른 100 m 기록을 여러 개 가지고 있습니다. 일본 게임센터의 아케이드 게임 매장 랭킹에도 같은 단골이 여러 자리를 차지하는 경우가 많습니다.",
+  "All versions": "모든 버전",
+  "Report an issue": "문제 신고",
+  "Run": "기록",
+  "Problem": "문제",
+  "Send report": "신고 보내기",
+  "Runs are collected semi-automatically: an API script reads the videos from YouTube, Heroics and everything else is checked by hand.": "기록은 반자동으로 수집합니다: API 스크립트가 YouTube에서 영상을 읽고, 재난대처능력와 그 밖의 모든 것은 직접 확인합니다.",
+  "If something still doesn't add up with an existing run – wrong time, wrong quest, NPC hunters or additional players in the quest – I'm very grateful for every report!": "그래도 기존 기록에 맞지 않는 점이 있다면 – 잘못된 타임, 잘못된 퀘스트, 퀘스트 내 NPC 헌터나 추가 플레이어 – 어떤 신고든 정말 감사합니다!",
+  "Rules": "규칙",
+  "These rules apply to every run on this site – including runs that are already listed.": "이 규칙은 이 사이트의 모든 기록에 적용됩니다 – 이미 등록된 기록도 포함합니다.",
+  "Solo runs only. Your Palico is allowed – NPC hunters, Support Hunters and other players are not.": "솔로 기록만 가능합니다. 동반자는 허용 – NPC 헌터, 서포트 헌터, 다른 플레이어는 불가.",
+  "The video must show the whole quest, from the start to the end.": "영상은 퀘스트 시작부터 끝까지 전부 보여야 합니다.",
+  "The quest clear time must be visible in the video.": "퀘스트 클리어 타임이 영상에서 보여야 합니다.",
+  "All platforms are allowed (PC, PlayStation, Xbox) and ranked together.": "모든 플랫폼(PC, PlayStation, Xbox) 허용, 순위는 함께 집계합니다.",
+  "Key UI elements must always be on: HP, stamina, damage numbers, sharpness, ammo pouch and weapon-related UI.": "주요 UI는 항상 켜져 있어야 합니다: 체력, 스태미나, 대미지 숫자, 예리도, 탄 파우치, 무기 관련 UI.",
+  "Mods (PC)": "모드 (PC)",
+  "Mods are common on PC and can't all be detected. Listing them is not required, but it helps a lot: please name the mods you used in the video description.": "PC에서는 모드가 흔하고 모두 알아낼 수는 없습니다. 기재는 필수가 아니지만 큰 도움이 됩니다: 사용한 모드를 영상 설명란에 적어 주세요.",
+  "Allowed": "허용",
+  "Cosmetic mods that don't change physics or weapon hitboxes.": "물리나 무기 히트박스를 바꾸지 않는 외형 모드.",
+  "Fixing the monster's starting position, if that position is possible in normal gameplay.": "몬스터의 시작 위치 고정 (일반 플레이에서 가능한 위치인 경우).",
+  "Changing a monster's HP or size to values that are possible in normal gameplay.": "몬스터의 체력이나 크기를 일반 플레이에서 가능한 값으로 변경.",
+  "Editing charms to charms that are possible in normal gameplay (check the charm tables).": "일반 플레이에서 얻을 수 있는 호석으로 편집 (호석 테이블을 확인하세요).",
+  "Counts as cheating": "치트로 간주",
+  "Changing the physics or movement of characters that take part in the hunt.": "사냥에 참여하는 캐릭터의 물리나 움직임을 바꾸는 것.",
+  "Changing data to values that are not possible in normal gameplay, for example:": "데이터를 일반 플레이에서 불가능한 값으로 바꾸는 것. 예:",
+  "mods that use motion values from an older game version": "이전 게임 버전의 모션 값을 사용하는 모드",
+  "charms that are impossible in normal gameplay": "일반 플레이에서 얻을 수 없는 호석",
+  "monster HP outside the 5 normal HP rolls, or a monster size that is not possible in normal gameplay": "일반적인 5단계 체력 롤 밖의 체력, 또는 일반 플레이에서 불가능한 몬스터 크기",
+  "Runs that break these rules are removed. If you notice one, please report it.": "규칙을 어긴 기록은 삭제합니다. 발견하면 신고해 주세요.",
+  "Open rules": "규칙 열기",
+  "Please read the rules before reporting a run.": "기록을 신고하기 전에 규칙을 읽어 주세요.",
+  "Please read the rules before submitting a run.": "기록을 제출하기 전에 규칙을 읽어 주세요.",
+  "Breaks the rules (UI off, mods, edited video …)": "규칙 위반 (UI 끔, 모드, 편집된 영상 …)",
+  "These rules are a compilation from many well-known leaderboards – I picked the rules that appear most often.": "이 규칙은 여러 유명 리더보드의 규칙을 모은 것입니다 – 가장 자주 쓰이는 규칙을 골랐습니다.",
+  "They apply to every run on this site – including runs that are already listed.": "이 사이트의 모든 기록에 적용됩니다 – 이미 등록된 기록도 포함합니다.",
+  "Lowest HP roll mod, or changing a monster's size to values that are possible in normal gameplay.": "최저 체력 롤 모드, 또는 몬스터 크기를 일반 플레이에서 가능한 값으로 변경.",
+  "Allowed, but still removed": "허용되지만 그래도 삭제",
+  "So the Weapon Strength values are not distorted:": "무기 강도 값이 왜곡되지 않도록:",
+  "Rock spamming.": "돌 연타 (Rock spamming).",
+  "Very strong use of the environment against monsters with low HP.": "체력이 낮은 몬스터에게 환경을 아주 강하게 이용하는 것.",
+  "Legal, but still removed": "규칙상 문제없지만 삭제",
+  "The main goal of this site is calculating Weapon Strength. A strong influence of the environment distorts these values too much, so the corresponding runs are removed.": "이 사이트의 주목적은 무기 강도 계산입니다. 환경의 영향이 크면 값이 너무 왜곡되므로 해당 기록은 삭제합니다.",
+  "Turf wars or very strong use of the environment against relatively weak monsters or monsters with low HP.": "비교적 약한 몬스터나 체력이 낮은 몬스터를 상대로 한 영역 싸움, 또는 환경의 극단적인 이용.",
+  "This is my own judgement, made as objectively as possible for each run – you are welcome to judge such runs yourselves and report them.": "이는 기록마다 최대한 객관적으로 내리는 제 개인적인 판단입니다 – 여러분이 직접 판단해서 신고해 주셔도 됩니다.",
+  "Runs that break these rules are removed. The video is put on a ban list, so the link can never be submitted again. If you notice a run like this, please report it.": "규칙을 어긴 기록은 삭제하고, 영상은 차단 목록에 올라 그 링크는 다시 제출할 수 없습니다. 이런 기록을 발견하면 신고해 주세요.",
+  "Please read the FAQ first before reporting a run – many questions are already answered there.": "기록을 신고하기 전에 먼저 FAQ를 읽어 주세요 – 많은 질문에 이미 답이 있습니다.",
+  "Open FAQ": "FAQ 열기",
+  "ℹ️ Reports are possible for Monster Hunter Wilds and newer games.": "ℹ️ 신고는 몬스터 헌터 와일즈 이후 작품만 가능합니다.",
+  "Clear time doesn't match the video": "클리어 타임이 영상과 맞지 않음",
+  "Wrong quest": "잘못된 퀘스트",
+  "NPC hunters in quest or additional players": "퀘스트에 NPC 헌터 또는 추가 플레이어",
+  "Heroics label is wrong": "재난대처능력 표시가 잘못됨",
+  "Wrong weapon": "잘못된 무기",
+  "Something else (please add a note)": "기타 (메모를 적어 주세요)",
+  "Please select a problem": "문제를 선택해 주세요",
+  "Please select a run": "기록을 선택해 주세요",
+  "Please select a run.": "기록을 선택해 주세요.",
+  "Please select a problem.": "문제를 선택해 주세요.",
+  "Please describe the problem in the note.": "메모에 문제를 적어 주세요.",
+  "This run could not be found – maybe it was already changed.": "이 기록을 찾을 수 없습니다 – 이미 변경되었을 수 있습니다.",
+  "This problem has already been reported – thank you!": "이 문제는 이미 신고되었습니다 – 감사합니다!",
+  "Thank you! Your report was sent and will be checked soon.": "감사합니다! 신고가 전송되었으며 곧 확인됩니다.",
+  "Thank you! Your run was submitted and will be checked soon.": "감사합니다! 기록이 제출되었으며 곧 확인됩니다.",
+  "Please enter the time as mm:ss, e.g. 03:24.": "타임은 mm:ss 형식으로 입력해 주세요. 예: 03:24.",
+  "Format mm:ss – milliseconds are not needed.": "mm:ss 형식 – 밀리초는 필요 없습니다.",
+  "Please select a weapon": "무기를 선택해 주세요",
+  "Vote for the next game": "다음 게임 투표",
+  "Vote next game": "다음 게임 투표",
+  "Report": "신고",
+  "Vote": "투표",
+  "Voted ✓": "투표함 ✓",
+  "{n} votes": "{n}표",
+  "{n} vote": "{n}표",
+  "Loading votes…": "투표 불러오는 중…",
+  "No games to vote for right now.": "지금은 투표할 게임이 없습니다.",
+  "Thanks for your vote!": "투표해 주셔서 감사합니다!",
+  "DM on X: @fox_invictus ↗": "X DM: @fox_invictus ↗",
+  "Which game should be added next? Vote for it – you can vote for several games.": "다음에 어떤 게임을 추가할까요? 투표해 주세요 – 여러 게임에 투표할 수 있습니다.",
+  "Important: no matter how many votes a game gets, someone first has to contact me via DM and take care of that game. I would program everything for them – automatic quest detection, Heroics detection and weapon detection. The only thing they would have to do is quickly watch the found videos and approve them. As long as a game is still in this list, nobody has volunteered yet.": "중요: 표가 아무리 많아도, 먼저 누군가 DM으로 연락해서 그 게임을 맡아 주어야 합니다. 퀘스트 판별, 재난대처능력 판별, 무기 판별 등은 모두 제가 프로그래밍합니다. 맡아 주시는 분은 찾아낸 영상을 빠르게 보고 승인만 하면 됩니다. 이 목록에 남아 있는 게임은 아직 아무도 지원하지 않은 게임입니다.",
+  "⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).": "⚠️ 기록은 이 무기·분류(재난대처능력 포함 / 미포함)의 현재 3위보다 빨라야 합니다.",
+  "Current 3rd place ({w}): <strong>{t}</strong> – your time must be faster.": "현재 3위 ({w}): <strong>{t}</strong> – 이보다 빠른 타임이어야 합니다.",
+  "The top 3 for {w} is not full yet – every time counts.": "{w}의 Top 3는 아직 다 차지 않았습니다 – 어떤 타임이든 환영합니다.",
+  "Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.": "현재 3위 ({w}, {c}): <strong>{t}</strong> – 이보다 빠른 타임이어야 합니다.",
+  "The top 3 for {w} ({c}) is not full yet – every time counts.": "{w} ({c})의 Top 3는 아직 다 차지 않았습니다 – 어떤 타임이든 환영합니다.",
+  "Please select a weapon.": "무기를 선택해 주세요.",
+  "Please enter a YouTube or Niconico link to the run.": "기록의 YouTube 또는 니코니코 링크를 입력해 주세요.",
+  "This run is already on the leaderboard.": "이 기록은 이미 랭킹에 있습니다.",
+  "This run can't be submitted.": "이 기록은 제출할 수 없습니다.",
+  "Reason: {r}": "사유: {r}",
+  "This run has already been submitted – thank you!": "이 기록은 이미 제출되었습니다 – 감사합니다!",
+  "Too many submissions right now. Please try again later.": "지금은 제출이 너무 많습니다. 나중에 다시 시도해 주세요.",
+  "Something went wrong. Please try again later.": "문제가 발생했습니다. 나중에 다시 시도해 주세요.",
+  "Sheet": "표",
+  "Bar chart": "막대 그래프",
+  "Tier list": "티어 리스트",
+  "Display": "표시 방식",
+  "Column": "열",
+  "Tier list · {x}": "티어 리스트 · {x}",
+  "Tiers are set automatically by ratio (1.00 = quest average).": "티어는 비율에 따라 자동으로 정해집니다 (1.00 = 퀘스트 평균).",
+  "The line in each bar spans the lowest to the highest ratio that still counts.": "각 막대의 선은 집계되는 가장 낮은 비율부터 가장 높은 비율까지를 나타냅니다.",
+  "Counted runs: ratio {a} to {b}": "집계된 기록: 비율 {a} ~ {b}",
+  "Loading submission numbers…": "제출 통계 불러오는 중…",
+  "Last 7 days": "최근 7일",
+  "Added": "추가됨",
+  "Declined": "보류",
+  "In queue": "대기 중",
+  "Added in the last 7 days: <b>{n}</b>": "최근 7일 추가: <b>{n}</b>",
+  "{a} submitted by visitors": "방문자 제출 {a}",
+  "{a} added manually": "직접 추가 {a}",
+  "{a} in queue": "대기 중 {a}",
+  "Upload activity": "업로드 활동",
+  "loading archive…": "아카이브 불러오는 중…",
+  "Title update": "타이틀 업데이트",
+  "runs in the last 7 days": "최근 7일 기록",
+  "busiest day · {d}": "가장 바쁜 날 · {d}",
+  "busiest day": "가장 바쁜 날",
+  "runs since release": "출시 이후 기록",
+  "Zoom": "확대",
+  "All": "전체",
+  "From": "시작",
+  "To": "끝",
+  "Runs per day · up to yesterday": "일별 기록 · 어제까지",
+  "Runs per week · up to the last full week": "주별 기록 · 지난 완료 주까지",
+  "Click to move the visible range": "클릭하여 표시 범위 이동",
+  "Only record-breaking runs": "기록 갱신만",
+  "Counts only runs that beat an earlier top-3 time – not the total number of speedrun videos uploaded.": "이전 Top 3 타임을 넘은 기록만 집계합니다 – 업로드된 스피드런 영상의 총수가 아닙니다.",
+  "Weapon filter active: only {list}": "무기 필터 사용 중: {list}만",
+  "Quest release": "퀘스트 출시",
+  "New quest: {q}": "새 퀘스트: {q}",
+  "Uploads per weekday · since release ({d})": "요일별 업로드 · 출시 이후 ({d})",
+  "Upload date of the video. Includes runs that have since dropped out of the top 3.": "영상의 업로드 날짜 기준. 지금은 Top 3에서 빠진 기록도 포함합니다.",
+  "{n} declined": "보류 {n}개",
+  "Submitted in the last 7 days, checked but not added – usually a faster run was added in the meantime, or the run was already listed.": "최근 7일 동안 제출되어 확인했지만 추가하지 않은 기록 – 보통 그사이 더 빠른 기록이 추가되었거나 이미 등록된 기록이었습니다.",
+  "Declined: checked but not added – usually a faster run was added in the meantime, or the run was already listed. In queue: not checked yet.": "보류: 확인했지만 추가하지 않음 – 보통 그사이 더 빠른 기록이 추가되었거나 이미 등록된 기록이었습니다. 대기 중: 아직 확인하지 않음."
+};
+const DICTS = { ja: JA, ko: KO };
+const LANGS = ["en", "ja", "ko"];
 let LANG = "en";
 const SEARCH_LANG = new URLSearchParams(location.search).get("lang");   // ?lang=ja / ?lang=ko (Google versions)
 /* "English text" (with {placeholders}) -> text in the active language */
 function tr(s, vars) {
-  let out = LANG === "ja" && JA[s] != null ? JA[s] : s;
+  const D = DICTS[LANG];
+  let out = D && D[s] != null ? D[s] : s;
   if (vars) out = out.replace(/\{(\w+)\}/g, (m, k) => vars[k] != null ? vars[k] : m);
   return out;
 }
 /* singular / plural: trn(3, "{n} run", "{n} runs") -> "3 runs" / "3記録" */
 const trn = (n, one, many, vars = {}) => tr(n === 1 ? one : many, { n, ...vars });
 /* weapon name in the active language */
-const wn = k => LANG === "ja" ? W[k].jp : W[k].en;
+const wn = k => LANG === "ja" ? W[k].jp : LANG === "ko" ? W[k].ko : W[k].en;
 /* narrow places (Weapon Strength): the common short forms of the long Japanese names */
 const JA_SHORT = {};   // all Japanese weapon names are the short common forms now (WEAPONS list)
-const wnShort = k => LANG === "ja" ? JA_SHORT[k] || W[k].jp : W[k].en;
+const wnShort = k => LANG === "ja" ? JA_SHORT[k] || W[k].jp : LANG === "ko" ? W[k].ko : W[k].en;
 /* game names: English from the "Spiele" tab, Japanese from this list */
 const GAME_JA = {
   "MHWs": "モンスターハンターワイルズ", "MHWsβ": "モンスターハンターワイルズ ベータテスト",
@@ -2254,7 +2763,15 @@ const GAME_JA = {
   "MHWI": "モンスターハンターワールド：アイスボーン", "MHWIβ": "モンスターハンターワールド：アイスボーン ベータテスト",
   "MHW": "モンスターハンター：ワールド", "MHWβ": "モンスターハンター：ワールド ベータテスト",
 };
-const gameName = g => (LANG === "ja" && GAME_JA[g]) || state.gameNames[g] || g;
+const GAME_KO = {
+  "MHWs": "몬스터 헌터 와일즈", "MHWsβ": "몬스터 헌터 와일즈 베타 테스트",
+  "MHWA": "몬스터 헌터 와일즈: 어센던스", "MHWAβ": "몬스터 헌터 와일즈: 어센던스 베타 테스트",
+  "MHRS": "몬스터 헌터 라이즈: 선브레이크", "MHRSβ": "몬스터 헌터 라이즈: 선브레이크 체험판",
+  "MHR": "몬스터 헌터 라이즈", "MHRβ": "몬스터 헌터 라이즈 체험판",
+  "MHWI": "몬스터 헌터 월드: 아이스본", "MHWIβ": "몬스터 헌터 월드: 아이스본 베타 테스트",
+  "MHW": "몬스터 헌터: 월드", "MHWβ": "몬스터 헌터: 월드 베타 테스트",
+};
+const gameName = g => (LANG === "ja" && GAME_JA[g]) || (LANG === "ko" && GAME_KO[g]) || state.gameNames[g] || g;
 /* quest name in the active language: stars + title. Japanese uses the "Japanisch" column;
    if that has no stars, the stars of the English name are kept. */
 function qparts(q) {
@@ -2276,16 +2793,17 @@ function translateStatic() {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n; (n = walker.nextNode());) {
       if (!i18nOrig.has(n)) { if (!n.nodeValue.trim()) continue; i18nOrig.set(n, n.nodeValue); }
-      const orig = i18nOrig.get(n), key = orig.trim();
-      if (JA[key] == null) continue;
-      n.nodeValue = LANG === "ja" ? orig.replace(key, JA[key]) : orig;
+      const orig = i18nOrig.get(n), key = orig.trim(), D = DICTS[LANG];
+      if (JA[key] == null && KO[key] == null) continue;
+      n.nodeValue = D && D[key] != null ? orig.replace(key, D[key]) : orig;
     }
     root.querySelectorAll("[title], [aria-label]").forEach(el => {
       for (const [a, d] of [["title", "i18nTitle"], ["aria-label", "i18nAria"]]) {
         if (!el.hasAttribute(a)) continue;
         if (!(d in el.dataset)) el.dataset[d] = el.getAttribute(a);
         const o = el.dataset[d];
-        if (JA[o] != null) el.setAttribute(a, LANG === "ja" ? JA[o] : o);
+        const D = DICTS[LANG];
+        if (JA[o] != null || KO[o] != null) el.setAttribute(a, D && D[o] != null ? D[o] : o);
       }
     });
   });
@@ -2293,6 +2811,9 @@ function translateStatic() {
 const TAGLINE_EN = "Mobile-friendly speedrun records for several Monster Hunter games – with <b>calculated DPS</b>, <b>title-update split</b> and <b>separate Heroics rankings</b>. Fully customisable.";
 /* small inline flags for the language button (flag emojis are not shown on Windows) */
 const FLAG_JP = `<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>`;
+const FLAG_KR = `<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><path d="M15 6a4 4 0 0 1 0 8a2 2 0 0 1 0-4a2 2 0 0 0 0-4z" fill="#003478"/><path d="M15 6a4 4 0 0 0 0 8a2 2 0 0 0 0-4a2 2 0 0 1 0-4z" fill="#cd2e3a"/><g stroke="#000" stroke-width="1"><path d="M5 4.5l3 -2M5.6 5.4l3 -2M6.2 6.3l3 -2M21 2.5l3 2M21.6 1.6l3 2M20.4 3.4l3 2M5 15.5l3 2M5.6 14.6l3 2M6.2 13.7l3 2M21 17.5l3-2M21.6 18.4l3-2M20.4 16.6l3-2"/></g></svg>`;
+const LANG_INFO = { en: { code: "EN", name: "English" }, ja: { code: "JP", name: "日本語" }, ko: { code: "KR", name: "한국어" } };
+const langFlag = l => l === "ja" ? FLAG_JP : l === "ko" ? FLAG_KR : FLAG_GB;
 const FLAG_GB = `<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fgS"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="fgT"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#fgS)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#fgT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg>`;
 /* "Version 129" under the subtitle: number of the newest CHANGELOG entry (updates itself with every new entry) */
 /* ---------- announcement (big changes only) ----------
@@ -2349,18 +2870,20 @@ async function loadVisits() {
   } catch (e) { /* counter off or blocked: just leave it out */ }
 }
 function setLang(l, rerender = true) {
-  LANG = l === "ja" ? "ja" : "en";
+  LANG = LANGS.includes(l) ? l : "en";
   try { localStorage.setItem("mhlb-lang", LANG); } catch (e) {}
   document.documentElement.lang = LANG;
   const b = document.getElementById("langBtn");
-  b.innerHTML = LANG === "ja" ? FLAG_GB + "<span>EN</span>" : FLAG_JP + "<span>JP</span>";
-  b.lang = LANG === "ja" ? "en" : "ja";
-  b.title = LANG === "ja" ? "Switch to English" : "日本語に切り替え";
-  document.getElementById("tagline").innerHTML = LANG === "ja" ? JA.TAGLINE : TAGLINE_EN;
+  // the button shows the CURRENT language, ▾ and the number of languages; the menu lists all of them
+  b.innerHTML = langFlag(LANG) + `<span>${LANG_INFO[LANG].code}</span><i class="lang-caret" aria-hidden="true">▾</i><small class="lang-n">${LANGS.length}</small>`;
+  b.title = `${LANGS.length} languages: ` + LANGS.map(x => LANG_INFO[x].name).join(" · ");
+  b.setAttribute("aria-label", b.title);
+  document.querySelectorAll("#langMenu .lang-opt").forEach(o => o.setAttribute("aria-checked", String(o.dataset.lang === LANG)));
+  document.getElementById("tagline").innerHTML = LANG === "ja" ? JA.TAGLINE : LANG === "ko" ? KO.TAGLINE : TAGLINE_EN;
   // introduction video: own video per language
   document.getElementById("introLink").href = LANG === "ja" ? "https://youtu.be/JpbHDOzmr_8" : "https://youtu.be/axVBnouN450";
-  document.getElementById("introText").textContent = LANG === "ja" ? "サイト紹介" : "Quick tour";
-  document.getElementById("introLen").textContent = LANG === "ja" ? "（1分）" : "(1 min)";
+  document.getElementById("introText").textContent = LANG === "ja" ? "サイト紹介" : LANG === "ko" ? "사이트 소개" : "Quick tour";
+  document.getElementById("introLen").textContent = LANG === "ja" ? "（1分）" : LANG === "ko" ? "(1분)" : "(1 min)";
   translateStatic();
   if (typeof themeLabel === "function") themeLabel();
   siteVerLabel();
@@ -2473,7 +2996,7 @@ function toISO(v) {
 function fmtDate(iso) {
   if (!iso) return "??.??.20??";
   const [y, m, d] = iso.split("-");
-  return d && m && y ? (LANG === "ja" ? `${y}/${m}/${d}` : `${d}.${m}.${y}`) : iso;
+  return d && m && y ? (LANG === "ja" ? `${y}/${m}/${d}` : LANG === "ko" ? `${y}.${m}.${d}` : `${d}.${m}.${y}`) : iso;
 }
 /* date cell; an unknown date is shown as a faint ??.??.20?? */
 /* "today", "yesterday", "3 days ago", "1 week ago", "2 months ago" … (exact date as tooltip) */
@@ -2551,8 +3074,8 @@ function writeHash() {
     if (state.wsDisp !== "bars") p.set("show", state.wsDisp);
     if (state.wsMinW !== 10) p.set("minw", state.wsMinW);
   }
-  if (LANG === "ja") p.set("lang", "ja");
-  else if (SEARCH_LANG === "ja") p.set("lang", "en");   // opened as ?lang=ja but switched to English: keep English on reload
+  if (LANG !== "en") p.set("lang", LANG);
+  else if (SEARCH_LANG === "ja" || SEARCH_LANG === "ko") p.set("lang", "en");   // opened as ?lang=ja/ko but switched to English: keep English on reload
   history.replaceState(null, "", "#" + p.toString());
 }
 
@@ -3254,7 +3777,7 @@ function renderQuestView() {
 
   const html = board.order.map((k, i) => rowHtml({
     rank: board.rank[k], rankHtml: MEDALS[board.rank[k]] ? medalImg(board.rank[k], tr("Rank {n}", { n: board.rank[k] })) : board.rank[k] ? "#" + board.rank[k] : "",
-    top: board.rank[k] === 1, name: wn(k), sub: LANG === "ja" ? W[k].en : W[k].jp, subJp: LANG !== "ja",
+    top: board.rank[k] === 1, name: wn(k), sub: LANG === "en" ? W[k].jp : W[k].en, subJp: LANG === "en",
     list: board.lists[k].slice(0, state.depth), q, avg: board.avg, scale, delay: i * 35, what: wn(k),
     color: (r, ratio, j) => ({ k, a: j ? 0.5 : 1 }), icon: k,
   }));
@@ -3587,7 +4110,7 @@ function renderNewBar() {
 let calArchive = null;          // null = not loaded, "loading", or a list of runs
 let calOpen = false;
 try { calOpen = localStorage.getItem("mhlb-cal") === "1"; } catch (e) {}
-const CAL_WD_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], CAL_WD_JA = ["月", "火", "水", "木", "金", "土", "日"];
+const CAL_WD_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], CAL_WD_JA = ["月", "火", "水", "木", "金", "土", "日"], CAL_WD_KO = ["월", "화", "수", "목", "금", "토", "일"];
 const CAL_MON_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const wdIdx = iso => { const [y, m, d] = iso.split("-").map(Number); return (new Date(y, m - 1, d).getDay() + 6) % 7; };   // 0 = Monday
@@ -3611,8 +4134,8 @@ async function loadCalArchive() {
   renderCal();
 }
 const CH_SPANS = [["7d", 7], ["1m", 30], ["3m", 91], ["6m", 182], ["1y", 365], ["All", 0]];
-const monShort = (m, y) => LANG === "ja" ? `${y}/${m + 1}` : `${CAL_MON_EN[m]} '${String(y).slice(2)}`;
-const dayShort = iso => { const [y, m, d] = iso.split("-").map(Number); return LANG === "ja" ? `${m}/${d}` : `${d} ${CAL_MON_EN[m - 1]}`; };
+const monShort = (m, y) => LANG === "ja" ? `${y}/${m + 1}` : LANG === "ko" ? `${String(y).slice(2)}년 ${m + 1}월` : `${CAL_MON_EN[m]} '${String(y).slice(2)}`;
+const dayShort = iso => { const [y, m, d] = iso.split("-").map(Number); return LANG === "ja" || LANG === "ko" ? `${m}/${d}` : `${d} ${CAL_MON_EN[m - 1]}`; };
 const addDays = (iso, n) => { const [y, m, d] = iso.split("-").map(Number); return isoDay(new Date(y, m - 1, d + n)); };
 const dayDiff = (a, b) => { const p = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); }; return Math.round((p(b) - p(a)) / 864e5); };
 /* smooth line through the points without overshooting below 0 (monotone cubic) */
@@ -3707,7 +4230,7 @@ function renderCal() {
   const nPos = d => Math.min(100, Math.max(0, dayDiff(nFrom, d) / nDays * 100));
   let years = ""; for (let y = +rel.slice(0, 4) + 1; y <= +today.slice(0, 4); y++) years += `<span class="ch-yr" style="left:${nPos(y + "-01-01")}%">${y}</span>`;
   // weekday share since release (unchanged)
-  const wdNames = LANG === "ja" ? CAL_WD_JA : CAL_WD_EN;
+  const wdNames = LANG === "ja" ? CAL_WD_JA : LANG === "ko" ? CAL_WD_KO : CAL_WD_EN;
   const wd = [0, 0, 0, 0, 0, 0, 0]; let tot = 0;
   Object.entries(per).forEach(([d, n]) => { wd[wdIdx(d)] += n; tot += n; });
   const wmax = Math.max(1, ...wd), top = wd.indexOf(Math.max(...wd));
@@ -3965,7 +4488,7 @@ async function t3Shot(toX, btn) {
     const pressed = id => document.querySelector(`#${id} button[aria-pressed="true"]`)?.textContent.trim() || "";
     const filters = [tr("Top 3"), pressed("metricSeg")];
     if (heroUntracked(state.game) !== "beta") filters.push(pressed("heroSeg"));
-    const other = q ? (LANG === "ja" ? (q.jp ? q.quest : "") : q.jp) : w ? (LANG === "ja" ? w.en : w.jp) : "";
+    const other = q ? (LANG === "ja" ? (q.jp ? q.quest : "") : q.jp) : w ? (LANG === "en" ? w.jp : w.en) : "";
     box = document.createElement("div");
     box.className = "t3-shot";
     box.style.background = bg;
@@ -4367,6 +4890,14 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V172", when: "11.12.2026 18:00", items: [
+    "Korean: Heroics = 재난대처능력, Palico = 동반자." ] },
+  { v: "V171", when: "11.12.2026 17:50", items: [
+    "Korean: Light / Heavy Bowgun are now 라이트보우건 / 헤비보우건." ] },
+  { v: "V170", when: "11.12.2026 18:30", items: [
+    "Korean (한국어): the whole interface, weapon names, game names, dates, rules and FAQ – quest and monster names stay English.",
+    "Language button is now a small menu (current language ▾ + number of languages: English · 日本語 · 한국어).",
+    "First visit: the site opens in the browser's language (Japanese / Korean / otherwise English). ?lang=ko opens the Korean site." ] },
   { v: "V169", when: "11.12.2026 17:35", items: [
     "Temporary announcement next to \"Quick tour\": \"Monster Hunter Wilds: Ascendance OBT added\" in a light blue → pink gradient (opens the beta, until Dec 15)." ] },
   { v: "V168", when: "11.12.2026 16:45", items: [
@@ -5202,10 +5733,26 @@ function setUiStyle(st) {
 })();
 
 /* language: "lang=ja" in the link wins, otherwise the last choice in this browser, otherwise English */
-document.getElementById("langBtn").onclick = () => { setLang(LANG === "ja" ? "en" : "ja"); gcEvent("lang-" + LANG, "Language: " + LANG); };
+(function setupLangMenu() {
+  const btn = document.getElementById("langBtn"), menu = document.getElementById("langMenu");
+  menu.innerHTML = LANGS.map(l => `<button class="lang-opt" type="button" role="menuitemradio" data-lang="${l}" aria-checked="false" lang="${l}">${langFlag(l)}<span>${LANG_INFO[l].name}</span></button>`).join("");
+  const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+  btn.onclick = e => { e.stopPropagation(); const open = menu.hidden; menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
+  menu.onclick = e => {
+    const o = e.target.closest(".lang-opt"); if (!o) return;
+    close();
+    if (o.dataset.lang !== LANG) { setLang(o.dataset.lang); gcEvent("lang-" + LANG, "Language: " + LANG); }
+  };
+  document.addEventListener("click", e => { if (!menu.hidden && !menu.contains(e.target)) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { close(); btn.focus(); } });
+})();
+/* language: #lang= in the link > ?lang=ja/ko (Google) > last choice in this browser > browser language (first visit) > English */
 {
-  let l = readHash().lang || (SEARCH_LANG === "ja" ? "ja" : "");   // ?lang=ja (from Google) wins over the last choice
+  let l = readHash().lang || (SEARCH_LANG === "ja" || SEARCH_LANG === "ko" ? SEARCH_LANG : "");
   if (!l) try { l = localStorage.getItem("mhlb-lang"); } catch (e) {}
+  if (!l) { const nav = (navigator.languages || [navigator.language || ""]).map(x => String(x).toLowerCase());
+    l = nav.find(x => x.startsWith("ja")) ? "ja" : nav.find(x => x.startsWith("ko")) ? "ko" : "en";
+    if (nav[0] && !nav[0].startsWith("ja") && !nav[0].startsWith("ko")) l = "en"; }   // only the browser's FIRST language counts
   setLang(l || "en", false);
 }
 
