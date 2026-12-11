@@ -2240,6 +2240,7 @@ const wnShort = k => LANG === "ja" ? JA_SHORT[k] || W[k].jp : W[k].en;
 /* game names: English from the "Spiele" tab, Japanese from this list */
 const GAME_JA = {
   "MHWs": "モンスターハンターワイルズ", "MHWsβ": "モンスターハンターワイルズ ベータテスト",
+  "MHWA": "モンスターハンターワイルズ：アセンダンス", "MHWAβ": "モンスターハンターワイルズ：アセンダンス ベータテスト",
   "MHRS": "モンスターハンターライズ：サンブレイク", "MHRSβ": "モンスターハンターライズ：サンブレイク 体験版",
   "MHR": "モンスターハンターライズ", "MHRβ": "モンスターハンターライズ 体験版",
   "MHWI": "モンスターハンターワールド：アイスボーン", "MHWIβ": "モンスターハンターワールド：アイスボーン ベータテスト",
@@ -4355,6 +4356,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V167", when: "11.12.2026 16:20", items: [
+    "New game: Monster Hunter Wilds: Ascendance Beta (MHWAβ, open beta Dec 10–14, 2026) with 2★ Hunt the Alpha Araketa and 5★ Slay the Teostra." ] },
   { v: "V166", when: "10.12.2026 07:00", items: [
     "Phone: shorter header (no description, smaller quick tour link, Settings and Info side by side), so the main menu is visible without scrolling." ] },
   { v: "V165", when: "10.12.2026 06:45", items: [
