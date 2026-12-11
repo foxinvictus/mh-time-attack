@@ -1021,6 +1021,7 @@
   .sub-how li { margin: 1px 0; }
   #submitForm { display: grid; gap: 10px; }
   .sub-f { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  .sub-f[hidden] { display: none; }
   .sub-f select, .sub-f input { width: 100%; box-sizing: border-box; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--ink-3);
     background: var(--ink); color: var(--paper); font: 500 15px "Barlow", "Noto Sans JP", sans-serif; }
   .sub-f select:focus, .sub-f input:focus { outline: 2px solid var(--gold); outline-offset: 0; }
@@ -1734,7 +1735,7 @@
     <label class="sub-f"><span>Game</span><select id="sGame"></select></label>
     <label class="sub-f"><span>Quest</span><select id="sQuest"></select></label>
     <label class="sub-f"><span>Weapon</span><select id="sWeapon"></select></label>
-    <div class="sub-f"><span>Heroics</span>
+    <div class="sub-f" id="sHeroF"><span>Heroics</span>
       <div class="seg need" role="group" aria-label="Heroics" id="sHero"><button type="button" data-h="no" aria-pressed="false">No Heroics</button><button type="button" data-h="yes" aria-pressed="false">Heroics</button></div>
       <small class="sub-small sub-need" id="sHeroHint">Please select: was Heroics active during the run?</small>
     </div>
@@ -2193,6 +2194,8 @@ const JA = {
   "Which game should be added next? Vote for it – you can vote for several games.": "次に追加してほしいタイトルに投票してください。複数のタイトルに投票できます。",
   "Important: no matter how many votes a game gets, someone first has to contact me via DM and take care of that game. I would program everything for them – automatic quest detection, Heroics detection and weapon detection. The only thing they would have to do is quickly watch the found videos and approve them. As long as a game is still in this list, nobody has volunteered yet.": "重要：投票数に関係なく、まずそのタイトルを担当してくれる方からDMで連絡をいただく必要があります。クエストの自動判定、火事場の自動判定、武器の自動判定など、必要なものはすべて私がプログラムします。担当の方にお願いするのは、見つかった動画を軽く確認して承認することだけです。このリストに残っているタイトルは、まだ担当者が見つかっていません。",
   "⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).": "⚠️ 投稿できるのは、その武器・カテゴリー（火事場あり／なし）の現在の3位より速い記録だけです。",
+  "Current 3rd place ({w}): <strong>{t}</strong> – your time must be faster.": "現在の3位（{w}）：<strong>{t}</strong> – これより速いタイムが必要です。",
+  "The top 3 for {w} is not full yet – every time counts.": "{w}の上位3枠はまだ埋まっていません – どのタイムでも歓迎です。",
   "Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.": "現在の3位（{w}・{c}）：<strong>{t}</strong> – これより速いタイムが必要です。",
   "The top 3 for {w} ({c}) is not full yet – every time counts.": "{w}（{c}）のトップ3はまだ埋まっていません。どのタイムでも投稿できます。", "Please select a weapon.": "武器を選択してください。",
   "Please enter a YouTube or Niconico link to the run.": "記録のYouTubeまたはニコニコ動画のリンクを入力してください。",
@@ -4356,6 +4359,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V168", when: "11.12.2026 16:45", items: [
+    "Submit a run: for open betas (OBT) the Heroics / No Heroics choice is hidden – betas have no Heroics split." ] },
   { v: "V167", when: "11.12.2026 16:20", items: [
     "New game: Monster Hunter Wilds: Ascendance Beta (MHWAβ, open beta Dec 10–14, 2026) with 2★ Hunt the Alpha Araketa and 5★ Slay the Teostra." ] },
   { v: "V166", when: "10.12.2026 07:00", items: [
@@ -4831,6 +4836,7 @@ function openSubmit(game, quest, weapon) {
   hs.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false"));
   hs.classList.add("need"); hs.classList.remove("miss");
   document.getElementById("sHeroHint").hidden = false;
+  syncSubmitHero();
   showSubmitThird();
   document.getElementById("sSend").disabled = false;
   dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
@@ -4863,18 +4869,26 @@ async function loadSubmitStats() {
   renderSubmitStats();
   renderNewBar();
 }
+/* open betas (β) have no Heroics split: the Heroics choice is hidden there */
+const submitIsBeta = () => /β/.test(document.getElementById("sGame").value);
+function syncSubmitHero() { document.getElementById("sHeroF").hidden = submitIsBeta(); }
 /* current 3rd place of the chosen quest + weapon + category, so people know which time they have to beat */
 function showSubmitThird() {
   const el = document.getElementById("sThird");
   const game = document.getElementById("sGame").value, quest = document.getElementById("sQuest").value;
   const weapon = document.getElementById("sWeapon").value;
-  const pick = document.querySelector('#sHero button[aria-pressed="true"]')?.dataset.h;
+  const beta = submitIsBeta();
+  const pick = beta ? "no" : document.querySelector('#sHero button[aria-pressed="true"]')?.dataset.h;
   if (!weapon || !quest || !pick) { el.hidden = true; return; }
   const hero = pick === "yes";
-  const secs = state.runs.filter(r => r.game === game && r.quest === quest && r.weapon === weapon && r.heroics === hero)
+  const secs = state.runs.filter(r => r.game === game && r.quest === quest && r.weapon === weapon && (beta || r.heroics === hero))
     .map(r => r.sec).sort((a, b) => a - b);
   const cat = tr(hero ? "Heroics" : "No Heroics");
-  el.innerHTML = secs.length >= 3
+  el.innerHTML = beta
+    ? (secs.length >= 3
+      ? tr("Current 3rd place ({w}): <strong>{t}</strong> – your time must be faster.", { w: esc(wn(weapon)), t: fmtSubmitTime(secs[2]) })
+      : tr("The top 3 for {w} is not full yet – every time counts.", { w: esc(wn(weapon)) }))
+    : secs.length >= 3
     ? tr("Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.", { w: esc(wn(weapon)), c: cat, t: fmtSubmitTime(secs[2]) })
     : tr("The top 3 for {w} ({c}) is not full yet – every time counts.", { w: esc(wn(weapon)), c: cat });
   el.hidden = false;
@@ -4897,7 +4911,7 @@ function fillSubmitQuests(sel) {
     const r = dlg.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
   });
-  document.getElementById("sGame").onchange = () => { fillSubmitQuests(); showSubmitThird(); };
+  document.getElementById("sGame").onchange = () => { fillSubmitQuests(); syncSubmitHero(); showSubmitThird(); };
   document.getElementById("sQuest").onchange = showSubmitThird;
   document.getElementById("sWeapon").onchange = showSubmitThird;
   // Heroics / No Heroics has no default: visitors must actively choose (many had sent Heroics runs as No Heroics)
@@ -4923,8 +4937,8 @@ function fillSubmitQuests(sel) {
     if (!document.getElementById("sWeapon").value) { say(tr("Please select a weapon."), "err"); return; }
     if (!/(youtu\.be\/|youtube\.com\/(watch|shorts|live)|nicovideo\.jp\/watch\/|nico\.ms\/)/i.test(link)) { say(tr(MSG.link), "err"); return; }
     const pick = heroSeg.querySelector('button[aria-pressed="true"]');
-    if (!pick) { heroSeg.classList.add("miss"); say(tr("Please select Heroics or No Heroics."), "err"); return; }
-    const hero = pick.dataset.h === "yes";
+    if (!pick && !submitIsBeta()) { heroSeg.classList.add("miss"); say(tr("Please select Heroics or No Heroics."), "err"); return; }
+    const hero = !submitIsBeta() && pick.dataset.h === "yes";   // open beta: no Heroics split
     const data = { game: document.getElementById("sGame").value, quest: document.getElementById("sQuest").value,
       weapon: document.getElementById("sWeapon").value, heroics: hero, time, link,
       note: document.getElementById("sNote").value.trim(), website: document.getElementById("sHp").value, lang: LANG };
