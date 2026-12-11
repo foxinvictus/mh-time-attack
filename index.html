@@ -141,6 +141,11 @@
     border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); border-radius: 999px;
     background: color-mix(in srgb, var(--gold) 12%, var(--ink-2)); font-size: 13px; line-height: 1.2; }
   .news[hidden] { display: none; }
+  /* temporary: gradient text (light blue → pink), e.g. for a new open beta */
+  .news.grad { border-color: color-mix(in srgb, #ff8fd0 55%, transparent); background: color-mix(in srgb, #7fd6ff 10%, var(--ink-2)); }
+  .news.grad a span { font-weight: 700; background: linear-gradient(90deg, #7fd6ff, #ff8fd0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .news.grad b { background: linear-gradient(90deg, #7fd6ff, #ff8fd0); }
+  :root[data-theme="light"] .news.grad a span { background-image: linear-gradient(90deg, #1f9bd6, #e0479f); }
   .news a { display: inline-flex; align-items: center; gap: 7px; padding: 4px 4px 4px 5px; color: var(--paper); text-decoration: none; }
   .news a:hover span { text-decoration: underline; }
   .news b { background: var(--gold); color: #1b1b1b; border-radius: 999px; padding: 1px 7px; font-size: 11px; letter-spacing: .04em; }
@@ -1931,7 +1936,7 @@ const JA = {
   "Light mode": "ライトモード", "Dark mode": "ダークモード", "Close": "閉じる", "Version {v}": "バージョン {v}", "Extreme is made for TA runners / speedrunners only.": "火事場モードはTA走者・スピードランナー向けです。",
   "It shows how weapons compare when played to absolute perfection. Not a speedrunner or new to the game? Please use “Realistic” – Extreme needs near-perfect play and can give you a very wrong picture of the weapons.": "完璧に近いプレイをした場合の武器の比較です。スピードランをしない方や初心者の方は「安定」をご利用ください。極めて高い練度が前提のため、武器の印象を大きく誤る恐れがあります。",
   "Switch to Realistic": "「安定」に切り替え",
-  "For safety, the green <b class=\"g\">▼</b> in every bar still shows the weapon's value without Heroics – so a shared chart is not misread.": "念のため、各バーの緑の<b class=\"g\">▼</b>で火事場なしの値も表示しています。画像を共有しても誤解されないようにするためです。", "NEW": "新機能", "Hide": "非表示", "Weapon Strength reworked – new Extreme mode": "武器の強さを刷新 – 新しい火事場モード", "Best without Heroics: {v}": "火事場なしの最速：{v}", "▼ = best without Heroics": "▼ = 火事場なし最速", "Faint part = best without Heroics": "薄い部分 = 火事場なし最速", "Quest forms (experimental)": "クエスト形式（試験的）", "Quest type & target": "クエスト種別と目標", "Weapon Strength: Extreme mode": "武器の強さ：火事場モード", "Japanese & Korean search versions": "日本語・韓国語の検索対応",
+  "For safety, the green <b class=\"g\">▼</b> in every bar still shows the weapon's value without Heroics – so a shared chart is not misread.": "念のため、各バーの緑の<b class=\"g\">▼</b>で火事場なしの値も表示しています。画像を共有しても誤解されないようにするためです。", "NEW": "新機能", "Hide": "非表示", "Weapon Strength reworked – new Extreme mode": "武器の強さを刷新 – 新しい火事場モード", "Monster Hunter Wilds: Ascendance OBT added": "モンハンワイルズ：アセンダンス OBT追加", "Best without Heroics: {v}": "火事場なしの最速：{v}", "▼ = best without Heroics": "▼ = 火事場なし最速", "Faint part = best without Heroics": "薄い部分 = 火事場なし最速", "Quest forms (experimental)": "クエスト形式（試験的）", "Quest type & target": "クエスト種別と目標", "Weapon Strength: Extreme mode": "武器の強さ：火事場モード", "Japanese & Korean search versions": "日本語・韓国語の検索対応",
   "Optional quest": "任意クエスト", "Event quest": "イベントクエスト", "Investigation": "調査クエスト", "Free challenge quest": "フリーチャレンジクエスト",
   "Target: slay": "目標：討伐", "Target: capture": "目標：捕獲", "Build {n}": "ビルド {n}", "Builds": "ビルド",
   "visitors": "訪問者", "last 7 days": "直近7日間", "Visitors since the site started": "サイト開設以来の訪問者数", "Visitors in the last 7 days": "直近7日間の訪問者数", "Visitor counter": "訪問者数の表示",
@@ -2293,7 +2298,8 @@ const FLAG_GB = `<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipP
 /* ---------- announcement (big changes only) ----------
    One entry: id (new id = shown again to everyone), text (EN, JA in the dictionary), view to open, shown until "until".
    ✕ hides it for this browser. */
-const NEWS = { id: "ws-extreme", text: "",   /* was: "Weapon Strength reworked – new Extreme mode" */ view: "strength", hash: { wsRuns: "hero" }, until: "2026-12-09" };
+const NEWS = { id: "mhwa-obt", text: "Monster Hunter Wilds: Ascendance OBT added", grad: true, game: "MHWAβ", view: "quest", until: "2026-12-15" };
+/* old: { id: "ws-extreme", text: "Weapon Strength reworked – new Extreme mode", view: "strength", hash: { wsRuns: "hero" } } */
 function renderNews() {
   const el = document.getElementById("news");
   if (!el) return;
@@ -2302,9 +2308,11 @@ function renderNews() {
   const today = new Date().toISOString().slice(0, 10);
   el.hidden = !NEWS.text || gone || today > NEWS.until;
   if (el.hidden) return;
+  el.classList.toggle("grad", !!NEWS.grad);
   el.innerHTML = `<a href="#" id="newsGo"><b>${tr("NEW")}</b><span>${esc(tr(NEWS.text))}</span></a><button type="button" id="newsX" title="${esc(tr("Hide"))}" aria-label="${esc(tr("Hide"))}">✕</button>`;
   document.getElementById("newsGo").onclick = e => {
     e.preventDefault();
+    if (NEWS.game && state.games.includes(NEWS.game) && state.game !== NEWS.game) selectGame(NEWS.game);
     state.view = NEWS.view;
     if (NEWS.hash?.wsRuns) { state.wsRuns = NEWS.hash.wsRuns; state.wsHero = state.wsRuns === "hero" ? "only" : "no"; }
     render();
@@ -4359,6 +4367,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V169", when: "11.12.2026 17:35", items: [
+    "Temporary announcement next to \"Quick tour\": \"Monster Hunter Wilds: Ascendance OBT added\" in a light blue → pink gradient (opens the beta, until Dec 15)." ] },
   { v: "V168", when: "11.12.2026 16:45", items: [
     "Submit a run: for open betas (OBT) the Heroics / No Heroics choice is hidden – betas have no Heroics split." ] },
   { v: "V167", when: "11.12.2026 16:20", items: [
