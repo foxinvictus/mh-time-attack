@@ -146,6 +146,15 @@
     border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); border-radius: 999px;
     background: color-mix(in srgb, var(--gold) 12%, var(--ink-2)); font-size: 13px; line-height: 1.2; }
   .news[hidden] { display: none; }
+  .news { flex-wrap: wrap; }
+  .news .news-ex { padding: 4px 4px 4px 8px; border-left: 1px solid color-mix(in srgb, var(--paper) 20%, transparent); color: var(--muted); }
+  .news .news-ex a.news-l { white-space: nowrap; }
+  @media (max-width: 640px) {
+    .news { border-radius: 14px; }
+    .news #newsGo { flex: 1; }
+    .news .news-ex { order: 3; width: 100%; padding: 5px 10px 6px; border-left: 0; border-top: 1px solid color-mix(in srgb, var(--paper) 15%, transparent); }
+  }
+  .news .news-ex a.news-l { display: inline; padding: 0; color: var(--paper); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
   /* temporary: gradient text (light blue → pink), e.g. for a new open beta */
   .news.grad { border-color: color-mix(in srgb, #ff8fd0 55%, transparent); background: color-mix(in srgb, #7fd6ff 10%, var(--ink-2)); }
   .news.grad a span { font-weight: 700; background: linear-gradient(90deg, #7fd6ff, #ff8fd0); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -1980,6 +1989,9 @@ const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko
    (with {placeholders}) to Japanese. Missing entries simply stay English.
    ========================================================= */
 const JA = {
+  "DPS analysis & comparison with base Wilds:": "DPS分析と無印ワイルズとの比較：",
+  "Reddit thread": "Redditスレッド",
+  "X thread": "Xスレッド",
   // header, view switcher, controls, dialogs, footer (static HTML)
   "collected by": "収集：",
   "Changelog": "更新履歴", "Info & changelog": "情報と更新履歴",
@@ -2284,6 +2296,9 @@ const JA = {
 };
 /* Korean: same keys as JA (English text → Korean). Quest and monster names stay English. */
 const KO = {
+  "DPS analysis & comparison with base Wilds:": "DPS 분석 및 기본 와일즈와의 비교:",
+  "Reddit thread": "Reddit 스레드",
+  "X thread": "X 스레드",
   "collected by": "수집:",
   "Changelog": "변경 내역",
   "Info & changelog": "정보 & 변경 내역",
@@ -2772,6 +2787,9 @@ const KO = {
 };
 /* German: same keys as JA / KO. Quest and monster names stay English. */
 const DE = {
+  "DPS analysis & comparison with base Wilds:": "DPS-Analyse & Vergleich mit Wilds (Hauptspiel):",
+  "Reddit thread": "Reddit-Thread",
+  "X thread": "X-Thread",
   "collected by": "gesammelt von",
   "Changelog": "Änderungsprotokoll",
   "Info & changelog": "Info & Änderungsprotokoll",
@@ -3342,7 +3360,11 @@ const FLAG_GB = `<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipP
 /* ---------- announcement (big changes only) ----------
    One entry: id (new id = shown again to everyone), text (EN, JA in the dictionary), view to open, shown until "until".
    ✕ hides it for this browser. */
-const NEWS = { id: "mhwa-obt", text: "Monster Hunter Wilds: Ascendance OBT added", grad: true, game: "MHWAβ", view: "quest", until: "2026-12-15" };
+const NEWS = { id: "mhwa-obt", text: "Monster Hunter Wilds: Ascendance OBT added", grad: true, game: "MHWAβ", view: "quest", until: "2026-12-15",
+  // temporary (OBT only): threads with the DPS analysis – remove "extra" after the beta
+  extra: { text: "DPS analysis & comparison with base Wilds:", links: [
+    { label: "Reddit thread", url: "https://www.reddit.com/r/MHWilds/comments/1yje9eh/ascendance_obt_teostra_weapon_performance_day_2/" },
+    { label: "X thread", url: "https://x.com/fox_invictus/status/2131862534122782952" } ] } };
 /* old: { id: "ws-extreme", text: "Weapon Strength reworked – new Extreme mode", view: "strength", hash: { wsRuns: "hero" } } */
 function renderNews() {
   const el = document.getElementById("news");
@@ -3353,7 +3375,9 @@ function renderNews() {
   el.hidden = !NEWS.text || gone || today > NEWS.until;
   if (el.hidden) return;
   el.classList.toggle("grad", !!NEWS.grad);
-  el.innerHTML = `<a href="#" id="newsGo"><b>${tr("NEW")}</b><span>${esc(tr(NEWS.text))}</span></a><button type="button" id="newsX" title="${esc(tr("Hide"))}" aria-label="${esc(tr("Hide"))}">✕</button>`;
+  const ex = NEWS.extra ? `<span class="news-ex">${esc(tr(NEWS.extra.text))} ` +
+    NEWS.extra.links.map(l => `<a class="news-l" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(tr(l.label))}</a>`).join(" · ") + `</span>` : "";
+  el.innerHTML = `<a href="#" id="newsGo"><b>${tr("NEW")}</b><span>${esc(tr(NEWS.text))}</span></a>${ex}<button type="button" id="newsX" title="${esc(tr("Hide"))}" aria-label="${esc(tr("Hide"))}">✕</button>`;
   document.getElementById("newsGo").onclick = e => {
     e.preventDefault();
     if (NEWS.game && state.games.includes(NEWS.game) && state.game !== NEWS.game) selectGame(NEWS.game);
@@ -5435,6 +5459,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V185", when: "12.12.2026 22:50", items: [
+    "Announcement: links to the Reddit and X threads with the DPS analysis of the Ascendance OBT and the comparison with base Wilds (during the beta only)." ] },
   { v: "V184", when: "12.12.2026 15:45", items: [
     "Fixed: \"Report an issue\" was missing for Monster Hunter Wilds: Ascendance OBT." ] },
   { v: "V183", when: "12.12.2026 11:45", items: [
