@@ -5435,6 +5435,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V184", when: "12.12.2026 15:45", items: [
+    "Fixed: \"Report an issue\" was missing for Monster Hunter Wilds: Ascendance OBT." ] },
   { v: "V183", when: "12.12.2026 11:45", items: [
     "Top 3 image: bigger game logo top right, OBT badge on its corner." ] },
   { v: "V182", when: "12.12.2026 11:55", items: [
@@ -6075,7 +6077,8 @@ function issueGames() {
   return state.games.filter(g => {
     if (!wilds) return /^MHWs/.test(g);
     const d = base(String(g).replace(/β/g, ""));
-    return d && d >= wilds;
+    // a beta of a game that isn't out yet (no "Base" date, e.g. MHWAβ) is newer than Wilds as well
+    return d ? d >= wilds : /β/.test(g);
   });
 }
 function openIssue(game, quest) {
