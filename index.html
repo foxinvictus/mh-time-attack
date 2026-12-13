@@ -3564,10 +3564,11 @@ const dateTag = (iso, cls = "d") =>
 /* YouTube channel ("Kanal" column, filled by the Apps Script) as a short, uniform label:
    "ピエタ【モンハンワイルズ】" -> "ピエタ", "Orca / オルカ" -> "Orca", "⭐︎TKO⭐︎" -> "TKO",
    "Bubul™️" -> "Bubul", "旅人兄弟ch" -> "旅人兄弟". Placeholders ("archive", "Kein YouTube-Link") -> "". */
-const CHANNEL_PLACEHOLDER = /^(archive|kein youtube-link|no youtube link|\?+)$/i;
+const CHANNEL_PLACEHOLDER = /^(archive|kein youtube-link|no youtube link|\?)$/i;   // a single "?" = unknown; "??" is a real channel name
 function shortChannel(raw) {
   let s = String(raw ?? "").replace(/[™®©]/g, "").normalize("NFKC").trim();   // NFKC also turns 𝒉𝒊𝒃𝒂𝑹𝒆 into hibaRe
   if (!s || CHANNEL_PLACEHOLDER.test(s)) return "";
+  const orig = s;
   s = s.replace(/[(（\[【「『〔“"][^)）\]】」』〕”"]*[)）\]】」』〕”"]/g, "");    // bracketed additions
   s = s.split(/\s+\/\s+|\/|\||＠|@|〜|~/)[0];                    // keep the first of several names
   s = s.replace(/[\u{13000}-\u{1342F}]/gu, "")                    // hieroglyph decorations
@@ -3576,6 +3577,7 @@ function shortChannel(raw) {
   // "ch"/"channel" at the end only after a space or non-Latin text, so "MATCH" stays intact
   const noSuffix = s.replace(/(?:\s+|(?<=[^\p{Script=Latin}\s]))(?:ch\.?|[Cc]hannel)$|チャンネル$/u, "").trim();
   if (noSuffix) s = noSuffix;
+  if (!s) s = orig;                                               // names made only of symbols (e.g. "??") stay as they are
   return s.length > 18 ? s.slice(0, 17).trimEnd() + "…" : s;
 }
 function channelTag(r, cls = "ch") {
@@ -5459,6 +5461,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V186", when: "13.12.2026 14:05", items: [
+    "Fixed: channel names made only of symbols (e.g. \"??\") are shown now." ] },
   { v: "V185", when: "12.12.2026 22:50", items: [
     "Announcement: links to the Reddit and X threads with the DPS analysis of the Ascendance OBT and the comparison with base Wilds (during the beta only)." ] },
   { v: "V184", when: "12.12.2026 15:45", items: [
