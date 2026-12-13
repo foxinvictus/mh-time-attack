@@ -147,18 +147,19 @@
     background: color-mix(in srgb, var(--gold) 12%, var(--ink-2)); font-size: 13px; line-height: 1.2; }
   .news[hidden] { display: none; }
   .news { flex-wrap: wrap; }
-  .news .news-ex { padding: 4px 4px 4px 8px; border-left: 1px solid color-mix(in srgb, var(--paper) 20%, transparent); color: var(--muted); }
-  .news .news-ex a.news-l { white-space: nowrap; }
-  .news .news-day { white-space: nowrap; }
-  .news .news-day + .news-day::before { content: " | "; opacity: .5; }
-  .news .news-day b { color: var(--paper); }
+  /* with thread links: a small card – one line per day, links as buttons */
+  .news.has-ex { border-radius: 14px; max-width: calc(100% - 12px); }
+  .news.has-ex #newsGo { flex: 1; min-width: 0; }
+  .news.has-ex #newsGo span { white-space: normal; }
+  .news .news-ex { order: 3; width: 100%; display: grid; gap: 5px; padding: 6px 10px 8px; color: var(--muted);
+    border-top: 1px solid color-mix(in srgb, var(--paper) 15%, transparent); }
+  .news .news-day { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .news .news-day b { color: #1b1b1b; }
+  .news .news-lk { display: inline-flex; gap: 6px; white-space: nowrap; }
   .news .news-final { font-weight: 700; color: var(--paper); }
-  @media (max-width: 640px) {
-    .news { border-radius: 14px; }
-    .news #newsGo { flex: 1; }
-    .news .news-ex { order: 3; width: 100%; padding: 5px 10px 6px; border-left: 0; border-top: 1px solid color-mix(in srgb, var(--paper) 15%, transparent); }
-  }
-  .news .news-ex a.news-l { display: inline; padding: 0; color: var(--paper); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+  .news .news-ex a.news-l { display: inline-block; padding: 3px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
+    color: var(--paper); font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .news .news-ex a.news-l:hover { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 15%, transparent); }
   /* temporary: gradient text (light blue → pink), e.g. for a new open beta */
   .news.grad { border-color: color-mix(in srgb, #ff8fd0 55%, transparent); background: color-mix(in srgb, #7fd6ff 10%, var(--ink-2)); }
   .news.grad a span { font-weight: 700; background: linear-gradient(90deg, #7fd6ff, #ff8fd0); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -3394,9 +3395,10 @@ function renderNews() {
   el.classList.toggle("grad", !!NEWS.grad);
   // "OBT threads: Day 1 (Reddit · X) | Day 2 + ratio vs. base Wilds (Reddit · X) | …"
   const lk = (u, t) => `<a class="news-l" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
-  const ex = NEWS.extra ? `<span class="news-ex">${esc(tr(NEWS.extra.text))} ` +
-    NEWS.extra.days.map(d => `<span class="news-day"><b>${esc(tr("Day {n}", { n: d.day }))}</b>${d.plus ? ` + ${esc(tr(d.plus))}` : ""} (${lk(d.reddit, "Reddit")} · ${lk(d.x, "X")})</span>`).join("") +
+  const ex = NEWS.extra ? `<span class="news-ex"><span>${esc(tr(NEWS.extra.text))}</span>` +
+    NEWS.extra.days.map(d => `<span class="news-day"><b>${esc(tr("Day {n}", { n: d.day }))}</b>${d.plus ? `<span>+ ${esc(tr(d.plus))}</span>` : ""}<span class="news-lk">${lk(d.reddit, "Reddit")}${lk(d.x, "X (Twitter)")}</span></span>`).join("") +
     (NEWS.extra.final ? `<span class="news-day news-final">⏰ ${esc(tr(NEWS.extra.final))}</span>` : "") + `</span>` : "";
+  el.classList.toggle("has-ex", !!NEWS.extra);
   el.innerHTML = `<a href="#" id="newsGo"><b>${tr("NEW")}</b><span>${esc(tr(NEWS.text))}</span></a>${ex}<button type="button" id="newsX" title="${esc(tr("Hide"))}" aria-label="${esc(tr("Hide"))}">✕</button>`;
   document.getElementById("newsGo").onclick = e => {
     e.preventDefault();
@@ -5481,6 +5483,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V189", when: "13.12.2026 23:30", items: [
+    "Announcement: one line per OBT day, Reddit and X (Twitter) as buttons, no more overflow on phones." ] },
   { v: "V188", when: "13.12.2026 23:20", items: [
     "Announcement: date of the final OBT analysis (Dec 15, 10 pm CET); the announcement stays until Dec 18." ] },
   { v: "V187", when: "13.12.2026 23:15", items: [
