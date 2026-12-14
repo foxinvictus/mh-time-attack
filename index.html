@@ -1818,6 +1818,7 @@
       <div class="seg need" role="group" aria-label="Heroics" id="sHero"><button type="button" data-h="no" aria-pressed="false">No Heroics</button><button type="button" data-h="yes" aria-pressed="false">Heroics</button></div>
       <small class="sub-small sub-need" id="sHeroHint">Please select: was Heroics active during the run?</small>
     </div>
+    <p class="sub-rule" id="sBetaNote" hidden>ℹ️ Open beta: you don't need to mark Heroics. The meal skill お食事火事場力 (Heroics) may be eaten, but must not trigger during the run – runs where it triggers are archived and not shown.</p>
     <p class="sub-rule">⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).</p>
     <p class="sub-third" id="sThird" hidden></p>
     <label class="sub-f"><span>Clear time</span><input id="sTime" type="text" placeholder="mm:ss – e.g. 03:24" autocomplete="off" required><small class="sub-small">Format mm:ss – milliseconds are not needed.</small></label>
@@ -1878,6 +1879,12 @@
           <li>monster HP outside the 5 normal HP rolls, or a monster size that is not possible in normal gameplay</li>
         </ul>
       </li>
+    </ul>
+    <h4>Open betas (OBT)</h4>
+    <ul>
+      <li>In the beta, Heroics exists as a meal skill (お食事火事場力). You may eat the meal, but the skill must not trigger during the run. Runs where it triggers are not shown – they go to the archive, because they distort Weapon Strength too much.</li>
+      <li>Runs with rock spamming or heavy use of bombs are moved to the archive as well.</li>
+      <li>If you see such a run on the site, please report it – I'll move it to the archive.</li>
     </ul>
     <h4 class="warn">Legal, but still removed</h4>
     <p class="rules-note">The main goal of this site is calculating Weapon Strength. A strong influence of the environment distorts these values too much, so the corresponding runs are removed.</p>
@@ -2009,6 +2016,11 @@ const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko
    (with {placeholders}) to Japanese. Missing entries simply stay English.
    ========================================================= */
 const JA = {
+  "Open beta: you don't need to mark Heroics. The meal skill お食事火事場力 (Heroics) may be eaten, but must not trigger during the run – runs where it triggers are archived and not shown.": "OBT：火事場の選択は不要です。食事スキル「お食事火事場力」は食べても構いませんが、ラン中に発動してはいけません。発動した記録はアーカイブに保存され、表示されません。",
+  "Open betas (OBT)": "オープンベータ（OBT）",
+  "In the beta, Heroics exists as a meal skill (お食事火事場力). You may eat the meal, but the skill must not trigger during the run. Runs where it triggers are not shown – they go to the archive, because they distort Weapon Strength too much.": "ベータでは火事場が食事スキル（お食事火事場力）として存在します。食事をとるのは問題ありませんが、ラン中にスキルが発動してはいけません。発動した記録は武器の強さを大きく歪めるため表示されず、アーカイブに保存されます。",
+  "Runs with rock spamming or heavy use of bombs are moved to the archive as well.": "岩の連続使用や爆弾を多用した記録もアーカイブに移動します。",
+  "If you see such a run on the site, please report it – I'll move it to the archive.": "そのような記録がサイトに表示されていたら報告してください。アーカイブに移動します。",
   "As of {d}": "{d}時点",
   "Final analysis: Dec 15, 10 pm CET on Reddit & X": "最終分析：12月16日 午前6時（日本時間）にReddit・Xで公開",
   "OBT threads:": "OBTスレッド：",
@@ -2095,7 +2107,7 @@ const JA = {
   " (open beta test)": "（オープンベータテスト）",
   "{n} recorded run": "{n}件の記録", "{n} recorded runs": "{n}件の記録", "Weapons": "武器",
   // heroics note
-  "No Heroics in this beta – the skill does not exist here.": "このベータ版には火事場スキルがありません。",
+  "Open beta: Heroics runs aren't shown here – they go to the archive (see Rules).": "OBT：火事場の記録は表示されず、アーカイブに保存されます（ルール参照）。",
   "⚠️ Important: for games released before Monster Hunter Rise, Heroics runs are detected automatically from the YouTube video title (YouTube API). Some runs may be marked incorrectly.":
     "⚠️ 注意：モンスターハンターライズより前の作品では、火事場の記録をYouTube動画のタイトルから自動判定しています（YouTube API）。一部の記録は誤って判定されている可能性があります。",
   // rows
@@ -2321,6 +2333,11 @@ const JA = {
 };
 /* Korean: same keys as JA (English text → Korean). Quest and monster names stay English. */
 const KO = {
+  "Open beta: you don't need to mark Heroics. The meal skill お食事火事場力 (Heroics) may be eaten, but must not trigger during the run – runs where it triggers are archived and not shown.": "OBT: 재난대처능력은 선택할 필요가 없습니다. 식사 스킬 「お食事火事場力」는 먹어도 되지만 런 중에 발동하면 안 됩니다. 발동한 기록은 보관되며 표시되지 않습니다.",
+  "Open betas (OBT)": "오픈 베타(OBT)",
+  "In the beta, Heroics exists as a meal skill (お食事火事場力). You may eat the meal, but the skill must not trigger during the run. Runs where it triggers are not shown – they go to the archive, because they distort Weapon Strength too much.": "베타에서는 재난대처능력이 식사 스킬(お食事火事場力)로 존재합니다. 식사는 해도 되지만 런 중에 스킬이 발동하면 안 됩니다. 발동한 기록은 무기 강도를 크게 왜곡하므로 표시되지 않고 보관됩니다.",
+  "Runs with rock spamming or heavy use of bombs are moved to the archive as well.": "바위 연속 사용이나 폭탄을 과도하게 사용한 기록도 보관으로 이동합니다.",
+  "If you see such a run on the site, please report it – I'll move it to the archive.": "그런 기록이 사이트에 보이면 신고해 주세요. 보관으로 옮기겠습니다.",
   "As of {d}": "{d} 기준",
   "Final analysis: Dec 15, 10 pm CET on Reddit & X": "최종 분석: 12월 16일 오전 6시(한국 시간) Reddit·X에 공개",
   "OBT threads:": "OBT 스레드:",
@@ -2475,7 +2492,7 @@ const KO = {
   "{n} recorded run": "등록된 기록 {n}개",
   "{n} recorded runs": "등록된 기록 {n}개",
   "Weapons": "무기",
-  "No Heroics in this beta – the skill does not exist here.": "이 베타에는 재난대처능력가 없습니다 – 스킬 자체가 존재하지 않습니다.",
+  "Open beta: Heroics runs aren't shown here – they go to the archive (see Rules).": "OBT: 재난대처능력 기록은 표시되지 않고 보관됩니다(규칙 참고).",
   "⚠️ Important: for games released before Monster Hunter Rise, Heroics runs are detected automatically from the YouTube video title (YouTube API). Some runs may be marked incorrectly.": "⚠️ 중요: 몬스터 헌터 라이즈 이전 작품은 재난대처능력 기록을 YouTube 영상 제목에서 자동으로 판별합니다 (YouTube API). 일부 기록이 잘못 표시되어 있을 수 있습니다.",
   "Rank {n} in this quest": "이 퀘스트 {n}위",
   "Rank {n}": "{n}위",
@@ -2817,6 +2834,11 @@ const KO = {
 };
 /* German: same keys as JA / KO. Quest and monster names stay English. */
 const DE = {
+  "Open beta: you don't need to mark Heroics. The meal skill お食事火事場力 (Heroics) may be eaten, but must not trigger during the run – runs where it triggers are archived and not shown.": "OBT: Heroics musst du nicht angeben. Der Mahlzeiten-Skill お食事火事場力 (Heroics) darf gegessen werden, darf im Run aber nicht auslösen – Runs, in denen er auslöst, kommen ins Archiv und werden nicht angezeigt.",
+  "Open betas (OBT)": "Open Betas (OBT)",
+  "In the beta, Heroics exists as a meal skill (お食事火事場力). You may eat the meal, but the skill must not trigger during the run. Runs where it triggers are not shown – they go to the archive, because they distort Weapon Strength too much.": "In der Beta gibt es Heroics als Mahlzeiten-Skill (お食事火事場力). Die Mahlzeit darf gegessen werden, der Skill darf im Run aber nicht auslösen. Runs, in denen er auslöst, werden nicht angezeigt und kommen ins Archiv, weil sie die Waffenstärke zu stark verfälschen.",
+  "Runs with rock spamming or heavy use of bombs are moved to the archive as well.": "Runs mit Rock-Spam oder massivem Einsatz von Bomben kommen ebenfalls ins Archiv.",
+  "If you see such a run on the site, please report it – I'll move it to the archive.": "Falls du so einen Run auf der Seite siehst, melde ihn bitte – ich verschiebe ihn dann ins Archiv.",
   "As of {d}": "Stand: {d}",
   "Final analysis: Dec 15, 10 pm CET on Reddit & X": "Letzte Analyse: 15.12., 22 Uhr auf Reddit & X",
   "OBT threads:": "OBT-Threads:",
@@ -2971,7 +2993,7 @@ const DE = {
   "{n} recorded run": "{n} eingetragener Run",
   "{n} recorded runs": "{n} eingetragene Runs",
   "Weapons": "Waffen",
-  "No Heroics in this beta – the skill does not exist here.": "Kein Heroics in dieser Beta – den Skill gibt es hier nicht.",
+  "Open beta: Heroics runs aren't shown here – they go to the archive (see Rules).": "OBT: Heroics-Runs werden hier nicht angezeigt, sie kommen ins Archiv (siehe Regeln).",
   "⚠️ Important: for games released before Monster Hunter Rise, Heroics runs are detected automatically from the YouTube video title (YouTube API). Some runs may be marked incorrectly.": "⚠️ Wichtig: Bei Spielen vor Monster Hunter Rise werden Heroics-Runs automatisch am YouTube-Videotitel erkannt (YouTube API). Einige Runs können falsch markiert sein.",
   "Rank {n} in this quest": "Platz {n} in dieser Quest",
   "Rank {n}": "Platz {n}",
@@ -3848,7 +3870,8 @@ function heroUntracked(game) {
 }
 function heroOk(r) {
   const h = heroMode();
-  return h === "all" || heroUntracked(r.game) === "beta" || (h === "only" ? r.heroics : !r.heroics);
+  if (heroUntracked(r.game) === "beta") return !r.heroics;   // open betas: Heroics runs (e.g. via a meal) are never shown
+  return h === "all" || (h === "only" ? r.heroics : !r.heroics);
 }
 function runsOf(q, all = false) {
   return state.runs.filter(r => r.game === q.game && r.quest === q.quest && (all || heroOk(r)));
@@ -4157,7 +4180,7 @@ function syncControls() {
   na.hidden = !heroNa || state.view === "hof" || state.view === "strength";
   na.classList.toggle("warn", heroNa === "old");
   na.textContent = heroNa === "beta"
-    ? tr("No Heroics in this beta – the skill does not exist here.")
+    ? tr("Open beta: Heroics runs aren't shown here – they go to the archive (see Rules).")
     : tr("⚠️ Important: for games released before Monster Hunter Rise, Heroics runs are detected automatically from the YouTube video title (YouTube API). Some runs may be marked incorrectly.");
   document.querySelectorAll("#metricSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.metric === state.metric));
   document.querySelectorAll("#sortSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.sort === state.sort));
@@ -5527,6 +5550,12 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V193", when: "14.12.2026 17:45", items: [
+    "Rules / Submit (open betas): Heroics exists as the meal skill お食事火事場力 – eating the meal is fine, but the skill must not trigger during the run." ] },
+  { v: "V192", when: "14.12.2026 17:40", items: [
+    "Rules: new section for open betas – Heroics runs (e.g. via a meal) and runs with rock spamming or heavy bombing go to the archive.",
+    "Submit (open betas): short note that Heroics runs are archived but not shown; the beta hint above the table says the same.",
+    "Open betas: a run marked as Heroics is never shown, in any view." ] },
   { v: "V191", when: "14.12.2026 17:30", items: [
     "Pinned bar: website version at the top, the game logo moved to the second row in front of the quest (other views: game name)." ] },
   { v: "V190", when: "14.12.2026 17:15", items: [
@@ -6080,7 +6109,7 @@ async function loadSubmitStats() {
 }
 /* open betas (β) have no Heroics split: the Heroics choice is hidden there */
 const submitIsBeta = () => /β/.test(document.getElementById("sGame").value);
-function syncSubmitHero() { document.getElementById("sHeroF").hidden = submitIsBeta(); }
+function syncSubmitHero() { const b = submitIsBeta(); document.getElementById("sHeroF").hidden = b; document.getElementById("sBetaNote").hidden = !b; }
 /* current 3rd place of the chosen quest + weapon + category, so people know which time they have to beat */
 function showSubmitThird() {
   const el = document.getElementById("sThird");
