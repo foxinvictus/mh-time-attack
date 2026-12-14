@@ -757,7 +757,9 @@
   .t3-fresh { display: inline-block; padding: 2px 6px; border-radius: 4px; font: 800 11px/1.1 "Barlow", sans-serif; letter-spacing: .05em; color: #fff; }
   .t3-fresh.new { background: #e8312a; }
   .t3-fresh.latest { background: #6b7a80; }
-  .top3 td .t3-fresh { position: absolute; right: 5px; bottom: 5px; pointer-events: none; }
+  /* top right corner, so it never covers the time or the runner name; next to the Heroics icon if there is one */
+  .top3 td .t3-fresh { position: absolute; right: 4px; top: 4px; padding: 1px 5px; font-size: 10px; pointer-events: none; }
+  .top3 td:has(.hmark) .t3-fresh { right: 28px; }
   .t3-freshnote { margin: 8px 2px 0; font-size: 14px; color: var(--muted); }
   .t3-shot .t3-freshnote { margin-top: 8px; }
   .newest td.n-watch { width: 44px; text-align: center; }
@@ -6285,6 +6287,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V204", when: "14.12.2026 23:10", items: [
+    "Top 3: the NEW / LATEST sticker sits in the top right corner of the cell, so it no longer covers the runner name." ] },
   { v: "V203", when: "14.12.2026 22:05", items: [
     "New language: Traditional Chinese (繁體中文, for Taiwan and Hong Kong) – menu, weapon and game names, plus quest names from the new “Chinesisch” column. Direct link: ?lang=zh.",
     "Korean: quest names are now shown in Korean, too (new “Koreanisch” column); quests without a Korean name keep the English one." ] },
