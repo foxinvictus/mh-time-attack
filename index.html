@@ -2053,6 +2053,8 @@ const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko
    (with {placeholders}) to Japanese. Missing entries simply stay English.
    ========================================================= */
 const JA = {
+  "Analysis": "分析",
+  "Spreadsheet": "スプレッドシート",
   "Did you analyse the damage output of the weapons yourself, or make a tweet or video about it? If it compares all 14 weapon types with each other – or explains an important bug of a weapon – it can be linked here. Just send me a DM on X.": "武器のダメージ量を自分で分析したり、それについてツイートや動画を作ったりしましたか？全14武器種を互いに比較している内容、または武器の重要なバグを解説している内容なら、ここにリンクできます。XでDMを送ってください。",
   "Topic": "テーマ",
   "Link": "リンク",
@@ -2385,6 +2387,7 @@ const JA = {
 };
 /* Korean: same keys as JA (English text → Korean). Quest and monster names stay English. */
 const KO = {
+  "Spreadsheet": "스프레드시트",
   "Did you analyse the damage output of the weapons yourself, or make a tweet or video about it? If it compares all 14 weapon types with each other – or explains an important bug of a weapon – it can be linked here. Just send me a DM on X.": "직접 무기 대미지를 분석했거나 그에 관한 트윗이나 영상을 만드셨나요? 14종 무기를 모두 서로 비교한 내용이거나 무기의 중요한 버그를 설명하는 내용이라면 여기에 링크할 수 있습니다. X로 DM을 보내 주세요.",
   "Topic": "주제",
   "Link": "링크",
@@ -2900,6 +2903,7 @@ const KO = {
 };
 /* German: same keys as JA / KO. Quest and monster names stay English. */
 const DE = {
+  "Spreadsheet": "Tabelle",
   "Did you analyse the damage output of the weapons yourself, or make a tweet or video about it? If it compares all 14 weapon types with each other – or explains an important bug of a weapon – it can be linked here. Just send me a DM on X.": "Hast du selbst den Schadensausstoß der Waffen analysiert oder einen Tweet oder ein Video dazu gemacht? Wenn darin alle 14 Waffentypen miteinander verglichen werden – oder ein wichtiger Bug einer Waffe erklärt wird –, kann es hier verlinkt werden. Schreib mir einfach eine DM auf X.",
   "Topic": "Thema",
   "Link": "Link",
@@ -4730,8 +4734,12 @@ function renderPostsView() {
     let g = rows.find(y => y.k === k);
     if (!g) rows.push(g = { k, date: x.date, game: x.game, title: x.title, kind: /bar chart/i.test(x.type) ? "Bar chart race" : /youtube/i.test(x.type) ? "Video" : "Thread", links: [] });
     g.links.push(x);
+    if (/spreadsheet|analys/i.test(x.type)) g.kind = "Analysis";
   }
-  const label = t => /^x$/i.test(t) ? "X (Twitter)" : /bar chart|youtube/i.test(t) ? "YouTube" : t;
+  // spreadsheet / analysis first, then the threads
+  const lo = t => /spreadsheet|analys/i.test(t) ? 0 : /reddit/i.test(t) ? 1 : 2;
+  rows.forEach(g => g.links.sort((a, b) => lo(a.type) - lo(b.type)));
+  const label = t => /^x$/i.test(t) ? "X (Twitter)" : /bar chart|youtube/i.test(t) ? "YouTube" : /spreadsheet/i.test(t) ? "📊 " + tr("Spreadsheet") : t;
   el.innerHTML = `<div class="posts">` +
     `<div class="posts-cta"><span aria-hidden="true">💡</span><p>${esc(tr("Did you analyse the damage output of the weapons yourself, or make a tweet or video about it? If it compares all 14 weapon types with each other – or explains an important bug of a weapon – it can be linked here. Just send me a DM on X."))} <a href="https://x.com/fox_invictus" target="_blank" rel="noopener">@fox_invictus</a></p></div>` +
     `<div class="posts-filter" role="group">${["", ...games].map(g => `<button type="button" data-g="${esc(g)}" aria-pressed="${(state.postGame || "") === g}">${esc(g ? gameName(g) : tr("All games"))}</button>`).join("")}</div>` +
@@ -5693,6 +5701,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V201", when: "14.12.2026 19:50", items: [
+    "Posts: spreadsheets as their own link type (shown first, e.g. the Ascendance beta motion values)." ] },
   { v: "V200", when: "14.12.2026 18:40", items: [
     "Posts: posts that explain an important bug of a weapon can be linked as well." ] },
   { v: "V199", when: "14.12.2026 18:35", items: [
