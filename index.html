@@ -841,6 +841,15 @@
   .t3-shot .shot-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
   .t3-shot .shot-filters span { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--ink-3); background: var(--ink-2); font: 600 14px/1.2 "Barlow", "Noto Sans JP", sans-serif; }
   .t3-shot .shot-filters span:first-child { border-color: var(--gold); color: var(--gold); }
+  .t3-shot .t3-top { display: flex; align-items: stretch; gap: 14px; margin-bottom: 12px; }
+  .t3-shot .t3-left { flex: 1; min-width: 0; }
+  .t3-shot .t3-left .shot-filters { margin-bottom: 0; }
+  .t3-shot .t3-logo { flex: none; width: 190px; position: relative; }
+  .t3-shot .t3-logo .t3-lg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; }
+  .t3-shot .t3-logo .shot-tag { position: absolute; right: 0; bottom: 0; padding: 3px 8px; border-radius: 4px; background: var(--gold); color: var(--on-gold); font: 700 15px/1 "Barlow Condensed", sans-serif; letter-spacing: .04em; }
+  /* "As of <date>": the most important pill – new runs come in all the time */
+  .t3-shot .shot-filters span.shot-asof { border-color: var(--gold); background: var(--gold); color: #1b1408; font-weight: 800; }
+  .t3-shot .shot-filters span.shot-asof + span { border-color: var(--ink-3); color: inherit; }
   .t3-shot .top3 thead th { position: static; }
   .t3-shot .t3-quests th.t3-lab { width: 230px; }
   .t3-shot .t3-weapons th.t3-lab { width: 72px; padding: 4px 6px; }
@@ -1593,13 +1602,14 @@
     .controls.float .wsr button { padding: 3px 9px; }
     .controls.float .wsr button b { font-size: 12px; }
     /* pinned quick bar on phones: brand (logo, title, Fox Invictus, game logo) in one thin row, then the six view icons */
-    .quickbar .qb-brand { flex-wrap: nowrap; gap: 6px; padding-inline: 4px; }
-    .quickbar .qb-brand img { width: 22px; height: 22px; }
-    .quickbar .qb-title { font-size: 15px; white-space: nowrap; }
-    @media (max-width: 380px) { .quickbar .qb-title { font-size: 13px; } .quickbar .qb-brand { gap: 4px; } }
-    .quickbar .qb-by { font-size: 11px; white-space: nowrap; }
+    /* sizes grow with the screen width, so the row fills the bar from edge to edge */
+    .quickbar .qb-brand { flex-wrap: nowrap; gap: calc(1.2vw * var(--qbs, 1)); padding-inline: 2px; }
+    .quickbar .qb-brand img { width: calc(6.8vw * var(--qbs, 1)); height: calc(6.8vw * var(--qbs, 1)); max-width: 34px; max-height: 34px; }
+    .quickbar .qb-title { font-size: min(calc(3.8vw * var(--qbs, 1)), 24px); white-space: nowrap; }
+    .quickbar .qb-by { font-size: min(calc(2.9vw * var(--qbs, 1)), 16px); white-space: nowrap; }
     .quickbar .qb-by > span { display: none; }   /* "collected by" left out, "Fox Invictus" stays */
-    .quickbar .qb-game img { height: 18px; }
+    .quickbar .qb-game img { height: min(calc(6.8vw * var(--qbs, 1)), 34px); width: auto; max-width: none; }
+    .quickbar .qb-game .gbadge { font-size: min(calc(2.6vw * var(--qbs, 1)), 12px); }
     .quickbar { padding-top: calc(4px + env(safe-area-inset-top, 0px)); padding-bottom: 4px; }
     .quickbar button { flex-direction: row; justify-content: center; gap: 0; padding: 5px 2px; }
     .quickbar button img { width: 24px; height: 24px; }
@@ -1994,6 +2004,7 @@ const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko
    (with {placeholders}) to Japanese. Missing entries simply stay English.
    ========================================================= */
 const JA = {
+  "As of {d}": "{d}時点",
   "Final analysis: Dec 15, 10 pm CET on Reddit & X": "最終分析：12月16日 午前6時（日本時間）にReddit・Xで公開",
   "OBT threads:": "OBTスレッド：",
   "Day {n}": "{n}日目",
@@ -2305,6 +2316,7 @@ const JA = {
 };
 /* Korean: same keys as JA (English text → Korean). Quest and monster names stay English. */
 const KO = {
+  "As of {d}": "{d} 기준",
   "Final analysis: Dec 15, 10 pm CET on Reddit & X": "최종 분석: 12월 16일 오전 6시(한국 시간) Reddit·X에 공개",
   "OBT threads:": "OBT 스레드:",
   "Day {n}": "{n}일차",
@@ -2800,6 +2812,7 @@ const KO = {
 };
 /* German: same keys as JA / KO. Quest and monster names stay English. */
 const DE = {
+  "As of {d}": "Stand: {d}",
   "Final analysis: Dec 15, 10 pm CET on Reddit & X": "Letzte Analyse: 15.12., 22 Uhr auf Reddit & X",
   "OBT threads:": "OBT-Threads:",
   "Day {n}": "Tag {n}",
@@ -3384,6 +3397,16 @@ const NEWS = { id: "mhwa-obt", text: "Monster Hunter Wilds: Ascendance OBT added
     { day: 2, plus: "ratio vs. base Wilds", reddit: "https://www.reddit.com/r/MHWilds/comments/1yje9eh/ascendance_obt_teostra_weapon_performance_day_2/", x: "https://x.com/fox_invictus/status/2131862534122782952" },
     { day: 3, plus: "top 5 comparison, DPS output", reddit: "https://www.reddit.com/r/MHWilds/comments/1yk6o17/day_3_mhwa_obt_teostra_weekend_recap/", x: "https://x.com/fox_invictus/status/2132236016769786023" } ] } };
 /* old: { id: "ws-extreme", text: "Weapon Strength reworked – new Extreme mode", view: "strength", hash: { wsRuns: "hero" } } */
+/* phone quick bar: scale the brand row (logo, title, Fox Invictus, game logo) so it fills the bar from edge to edge */
+function fitQuickbar() {
+  const el = document.querySelector(".quickbar .qb-brand");
+  if (!el || !el.offsetParent) return;
+  el.style.setProperty("--qbs", 1);
+  const k = el.clientWidth / Math.max(1, el.scrollWidth);
+  el.style.setProperty("--qbs", Math.max(0.75, Math.min(1.4, k * 0.98)).toFixed(3));
+}
+window.addEventListener("resize", () => requestAnimationFrame(fitQuickbar));
+if (document.fonts) document.fonts.ready.then(fitQuickbar);
 function renderNews() {
   const el = document.getElementById("news");
   if (!el) return;
@@ -4183,7 +4206,9 @@ onSeg("quickbar",  d => {
   const check = () => {
     pending = false;
     const r = vb.getBoundingClientRect();
+    const wasHidden = qb.hidden;
     qb.hidden = !(r.height > 0 && r.bottom <= 0);
+    if (wasHidden && !qb.hidden) fitQuickbar();
     // Weapon Strength: pin the filters under the quick bar once their own place has scrolled under it
     const slot = document.getElementById("ctlSlot"), ctl = document.getElementById("controls");
     const qbH = qb.hidden ? 0 : qb.offsetHeight;
@@ -4246,6 +4271,8 @@ function render() {
     const [first, ...next] = gameLogoSrcs(state.game);
     qg.innerHTML = state.game ? `<img src="${esc(first)}" data-next="${esc(next.join("|"))}" alt="${esc(gameName(state.game))}" title="${esc(gameName(state.game))}" onerror="monsterIconError(this)">` +
       (/\u03b2/.test(state.game) ? `<span class="gbadge">OBT</span>` : "") : "";
+    qg.querySelector("img")?.addEventListener("load", fitQuickbar, { once: true });
+    fitQuickbar();
   }
 }
 
@@ -5084,10 +5111,14 @@ async function t3Shot(toX, btn) {
     box.className = "t3-shot";
     box.style.background = bg;
     box.style.width = (q ? 560 : 780) + "px";   // compact: no empty space next to the table
-    box.innerHTML = `<div class="shot-head"><img src="icons/UI/favicon.png?v=2" alt="" onerror="this.remove()"><div><strong>MH Speedrun Leaderboards</strong>` +
-      `<span class="shot-by">${esc(tr("collected by"))} Fox Invictus</span></div>${shotLogo({ game: state.game, tag: /β/.test(state.game) ? "OBT" : "" })}</div>` +
+    // left: title, quest, "As of <date>" + filters – right: the game logo, as tall as these three rows
+    const [lg, ...lgNext] = gameLogoSrcs(state.game);
+    box.innerHTML = `<div class="t3-top"><div class="t3-left"><div class="shot-head"><img src="icons/UI/favicon.png?v=2" alt="" onerror="this.remove()"><div><strong>MH Speedrun Leaderboards</strong>` +
+      `<span class="shot-by">${esc(tr("collected by"))} Fox Invictus</span></div></div>` +
       `<div class="shot-subj">${q ? monsterIcons(q, "shotq") : w ? weaponIcon(w.k, "big") : ""}<div>${esc(subjTxt)}${other ? `<small>${esc(other)}</small>` : ""}</div></div>` +
-      `<div class="shot-filters">${filters.filter(Boolean).map(f => `<span>${esc(f)}</span>`).join("")}</div>`;
+      `<div class="shot-filters"><span class="shot-asof">${esc(tr("As of {d}", { d: fmtDate(new Date().toISOString().slice(0, 10)) }))}</span>${filters.filter(Boolean).map(f => `<span>${esc(f)}</span>`).join("")}</div></div>` +
+      (state.game ? `<div class="t3-logo"><img class="t3-lg" src="${esc(lg)}" data-next="${esc(lgNext.join("|"))}" alt="" onerror="monsterIconError(this)">` +
+        (/β/.test(state.game) ? `<span class="shot-tag">OBT</span>` : "") + `</div>` : "") + `</div>`;
     const clone = table.cloneNode(true);
     clone.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = "eager"; const src = im.getAttribute("src"); im.removeAttribute("src"); im.setAttribute("src", src); });
     box.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = "eager"; });
@@ -5098,6 +5129,13 @@ async function t3Shot(toX, btn) {
       im.addEventListener("load", r, { once: true }); im.addEventListener("error", () => setTimeout(r, 300), { once: true }); setTimeout(r, 4000);
     })));
     await new Promise(r => setTimeout(r, 150));
+    // big logo: real "contain" size by hand (html2canvas ignores object-fit)
+    box.querySelectorAll(".t3-lg").forEach(im => {
+      if (!im.naturalWidth) return;
+      const b = im.parentNode.getBoundingClientRect(), k = Math.min(b.width / im.naturalWidth, b.height / im.naturalHeight);
+      const w2 = im.naturalWidth * k, h2 = im.naturalHeight * k;
+      Object.assign(im.style, { width: w2 + "px", height: h2 + "px", left: (b.width - w2) / 2 + "px", top: (b.height - h2) / 2 + "px" });
+    });
     document.documentElement.classList.add("shot");
     const canvas = await window.html2canvas(box, { backgroundColor: bg, scale: 2, useCORS: true, logging: false,
       onclone: d => { d.documentElement.classList.add("shot"); glossForShot(d); } });
@@ -5483,6 +5521,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V190", when: "14.12.2026 17:15", items: [
+    "Phones: the brand row of the pinned bar fills the whole width (bigger title and game logo).",
+    "Top 3 image: \"As of <date>\" and a much bigger game logo." ] },
   { v: "V189", when: "13.12.2026 23:30", items: [
     "Announcement: one line per OBT day, Reddit and X (Twitter) as buttons, no more overflow on phones." ] },
   { v: "V188", when: "13.12.2026 23:20", items: [
