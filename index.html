@@ -599,6 +599,10 @@
   .qb-quest { order: 3; flex: 1 0 100%; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0;
     font: 700 17px/1.15 "Barlow Condensed", "Noto Sans JP", sans-serif; color: var(--paper); text-align: center; }
   .qb-quest[hidden] { display: none; }
+  .qb-quest .qb-qt { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+  .qb-quest .qb-game img { height: 34px; }
+  .qb-quest .qb-game .gbadge { font-size: 11px; }
+  .qb-ver { font: 700 15px/1 "Barlow Condensed", sans-serif; color: var(--gold); padding: 2px 7px; border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); border-radius: 999px; white-space: nowrap; }
   .qb-quest .micons.qbq { --s: 30px; flex: none; }
   .qb-quest .qbq .qforms, .qb-quest .qbq .ubadge { display: none; }
   .qb-quest > span:last-child { min-width: 0; }
@@ -1608,8 +1612,9 @@
     .quickbar .qb-title { font-size: min(calc(3.8vw * var(--qbs, 1)), 24px); white-space: nowrap; }
     .quickbar .qb-by { font-size: min(calc(2.9vw * var(--qbs, 1)), 16px); white-space: nowrap; }
     .quickbar .qb-by > span { display: none; }   /* "collected by" left out, "Fox Invictus" stays */
-    .quickbar .qb-game img { height: min(calc(6.8vw * var(--qbs, 1)), 34px); width: auto; max-width: none; }
-    .quickbar .qb-game .gbadge { font-size: min(calc(2.6vw * var(--qbs, 1)), 12px); }
+    .quickbar .qb-ver { font-size: min(calc(3.4vw * var(--qbs, 1)), 17px); padding: 1px 5px; }
+    .quickbar .qb-quest .qb-game img { height: 9vw; max-height: 40px; width: auto; max-width: none; }
+    .quickbar .qb-quest .qb-game .gbadge { font-size: 11px; }
     .quickbar { padding-top: calc(4px + env(safe-area-inset-top, 0px)); padding-bottom: 4px; }
     .quickbar button { flex-direction: row; justify-content: center; gap: 0; padding: 5px 2px; }
     .quickbar button img { width: 24px; height: 24px; }
@@ -1698,8 +1703,8 @@
 </div>
 <!-- compact copy of the view tabs, pinned to the top once the big tabs have scrolled away -->
 <nav class="quickbar" id="quickbar" aria-label="Views" hidden>
-  <a class="qb-brand" href="#" onclick="window.scrollTo({ top: 0 }); return false;"><img src="icons/UI/favicon.png?v=2" alt="" onerror="this.remove()"><span class="qb-title">MH Speedrun Leaderboards</span><span class="qb-by"><span>collected by</span> Fox Invictus</span><span class="qb-game" id="qbGame"></span></a>
-  <div class="qb-quest" id="qbQuest" hidden></div>
+  <a class="qb-brand" href="#" onclick="window.scrollTo({ top: 0 }); return false;"><img src="icons/UI/favicon.png?v=2" alt="" onerror="this.remove()"><span class="qb-title">MH Speedrun Leaderboards</span><span class="qb-by"><span>collected by</span> Fox Invictus</span><span class="qb-ver" id="qbVer"></span></a>
+  <div class="qb-quest" id="qbQuest" hidden><span class="qb-game" id="qbGame"></span><span class="qb-qt" id="qbQText"></span></div>
   <div class="qb-views">
   <button data-view="table"><img src="icons/UI/overview.png" alt="" onerror="this.remove()"><span>Overview</span></button>
   <button data-view="quest"><img src="icons/UI/quest.png" alt="" onerror="this.remove()"><span>By quest</span></button>
@@ -4257,12 +4262,13 @@ function render() {
   fitRows();
   window.qbCheck?.();
   // By quest: monster icon + full quest name in the pinned bar
-  const qq = document.getElementById("qbQuest");
-  if (qq) {
+  // second row of the pinned bar: game logo, then the quest (By quest) or the game's name (other views)
+  const qq = document.getElementById("qbQuest"), qt = document.getElementById("qbQText");
+  if (qq && qt) {
     const q = state.view === "quest" && state.quests.find(x => x.game === state.game && x.quest === state.quest);
-    const key = q ? q.game + "|" + q.quest + "|" + LANG : "";
-    if (qq.dataset.k !== key) { qq.dataset.k = key; qq.innerHTML = q ? monsterIcons(q, "qbq") + `<span>${esc(qn(q))}</span>` : ""; }
-    qq.hidden = !q;
+    const key = (q ? q.game + "|" + q.quest : "g|" + state.game) + "|" + LANG;
+    if (qt.dataset.k !== key) { qt.dataset.k = key; qt.innerHTML = q ? monsterIcons(q, "qbq") + `<span>${esc(qn(q))}</span>` : `<span>${esc(gameName(state.game))}</span>`; }
+    qq.hidden = !state.game;
   }
   // game logo in the pinned bar (only rebuilt when the game changes)
   const qg = document.getElementById("qbGame");
@@ -5521,6 +5527,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V191", when: "14.12.2026 17:30", items: [
+    "Pinned bar: website version at the top, the game logo moved to the second row in front of the quest (other views: game name)." ] },
   { v: "V190", when: "14.12.2026 17:15", items: [
     "Phones: the brand row of the pinned bar fills the whole width (bigger title and game logo).",
     "Top 3 image: \"As of <date>\" and a much bigger game logo." ] },
@@ -5991,6 +5999,8 @@ const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
 function renderChangelog() {
   const cur = CHANGELOG[0], rel = releaseOf(buildNo(cur));
   document.getElementById("infoVer").textContent = `${rel.ver} · ${tr("Build {n}", { n: buildNo(cur) })} (${cur.when})`;
+  const qv = document.getElementById("qbVer");
+  if (qv) { qv.textContent = "v" + rel.ver; qv.title = tr("Build {n}", { n: buildNo(cur) }); }
   let html = "", lastRel = null;
   for (const e of CHANGELOG) {
     const r = releaseOf(buildNo(e));
