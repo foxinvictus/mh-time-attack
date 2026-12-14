@@ -3,7 +3,7 @@
 **Monster Hunter time attack (TA) leaderboards across several games – with automatic weapon tier lists.**
 Collected by **Fox Invictus**.
 
-**▶ Website:** https://foxinvictus.github.io/mh-time-attack/ · [日本語](https://foxinvictus.github.io/mh-time-attack/?lang=ja) · [한국어](https://foxinvictus.github.io/mh-time-attack/?lang=ko) · [Deutsch](https://foxinvictus.github.io/mh-time-attack/?lang=de)
+**▶ Website:** https://foxinvictus.github.io/mh-time-attack/ · [日本語](https://foxinvictus.github.io/mh-time-attack/?lang=ja) · [한국어](https://foxinvictus.github.io/mh-time-attack/?lang=ko) · [繁體中文](https://foxinvictus.github.io/mh-time-attack/?lang=zh) · [Deutsch](https://foxinvictus.github.io/mh-time-attack/?lang=de)
 
 ## Games
 
@@ -22,7 +22,7 @@ Monster Hunter **Wilds: Ascendance** (open beta), **Wilds**, **Rise / Sunbreak**
 - **Submit a run** – send in a missing run directly on the site
 - **Report an issue** – flag a wrong time, quest, weapon or Heroics label (Monster Hunter Wilds and newer)
 - **Rules**, **vote for the next game** and **FAQ**
-- **English, Japanese, Korean & German** interface (日本語 · 한국어 · Deutsch), light and dark mode, shareable links for every view
+- **English, Japanese, Korean, Traditional Chinese & German** interface (日本語 · 한국어 · 繁體中文 · Deutsch), light and dark mode, shareable links for every view
 
 ## How runs are collected
 

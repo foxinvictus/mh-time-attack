@@ -11,6 +11,7 @@
 <link rel="alternate" hreflang="en" href="https://foxinvictus.github.io/mh-time-attack/">
 <link rel="alternate" hreflang="ja" href="https://foxinvictus.github.io/mh-time-attack/?lang=ja">
 <link rel="alternate" hreflang="ko" href="https://foxinvictus.github.io/mh-time-attack/?lang=ko">
+<link rel="alternate" hreflang="zh-Hant" href="https://foxinvictus.github.io/mh-time-attack/?lang=zh">
 <link rel="alternate" hreflang="de" href="https://foxinvictus.github.io/mh-time-attack/?lang=de">
 <link rel="alternate" hreflang="x-default" href="https://foxinvictus.github.io/mh-time-attack/">
 <script>
@@ -27,7 +28,10 @@
           o: "de_DE" },
     ko: { t: "몬헌 와일즈 TA 랭킹 · 타임어택 사이트 – MH Speedrun Leaderboards",
           d: "몬스터헌터 와일즈·라이즈·월드 TA(타임어택) 랭킹 사이트. 퀘스트별·무기별 상위 3기록, 재난대처능력 유무 구분, 업데이트별 무기 티어 리스트와 최신 기록을 볼 수 있습니다. 프리스타일 기록 모음 (TA wiki와는 다른 규칙). 한국어로 이용할 수 있습니다.",
-          o: "ko_KR" }
+          o: "ko_KR" },
+    zh: { t: "魔物獵人 荒野 TA 排行榜｜速通紀錄 依武器・依任務 – MH Speedrun Leaderboards",
+          d: "魔物獵人 荒野・崛起・世界的 TA（速通）排行榜。依任務、依武器列出前 3 名紀錄，區分有無火場怪力，並依版本更新自動產生武器強度排行。",
+          o: "zh_TW" }
   };
   var x = SEO[l];
   var link = document.createElement("link");
@@ -174,6 +178,11 @@
   html[lang="ja"] body, html[lang="ja"] button, html[lang="ja"] select { font-family: "Barlow", "Noto Sans JP", sans-serif; }
   html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3, html[lang="ja"] strong, html[lang="ja"] .w-en,
   html[lang="ja"] .about-card strong { font-family: "Barlow Condensed", "Noto Sans JP", sans-serif; }
+  /* Traditional Chinese: Taiwanese system fonts first, so the characters use the traditional glyph forms */
+  html[lang="zh-Hant"] .newest th:not(.n-ch), html[lang="zh-Hant"] .medals th { white-space: nowrap; }
+  html[lang="zh-Hant"] body, html[lang="zh-Hant"] button, html[lang="zh-Hant"] select { font-family: "Barlow", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", sans-serif; }
+  html[lang="zh-Hant"] h1, html[lang="zh-Hant"] h2, html[lang="zh-Hant"] h3, html[lang="zh-Hant"] strong, html[lang="zh-Hant"] .w-en,
+  html[lang="zh-Hant"] .about-card strong { font-family: "Barlow Condensed", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", sans-serif; }
   .lang-btn { font-family: "Noto Sans JP", "Barlow", sans-serif; display: inline-flex; align-items: center; gap: 6px; }
   .lang-btn .flag { width: 18px; height: 12px; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
 
@@ -2054,10 +2063,13 @@ const WEAPONS = [
 /* Korean weapon names (common short forms) */
 const WEAPON_KO = { GS: "대검", LS: "태도", SnS: "한손검", DB: "쌍검", LA: "랜스", GL: "건랜스", HA: "해머", HH: "수렵피리",
   SA: "슬래시액스", CB: "차지액스", IG: "조충곤", LBG: "라이트보우건", HBG: "헤비보우건", Bow: "활" };
+/* Traditional Chinese weapon names (official Taiwanese names) */
+const WEAPON_ZH = { GS: "大劍", LS: "太刀", SnS: "單手劍", DB: "雙劍", LA: "長槍", GL: "銃槍", HA: "大錘", HH: "狩獵笛",
+  SA: "斬擊斧", CB: "充能斧", IG: "操蟲棍", LBG: "輕弩槍", HBG: "重弩槍", Bow: "弓" };
 /* German weapon names (official German game names) */
 const WEAPON_DE = { GS: "Großschwert", LS: "Langschwert", SnS: "Schwert & Schild", DB: "Doppelklingen", LA: "Lanze", GL: "Gewehrlanze",
   HA: "Hammer", HH: "Jagdhorn", SA: "Morph-Axt", CB: "Energieklinge", IG: "Insektengleve", LBG: "Leichtes Bogengewehr", HBG: "Schweres Bogengewehr", Bow: "Bogen" };
-const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko: WEAPON_KO[k] || en, de: WEAPON_DE[k] || en, i }]));
+const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko: WEAPON_KO[k] || en, zh: WEAPON_ZH[k] || en, de: WEAPON_DE[k] || en, i }]));
 
 /* =========================================================
    LANGUAGE
@@ -2080,6 +2092,7 @@ const JA = {
   "Thread": "スレッド",
   "Video": "動画",
   "Posts": "投稿",
+  "Traditional Chinese": "繁体字中国語",
   "Posts Archive": "投稿アーカイブ",
   "Analyses, threads & bar chart races": "分析・スレッド・バーチャートレース",
   "Bar chart race videos, weapon analyses and threads.": "バーチャートレース動画、武器分析、スレッド。",
@@ -2414,6 +2427,7 @@ const KO = {
   "Bar chart race": "바 차트 레이스",
   "Thread": "스레드",
   "Posts": "게시물",
+  "Traditional Chinese": "중국어 번체",
   "Posts Archive": "게시물 아카이브",
   "Analyses, threads & bar chart races": "분석, 스레드, 바 차트 레이스",
   "Bar chart race videos, weapon analyses and threads.": "바 차트 레이스 영상, 무기 분석, 스레드.",
@@ -2921,6 +2935,525 @@ const KO = {
   "Submitted in the last 7 days, checked but not added – usually a faster run was added in the meantime, or the run was already listed.": "최근 7일 동안 제출되어 확인했지만 추가하지 않은 기록 – 보통 그사이 더 빠른 기록이 추가되었거나 이미 등록된 기록이었습니다.",
   "Declined: checked but not added – usually a faster run was added in the meantime, or the run was already listed. In queue: not checked yet.": "보류: 확인했지만 추가하지 않음 – 보통 그사이 더 빠른 기록이 추가되었거나 이미 등록된 기록이었습니다. 대기 중: 아직 확인하지 않음."
 };
+/* Traditional Chinese (Taiwan / Hong Kong): same keys as JA / KO. Quest names from the "Chinesisch" column. */
+const ZH = {
+  "Traditional Chinese": "繁體中文",
+  "= uploaded on {d} (newest upload in this table)": "= {d} 上傳（本表中最新的上傳）",
+  "= newest run in this table, uploaded on {d}": "= 本表中最新的紀錄（{d} 上傳）",
+  "Spreadsheet": "試算表",
+  "Did you analyse the damage output of the weapons yourself, or make a tweet or video about it? If it compares all 14 weapon types with each other – or explains an important bug of a weapon – it can be linked here. Just send me a DM on X.": "你是否親自分析過各武器的傷害輸出，或為此發過推文、做過影片？只要是比較全部 14 種武器，或說明某武器的重要 Bug，都可以在這裡連結。歡迎在 X 上私訊我。",
+  "Topic": "主題",
+  "Link": "連結",
+  "Bar chart race": "長條圖競賽",
+  "Thread": "討論串",
+  "Posts": "文章",
+  "Posts Archive": "文章彙整",
+  "Analyses, threads & bar chart races": "分析、討論串與長條圖競賽",
+  "Bar chart race videos, weapon analyses and threads.": "長條圖競賽影片、武器分析與討論串。",
+  "Bar chart races": "長條圖競賽",
+  "Analyses & threads": "分析與討論串",
+  "All games": "所有作品",
+  "No posts yet.": "目前還沒有文章。",
+  "Loading…": "載入中…",
+  "Open beta: you don't need to mark Heroics. The meal skill お食事火事場力 (Heroics) may be eaten, but must not trigger during the run – runs where it triggers are archived and not shown.": "公開測試版：不需要標記火場怪力。可以吃出料理技能「お食事火事場力」（火場怪力），但在狩獵中不得發動——發動的紀錄會移至封存，不會顯示。",
+  "Open betas (OBT)": "公開測試版（OBT）",
+  "In the beta, Heroics exists as a meal skill (お食事火事場力). You may eat the meal, but the skill must not trigger during the run. Runs where it triggers are not shown – they go to the archive, because they distort Weapon Strength too much.": "測試版中，火場怪力以料理技能（お食事火事場力）的形式存在。可以吃料理，但技能在狩獵中不得發動。發動的紀錄不會顯示——會移至封存，因為它們會讓武器強度失真太多。",
+  "Runs with rock spamming or heavy use of bombs are moved to the archive as well.": "連續使用岩石或大量使用炸彈的紀錄也會移至封存。",
+  "If you see such a run on the site, please report it – I'll move it to the archive.": "如果你在網站上看到這類紀錄，請回報——我會將它移至封存。",
+  "As of {d}": "{d} 時點",
+  "Final analysis: Dec 15, 10 pm CET on Reddit & X": "最終分析：12 月 16 日上午 5 點（台灣時間）於 Reddit 與 X 公開",
+  "OBT threads:": "OBT 討論串：",
+  "Day {n}": "第 {n} 天",
+  "ratio vs. base Wilds": "與無印 Wilds 的比率比較",
+  "top 5 comparison, DPS output": "前 5 名比較、DPS",
+  "Reddit thread": "Reddit 討論串",
+  "X thread": "X 討論串",
+  "collected by": "整理：",
+  "Changelog": "更新紀錄",
+  "Info & changelog": "資訊與更新紀錄",
+  "Contact / Support the project": "聯絡 / 支持本專案",
+  "Light mode": "淺色模式",
+  "Dark mode": "深色模式",
+  "Close": "關閉",
+  "Version {v}": "版本 {v}",
+  "Extreme is made for TA runners / speedrunners only.": "Extreme 僅適用於 TA 玩家／速通玩家。",
+  "It shows how weapons compare when played to absolute perfection. Not a speedrunner or new to the game? Please use “Realistic” – Extreme needs near-perfect play and can give you a very wrong picture of the weapons.": "它呈現的是武器在完美操作下的比較。如果你不是速通玩家或剛接觸本作，請使用「Realistic」——Extreme 需要近乎完美的操作，可能讓你對武器產生非常錯誤的印象。",
+  "Switch to Realistic": "切換到 Realistic",
+  "For safety, the green <b class=\"g\">▼</b> in every bar still shows the weapon's value without Heroics – so a shared chart is not misread.": "為了安全起見，每條長條中的綠色 <b class=\"g\">▼</b> 仍會顯示該武器不含火場怪力的數值——避免分享的圖表被誤讀。",
+  "NEW": "NEW",
+  "Hide": "隱藏",
+  "Weapon Strength reworked – new Extreme mode": "武器強度改版——新增 Extreme 模式",
+  "Monster Hunter Wilds: Ascendance OBT added": "新增 Monster Hunter Wilds: Ascendance OBT",
+  "Best without Heroics: {v}": "不含火場怪力的最佳值：{v}",
+  "▼ = best without Heroics": "▼ = 不含火場怪力的最佳值",
+  "Faint part = best without Heroics": "淺色部分 = 不含火場怪力的最佳值",
+  "Quest forms (experimental)": "任務形式（實驗性）",
+  "Quest type & target": "任務類型與目標",
+  "Weapon Strength: Extreme mode": "武器強度：Extreme 模式",
+  "Japanese & Korean search versions": "日文與韓文搜尋版本",
+  "Optional quest": "自由任務",
+  "Event quest": "活動任務",
+  "Investigation": "調查任務",
+  "Free challenge quest": "自由挑戰任務",
+  "Target: slay": "目標：討伐",
+  "Target: capture": "目標：捕獲",
+  "Build {n}": "Build {n}",
+  "Builds": "Build 列表",
+  "visitors": "訪客",
+  "last 7 days": "過去 7 天",
+  "Visitors since the site started": "網站開站以來的訪客數",
+  "Visitors in the last 7 days": "過去 7 天的訪客數",
+  "Visitor counter": "訪客計數器",
+  "Community: submit a run & vote": "社群：投稿紀錄與投票",
+  "Realistic Weapon Strength & image export": "Realistic 武器強度與圖片匯出",
+  "Fixes": "修正",
+  "Search engines & game logo in images": "搜尋引擎與圖片中的遊戲標誌",
+  "FAQ addition": "FAQ 補充",
+  "Submission numbers": "投稿編號",
+  "New top bar & Glossy style": "新頂部選單與 Glossy 風格",
+  "Design style": "設計風格",
+  "Flat": "Flat",
+  "Standard": "Standard",
+  "Glossy": "Glossy",
+  "Classic glass look": "經典玻璃質感",
+  "Leaderboards": "排行榜",
+  "Analysis": "分析",
+  "Community": "社群",
+  "Contribute": "貢獻",
+  "Settings": "設定",
+  "Info": "資訊",
+  "Overview": "總覽",
+  "Every quest and weapon in one table": "所有任務與武器一覽表",
+  "By quest": "依任務",
+  "Pick a quest, compare all 14 weapons": "選擇任務，比較全部 14 種武器",
+  "By weapon": "依武器",
+  "Pick a weapon, see it in every quest": "選擇武器，查看所有任務",
+  "Newest Runs": "最新紀錄",
+  "The latest recorded runs": "最近登錄的紀錄",
+  "Weapon Strength": "武器強度",
+  "Average ratio per title update": "各版本更新的平均比率",
+  "Hall of Fame": "名人堂",
+  "Medal table and most active runners": "獎牌榜與最活躍的玩家",
+  "Game": "作品",
+  "View": "顯示",
+  "List": "列表",
+  "Select": "選擇",
+  "Quests": "任務",
+  "Release": "發布日期",
+  "Popularity": "熱門度",
+  "Quest order": "任務排序",
+  "Newest quests first; quests released on the same day: most recorded runs first": "新任務優先；同一天發布的任務：紀錄數多者優先",
+  "Quests with the most recorded runs first": "紀錄數最多的任務優先",
+  "Ranking depth": "排名深度",
+  "Best time": "最佳時間",
+  "Top 3": "前 3 名",
+  "Bar length": "長條長度",
+  "Bars": "長條",
+  "Show": "顯示",
+  "Time": "時間",
+  "Ratio": "比率",
+  "Shorter bar = faster clear": "長條越短 = 越快完成",
+  "Longer bar = more damage per second": "長條越長 = 每秒傷害越高",
+  "Average best time of all weapons ÷ this time. 1.00 = average, higher = faster": "全武器平均最佳時間 ÷ 此時間。1.00 = 平均，越高 = 越快",
+  "Compare": "比較",
+  "By update": "依更新",
+  "By title": "依作品",
+  "By OBT": "依 OBT",
+  "Title updates of the selected game": "所選作品的版本更新",
+  "All full games side by side": "所有正式作品並排比較",
+  "All open beta tests side by side": "所有公開測試並排比較",
+  "Runs per quest": "每個任務的紀錄數",
+  "Runs": "紀錄",
+  "Best": "最佳",
+  "Only the fastest run per quest and weapon": "每個任務與武器只取最快的紀錄",
+  "The 3 fastest runs (different channels) per quest and weapon": "每個任務與武器最快的 3 筆紀錄（不同頻道）",
+  "Ignore extremes": "忽略極端值",
+  "Share of runs ignored at the top and at the bottom of every weapon": "每種武器的紀錄中，從最快與最慢兩端排除的比例",
+  "Heroics": "火場怪力",
+  "All runs": "所有紀錄",
+  "No Heroics": "無火場怪力",
+  "Heroics only": "僅火場怪力",
+  "Made by Fox Invictus": "由 Fox Invictus 製作",
+  "Support on PayPal": "透過 PayPal 支持",
+  "Donate via PayPal": "透過 PayPal 捐款",
+  "Unofficial fan project.": "非官方粉絲專案。",
+  "Speedrun world records per weapon, collected by Fox Invictus. Data comes live from a Google Sheet. Current version:": "由 Fox Invictus 整理的各武器速通世界紀錄。資料即時取自 Google 試算表。目前版本：",
+  "The YouTube / Bilibili icons open the run videos (in the Overview, click the time). DPS = quest HP ÷ clear time in seconds. Ratio = average best time of all weapons in the quest ÷ clear time.": "YouTube / Bilibili 圖示可開啟紀錄影片（總覽中請點擊時間）。DPS = 任務 HP ÷ 完成秒數。比率 = 該任務全武器平均最佳時間 ÷ 完成時間。",
+  "TAGLINE": "支援手機的多款魔物獵人速通紀錄。<b>自動計算 DPS</b>、<b>依版本更新分類</b>、<b>有無火場怪力分開排名</b>。可自由設定。",
+  "Upload date unknown": "上傳日期不明",
+  "today": "今天",
+  "yesterday": "昨天",
+  "{n} day ago": "{n} 天前",
+  "{n} days ago": "{n} 天前",
+  "{n} week ago": "{n} 週前",
+  "{n} weeks ago": "{n} 週前",
+  "{n} month ago": "{n} 個月前",
+  "{n} months ago": "{n} 個月前",
+  "{n} year ago": "{n} 年前",
+  "{n} years ago": "{n} 年前",
+  "The runs could not be loaded.": "無法載入紀錄。",
+  "Check your internet connection and reload the page. If it keeps failing, the Google Sheet may no longer be shared as “Anyone with the link: Viewer”.": "請檢查網路連線並重新整理頁面。如果仍然失敗，可能是 Google 試算表已不再以「知道連結的任何人：檢視者」分享。",
+  "ΣHP: total HP of all monsters in the quest": "ΣHP：任務中所有魔物的總 HP",
+  "ΔHP: HP removed by the weapon alone (capture threshold and other damage sources excluded). DPS uses this value.": "ΔHP：僅由武器造成的 HP 減少量（不含捕獲門檻與其他傷害來源）。DPS 使用此數值。",
+  "HP rolls for these monsters haven't been datamined yet. If you know them, or know someone who does, please contact me on X (@fox_invictus) and I'll unlock DPS. Until then the bars only show the inverted time: shorter time = longer bar.": "這些魔物的 HP 數值尚未被解析。如果你知道，或認識知道的人，請在 X（@fox_invictus）聯絡我，我會開放 DPS。在此之前，長條只顯示反轉的時間：時間越短 = 長條越長。",
+  "DPS is a rough value: besides the weapon, damage also comes from artillery, the environment and other passive sources. Ratio is the fairer comparison between weapons.": "DPS 只是粗略數值：除了武器之外，傷害也來自設置兵器、環境及其他被動來源。比率才是武器之間更公平的比較。",
+  "Ratio = average best time of all weapons in this quest ÷ this time. 1.00 is the quest average, 2.00 is twice as fast, 0.50 takes twice as long.": "比率 = 此任務全武器平均最佳時間 ÷ 此時間。1.00 為任務平均，2.00 為快兩倍，0.50 為慢兩倍。",
+  "ΣHP = total monster HP, ΔHP = HP removed by the weapon alone": "ΣHP = 魔物總 HP，ΔHP = 僅由武器造成的 HP 減少量",
+  "ΣHP / ΔHP not entered yet": "ΣHP / ΔHP 尚未輸入",
+  "Clear time": "完成時間",
+  "{x} ratio": "比率 {x}",
+  "Quest average best time ÷ this time": "任務平均最佳時間 ÷ 此時間",
+  "No HP value for this quest": "此任務沒有 HP 數值",
+  "Watch the {what} run on {site}": "在 {site} 觀看{what}紀錄",
+  "Watch the {what} run": "觀看{what}紀錄",
+  "{n} quest": "{n} 個任務",
+  "{n} quests": "{n} 個任務",
+  "{n} run": "{n} 筆紀錄",
+  "{n} runs": "{n} 筆紀錄",
+  " (open beta test)": "（公開測試版）",
+  "{n} recorded run": "已登錄 {n} 筆紀錄",
+  "{n} recorded runs": "已登錄 {n} 筆紀錄",
+  "Weapons": "武器",
+  "Open beta: runs in which the meal skill お食事火事場力 (Heroics / Adrenaline) triggered aren't shown here – they're in the archive (see Rules).": "公開測試版：發動料理技能「お食事火事場力」（火場怪力）的紀錄不會顯示在這裡——它們在封存中（請見規則）。",
+  "⚠️ Important: for games released before Monster Hunter Rise, Heroics runs are detected automatically from the YouTube video title (YouTube API). Some runs may be marked incorrectly.": "⚠️ 重要：魔物獵人 崛起之前發售的作品，火場怪力紀錄是依 YouTube 影片標題自動判定（YouTube API）。部分紀錄可能標記錯誤。",
+  "Rank {n} in this quest": "此任務第 {n} 名",
+  "Rank {n}": "第 {n} 名",
+  "Heroics run": "火場怪力紀錄",
+  "No run recorded": "尚無紀錄",
+  "No quests for this game yet.": "此作品尚無任務。",
+  "This quest has no Heroics runs.": "此任務沒有火場怪力紀錄。",
+  "Every run on this quest uses Heroics.": "此任務的所有紀錄都使用火場怪力。",
+  "Weapon": "武器",
+  "Quest": "任務",
+  "{q} – open this quest": "{q}——開啟此任務",
+  "Open this quest": "開啟此任務",
+  "Newest quests come first.": "最新任務排在前面。",
+  "Quests with the most recorded runs come first.": "紀錄數最多的任務排在前面。",
+  "Top 3 runs of this weapon in every quest. {order} Stronger colour = higher ratio, H = Heroics.": "此武器在每個任務的前 3 名紀錄。{order} 顏色越深 = 比率越高，H = 火場怪力。",
+  "#4 = this weapon's rank in that quest, 🥇🥈🥉 = places 1 to 3. {order} Stronger colour = higher ratio. ΣHP = total monster HP, ΔHP = HP removed by the weapon alone.": "#4 = 此武器在該任務的名次，🥇🥈🥉 = 第 1 至 3 名。{order} 顏色越深 = 比率越高。ΣHP = 魔物總 HP，ΔHP = 僅由武器造成的 HP 減少量。",
+  "All quests": "所有任務",
+  "Best run per weapon. Stronger colour = higher ratio. Hover a quest for its full name, click to open it.": "各武器的最佳紀錄。顏色越深 = 比率越高。滑鼠移到任務上可看完整名稱，點擊即可開啟。",
+  "{w}: all quests": "{w}：所有任務",
+  "30 days": "30 天",
+  "90 days": "90 天",
+  "1 year": "1 年",
+  "All time": "全期間",
+  "{g}: every quest awards {m} to the 3 fastest runners with this weapon.": "{g}：每個任務會頒發{m}給此武器最快的 3 位玩家。",
+  "Heroics and non-Heroics runs count together. Each runner counts once per quest (best run); equal times share a place. Runners are taken from the YouTube channel.": "火場怪力與無火場怪力的紀錄合併計算。每位玩家在每個任務只計算一次（最佳紀錄）；時間相同則同名次。玩家依 YouTube 頻道判定。",
+  "{n} medal went to a run without a known channel and is not listed.": "有 {n} 面獎牌頒給了頻道不明的紀錄，未列出。",
+  "{n} medals went to runs without a known channel and are not listed.": "有 {n} 面獎牌頒給了頻道不明的紀錄，未列出。",
+  "Runner": "玩家",
+  "Total": "合計",
+  "Medal table": "獎牌榜",
+  "Most active runners": "最活躍的玩家",
+  "No medals yet for {w} in {g}.": "{g} 中的{w}尚無獎牌。",
+  "last upload {d}": "最後上傳 {d}",
+  "{n} video": "{n} 部影片",
+  "{n} videos": "{n} 部影片",
+  "No uploads in the last {p}.": "過去{p}沒有上傳。",
+  "No uploads with a known date.": "沒有上傳日期已知的影片。",
+  "{qs} · up to {n} medal of each colour per runner · most medals first": "{qs}・每位玩家每種顏色最多 {n} 面獎牌・獎牌多者優先",
+  "{qs} · up to {n} medals of each colour per runner · most medals first": "{qs}・每位玩家每種顏色最多 {n} 面獎牌・獎牌多者優先",
+  "in the last {p}": "過去{p}",
+  "in total": "累計",
+  "Videos uploaded {when}, placings ignored, {scope}.": "{when}上傳的影片，不計名次，{scope}。",
+  "all weapons": "所有武器",
+  "{w} only": "僅{w}",
+  "Period": "期間",
+  "All weapons": "所有武器",
+  "Newest runs": "最新紀錄",
+  " of the selected weapons": "（所選武器）",
+  "The {n} most recently recorded runs{sel}. Rank = place of the run among all runs of that weapon in the quest, counted separately for Heroics and No Heroics (small icon on the medal). Stronger colour = higher ratio.": "最近登錄的 {n} 筆紀錄{sel}。名次 = 該紀錄在此任務中該武器所有紀錄的名次，火場怪力與無火場怪力分開計算（獎牌上的小圖示）。顏色越深 = 比率越高。",
+  "Weapons: {list}": "武器：{list}",
+  "Show only certain weapons": "只顯示特定武器",
+  "Show all weapons": "顯示所有武器",
+  "No runs for the selected weapons yet.": "所選武器尚無紀錄。",
+  "No runs recorded yet.": "尚無紀錄。",
+  "Date": "日期",
+  "Video": "影片",
+  "Channel": "頻道",
+  "Rank": "名次",
+  "{u} – released {d}": "{u}——{d} 發布",
+  " Runs without Heroics only.": "僅無火場怪力的紀錄。",
+  " Heroics runs only.": "僅火場怪力紀錄。",
+  "Weapon Strength · {g}": "武器強度・{g}",
+  "Weapon Strength · open betas": "武器強度・公開測試版",
+  "Weapon Strength · all titles": "武器強度・所有作品",
+  "Average ratio of every weapon after each title update. Click a column to see its ranking.": "各武器在每次版本更新後的平均比率。點擊欄位可查看排名。",
+  "Average ratio of every weapon per open beta test (OBT). Click a column to see its ranking.": "各武器在每次公開測試（OBT）中的平均比率。點擊欄位可查看排名。",
+  "Average ratio of every weapon per game (without open betas). Click a column to see its ranking.": "各武器在每款作品中的平均比率（不含公開測試版）。點擊欄位可查看排名。",
+  "Best: only the fastest run per quest and weapon counts.": "Best：每個任務與武器只計算最快的紀錄。",
+  "Top 3: the 3 fastest runs per quest and weapon count.": "Top 3：每個任務與武器計算最快的 3 筆紀錄。",
+  "If only a few runs have been submitted for a weapon in a quest, their clear times have a very strong effect on the average (the weapon's ratio). To avoid this, these extreme values can be ignored: the slider removes the top and bottom {p} % of each weapon's runs.": "如果某任務中某武器只有少數紀錄，它們的完成時間會對平均值（該武器的比率）影響很大。為避免這點，可以忽略這些極端值：滑桿會移除每種武器紀錄中最快與最慢各 {p} %。",
+  "Ratio = average best time of all weapons in the quest ÷ clear time; 1.00 = quest average, higher = faster.": "比率 = 該任務全武器平均最佳時間 ÷ 完成時間；1.00 = 任務平均，越高 = 越快。",
+  "Runs are assigned to a title update by their YouTube upload date.": "紀錄依 YouTube 上傳日期歸入各版本更新。",
+  "{n} run without upload date is not counted here (but in “By title”).": "有 {n} 筆沒有上傳日期的紀錄未計入此處（但計入「依作品」）。",
+  "{n} runs without upload date are not counted here (but in “By title”).": "有 {n} 筆沒有上傳日期的紀錄未計入此處（但計入「依作品」）。",
+  "No runs yet for: {list}.": "尚無紀錄：{list}。",
+  "Faded cells marked * are based on fewer than {n} runs.": "標有 * 的淡色格子是基於少於 {n} 筆紀錄。",
+  "⚠️ Top 3 is active: the 3 fastest runs (different channels) per quest and weapon count. These values can be very misleading – often a weapon has only one run in a quest, and if that single run is very good or very bad, the result becomes unrealistic. Use Top 3 for a rough look only, not as an exact ranking.": "⚠️ Top 3 已啟用：每個任務與武器計算最快的 3 筆紀錄（不同頻道）。這些數值可能非常容易誤導——某武器在一個任務中常常只有一筆紀錄，如果那筆紀錄特別好或特別差，結果就會不切實際。Top 3 僅供粗略參考，不是精確排名。",
+  "❗ Heroics is included: Heroics is a 30 % damage buff and strongly changes the natural damage output of the weapons. The skill is used only by speedrunners and is not recommended for a realistic comparison. Choose “No Heroics” for a fair view.": "❗ 包含火場怪力：火場怪力是 30% 的傷害增益，會大幅改變武器原本的傷害輸出。此技能只有速通玩家使用，不建議用於實際比較。請選擇「無火場怪力」以獲得公平的結果。",
+  "No title updates for {g} in the “Updates” tab yet.": "「Updates」分頁中尚無 {g} 的版本更新。",
+  "No open beta with runs yet.": "尚無有紀錄的公開測試版。",
+  "No game with runs yet.": "尚無有紀錄的作品。",
+  "rank {r}, {runs}": "第 {r} 名，{runs}",
+  "vs. {p}": "對比 {p}",
+  "Ranking · {x}": "排名・{x}",
+  " · arrows: change vs. {p}": "・箭頭：與 {p} 相比的變化",
+  "No runs in {x} yet.": "{x} 尚無紀錄。",
+  "{g}, title update {u}": "{g}，版本更新 {u}",
+  "top 3 runs per quest and weapon": "每個任務與武器的前 3 名紀錄",
+  "best run per quest and weapon": "每個任務與武器的最佳紀錄",
+  "without Heroics": "無火場怪力",
+  "Heroics runs only": "僅火場怪力紀錄",
+  "with and without Heroics": "含與不含火場怪力",
+  "top and bottom {p} % ignored": "最快與最慢各 {p} % 已忽略",
+  "no values ignored": "未忽略任何數值",
+  "Active filters: {x}.": "目前的篩選：{x}。",
+  "Maximum performance": "最大性能",
+  "Realistic": "Realistic",
+  "Extreme": "Extreme",
+  "Top 3 No Heroics runs per weapon.": "各武器無火場怪力的前 3 名紀錄。",
+  "Fastest No Heroics run per weapon.": "各武器無火場怪力的最快紀錄。",
+  "Fastest Heroics run per weapon.": "各武器火場怪力的最快紀錄。",
+  "No Heroics data for this game": "此作品沒有無火場怪力的資料",
+  "<b>Best</b> – only the fastest run per quest and weapon": "<b>Best</b>——每個任務與武器只取最快的紀錄",
+  "<b>Extreme</b> – only the fastest Heroics run per quest and weapon": "<b>Extreme</b>——每個任務與武器只取最快的火場怪力紀錄",
+  "<b>Heroics only</b> – values are not comparable with Realistic / Best": "<b>僅火場怪力</b>——數值無法與 Realistic / Best 比較",
+  "Extreme: only Heroics runs (+30 % damage at low HP) – a ranking of its own, not comparable with Realistic / Best.": "Extreme：只計算火場怪力紀錄（低 HP 時傷害 +30%）——屬於獨立的排名，無法與 Realistic / Best 比較。",
+  "Up to 3 runs per quest and weapon – recommended": "每個任務與武器最多 3 筆紀錄——推薦",
+  "Recommended: “Realistic” + “No Heroics”.": "推薦：「Realistic」+「無火場怪力」。",
+  "Recommended: “Realistic”.": "推薦：「Realistic」。",
+  "Heroics runs are ignored here: the Heroics damage buff (+30 %) distorts the results too much and is not realistic for normal play.": "此處忽略火場怪力紀錄：火場怪力的傷害增益（+30%）會讓結果失真太多，也不符合一般遊玩的實際情況。",
+  "<b>No Heroics</b> – Heroics runs are ignored (they distort the results and are not realistic)": "<b>無火場怪力</b>——忽略火場怪力紀錄（會讓結果失真，也不符合實際）",
+  "Ratio = average best time of all weapons in the quest ÷ clear time (1.00 = average, higher = faster).": "比率 = 該任務全武器平均最佳時間 ÷ 完成時間（1.00 = 平均，越高 = 越快）。",
+  "Ratio = average time of the same place (1st, 2nd, 3rd) of all weapons in the quest ÷ clear time, normalised so that the weapon average is 1.00 (higher = faster).": "比率 = 該任務全武器同名次（第 1、2、3 名）的平均時間 ÷ 完成時間，並標準化使武器平均為 1.00（越高 = 越快）。",
+  "Ignore extremes: removes the top and bottom {p} % of each weapon's values, so single outliers count less.": "忽略極端值：移除每種武器數值中最高與最低各 {p} %，讓單一離群值影響較小。",
+  "Accuracy = how well the ranking is backed by runs: per quest and weapon the 1st run counts 60 %, the 2nd 25 %, the 3rd 15 %. The dot after each bar shows the accuracy of that weapon (green = high, yellow = medium, red = low).": "準確度 = 排名有多少紀錄支撐：每個任務與武器中，第 1 筆紀錄佔 60%，第 2 筆佔 25%，第 3 筆佔 15%。每條長條後的圓點顯示該武器的準確度（綠 = 高，黃 = 中，紅 = 低）。",
+  "{w}: accuracy {p} %": "{w}：準確度 {p} %",
+  "d = damping per quest: if a weapon has only 1 or 2 of its top-3 runs in a quest, its value there is pulled 40 % or 15 % towards its own average V̄ (all its quests, undamped) – so a single lucky run cannot carry a weapon into S tier, and a weak weapon does not gain just because few runs exist.": "d = 每個任務的阻尼：如果某武器在某任務中只有前 3 名中的 1 或 2 筆紀錄，該任務的數值會被往它自己的平均 V̄（所有任務，未阻尼）拉近 40% 或 15%——這樣單一幸運紀錄無法把武器推上 S 級，弱勢武器也不會只因紀錄少而佔便宜。",
+  "Few runs: if a weapon has only 1 or 2 runs in a quest, its value there is pulled 40 % or 15 % towards the weapon's own average – missing runs never make a weak weapon look better.": "紀錄少：如果某武器在某任務中只有 1 或 2 筆紀錄，該任務的數值會被往武器自身的平均拉近 40% 或 15%——缺少紀錄絕不會讓弱勢武器看起來更好。",
+  "quest average": "任務平均",
+  "time": "時間",
+  "quest average of place k": "任務第 k 名的平均",
+  "Same place: each weapon's 1st run is compared with the quest's average 1st-place time, the 2nd with the 2nd, the 3rd with the 3rd – so having more or fewer runs gives no advantage.": "同名次比較：各武器的第 1 筆紀錄與任務第 1 名的平均時間比較，第 2 筆與第 2 名比較，第 3 筆與第 3 名比較——紀錄多或少都不會帶來優勢。",
+  "Normalised: the average of all weapons is always 1.00 – above 1.00 = stronger than average.": "標準化：所有武器的平均永遠是 1.00——高於 1.00 = 強於平均。",
+  "with automatic weapon tier lists": "附自動武器強度排行",
+  "Quantity": "數量",
+  "Quality": "品質",
+  "Save image": "儲存圖片",
+  "Post on X": "發布到 X",
+  "Weapon ranking": "武器排名",
+  "Share": "分享",
+  "Weapon tier list": "武器強度排行",
+  "The image could not be created. Please try again.": "無法產生圖片。請再試一次。",
+  "Exclusive": "獨家",
+  "No quests with at least {n} weapons yet – move the slider to the left.": "尚無至少有 {n} 種武器的任務——請把滑桿往左移。",
+  "run": "筆紀錄",
+  "runs": "筆紀錄",
+  "Recommended: 10": "推薦：10",
+  "min. {n} weapons per quest": "每個任務至少 {n} 種武器",
+  "Left: every quest counts (more runs). Right: only quests where many weapons have a run (higher accuracy). The curve is highest where many runs and a high accuracy come together.": "左：所有任務都計算（紀錄較多）。右：只計算多數武器都有紀錄的任務（準確度較高）。曲線在紀錄多且準確度高的地方最高。",
+  "Peak = best balance of runs and accuracy (here: {n})": "峰值 = 紀錄數與準確度的最佳平衡（此處：{n}）",
+  "<b>Quality {n}/14</b> – only quests where at least {n} weapons have a run": "<b>品質 {n}/14</b>——只計算至少有 {n} 種武器有紀錄的任務",
+  "Example": "範例",
+  "Example 2 – one run vs. three runs in the same quest (average times of place 1 / 2 / 3: 300 / 320 / 340 s):": "範例 2——同一任務中一筆紀錄 vs. 三筆紀錄（第 1 / 2 / 3 名平均時間：300 / 320 / 340 秒）：",
+  "LBG, 1 run (250 s), own average V̄ = 1.05: 300 ÷ 250 = 1.20 → damped 40 %: 0.6 · 1.20 + 0.4 · 1.05 = <b>1.14</b>": "輕弩槍，1 筆紀錄（250 秒），自身平均 V̄ = 1.05：300 ÷ 250 = 1.20 → 阻尼 40%：0.6 · 1.20 + 0.4 · 1.05 = <b>1.14</b>",
+  "Weak weapon, 1 run, ratio 0.80, own average V̄ = 0.85: 0.6 · 0.80 + 0.4 · 0.85 = <b>0.82</b> (pulled towards 1.00 it would have been 0.88 – a reward for missing runs).": "弱勢武器，1 筆紀錄，比率 0.80，自身平均 V̄ = 0.85：0.6 · 0.80 + 0.4 · 0.85 = <b>0.82</b>（若往 1.00 拉近會是 0.88——等於因缺少紀錄而得到獎勵）。",
+  "GS, 3 runs (270 / 290 / 310 s): 300 ÷ 270, 320 ÷ 290, 340 ÷ 310 = 1.11 / 1.10 / 1.10 → full top 3, not damped: <b>1.10</b>": "大劍，3 筆紀錄（270 / 290 / 310 秒）：300 ÷ 270、320 ÷ 290、340 ÷ 310 = 1.11 / 1.10 / 1.10 → 完整前 3 名，不阻尼：<b>1.10</b>",
+  "Old way (only best times as reference, no damping): LBG 1.20 vs. GS 1.04 – the single lucky run looked much stronger than three consistent runs. Now: LBG 1.14 vs. GS 1.10.": "舊方式（只以最佳時間為基準，無阻尼）：輕弩槍 1.20 vs. 大劍 1.04——單一幸運紀錄看起來遠強於三筆穩定的紀錄。現在：輕弩槍 1.14 vs. 大劍 1.10。",
+  "Quest A: only 4 of 14 weapons have a run, Dual Blades ratio 1.80 → weight (4 ÷ 14)² ≈ 0.08.": "任務 A：14 種武器中只有 4 種有紀錄，雙劍比率 1.80 → 權重 (4 ÷ 14)² ≈ 0.08。",
+  "Quests B–J: all 14 weapons, Dual Blades ratio 1.00 → weight 1 each.": "任務 B–J：全部 14 種武器，雙劍比率 1.00 → 權重各為 1。",
+  "Weighted: (0.08 · 1.80 + 9 · 1.00) ÷ 9.08 ≈ <b>1.01</b> · simple average: (1.80 + 9 · 1.00) ÷ 10 = <b>1.08</b>": "加權：(0.08 · 1.80 + 9 · 1.00) ÷ 9.08 ≈ <b>1.01</b>・單純平均：(1.80 + 9 · 1.00) ÷ 10 = <b>1.08</b>",
+  "Other leaderboards usually use the simple average, so one thinly covered quest can push a weapon up several places. The weighting used here keeps the ranking realistic.": "其他排行榜通常使用單純平均，因此一個紀錄稀少的任務就可能讓某武器上升好幾名。這裡使用的加權讓排名保持實際。",
+  "n<sub>q</sub> = weapons with a run in quest q · a<sub>1–3</sub> = 1st / 2nd / 3rd run exists (1 or 0)": "n<sub>q</sub> = 任務 q 中有紀錄的武器數・a<sub>1–3</sub> = 第 1 / 2 / 3 筆紀錄是否存在（1 或 0）",
+  "Quests count by how many weapons have a run there: fully covered quests count fully, quests with only a few weapons count very little.": "任務依有紀錄的武器數計算權重：完整覆蓋的任務完全計入，只有少數武器的任務幾乎不計入。",
+  "Active filters:": "目前的篩選：",
+  "<b>Realistic</b> – up to 3 runs per quest and weapon, so more runs are used": "<b>Realistic</b>——每個任務與武器最多 3 筆紀錄，因此使用更多紀錄",
+  "<b>Maximum performance</b> – only the fastest run per quest and weapon": "<b>最大性能</b>——每個任務與武器只取最快的紀錄",
+  "<b>No Heroics</b> – runs without the Heroics damage buff": "<b>無火場怪力</b>——不含火場怪力傷害增益的紀錄",
+  "<b>Heroics only</b> – only runs with the Heroics damage buff": "<b>僅火場怪力</b>——只含火場怪力傷害增益的紀錄",
+  "<b>All runs</b> – with and without Heroics": "<b>所有紀錄</b>——含與不含火場怪力",
+  "<b>Ignore extremes {p} %</b> – outliers at the top and bottom are left out": "<b>忽略極端值 {p} %</b>——排除最高與最低的離群值",
+  "<b>Ignore extremes off</b> – every value counts": "<b>忽略極端值：關</b>——所有數值都計入",
+  "run analysed": "筆紀錄已分析",
+  "runs analysed": "筆紀錄已分析",
+  "Accuracy": "準確度",
+  "High": "高",
+  "Medium": "中",
+  "Low": "低",
+  "arrows: change vs. {p}": "箭頭：與 {p} 相比的變化",
+  "arrows / <b class=\"g\">▼</b>: Best (No Heroics)": "箭頭 / <b class=\"g\">▼</b>：Best（無火場怪力）",
+  "vs. Best (No Heroics)": "對比 Best（無火場怪力）",
+  "Extreme: fastest runs, nothing is ignored": "Extreme：最快的紀錄，不忽略任何數值",
+  "<b>Ignore extremes off</b> – Extreme uses the fastest runs as they are": "<b>忽略極端值：關</b>——Extreme 直接使用最快的紀錄",
+  "Submit a run": "投稿紀錄",
+  "Submit a missing run": "投稿缺少的紀錄",
+  "Submit": "送出",
+  "Video link": "影片連結",
+  "Note (optional)": "備註（選填）",
+  "New runs are found automatically by an API script that reads YouTube. Heroics is checked by hand.": "新紀錄由讀取 YouTube 的 API 腳本自動找到。火場怪力由人工確認。",
+  "If Heroics is missed, an extra ratio check catches these suspiciously fast runs. If a run is still listed wrongly, please tell me on X:": "如果漏看了火場怪力，額外的比率檢查會抓出這些快得可疑的紀錄。如果紀錄仍然有誤，請在 X 告訴我：",
+  "Every run is checked by hand – in this order of priority:": "每筆紀錄都由人工確認——優先順序如下：",
+  "Weapons with no run yet in the quest": "該任務中尚無紀錄的武器",
+  "New best times": "新的最佳時間",
+  "Remaining top-3 places without Heroics": "其餘無火場怪力的前 3 名名額",
+  "Heroics runs (not used for the tier list)": "火場怪力紀錄（不用於強度排行）",
+  "Runs submitted here are checked first.": "在這裡投稿的紀錄會優先確認。",
+  "Thank you for every missing run you send in!": "感謝你投稿每一筆缺少的紀錄！",
+  "ℹ️ Upload date and runner name are detected automatically from the video – you only need to enter the time and the link.": "ℹ️ 上傳日期與玩家名稱會自動從影片取得——你只需要輸入時間和連結。",
+  "Sending…": "傳送中…",
+  "Please select: was Heroics active during the run?": "請選擇：狩獵中是否有發動火場怪力？",
+  "Please select Heroics or No Heroics.": "請選擇「火場怪力」或「無火場怪力」。",
+  "FAQ": "FAQ",
+  "Why are TA Wiki rule runs not listed separately?": "為什麼 TA Wiki 規則的紀錄沒有分開列出？",
+  "I've been running Monster Hunter leaderboards since 2021 and have always focused on freestyle rankings. This site won't get a separate TA Wiki section: checking every new video in detail against the full ruleset would take far too much time, and with the number of runs coming in every day it isn't technically feasible right now.": "我從 2021 年起就在經營魔物獵人排行榜，一直專注於 Freestyle 排名。本站不會另設 TA Wiki 區：要依完整規則仔細檢查每部新影片會花太多時間，而以每天湧入的紀錄數量來看，目前在技術上也不可行。",
+  "Why is a well-known or popular quest missing?": "為什麼缺少某個知名或熱門的任務？",
+  "The main goal of this site is a weapon tier list that is as realistic as possible. That only works with quests that get a lot of uploads on YouTube, including long after their release.": "本站的主要目標是盡可能實際的武器強度排行。這只適用於在 YouTube 上有大量上傳的任務，包括發布很久之後。",
+  "A YouTube API script tracks every quest of each game and checks two things: how many runs have been uploaded, and how well the different weapon types are represented. Some quests have plenty of runs, but certain weapons have none at all. This often happens with Gunlance, Hammer or Lance, or with ranged weapons without Heroics, since those are mostly played with Heroics.": "YouTube API 腳本會追蹤每款作品的每個任務，並檢查兩件事：已上傳多少紀錄，以及各武器種類的覆蓋程度。有些任務紀錄很多，但某些武器完全沒有。這常發生在銃槍、大錘或長槍，或是不含火場怪力的遠程武器，因為它們大多搭配火場怪力使用。",
+  "Without enough weapon types, no meaningful ratio can be calculated. Such quests stay in a queue until there is enough data.": "武器種類不足時，就無法計算有意義的比率。這類任務會留在等待列表中，直到資料足夠。",
+  "Why are some quests combined into one?": "為什麼有些任務會合併成一個？",
+  "If two or more quests share the same basic conditions (same map, same monster HP and same modifiers), they are merged into a single entry. More runs per quest give a more reliable DPS ratio.": "如果兩個以上的任務基本條件相同（同地圖、同魔物 HP、同修正值），就會合併為同一項目。每個任務的紀錄越多，DPS 比率就越可靠。",
+  "One example is the Wilds Challenge Quests. The only difference to the regular quest is the HP roll: the Challenge Quest has one fixed HP value, while the regular quest has five possible rolls. Since the site always uses the middle roll for its calculations anyway, the HP in both quests matches exactly.": "例如 Wilds 的挑戰任務。它與一般任務唯一的差別是 HP 浮動：挑戰任務有一個固定 HP 值，而一般任務有五種可能的數值。由於本站計算時本來就使用中間值，兩個任務的 HP 完全一致。",
+  "Why does the same runner sometimes appear more than once in a weapon's top 3?": "為什麼同一位玩家有時會在同一武器的前 3 名中出現多次？",
+  "Many other leaderboards list each runner only once, with their personal best, no matter how strong their other clear times are.": "許多其他排行榜每位玩家只列一次個人最佳，不論他其他的完成時間多強。",
+  "On this site, the top priority is collecting as much data as possible for the Weapon Strength tier list. That's why the top 3 is sorted purely by clear time, and one runner can hold several spots. Otherwise, many spots would stay completely empty and the reference values would be much weaker.": "本站最優先的是為武器強度排行收集盡可能多的資料。因此前 3 名純粹依完成時間排序，一位玩家可以佔多個名次。否則很多名次會完全空著，基準值也會弱得多。",
+  "This matters most for weapon types with only a few speedrunners, such as Hammer or Lance. There, every additional time from the same runner adds data and makes the Weapon Strength ranking more accurate.": "這對速通玩家很少的武器（例如大錘或長槍）最重要。在那裡，同一位玩家的每個額外時間都會增加資料，讓武器強度排名更準確。",
+  "This is nothing unusual: in athletics, the all-time lists of the best performances show the same athlete several times – Usain Bolt holds several of the fastest 100 m times ever. And in Japanese game centers, the in-store ranking of an arcade game often shows the same regular player in several spots.": "這並不罕見：田徑的歷代最佳成績列表中，同一位選手會出現多次——Usain Bolt 擁有多個史上最快的 100 公尺成績。日本遊樂場的店內排名也常常讓同一位常客佔據好幾個名次。",
+  "All versions": "所有版本",
+  "Report an issue": "回報問題",
+  "Run": "紀錄",
+  "Problem": "問題",
+  "Send report": "送出回報",
+  "Runs are collected semi-automatically: an API script reads the videos from YouTube, Heroics and everything else is checked by hand.": "紀錄是半自動收集的：API 腳本從 YouTube 讀取影片，火場怪力及其他一切由人工確認。",
+  "If something still doesn't add up with an existing run – wrong time, wrong quest, NPC hunters or additional players in the quest – I'm very grateful for every report!": "如果現有的紀錄仍有不對的地方——時間錯誤、任務錯誤、任務中有 NPC 獵人或額外的玩家——非常感謝每一則回報！",
+  "Rules": "規則",
+  "These rules apply to every run on this site – including runs that are already listed.": "這些規則適用於本站的每一筆紀錄——包括已經列出的紀錄。",
+  "Solo runs only. Your Palico is allowed – NPC hunters, Support Hunters and other players are not.": "僅限單人紀錄。可以帶隨從艾路——NPC 獵人、支援獵人及其他玩家不行。",
+  "The video must show the whole quest, from the start to the end.": "影片必須完整呈現任務，從開始到結束。",
+  "The quest clear time must be visible in the video.": "影片中必須能看到任務完成時間。",
+  "All platforms are allowed (PC, PlayStation, Xbox) and ranked together.": "所有平台皆可（PC、PlayStation、Xbox），並一起排名。",
+  "Key UI elements must always be on: HP, stamina, damage numbers, sharpness, ammo pouch and weapon-related UI.": "重要的 UI 必須一直開啟：HP、耐力、傷害數字、斬味、彈藥袋及武器相關 UI。",
+  "Mods (PC)": "模組（PC）",
+  "Mods are common on PC and can't all be detected. Listing them is not required, but it helps a lot: please name the mods you used in the video description.": "PC 上模組很常見，無法全部偵測。不強制列出，但很有幫助：請在影片說明中寫出使用的模組。",
+  "Allowed": "允許",
+  "Cosmetic mods that don't change physics or weapon hitboxes.": "不改變物理或武器判定的外觀模組。",
+  "Fixing the monster's starting position, if that position is possible in normal gameplay.": "固定魔物的初始位置（如果該位置在正常遊玩中可能出現）。",
+  "Changing a monster's HP or size to values that are possible in normal gameplay.": "將魔物的 HP 或尺寸改為正常遊玩中可能出現的數值。",
+  "Editing charms to charms that are possible in normal gameplay (check the charm tables).": "將護石改為正常遊玩中可能取得的護石（請查看護石表）。",
+  "Counts as cheating": "視為作弊",
+  "Changing the physics or movement of characters that take part in the hunt.": "改變參與狩獵的角色的物理或動作。",
+  "Changing data to values that are not possible in normal gameplay, for example:": "將資料改為正常遊玩中不可能的數值，例如：",
+  "mods that use motion values from an older game version": "使用舊版本動作值的模組",
+  "charms that are impossible in normal gameplay": "正常遊玩中不可能取得的護石",
+  "monster HP outside the 5 normal HP rolls, or a monster size that is not possible in normal gameplay": "超出 5 種正常 HP 浮動的魔物 HP，或正常遊玩中不可能的魔物尺寸",
+  "Runs that break these rules are removed. If you notice one, please report it.": "違反這些規則的紀錄會被移除。如果你發現了，請回報。",
+  "Open rules": "開啟規則",
+  "Please read the rules before reporting a run.": "回報紀錄前請先閱讀規則。",
+  "Please read the rules before submitting a run.": "投稿紀錄前請先閱讀規則。",
+  "Breaks the rules (UI off, mods, edited video …)": "違反規則（關閉 UI、模組、剪輯過的影片 …）",
+  "These rules are a compilation from many well-known leaderboards – I picked the rules that appear most often.": "這些規則整理自許多知名排行榜——我挑選了最常出現的規則。",
+  "They apply to every run on this site – including runs that are already listed.": "它們適用於本站的每一筆紀錄——包括已經列出的紀錄。",
+  "Lowest HP roll mod, or changing a monster's size to values that are possible in normal gameplay.": "最低 HP 浮動模組，或將魔物尺寸改為正常遊玩中可能出現的數值。",
+  "Allowed, but still removed": "允許，但仍會移除",
+  "So the Weapon Strength values are not distorted:": "為了不讓武器強度的數值失真：",
+  "Rock spamming.": "連續使用岩石。",
+  "Very strong use of the environment against monsters with low HP.": "對低 HP 的魔物大量利用環境。",
+  "Legal, but still removed": "合法，但仍會移除",
+  "The main goal of this site is calculating Weapon Strength. A strong influence of the environment distorts these values too much, so the corresponding runs are removed.": "本站的主要目標是計算武器強度。環境的強烈影響會讓這些數值失真太多，因此相關紀錄會被移除。",
+  "Turf wars or very strong use of the environment against relatively weak monsters or monsters with low HP.": "地盤爭奪戰，或對較弱或低 HP 的魔物大量利用環境。",
+  "This is my own judgement, made as objectively as possible for each run – you are welcome to judge such runs yourselves and report them.": "這是我針對每筆紀錄盡可能客觀做出的判斷——歡迎大家自行判斷這類紀錄並回報。",
+  "Runs that break these rules are removed. The video is put on a ban list, so the link can never be submitted again. If you notice a run like this, please report it.": "違反這些規則的紀錄會被移除。影片會被列入封鎖清單，該連結將無法再次投稿。如果你發現這類紀錄，請回報。",
+  "Please read the FAQ first before reporting a run – many questions are already answered there.": "回報紀錄前請先閱讀 FAQ——許多問題已經在那裡有答案。",
+  "Open FAQ": "開啟 FAQ",
+  "ℹ️ Reports are possible for Monster Hunter Wilds and newer games.": "ℹ️ 可回報 Monster Hunter Wilds 及更新的作品。",
+  "Clear time doesn't match the video": "完成時間與影片不符",
+  "Wrong quest": "任務錯誤",
+  "NPC hunters in quest or additional players": "任務中有 NPC 獵人或額外的玩家",
+  "Heroics label is wrong": "火場怪力標記錯誤",
+  "Wrong weapon": "武器錯誤",
+  "Something else (please add a note)": "其他（請填寫備註）",
+  "Please select a problem": "請選擇問題",
+  "Please select a run": "請選擇紀錄",
+  "Please select a run.": "請選擇紀錄。",
+  "Please select a problem.": "請選擇問題。",
+  "Please describe the problem in the note.": "請在備註中描述問題。",
+  "This run could not be found – maybe it was already changed.": "找不到此紀錄——可能已經修改過。",
+  "This problem has already been reported – thank you!": "此問題已經有人回報——謝謝！",
+  "Thank you! Your report was sent and will be checked soon.": "謝謝！你的回報已送出，近期會確認。",
+  "Thank you! Your run was submitted and will be checked soon.": "謝謝！你的紀錄已投稿，近期會確認。",
+  "Please enter the time as mm:ss, e.g. 03:24.": "請以 mm:ss 格式輸入時間，例如 03:24。",
+  "Format mm:ss – milliseconds are not needed.": "格式 mm:ss——不需要毫秒。",
+  "Please select a weapon": "請選擇武器",
+  "Vote for the next game": "投票選出下一款作品",
+  "Vote next game": "投票下一款作品",
+  "Report": "回報",
+  "Vote": "投票",
+  "Voted ✓": "已投票 ✓",
+  "{n} votes": "{n} 票",
+  "{n} vote": "{n} 票",
+  "Loading votes…": "載入投票中…",
+  "No games to vote for right now.": "目前沒有可投票的作品。",
+  "Thanks for your vote!": "感謝你的投票！",
+  "DM on X: @fox_invictus ↗": "在 X 私訊：@fox_invictus ↗",
+  "Which game should be added next? Vote for it – you can vote for several games.": "下一款應該加入哪款作品？投票吧——可以投給多款作品。",
+  "Important: no matter how many votes a game gets, someone first has to contact me via DM and take care of that game. I would program everything for them – automatic quest detection, Heroics detection and weapon detection. The only thing they would have to do is quickly watch the found videos and approve them. As long as a game is still in this list, nobody has volunteered yet.": "重要：無論一款作品得到多少票，都必須先有人私訊我並負責該作品。我會為他寫好一切程式——自動任務偵測、火場怪力偵測和武器偵測。他唯一要做的就是快速看過找到的影片並核准。只要一款作品還在這個列表中，就表示還沒有人自願。",
+  "⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).": "⚠️ 紀錄必須比此武器與類別（有 / 無火場怪力）目前的第 3 名更快。",
+  "Current 3rd place ({w}): <strong>{t}</strong> – your time must be faster.": "目前第 3 名（{w}）：<strong>{t}</strong>——你的時間必須更快。",
+  "The top 3 for {w} is not full yet – every time counts.": "{w} 的前 3 名尚未額滿——任何時間都算。",
+  "Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.": "目前第 3 名（{w}，{c}）：<strong>{t}</strong>——你的時間必須更快。",
+  "The top 3 for {w} ({c}) is not full yet – every time counts.": "{w}（{c}）的前 3 名尚未額滿——任何時間都算。",
+  "Please select a weapon.": "請選擇武器。",
+  "Please enter a YouTube or Niconico link to the run.": "請輸入紀錄的 YouTube 或 Niconico 連結。",
+  "This run is already on the leaderboard.": "此紀錄已在排行榜上。",
+  "This run can't be submitted.": "此紀錄無法投稿。",
+  "Reason: {r}": "原因：{r}",
+  "This run has already been submitted – thank you!": "此紀錄已經有人投稿——謝謝！",
+  "Too many submissions right now. Please try again later.": "目前投稿太多。請稍後再試。",
+  "Something went wrong. Please try again later.": "發生錯誤。請稍後再試。",
+  "Sheet": "表格",
+  "Bar chart": "長條圖",
+  "Tier list": "強度排行",
+  "Display": "顯示方式",
+  "Column": "欄位",
+  "Tier list · {x}": "強度排行・{x}",
+  "Tiers are set automatically by ratio (1.00 = quest average).": "等級依比率自動決定（1.00 = 任務平均）。",
+  "The line in each bar spans the lowest to the highest ratio that still counts.": "每條長條中的線表示仍計入的最低到最高比率。",
+  "Counted runs: ratio {a} to {b}": "計入的紀錄：比率 {a} 至 {b}",
+  "Loading submission numbers…": "載入投稿數據中…",
+  "Last 7 days": "過去 7 天",
+  "Added": "已加入",
+  "Declined": "已拒絕",
+  "In queue": "等待中",
+  "Added in the last 7 days: <b>{n}</b>": "過去 7 天加入：<b>{n}</b>",
+  "{a} submitted by visitors": "訪客投稿 {a}",
+  "{a} added manually": "手動加入 {a}",
+  "{a} in queue": "等待中 {a}",
+  "Upload activity": "上傳動態",
+  "loading archive…": "載入封存中…",
+  "Title update": "版本更新",
+  "runs in the last 7 days": "過去 7 天的紀錄",
+  "busiest day · {d}": "最多的一天・{d}",
+  "busiest day": "最多的一天",
+  "runs since release": "發布以來的紀錄",
+  "Zoom": "縮放",
+  "All": "全部",
+  "From": "從",
+  "To": "到",
+  "Runs per day · up to yesterday": "每日紀錄・到昨天為止",
+  "Runs per week · up to the last full week": "每週紀錄・到上一個完整週為止",
+  "Click to move the visible range": "點擊以移動顯示範圍",
+  "Only record-breaking runs": "僅刷新紀錄的紀錄",
+  "Counts only runs that beat an earlier top-3 time – not the total number of speedrun videos uploaded.": "只計算打破先前前 3 名時間的紀錄——不是上傳的速通影片總數。",
+  "Weapon filter active: only {list}": "武器篩選已啟用：僅 {list}",
+  "Quest release": "任務發布",
+  "New quest: {q}": "新任務：{q}",
+  "Uploads per weekday · since release ({d})": "各星期幾的上傳數・發布以來（{d}）",
+  "Upload date of the video. Includes runs that have since dropped out of the top 3.": "影片的上傳日期。包含之後已跌出前 3 名的紀錄。",
+  "{n} declined": "已拒絕 {n} 筆",
+  "Submitted in the last 7 days, checked but not added – usually a faster run was added in the meantime, or the run was already listed.": "過去 7 天投稿、已確認但未加入——通常是期間加入了更快的紀錄，或該紀錄已經列出。",
+  "Declined: checked but not added – usually a faster run was added in the meantime, or the run was already listed. In queue: not checked yet.": "已拒絕：已確認但未加入——通常是期間加入了更快的紀錄，或該紀錄已經列出。等待中：尚未確認。",
+};
 /* German: same keys as JA / KO. Quest and monster names stay English. */
 const DE = {
   "= uploaded on {d} (newest upload in this table)": "= hochgeladen am {d} (neuester Upload in dieser Tabelle)",
@@ -2932,6 +3465,7 @@ const DE = {
   "Bar chart race": "Bar Chart Race",
   "Thread": "Thread",
   "Posts": "Beiträge",
+  "Traditional Chinese": "Traditionelles Chinesisch",
   "Posts Archive": "Beitragsarchiv",
   "Analyses, threads & bar chart races": "Analysen, Threads & Bar Chart Races",
   "Bar chart race videos, weapon analyses and threads.": "Bar-Chart-Race-Videos, Waffenanalysen und Threads.",
@@ -3439,8 +3973,8 @@ const DE = {
   "Submitted in the last 7 days, checked but not added – usually a faster run was added in the meantime, or the run was already listed.": "In den letzten 7 Tagen eingereicht, geprüft, aber nicht aufgenommen – meist wurde inzwischen ein schnellerer Run aufgenommen, oder der Run war schon eingetragen.",
   "Declined: checked but not added – usually a faster run was added in the meantime, or the run was already listed. In queue: not checked yet.": "Abgelehnt: geprüft, aber nicht aufgenommen – meist wurde inzwischen ein schnellerer Run aufgenommen, oder der Run war schon eingetragen. In Warteschlange: noch nicht geprüft."
 };
-const DICTS = { ja: JA, ko: KO, de: DE };
-const LANGS = ["en", "de", "ja", "ko"];
+const DICTS = { ja: JA, ko: KO, zh: ZH, de: DE };
+const LANGS = ["en", "de", "ja", "ko", "zh"];
 let LANG = "en";
 const SEARCH_LANG = new URLSearchParams(location.search).get("lang");   // ?lang=ja / ?lang=ko (Google versions)
 /* "English text" (with {placeholders}) -> text in the active language */
@@ -3453,10 +3987,10 @@ function tr(s, vars) {
 /* singular / plural: trn(3, "{n} run", "{n} runs") -> "3 runs" / "3記録" */
 const trn = (n, one, many, vars = {}) => tr(n === 1 ? one : many, { n, ...vars });
 /* weapon name in the active language */
-const wn = k => LANG === "ja" ? W[k].jp : LANG === "ko" ? W[k].ko : LANG === "de" ? W[k].de : W[k].en;
+const wn = k => LANG === "ja" ? W[k].jp : LANG === "ko" ? W[k].ko : LANG === "zh" ? W[k].zh : LANG === "de" ? W[k].de : W[k].en;
 /* narrow places (Weapon Strength): the common short forms of the long Japanese names */
 const JA_SHORT = {};   // all Japanese weapon names are the short common forms now (WEAPONS list)
-const wnShort = k => LANG === "ja" ? JA_SHORT[k] || W[k].jp : LANG === "ko" ? W[k].ko : LANG === "de" ? W[k].de : W[k].en;
+const wnShort = k => LANG === "ja" ? JA_SHORT[k] || W[k].jp : LANG === "ko" ? W[k].ko : LANG === "zh" ? W[k].zh : LANG === "de" ? W[k].de : W[k].en;
 /* game names: English from the "Spiele" tab, Japanese from this list */
 const GAME_JA = {
   "MHWs": "モンスターハンターワイルズ", "MHWsβ": "モンスターハンターワイルズ ベータテスト",
@@ -3466,6 +4000,14 @@ const GAME_JA = {
   "MHWI": "モンスターハンターワールド：アイスボーン", "MHWIβ": "モンスターハンターワールド：アイスボーン ベータテスト",
   "MHW": "モンスターハンター：ワールド", "MHWβ": "モンスターハンター：ワールド ベータテスト",
 };
+const GAME_ZH = {
+  "MHWs": "魔物獵人 荒野", "MHWsβ": "魔物獵人 荒野 公開測試版",
+  "MHWA": "魔物獵人 荒野：Ascendance", "MHWAβ": "魔物獵人 荒野：Ascendance 公開測試版",
+  "MHRS": "魔物獵人 崛起：破曉", "MHRSβ": "魔物獵人 崛起：破曉 體驗版",
+  "MHR": "魔物獵人 崛起", "MHRβ": "魔物獵人 崛起 體驗版",
+  "MHWI": "魔物獵人 世界：Iceborne", "MHWIβ": "魔物獵人 世界：Iceborne 公開測試版",
+  "MHW": "魔物獵人 世界", "MHWβ": "魔物獵人 世界 公開測試版",
+};
 const GAME_KO = {
   "MHWs": "몬스터 헌터 와일즈", "MHWsβ": "몬스터 헌터 와일즈 베타 테스트",
   "MHWA": "몬스터 헌터 와일즈: 어센던스", "MHWAβ": "몬스터 헌터 와일즈: 어센던스 베타 테스트",
@@ -3474,18 +4016,20 @@ const GAME_KO = {
   "MHWI": "몬스터 헌터 월드: 아이스본", "MHWIβ": "몬스터 헌터 월드: 아이스본 베타 테스트",
   "MHW": "몬스터 헌터: 월드", "MHWβ": "몬스터 헌터: 월드 베타 테스트",
 };
-const gameName = g => (LANG === "ja" && GAME_JA[g]) || (LANG === "ko" && GAME_KO[g]) || state.gameNames[g] || g;
-/* quest name in the active language: stars + title. Japanese uses the "Japanisch" column;
-   if that has no stars, the stars of the English name are kept. */
+const gameName = g => (LANG === "ja" && GAME_JA[g]) || (LANG === "ko" && GAME_KO[g]) || (LANG === "zh" && GAME_ZH[g]) || state.gameNames[g] || g;
+/* quest name in the active language: stars + title. Japanese / Korean / Chinese use the
+   "Japanisch" / "Koreanisch" / "Chinesisch" columns; if that has no stars, the stars of the English name are kept. */
+const qLoc = q => LANG === "ja" ? q.jp : LANG === "ko" ? q.ko : LANG === "zh" ? q.zh : "";
 function qparts(q) {
   const split = s => { const m = String(s || "").match(/^\s*(\d+)\s*★\s*(.*)$/); return m ? { stars: m[1] + "★", name: m[2] } : null; };
   const en = split(q.quest) || { stars: "", name: q.quest };
-  if (LANG !== "ja" || !q.jp) return en;
-  return split(q.jp) || { stars: en.stars, name: q.jp };
+  const loc = qLoc(q);
+  if (!loc) return en;
+  return split(loc) || { stars: en.stars, name: loc };
 }
 const qn = q => { const p = qparts(q); return p.stars ? p.stars + " " + p.name : p.name; };
 /* tooltip: Japanese name plus the English original */
-const qTitle = q => LANG === "ja" && q.jp ? `${qn(q)}\n${q.quest}` : q.quest;
+const qTitle = q => qLoc(q) ? `${qn(q)}\n${q.quest}` : q.quest;
 
 /* static texts in the HTML (header, view switcher, controls, dialogs, footer): translated in place,
    the English original is kept so switching back works */
@@ -3516,8 +4060,10 @@ const TAGLINE_EN = "Mobile-friendly speedrun records for several Monster Hunter 
 const FLAG_JP = `<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>`;
 const FLAG_KR = `<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><path d="M15 6a4 4 0 0 1 0 8a2 2 0 0 1 0-4a2 2 0 0 0 0-4z" fill="#003478"/><path d="M15 6a4 4 0 0 0 0 8a2 2 0 0 0 0-4a2 2 0 0 1 0-4z" fill="#cd2e3a"/><g stroke="#000" stroke-width="1"><path d="M5 4.5l3 -2M5.6 5.4l3 -2M6.2 6.3l3 -2M21 2.5l3 2M21.6 1.6l3 2M20.4 3.4l3 2M5 15.5l3 2M5.6 14.6l3 2M6.2 13.7l3 2M21 17.5l3-2M21.6 18.4l3-2M20.4 16.6l3-2"/></g></svg>`;
 const FLAG_DE = `<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#ffce00"/><rect width="30" height="13.34" fill="#dd0000"/><rect width="30" height="6.67" fill="#000"/></svg>`;
-const LANG_INFO = { en: { code: "EN", name: "English" }, de: { code: "DE", name: "Deutsch" }, ja: { code: "JP", name: "日本語" }, ko: { code: "KR", name: "한국어" } };
-const langFlag = l => l === "ja" ? FLAG_JP : l === "ko" ? FLAG_KR : l === "de" ? FLAG_DE : FLAG_GB;
+/* Traditional Chinese: a neutral script badge instead of a flag (used in Taiwan and Hong Kong) */
+const FLAG_ZH = `<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#1f3a5f"/><text x="15" y="15.5" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="sans-serif">繁</text></svg>`;
+const LANG_INFO = { en: { code: "EN", name: "English" }, de: { code: "DE", name: "Deutsch" }, ja: { code: "JP", name: "日本語" }, ko: { code: "KR", name: "한국어" }, zh: { code: "ZH", name: "繁體中文" } };
+const langFlag = l => l === "ja" ? FLAG_JP : l === "ko" ? FLAG_KR : l === "zh" ? FLAG_ZH : l === "de" ? FLAG_DE : FLAG_GB;
 const FLAG_GB = `<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fgS"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="fgT"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#fgS)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#fgT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg>`;
 /* "Version 129" under the subtitle: number of the newest CHANGELOG entry (updates itself with every new entry) */
 /* ---------- announcement (big changes only) ----------
@@ -3597,7 +4143,7 @@ async function loadVisits() {
 function setLang(l, rerender = true) {
   LANG = LANGS.includes(l) ? l : "en";
   try { localStorage.setItem("mhlb-lang", LANG); } catch (e) {}
-  document.documentElement.lang = LANG;
+  document.documentElement.lang = LANG === "zh" ? "zh-Hant" : LANG;
   const b = document.getElementById("langBtn");
   // the button shows the CURRENT language, ▾ and the number of languages; the menu lists all of them
   b.innerHTML = langFlag(LANG) + `<span>${LANG_INFO[LANG].code}</span><i class="lang-caret" aria-hidden="true">▾</i><small class="lang-n">${LANGS.length}</small>`;
@@ -3607,8 +4153,8 @@ function setLang(l, rerender = true) {
   document.getElementById("tagline").innerHTML = LANG === "en" ? TAGLINE_EN : DICTS[LANG].TAGLINE;
   // introduction video: own video per language
   document.getElementById("introLink").href = LANG === "ja" ? "https://youtu.be/JpbHDOzmr_8" : "https://youtu.be/axVBnouN450";
-  document.getElementById("introText").textContent = { ja: "サイト紹介", ko: "사이트 소개", de: "Kurzvorstellung" }[LANG] || "Quick tour";
-  document.getElementById("introLen").textContent = { ja: "（1分）", ko: "(1분)", de: "(1 Min.)" }[LANG] || "(1 min)";
+  document.getElementById("introText").textContent = { ja: "サイト紹介", ko: "사이트 소개", zh: "網站介紹", de: "Kurzvorstellung" }[LANG] || "Quick tour";
+  document.getElementById("introLen").textContent = { ja: "（1分）", ko: "(1분)", zh: "（1 分鐘）", de: "(1 Min.)" }[LANG] || "(1 min)";
   translateStatic();
   if (typeof themeLabel === "function") themeLabel();
   siteVerLabel();
@@ -3721,7 +4267,7 @@ function toISO(v) {
 function fmtDate(iso) {
   if (!iso) return "??.??.20??";
   const [y, m, d] = iso.split("-");
-  return d && m && y ? (LANG === "ja" ? `${y}/${m}/${d}` : LANG === "ko" ? `${y}.${m}.${d}` : `${d}.${m}.${y}`) : iso;
+  return d && m && y ? (LANG === "ja" || LANG === "zh" ? `${y}/${m}/${d}` : LANG === "ko" ? `${y}.${m}.${d}` : `${d}.${m}.${y}`) : iso;
 }
 /* date cell; an unknown date is shown as a faint ??.??.20?? */
 /* "today", "yesterday", "3 days ago", "1 week ago", "2 months ago" … (exact date as tooltip) */
@@ -3802,7 +4348,7 @@ function writeHash() {
     if (state.wsMinW !== 10) p.set("minw", state.wsMinW);
   }
   if (LANG !== "en") p.set("lang", LANG);
-  else if (SEARCH_LANG === "ja" || SEARCH_LANG === "ko" || SEARCH_LANG === "de") p.set("lang", "en");   // opened as ?lang=ja/ko but switched to English: keep English on reload
+  else if (SEARCH_LANG === "ja" || SEARCH_LANG === "ko" || SEARCH_LANG === "zh" || SEARCH_LANG === "de") p.set("lang", "en");   // opened as ?lang=ja/ko but switched to English: keep English on reload
   history.replaceState(null, "", "#" + p.toString());
 }
 
@@ -3885,7 +4431,7 @@ async function load() {
     state.quests = qRows.map(q => {
       known.add(q["Spiel"] + "|" + q["Quest"]);
       return {
-        game: q["Spiel"], quest: q["Quest"], jp: q["Japanisch"],
+        game: q["Spiel"], quest: q["Quest"], jp: q["Japanisch"], ko: q["Koreanisch"], zh: q["Chinesisch"],
         // "Monster" column: comma-separated list, entered once per quest
         monsters: String(q["Monster"] || "").split(/[,;\n]/).map(m => m.trim()).filter(Boolean),
         order: Number(q["Reihenfolge"]) || 999, hint: q["Hinweis"],
@@ -4415,7 +4961,7 @@ function render() {
 function setNote(hints) {
   const note = document.getElementById("note");
   const txt = hints.join(" ");
-  note.hidden = !hints.length; note.textContent = LANG === "ja" ? txt.replace(/([。）]) +/g, "$1") : txt;
+  note.hidden = !hints.length; note.textContent = LANG === "ja" || LANG === "zh" ? txt.replace(/([。）]) +/g, "$1") : txt;
 }
 
 /* one weapon/quest row: rank, name block, up to 3 bars */
@@ -4491,7 +5037,7 @@ function renderQuestView() {
   if (!q) { title.innerHTML = ""; setNote([]); rowsEl.innerHTML = `<li class="status">${tr("No quests for this game yet.")}</li>`; return; }
 
   // second name under the title: Japanese in the English interface, the English original in the Japanese one
-  const other = LANG === "ja" ? (q.jp ? q.quest : "") : q.jp;
+  const other = qLoc(q) ? q.quest : LANG === "ja" ? "" : q.jp;
   const sub = [monsterTags(q), other ? `<span class="jp">${esc(other)}</span>` : ""].filter(Boolean).join("");
   const hp = q.hp
     ? `<p class="hpline">${hpPair(q)}<span class="hpx">${tr("ΣHP = total monster HP, ΔHP = HP removed by the weapon alone")}</span></p>`
@@ -4931,7 +5477,7 @@ function renderNewBar() {
 let calArchive = null;          // null = not loaded, "loading", or a list of runs
 let calOpen = false;
 try { calOpen = localStorage.getItem("mhlb-cal") === "1"; } catch (e) {}
-const CAL_WD_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], CAL_WD_JA = ["月", "火", "水", "木", "金", "土", "日"], CAL_WD_KO = ["월", "화", "수", "목", "금", "토", "일"], CAL_WD_DE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+const CAL_WD_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], CAL_WD_JA = ["月", "火", "水", "木", "金", "土", "日"], CAL_WD_KO = ["월", "화", "수", "목", "금", "토", "일"], CAL_WD_ZH = ["一", "二", "三", "四", "五", "六", "日"], CAL_WD_DE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const CAL_MON_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const wdIdx = iso => { const [y, m, d] = iso.split("-").map(Number); return (new Date(y, m - 1, d).getDay() + 6) % 7; };   // 0 = Monday
@@ -4956,8 +5502,8 @@ async function loadCalArchive() {
 }
 const CH_SPANS = [["7d", 7], ["1m", 30], ["3m", 91], ["6m", 182], ["1y", 365], ["All", 0]];
 const CAL_MON_DE = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
-const monShort = (m, y) => LANG === "ja" ? `${y}/${m + 1}` : LANG === "ko" ? `${String(y).slice(2)}년 ${m + 1}월` : `${(LANG === "de" ? CAL_MON_DE : CAL_MON_EN)[m]} '${String(y).slice(2)}`;
-const dayShort = iso => { const [y, m, d] = iso.split("-").map(Number); return LANG === "ja" || LANG === "ko" ? `${m}/${d}` : LANG === "de" ? `${d}. ${CAL_MON_DE[m - 1]}` : `${d} ${CAL_MON_EN[m - 1]}`; };
+const monShort = (m, y) => LANG === "ja" || LANG === "zh" ? `${y}/${m + 1}` : LANG === "ko" ? `${String(y).slice(2)}년 ${m + 1}월` : `${(LANG === "de" ? CAL_MON_DE : CAL_MON_EN)[m]} '${String(y).slice(2)}`;
+const dayShort = iso => { const [y, m, d] = iso.split("-").map(Number); return LANG === "ja" || LANG === "ko" || LANG === "zh" ? `${m}/${d}` : LANG === "de" ? `${d}. ${CAL_MON_DE[m - 1]}` : `${d} ${CAL_MON_EN[m - 1]}`; };
 const addDays = (iso, n) => { const [y, m, d] = iso.split("-").map(Number); return isoDay(new Date(y, m - 1, d + n)); };
 const dayDiff = (a, b) => { const p = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); }; return Math.round((p(b) - p(a)) / 864e5); };
 /* smooth line through the points without overshooting below 0 (monotone cubic) */
@@ -4998,7 +5544,7 @@ function renderCal() {
   const per = {};
   all.forEach(r => { if (r.date >= rel && r.date <= today) per[r.date] = (per[r.date] || 0) + 1; });
   const wNote = selW.length ? `<p class="ch-wf"><span class="ch-wf-i">${selW.map(k => weaponIcon(k, "small")).join("")}</span>` +
-    `<span>${tr("Weapon filter active: only {list}", { list: selW.map(k => esc(wn(k))).join(LANG === "ja" ? "、" : ", ") })}</span></p>` : "";
+    `<span>${tr("Weapon filter active: only {list}", { list: selW.map(k => esc(wn(k))).join(LANG === "ja" || LANG === "zh" ? "、" : ", ") })}</span></p>` : "";
   const totalDays = dayDiff(rel, today) + 1;
   // header numbers (like Steam Charts)
   let last7 = 0; for (let k = 0; k < 7; k++) last7 += per[addDays(today, -k)] || 0;
@@ -5052,7 +5598,7 @@ function renderCal() {
   const nPos = d => Math.min(100, Math.max(0, dayDiff(nFrom, d) / nDays * 100));
   let years = ""; for (let y = +rel.slice(0, 4) + 1; y <= +today.slice(0, 4); y++) years += `<span class="ch-yr" style="left:${nPos(y + "-01-01")}%">${y}</span>`;
   // weekday share since release (unchanged)
-  const wdNames = LANG === "ja" ? CAL_WD_JA : LANG === "ko" ? CAL_WD_KO : LANG === "de" ? CAL_WD_DE : CAL_WD_EN;
+  const wdNames = LANG === "ja" ? CAL_WD_JA : LANG === "ko" ? CAL_WD_KO : LANG === "zh" ? CAL_WD_ZH : LANG === "de" ? CAL_WD_DE : CAL_WD_EN;
   const wd = [0, 0, 0, 0, 0, 0, 0]; let tot = 0;
   Object.entries(per).forEach(([d, n]) => { wd[wdIdx(d)] += n; tot += n; });
   const wmax = Math.max(1, ...wd), top = wd.indexOf(Math.max(...wd));
@@ -5310,7 +5856,7 @@ async function t3Shot(toX, btn) {
     const pressed = id => document.querySelector(`#${id} button[aria-pressed="true"]`)?.textContent.trim() || "";
     const filters = [tr("Top 3"), pressed("metricSeg")];
     if (heroUntracked(state.game) !== "beta") filters.push(pressed("heroSeg"));
-    const other = q ? (LANG === "ja" ? (q.jp ? q.quest : "") : q.jp) : w ? (LANG === "en" ? w.jp : w.en) : "";
+    const other = q ? (qLoc(q) ? q.quest : LANG === "ja" ? "" : q.jp) : w ? (LANG === "en" ? w.jp : w.en) : "";
     box = document.createElement("div");
     box.className = "t3-shot";
     box.style.background = bg;
@@ -5739,6 +6285,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V203", when: "14.12.2026 22:05", items: [
+    "New language: Traditional Chinese (繁體中文, for Taiwan and Hong Kong) – menu, weapon and game names, plus quest names from the new “Chinesisch” column. Direct link: ?lang=zh.",
+    "Korean: quest names are now shown in Korean, too (new “Koreanisch” column); quests without a Korean name keep the English one." ] },
   { v: "V202", when: "14.12.2026 20:55", items: [
     "Top 3: instead of the YouTube icons, the whole cell opens the video; the runs with the newest upload date get a NEW sticker (within 14 days) or LATEST (older), explained under the table and in the image.",
     "Medium-wide screens: the view tabs use two rows, so the names fit." ] },
@@ -6231,6 +6780,7 @@ const RELEASES = [
   { ver: "3.13", from: 161, title: "Rules" },
   { ver: "3.13.1", from: 176, title: "Fixes" },
   { ver: "3.14", from: 197, title: "Posts Archive" },
+  { ver: "3.15", from: 203, title: "Traditional Chinese" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];

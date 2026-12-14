@@ -5,6 +5,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://foxinvictus.github.io/mh-time-attack/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://foxinvictus.github.io/mh-time-attack/?lang=ja"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://foxinvictus.github.io/mh-time-attack/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://foxinvictus.github.io/mh-time-attack/?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://foxinvictus.github.io/mh-time-attack/?lang=de"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://foxinvictus.github.io/mh-time-attack/"/>
   </url>
@@ -13,6 +14,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://foxinvictus.github.io/mh-time-attack/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://foxinvictus.github.io/mh-time-attack/?lang=ja"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://foxinvictus.github.io/mh-time-attack/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://foxinvictus.github.io/mh-time-attack/?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://foxinvictus.github.io/mh-time-attack/?lang=de"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://foxinvictus.github.io/mh-time-attack/"/>
   </url>
@@ -21,6 +23,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://foxinvictus.github.io/mh-time-attack/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://foxinvictus.github.io/mh-time-attack/?lang=ja"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://foxinvictus.github.io/mh-time-attack/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://foxinvictus.github.io/mh-time-attack/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://foxinvictus.github.io/mh-time-attack/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://foxinvictus.github.io/mh-time-attack/"/>
+  </url>
+  <url>
+    <loc>https://foxinvictus.github.io/mh-time-attack/?lang=zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://foxinvictus.github.io/mh-time-attack/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://foxinvictus.github.io/mh-time-attack/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://foxinvictus.github.io/mh-time-attack/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://foxinvictus.github.io/mh-time-attack/?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://foxinvictus.github.io/mh-time-attack/?lang=de"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://foxinvictus.github.io/mh-time-attack/"/>
   </url>
@@ -29,6 +41,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://foxinvictus.github.io/mh-time-attack/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://foxinvictus.github.io/mh-time-attack/?lang=ja"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://foxinvictus.github.io/mh-time-attack/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://foxinvictus.github.io/mh-time-attack/?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://foxinvictus.github.io/mh-time-attack/?lang=de"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://foxinvictus.github.io/mh-time-attack/"/>
   </url>
