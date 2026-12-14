@@ -1365,6 +1365,10 @@
     .posts-t .pl a { margin: 2px 0 2px 2px; padding: 3px 8px; font-size: 12px; }
   }
   .posts-none { color: var(--muted); }
+  .posts-cta { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; border: 1px dashed var(--gold); background: color-mix(in srgb, var(--gold) 8%, var(--ink-2)); }
+  .posts-cta > span { font-size: 20px; line-height: 1.2; }
+  .posts-cta p { margin: 0; line-height: 1.45; }
+  .posts-cta a { color: var(--gold); font-weight: 700; }
   .newest { border-collapse: separate; border-spacing: 0; width: 100%; font-variant-numeric: tabular-nums; }
   .newest th { position: sticky; top: 0; z-index: 2; background: var(--ink-2); text-align: left; padding: 10px 12px; font: 600 15px/1 "Barlow Condensed", sans-serif; color: var(--muted); }
   .newest td { border-top: 1px solid var(--ink-3); padding: 6px 12px; vertical-align: middle; }
@@ -2049,6 +2053,7 @@ const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko
    (with {placeholders}) to Japanese. Missing entries simply stay English.
    ========================================================= */
 const JA = {
+  "Did you analyse the damage output of the weapons yourself, or make a tweet or video about it? If it compares all 14 weapon types with each other – or explains an important bug of a weapon – it can be linked here. Just send me a DM on X.": "武器のダメージ量を自分で分析したり、それについてツイートや動画を作ったりしましたか？全14武器種を互いに比較している内容、または武器の重要なバグを解説している内容なら、ここにリンクできます。XでDMを送ってください。",
   "Topic": "テーマ",
   "Link": "リンク",
   "Bar chart race": "バーチャートレース",
@@ -2057,7 +2062,7 @@ const JA = {
   "Posts": "投稿",
   "Posts Archive": "投稿アーカイブ",
   "Analyses, threads & bar chart races": "分析・スレッド・バーチャートレース",
-  "Bar chart race videos, weapon analyses and threads by Fox Invictus.": "Fox Invictusによるバーチャートレース動画、武器分析、スレッド。",
+  "Bar chart race videos, weapon analyses and threads.": "バーチャートレース動画、武器分析、スレッド。",
   "Bar chart races": "バーチャートレース",
   "Analyses & threads": "分析・スレッド",
   "All games": "すべてのゲーム",
@@ -2380,6 +2385,7 @@ const JA = {
 };
 /* Korean: same keys as JA (English text → Korean). Quest and monster names stay English. */
 const KO = {
+  "Did you analyse the damage output of the weapons yourself, or make a tweet or video about it? If it compares all 14 weapon types with each other – or explains an important bug of a weapon – it can be linked here. Just send me a DM on X.": "직접 무기 대미지를 분석했거나 그에 관한 트윗이나 영상을 만드셨나요? 14종 무기를 모두 서로 비교한 내용이거나 무기의 중요한 버그를 설명하는 내용이라면 여기에 링크할 수 있습니다. X로 DM을 보내 주세요.",
   "Topic": "주제",
   "Link": "링크",
   "Bar chart race": "바 차트 레이스",
@@ -2387,7 +2393,7 @@ const KO = {
   "Posts": "게시물",
   "Posts Archive": "게시물 아카이브",
   "Analyses, threads & bar chart races": "분석, 스레드, 바 차트 레이스",
-  "Bar chart race videos, weapon analyses and threads by Fox Invictus.": "Fox Invictus의 바 차트 레이스 영상, 무기 분석, 스레드.",
+  "Bar chart race videos, weapon analyses and threads.": "바 차트 레이스 영상, 무기 분석, 스레드.",
   "Bar chart races": "바 차트 레이스",
   "Analyses & threads": "분석 및 스레드",
   "All games": "모든 게임",
@@ -2894,6 +2900,7 @@ const KO = {
 };
 /* German: same keys as JA / KO. Quest and monster names stay English. */
 const DE = {
+  "Did you analyse the damage output of the weapons yourself, or make a tweet or video about it? If it compares all 14 weapon types with each other – or explains an important bug of a weapon – it can be linked here. Just send me a DM on X.": "Hast du selbst den Schadensausstoß der Waffen analysiert oder einen Tweet oder ein Video dazu gemacht? Wenn darin alle 14 Waffentypen miteinander verglichen werden – oder ein wichtiger Bug einer Waffe erklärt wird –, kann es hier verlinkt werden. Schreib mir einfach eine DM auf X.",
   "Topic": "Thema",
   "Link": "Link",
   "Bar chart race": "Bar Chart Race",
@@ -2901,7 +2908,7 @@ const DE = {
   "Posts": "Beiträge",
   "Posts Archive": "Beitragsarchiv",
   "Analyses, threads & bar chart races": "Analysen, Threads & Bar Chart Races",
-  "Bar chart race videos, weapon analyses and threads by Fox Invictus.": "Bar-Chart-Race-Videos, Waffenanalysen und Threads von Fox Invictus.",
+  "Bar chart race videos, weapon analyses and threads.": "Bar-Chart-Race-Videos, Waffenanalysen und Threads.",
   "Bar chart races": "Bar Chart Races",
   "Analyses & threads": "Analysen & Threads",
   "All games": "Alle Spiele",
@@ -4695,7 +4702,7 @@ let postsLoading = false;
 function renderPostsView() {
   document.getElementById("boardTitle").innerHTML =
     `<h2 class="with-icon"><img class="vicon" src="icons/UI/posts-archive.png" alt="" onerror="this.remove()"><span>${tr("Posts")}</span></h2>` +
-    `<p>${tr("Bar chart race videos, weapon analyses and threads by Fox Invictus.")}</p>`;
+    `<p>${tr("Bar chart race videos, weapon analyses and threads.")}</p>`;
   setNote([]);
   const el = document.getElementById("table");
   if (!state.posts) {
@@ -4726,6 +4733,7 @@ function renderPostsView() {
   }
   const label = t => /^x$/i.test(t) ? "X (Twitter)" : /bar chart|youtube/i.test(t) ? "YouTube" : t;
   el.innerHTML = `<div class="posts">` +
+    `<div class="posts-cta"><span aria-hidden="true">💡</span><p>${esc(tr("Did you analyse the damage output of the weapons yourself, or make a tweet or video about it? If it compares all 14 weapon types with each other – or explains an important bug of a weapon – it can be linked here. Just send me a DM on X."))} <a href="https://x.com/fox_invictus" target="_blank" rel="noopener">@fox_invictus</a></p></div>` +
     `<div class="posts-filter" role="group">${["", ...games].map(g => `<button type="button" data-g="${esc(g)}" aria-pressed="${(state.postGame || "") === g}">${esc(g ? gameName(g) : tr("All games"))}</button>`).join("")}</div>` +
     (rows.length ? `<table class="posts-t"><thead><tr><th scope="col">${tr("Date")}</th><th scope="col">${tr("Topic")}</th><th scope="col" class="pv"></th><th scope="col">${tr("Link")}</th></tr></thead><tbody>` +
       rows.map(g => {
@@ -5685,6 +5693,10 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V200", when: "14.12.2026 18:40", items: [
+    "Posts: posts that explain an important bug of a weapon can be linked as well." ] },
+  { v: "V199", when: "14.12.2026 18:35", items: [
+    "Posts: invitation to send in your own weapon analyses (all 14 weapons compared) via DM on X." ] },
   { v: "V198", when: "14.12.2026 18:45", items: [
     "Posts: shorter tab name, Community gets more room (own row on phones); the archive is now a compact table – date, topic, small preview, links." ] },
   { v: "V197", when: "14.12.2026 18:30", items: [
