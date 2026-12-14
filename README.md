@@ -3,11 +3,11 @@
 **Monster Hunter time attack (TA) leaderboards across several games – with automatic weapon tier lists.**
 Collected by **Fox Invictus**.
 
-**▶ Website:** https://foxinvictus.github.io/mh-time-attack/ · [日本語](https://foxinvictus.github.io/mh-time-attack/#lang=ja)
+**▶ Website:** https://foxinvictus.github.io/mh-time-attack/ · [日本語](https://foxinvictus.github.io/mh-time-attack/?lang=ja) · [한국어](https://foxinvictus.github.io/mh-time-attack/?lang=ko) · [Deutsch](https://foxinvictus.github.io/mh-time-attack/?lang=de)
 
 ## Games
 
-Monster Hunter **Wilds**, **Rise / Sunbreak** and **World / Iceborne** – including their open betas.
+Monster Hunter **Wilds: Ascendance** (open beta), **Wilds**, **Rise / Sunbreak** and **World / Iceborne** – including their open betas.
 
 ## Features
 
@@ -21,13 +21,13 @@ Monster Hunter **Wilds**, **Rise / Sunbreak** and **World / Iceborne** – inclu
 - **Newest runs** and **Hall of Fame** – latest records and most active runners
 - **Submit a run** – send in a missing run directly on the site
 - **Report an issue** – flag a wrong time, quest, weapon or Heroics label (Monster Hunter Wilds and newer)
-- **Vote for the next game** and **FAQ**
-- **English & Japanese** interface (日本語), light and dark mode, shareable links for every view
+- **Rules**, **vote for the next game** and **FAQ**
+- **English, Japanese, Korean & German** interface (日本語 · 한국어 · Deutsch), light and dark mode, shareable links for every view
 
 ## How runs are collected
 
 - A **YouTube API script** regularly searches for new runs and reads weapon, time and Heroics from the video title
-- A **Python tool** checks Heroics semi-automatically by taking snapshots of the HP bar in each video
+- **Heroics** is checked by hand
 - A **ratio check** flags suspiciously fast or slow runs
 - Everything is **reviewed by hand** before it appears on the site – submitted runs are checked first
 
