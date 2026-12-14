@@ -2109,7 +2109,7 @@ const JA = {
   " (open beta test)": "（オープンベータテスト）",
   "{n} recorded run": "{n}件の記録", "{n} recorded runs": "{n}件の記録", "Weapons": "武器",
   // heroics note
-  "Open beta: Heroics runs aren't shown here – they go to the archive (see Rules).": "OBT：火事場の記録は表示されず、アーカイブに保存されます（ルール参照）。",
+  "Open beta: runs in which the meal skill お食事火事場力 (Heroics / Adrenaline) triggered aren't shown here – they're in the archive (see Rules).": "OBT：食事スキル「お食事火事場力」が発動した記録はここには表示されず、アーカイブにあります（ルール参照）。",
   "⚠️ Important: for games released before Monster Hunter Rise, Heroics runs are detected automatically from the YouTube video title (YouTube API). Some runs may be marked incorrectly.":
     "⚠️ 注意：モンスターハンターライズより前の作品では、火事場の記録をYouTube動画のタイトルから自動判定しています（YouTube API）。一部の記録は誤って判定されている可能性があります。",
   // rows
@@ -2494,7 +2494,7 @@ const KO = {
   "{n} recorded run": "등록된 기록 {n}개",
   "{n} recorded runs": "등록된 기록 {n}개",
   "Weapons": "무기",
-  "Open beta: Heroics runs aren't shown here – they go to the archive (see Rules).": "OBT: 재난대처능력 기록은 표시되지 않고 보관됩니다(규칙 참고).",
+  "Open beta: runs in which the meal skill お食事火事場力 (Heroics / Adrenaline) triggered aren't shown here – they're in the archive (see Rules).": "OBT: 식사 스킬 「お食事火事場力」(재난대처능력)가 발동한 기록은 여기에 표시되지 않고 보관되어 있습니다(규칙 참고).",
   "⚠️ Important: for games released before Monster Hunter Rise, Heroics runs are detected automatically from the YouTube video title (YouTube API). Some runs may be marked incorrectly.": "⚠️ 중요: 몬스터 헌터 라이즈 이전 작품은 재난대처능력 기록을 YouTube 영상 제목에서 자동으로 판별합니다 (YouTube API). 일부 기록이 잘못 표시되어 있을 수 있습니다.",
   "Rank {n} in this quest": "이 퀘스트 {n}위",
   "Rank {n}": "{n}위",
@@ -2995,7 +2995,7 @@ const DE = {
   "{n} recorded run": "{n} eingetragener Run",
   "{n} recorded runs": "{n} eingetragene Runs",
   "Weapons": "Waffen",
-  "Open beta: Heroics runs aren't shown here – they go to the archive (see Rules).": "OBT: Heroics-Runs werden hier nicht angezeigt, sie kommen ins Archiv (siehe Regeln).",
+  "Open beta: runs in which the meal skill お食事火事場力 (Heroics / Adrenaline) triggered aren't shown here – they're in the archive (see Rules).": "OBT: Runs, in denen der Mahlzeiten-Skill お食事火事場力 (Heroics / Adrenalin) ausgelöst hat, werden hier nicht angezeigt – sie liegen im Archiv (siehe Regeln).",
   "⚠️ Important: for games released before Monster Hunter Rise, Heroics runs are detected automatically from the YouTube video title (YouTube API). Some runs may be marked incorrectly.": "⚠️ Wichtig: Bei Spielen vor Monster Hunter Rise werden Heroics-Runs automatisch am YouTube-Videotitel erkannt (YouTube API). Einige Runs können falsch markiert sein.",
   "Rank {n} in this quest": "Platz {n} in dieser Quest",
   "Rank {n}": "Platz {n}",
@@ -4182,7 +4182,7 @@ function syncControls() {
   na.hidden = !heroNa || state.view === "hof" || state.view === "strength";
   na.classList.toggle("warn", heroNa === "old");
   na.textContent = heroNa === "beta"
-    ? tr("Open beta: Heroics runs aren't shown here – they go to the archive (see Rules).")
+    ? tr("Open beta: runs in which the meal skill お食事火事場力 (Heroics / Adrenaline) triggered aren't shown here – they're in the archive (see Rules).")
     : tr("⚠️ Important: for games released before Monster Hunter Rise, Heroics runs are detected automatically from the YouTube video title (YouTube API). Some runs may be marked incorrectly.");
   document.querySelectorAll("#metricSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.metric === state.metric));
   document.querySelectorAll("#sortSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.sort === state.sort));
@@ -5172,7 +5172,7 @@ async function t3Shot(toX, btn) {
       onclone: d => { d.documentElement.classList.add("shot"); glossForShot(d); } });
     document.documentElement.classList.remove("shot");
     const blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.92));
-    const name = ("mh-top3-" + (state.game || "") + "-" + (q ? q.quest : w ? w.en : "")).replace(/[^\w.-]+/g, "-").toLowerCase() + ".jpg";
+    const name = shotFileName("top3", q ? q.quest : w ? w.en : "");
     const file = new File([blob], name, { type: "image/jpeg" });
     if (phoneShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file], text: postText + "\n" + pageUrl });
@@ -5193,6 +5193,16 @@ async function t3Shot(toX, btn) {
     box?.remove();
     btn.disabled = false; btn.textContent = old;
   }
+}
+/* file name of a saved image: kind, game, subject, website version and the exact time
+   (e.g. mh-top3_MHWA-OBT_5-slay-the-teostra_v3.13.1_2026-12-14_17-58-03.jpg) – so nothing gets overwritten */
+function shotFileName(kind, subject) {
+  const clean = t => String(t || "").replace(/\u03b2/g, "-OBT").replace(/[^\w.-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+  const d = new Date(), p2 = n => String(n).padStart(2, "0");
+  const stamp = `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}_${p2(d.getHours())}-${p2(d.getMinutes())}-${p2(d.getSeconds())}`;
+  let ver = "";
+  try { ver = "v" + releaseOf(buildNo(CHANGELOG[0])).ver; } catch (e) {}
+  return ["mh-" + kind, clean(state.game), clean(subject).toLowerCase(), ver, stamp].filter(Boolean).join("_") + ".jpg";
 }
 async function tierShot(share, btn, label, kind = "Weapon tier list", logo = null) {
   const split = document.querySelector("#wsChart .ws-split");
@@ -5257,7 +5267,7 @@ async function tierShot(share, btn, label, kind = "Weapon tier list", logo = nul
       onclone: d => { d.documentElement.classList.add("shot"); glossForShot(d); } });
     document.documentElement.classList.remove("shot");   // "shot": no moving shine / overlay in the saved image
     const blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.92));
-    const name = ((kind === "Weapon ranking" ? "mh-weapon-ranking-" : "mh-tier-list-") + label).replace(/[^\w.-]+/g, "-").toLowerCase() + ".jpg";
+    const name = shotFileName(kind === "Weapon ranking" ? "weapon-ranking" : "tier-list", label);
     const file = new File([blob], name, { type: "image/jpeg" });
     if (share && navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file], title: "MH Speedrun Leaderboards", text: tr(kind) + " · " + label + " – https://foxinvictus.github.io/mh-time-attack/" });
@@ -5554,6 +5564,10 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V196", when: "14.12.2026 18:05", items: [
+    "Open beta hint above the table names the meal skill お食事火事場力 (Heroics / Adrenaline)." ] },
+  { v: "V195", when: "14.12.2026 18:00", items: [
+    "Saved images: the file name has the game, the website version and the exact time (date, hour, minute, second), so nothing gets overwritten." ] },
   { v: "V194", when: "14.12.2026 17:50", items: [
     "Weapon Strength images (bars, tier list, table): \"As of <date>\" under the title." ] },
   { v: "V193", when: "14.12.2026 17:45", items: [
