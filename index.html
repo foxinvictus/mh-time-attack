@@ -517,6 +517,11 @@
   .viewbar { max-width: 1280px; margin: 0 auto; padding: 16px 24px 0; }
   /* three categories: Leaderboards (4 tabs) · Analysis · Community, each its own box with a caption */
   .views { display: grid; grid-template-columns: 4fr 1.2fr 2.3fr; gap: 18px; }
+  /* medium screens: Leaderboards on its own row, Analysis + Community below */
+  @media (max-width: 1240px) and (min-width: 821px) {
+    .views { grid-template-columns: 1fr 2fr; gap: 12px 18px; }
+    .views > .vcat:first-child { grid-column: 1 / -1; }
+  }
   .vcat { display: grid; gap: 5px; min-width: 0; }
   .vcap { font: 600 12px/1 "Barlow", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-left: 2px; }
   .vgroup {
@@ -734,7 +739,18 @@
   .run.minor .meta .watch, .run.minor .meta .watch img { width: 16px; height: 16px; }
   .top3 td .watch { position: absolute; right: 5px; bottom: 5px; width: 18px; height: 18px; }
   .top3 td .watch img { width: 18px; height: 18px; }
-  .top3 td { padding-right: 28px; }
+  .top3 td { padding-right: 12px; }
+  /* whole cell opens the video */
+  .top3 td a.cell { color: inherit; text-decoration: none; }
+  .top3 td a.cell::after { content: ""; position: absolute; inset: 0; }
+  .top3 td:has(a.cell):hover { filter: brightness(1.08); }
+  /* NEW / LATEST sticker */
+  .t3-fresh { display: inline-block; padding: 2px 6px; border-radius: 4px; font: 800 11px/1.1 "Barlow", sans-serif; letter-spacing: .05em; color: #fff; }
+  .t3-fresh.new { background: #e8312a; }
+  .t3-fresh.latest { background: #6b7a80; }
+  .top3 td .t3-fresh { position: absolute; right: 5px; bottom: 5px; pointer-events: none; }
+  .t3-freshnote { margin: 8px 2px 0; font-size: 14px; color: var(--muted); }
+  .t3-shot .t3-freshnote { margin-top: 8px; }
   .newest td.n-watch { width: 44px; text-align: center; }
   .newest td.n-watch .watch { vertical-align: middle; }
   /* Weapon Strength */
@@ -2053,6 +2069,8 @@ const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko
    (with {placeholders}) to Japanese. Missing entries simply stay English.
    ========================================================= */
 const JA = {
+  "= uploaded on {d} (newest upload in this table)": "= {d}にアップロード（この表で最新）",
+  "= newest run in this table, uploaded on {d}": "= この表の最新記録（{d}アップロード）",
   "Analysis": "分析",
   "Spreadsheet": "スプレッドシート",
   "Did you analyse the damage output of the weapons yourself, or make a tweet or video about it? If it compares all 14 weapon types with each other – or explains an important bug of a weapon – it can be linked here. Just send me a DM on X.": "武器のダメージ量を自分で分析したり、それについてツイートや動画を作ったりしましたか？全14武器種を互いに比較している内容、または武器の重要なバグを解説している内容なら、ここにリンクできます。XでDMを送ってください。",
@@ -2387,6 +2405,8 @@ const JA = {
 };
 /* Korean: same keys as JA (English text → Korean). Quest and monster names stay English. */
 const KO = {
+  "= uploaded on {d} (newest upload in this table)": "= {d} 업로드 (이 표에서 가장 최신)",
+  "= newest run in this table, uploaded on {d}": "= 이 표의 최신 기록 ({d} 업로드)",
   "Spreadsheet": "스프레드시트",
   "Did you analyse the damage output of the weapons yourself, or make a tweet or video about it? If it compares all 14 weapon types with each other – or explains an important bug of a weapon – it can be linked here. Just send me a DM on X.": "직접 무기 대미지를 분석했거나 그에 관한 트윗이나 영상을 만드셨나요? 14종 무기를 모두 서로 비교한 내용이거나 무기의 중요한 버그를 설명하는 내용이라면 여기에 링크할 수 있습니다. X로 DM을 보내 주세요.",
   "Topic": "주제",
@@ -2903,6 +2923,8 @@ const KO = {
 };
 /* German: same keys as JA / KO. Quest and monster names stay English. */
 const DE = {
+  "= uploaded on {d} (newest upload in this table)": "= hochgeladen am {d} (neuester Upload in dieser Tabelle)",
+  "= newest run in this table, uploaded on {d}": "= neuester Run dieser Tabelle, hochgeladen am {d}",
   "Spreadsheet": "Tabelle",
   "Did you analyse the damage output of the weapons yourself, or make a tweet or video about it? If it compares all 14 weapon types with each other – or explains an important bug of a weapon – it can be linked here. Just send me a DM on X.": "Hast du selbst den Schadensausstoß der Waffen analysiert oder einen Tweet oder ein Video dazu gemacht? Wenn darin alle 14 Waffentypen miteinander verglichen werden – oder ein wichtiger Bug einer Waffe erklärt wird –, kann es hier verlinkt werden. Schreib mir einfach eine DM auf X.",
   "Topic": "Thema",
@@ -4573,8 +4595,19 @@ function renderWeaponView() {
    One row per weapon (or quest), three fixed columns for places 1-3: the selected value
    (time, DPS or ratio) linking to the video, the channel underneath, H for Heroics.
    Fixed column widths, so nothing ever needs horizontal scrolling. */
+/* NEW / LATEST sticker of the Top 3 table: the runs with the newest YouTube upload date of the runs shown.
+   Uploaded within the last 14 days → NEW, older → LATEST (still the most recent run of this table). */
+const FRESH_DAYS = 14;
+function freshOf(rows) {
+  const shown = rows.flatMap(row => row.list.slice(0, 3)).filter(r => r && /^\d{4}-\d{2}-\d{2}$/.test(r.date || ""));
+  if (!shown.length) return null;
+  const date = shown.reduce((m, r) => r.date > m ? r.date : m, "");
+  const age = (Date.now() - new Date(date + "T12:00:00").getTime()) / 864e5;
+  return { date, kind: age <= FRESH_DAYS ? "new" : "latest" };
+}
 function renderTop3Table(rows, firstHead, cls) {
   const tableEl = document.getElementById("table");
+  const fresh = freshOf(rows);
   const head = `<thead><tr><th class="t3-lab" scope="col">${firstHead}</th>` +
     [1, 2, 3].map(n => `<th scope="col"><span class="medal">${medalImg(n)}</span></th>`).join("") + `</tr></thead>`;
   const body = rows.map(row => {
@@ -4589,7 +4622,8 @@ function renderTop3Table(rows, firstHead, cls) {
                  : state.metric === "ratio" && u.ratio ? u.ratio.short + "×" : r.time;
       const t = tint(row.k, strength(u.ratioVal) * (j ? 0.75 : 1));
       return `<td style="background:${t.bg};color:${t.fg};--fg:${t.fg}">` +
-        videoLink(r, "cell", main, row.what) + watchLink(r, row.what) +
+        videoLink(r, "cell", main, row.what) +   // the whole cell opens the video (no extra YouTube icon)
+        (fresh && r.date === fresh.date ? `<span class="t3-fresh ${fresh.kind}">${fresh.kind === "new" ? "NEW" : "LATEST"}</span>` : "") +
         (r.channel ? `<span class="t3-ch" title="${esc("YouTube: " + (r.channelFull || r.channel))}">${esc(r.channel)}</span>` : "") +
         (r.heroics ? `<span class="hmark himg" title="${esc(tr("Heroics run"))}">${heroIcon()}</span>` : "") + `</td>`;
     }).join("");
@@ -4597,7 +4631,9 @@ function renderTop3Table(rows, firstHead, cls) {
   }).join("");
   const shot = `<div class="t3-shotbar"><button type="button" class="shot-btn" data-t3="save">⤓ ${tr("Save image")}</button>` +
     `<button type="button" class="shot-btn" data-t3="x">${tr("Post on X")}</button></div>`;
-  tableEl.innerHTML = shot + `<table class="top3 ${cls}">${head}<tbody>${body}</tbody></table>`;
+  const freshNote = fresh ? `<p class="t3-freshnote"><span class="t3-fresh ${fresh.kind}">${fresh.kind === "new" ? "NEW" : "LATEST"}</span> ` +
+    esc(tr(fresh.kind === "new" ? "= uploaded on {d} (newest upload in this table)" : "= newest run in this table, uploaded on {d}", { d: fmtDate(fresh.date) })) + `</p>` : "";
+  tableEl.innerHTML = shot + `<table class="top3 ${cls}">${head}<tbody>${body}</tbody></table>` + freshNote;
   tableEl.querySelectorAll("[data-t3]").forEach(b => b.onclick = () => t3Shot(b.dataset.t3 === "x", b));
   tableEl.querySelectorAll(".qbtn").forEach(b => b.onclick = () => { state.view = "quest"; state.quest = b.dataset.q; state.depth = 3; render(); });
 }
@@ -5291,6 +5327,8 @@ async function t3Shot(toX, btn) {
     clone.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = "eager"; const src = im.getAttribute("src"); im.removeAttribute("src"); im.setAttribute("src", src); });
     box.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = "eager"; });
     box.appendChild(clone);
+    const fn = document.querySelector("#table .t3-freshnote");
+    if (fn) box.appendChild(fn.cloneNode(true));   // "NEW = uploaded on …" also in the image
     box.insertAdjacentHTML("beforeend", `<div class="shot-foot">foxinvictus.github.io/mh-time-attack</div>`);
     document.body.appendChild(box);
     await Promise.all([...box.querySelectorAll("img")].map(im => im.complete ? 0 : new Promise(r => {
@@ -5701,6 +5739,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V202", when: "14.12.2026 20:55", items: [
+    "Top 3: instead of the YouTube icons, the whole cell opens the video; the runs with the newest upload date get a NEW sticker (within 14 days) or LATEST (older), explained under the table and in the image.",
+    "Medium-wide screens: the view tabs use two rows, so the names fit." ] },
   { v: "V201", when: "14.12.2026 19:50", items: [
     "Posts: spreadsheets as their own link type (shown first, e.g. the Ascendance beta motion values)." ] },
   { v: "V200", when: "14.12.2026 18:40", items: [
