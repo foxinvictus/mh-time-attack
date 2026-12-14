@@ -852,6 +852,8 @@
   .t3-shot .t3-logo .t3-lg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; }
   .t3-shot .t3-logo .shot-tag { position: absolute; right: 0; bottom: 0; padding: 3px 8px; border-radius: 4px; background: var(--gold); color: var(--on-gold); font: 700 15px/1 "Barlow Condensed", sans-serif; letter-spacing: .04em; }
   /* "As of <date>": the most important pill – new runs come in all the time */
+  .ws-shot .ws-asof { margin: -4px 0 12px; }
+  .ws-shot .ws-asof span { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--gold); color: #1b1408; font: 800 16px/1.2 "Barlow", "Noto Sans JP", sans-serif; }
   .t3-shot .shot-filters span.shot-asof { border-color: var(--gold); background: var(--gold); color: #1b1408; font-weight: 800; }
   .t3-shot .shot-filters span.shot-asof + span { border-color: var(--ink-3); color: inherit; }
   .t3-shot .top3 thead th { position: static; }
@@ -5205,7 +5207,9 @@ async function tierShot(share, btn, label, kind = "Weapon tier list", logo = nul
     box.className = "ws-shot";
     box.style.background = bg;
     box.innerHTML = `<div class="shot-head"><img src="icons/UI/favicon.png?v=2" alt="" onerror="this.remove()"><div><strong>MH Speedrun Leaderboards</strong>` +
-      `<span>${esc(tr(kind))} · ${esc(label)}</span></div>${shotLogo(logo)}</div>`;
+      `<span>${esc(tr(kind))} · ${esc(label)}</span></div>${shotLogo(logo)}</div>` +
+      // date of the image – the values change almost every day
+      `<div class="ws-asof"><span>${esc(tr("As of {d}", { d: fmtDate(new Date().toISOString().slice(0, 10)) }))}</span></div>`;
     const clone = split.cloneNode(true);
     clone.querySelectorAll("details").forEach(d => d.remove());
     // html2canvas cannot draw range inputs: replace the slider with a drawn track + knob
@@ -5550,6 +5554,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V194", when: "14.12.2026 17:50", items: [
+    "Weapon Strength images (bars, tier list, table): \"As of <date>\" under the title." ] },
   { v: "V193", when: "14.12.2026 17:45", items: [
     "Rules / Submit (open betas): Heroics exists as the meal skill お食事火事場力 – eating the meal is fine, but the skill must not trigger during the run." ] },
   { v: "V192", when: "14.12.2026 17:40", items: [
