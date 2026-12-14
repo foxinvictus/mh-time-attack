@@ -516,7 +516,7 @@
   /* ---------- view switcher ---------- */
   .viewbar { max-width: 1280px; margin: 0 auto; padding: 16px 24px 0; }
   /* three categories: Leaderboards (4 tabs) · Analysis · Community, each its own box with a caption */
-  .views { display: grid; grid-template-columns: 4fr 1.2fr 1.2fr; gap: 18px; }
+  .views { display: grid; grid-template-columns: 4fr 1.2fr 2.3fr; gap: 18px; }
   .vcat { display: grid; gap: 5px; min-width: 0; }
   .vcap { font: 600 12px/1 "Barlow", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-left: 2px; }
   .vgroup {
@@ -1344,25 +1344,26 @@
   .posts-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
   .posts-filter button { border: 1px solid var(--ink-3); background: var(--ink-2); color: var(--paper); border-radius: 999px; padding: 5px 12px; font: 600 14px/1.2 "Barlow", "Noto Sans JP", sans-serif; cursor: pointer; }
   .posts-filter button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
-  .posts h3 { margin: 0 0 10px; font: 700 24px/1.1 "Barlow Condensed", sans-serif; }
-  .posts section + section { margin-top: 26px; }
-  .bcr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
-  .bcr { display: block; border-radius: 10px; overflow: hidden; background: var(--ink-2); border: 1px solid var(--ink-3); color: var(--paper); text-decoration: none; }
-  .bcr:hover { border-color: var(--gold); }
-  .bcr .th { position: relative; display: block; aspect-ratio: 16 / 9; background: #000; }
-  .bcr .th img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .bcr .th::after { content: "▶"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 54px; height: 38px; border-radius: 10px; background: rgba(230,33,23,.9); color: #fff; display: grid; place-items: center; font-size: 18px; }
-  .bcr .bt { display: block; padding: 8px 10px 10px; }
-  .bcr .bt b { display: block; font: 700 17px/1.2 "Barlow Condensed", "Noto Sans JP", sans-serif; }
-  .bcr .bt small { color: var(--muted); font-size: 13px; }
-  .post-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .post-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 12px; border-radius: 10px; background: var(--ink-2); border: 1px solid var(--ink-3); }
-  .post-list .pd { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; min-width: 82px; }
-  .post-list .pg { font: 700 13px/1 "Barlow Condensed", sans-serif; padding: 3px 7px; border-radius: 5px; background: var(--ink-3); }
-  .post-list .pt { flex: 1 1 260px; font-weight: 600; min-width: 0; }
-  .post-list .pl { display: inline-flex; gap: 6px; }
-  .post-list .pl a { padding: 4px 11px; border-radius: 999px; border: 1px solid var(--ink-3); color: var(--paper); font-weight: 700; font-size: 13px; text-decoration: none; white-space: nowrap; }
-  .post-list .pl a:hover { border-color: var(--gold); }
+  .posts-t { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--ink-2); border: 1px solid var(--ink-3); border-radius: 10px; overflow: hidden; }
+  .posts-t th { text-align: left; padding: 9px 12px; font: 600 14px/1 "Barlow Condensed", sans-serif; color: var(--muted); border-bottom: 1px solid var(--ink-3); }
+  .posts-t td { padding: 7px 12px; border-bottom: 1px solid var(--ink-3); vertical-align: middle; }
+  .posts-t tr:last-child td { border-bottom: 0; }
+  .posts-t .pd { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 14px; }
+  .posts-t .pt b { display: block; font: 700 17px/1.2 "Barlow Condensed", "Noto Sans JP", sans-serif; color: var(--paper); }
+  .posts-t .pt small { display: flex; align-items: center; gap: 6px; margin-top: 2px; color: var(--muted); font-size: 12px; }
+  .posts-t .pg { font: 700 12px/1 "Barlow Condensed", sans-serif; padding: 2px 6px; border-radius: 4px; background: var(--ink-3); color: var(--paper); }
+  .posts-t .pv { width: 72px; padding: 4px 6px; }
+  .posts-t .pv img { display: block; width: 64px; height: 36px; object-fit: cover; border-radius: 4px; }
+  .posts-t .pl { white-space: nowrap; text-align: right; }
+  .posts-t .pl a { display: inline-block; margin-left: 4px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--ink-3); color: var(--paper); font-weight: 700; font-size: 13px; text-decoration: none; }
+  .posts-t .pl a:hover { border-color: var(--gold); }
+  @media (max-width: 640px) {
+    .posts-t th:nth-child(3), .posts-t .pv { display: none; }
+    .posts-t td, .posts-t th { padding: 7px 8px; }
+    .posts-t .pd { font-size: 12px; }
+    .posts-t .pl { white-space: normal; }
+    .posts-t .pl a { margin: 2px 0 2px 2px; padding: 3px 8px; font-size: 12px; }
+  }
   .posts-none { color: var(--muted); }
   .newest { border-collapse: separate; border-spacing: 0; width: 100%; font-variant-numeric: tabular-nums; }
   .newest th { position: sticky; top: 0; z-index: 2; background: var(--ink-2); text-align: left; padding: 10px 12px; font: 600 15px/1 "Barlow Condensed", sans-serif; color: var(--muted); }
@@ -1521,6 +1522,7 @@
     body[data-view="weapon"] .row { grid-template-columns: 38px 1fr; }
     .views { grid-template-columns: 1fr 1fr; gap: 12px 10px; }
     .vcat:first-child { grid-column: 1 / -1; }
+    .vcat:nth-child(n+2) { grid-column: 1 / -1; }   /* Analysis and Community: one full row each */
     .vcat:first-child .vgroup { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .vcat:first-child button:nth-child(even) { border-right: 0; }
     .vcat:first-child button:nth-child(-n+2) { border-bottom: 1px solid var(--ink-3); }
@@ -1727,7 +1729,7 @@
    </div></div>
    <div class="vcat"><span class="vcap" aria-hidden="true">Community</span><div class="vgroup">
     <button role="tab" data-view="hof" aria-selected="false"><img class="vicon" src="icons/UI/hall-of-fame.png" alt="" onerror="this.remove()"><strong>Hall of Fame</strong><span>Medal table and most active runners</span></button>
-    <button role="tab" data-view="posts" aria-selected="false"><img class="vicon" src="icons/UI/posts-archive.png" alt="" onerror="this.remove()"><strong>Posts Archive</strong><span>Analyses, threads & bar chart races</span></button>
+    <button role="tab" data-view="posts" aria-selected="false"><img class="vicon" src="icons/UI/posts-archive.png" alt="" onerror="this.remove()"><strong>Posts</strong><span>Analyses, threads & bar chart races</span></button>
    </div></div>
   </div>
 </div>
@@ -1742,7 +1744,7 @@
   <button data-view="newest"><img src="icons/UI/newest-runs.png" alt="" onerror="this.remove()"><span>Newest Runs</span></button>
   <button data-view="strength"><img src="icons/UI/weapon-strength.png" alt="" onerror="this.remove()"><span>Weapon Strength</span></button>
   <button data-view="hof"><img src="icons/UI/hall-of-fame.png" alt="" onerror="this.remove()"><span>Hall of Fame</span></button>
-  <button data-view="posts"><img src="icons/UI/posts-archive.png" alt="" onerror="this.replaceWith('📰')"><span>Posts Archive</span></button>
+  <button data-view="posts"><img src="icons/UI/posts-archive.png" alt="" onerror="this.replaceWith('📰')"><span>Posts</span></button>
   </div>
 </nav>
 <!-- light / dark: big floating button, always reachable -->
@@ -2047,6 +2049,12 @@ const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko
    (with {placeholders}) to Japanese. Missing entries simply stay English.
    ========================================================= */
 const JA = {
+  "Topic": "テーマ",
+  "Link": "リンク",
+  "Bar chart race": "バーチャートレース",
+  "Thread": "スレッド",
+  "Video": "動画",
+  "Posts": "投稿",
   "Posts Archive": "投稿アーカイブ",
   "Analyses, threads & bar chart races": "分析・スレッド・バーチャートレース",
   "Bar chart race videos, weapon analyses and threads by Fox Invictus.": "Fox Invictusによるバーチャートレース動画、武器分析、スレッド。",
@@ -2372,6 +2380,11 @@ const JA = {
 };
 /* Korean: same keys as JA (English text → Korean). Quest and monster names stay English. */
 const KO = {
+  "Topic": "주제",
+  "Link": "링크",
+  "Bar chart race": "바 차트 레이스",
+  "Thread": "스레드",
+  "Posts": "게시물",
   "Posts Archive": "게시물 아카이브",
   "Analyses, threads & bar chart races": "분석, 스레드, 바 차트 레이스",
   "Bar chart race videos, weapon analyses and threads by Fox Invictus.": "Fox Invictus의 바 차트 레이스 영상, 무기 분석, 스레드.",
@@ -2881,6 +2894,11 @@ const KO = {
 };
 /* German: same keys as JA / KO. Quest and monster names stay English. */
 const DE = {
+  "Topic": "Thema",
+  "Link": "Link",
+  "Bar chart race": "Bar Chart Race",
+  "Thread": "Thread",
+  "Posts": "Beiträge",
   "Posts Archive": "Beitragsarchiv",
   "Analyses, threads & bar chart races": "Analysen, Threads & Bar Chart Races",
   "Bar chart race videos, weapon analyses and threads by Fox Invictus.": "Bar-Chart-Race-Videos, Waffenanalysen und Threads von Fox Invictus.",
@@ -4676,7 +4694,7 @@ function hofActive(game, weapon, days) {
 let postsLoading = false;
 function renderPostsView() {
   document.getElementById("boardTitle").innerHTML =
-    `<h2 class="with-icon"><img class="vicon" src="icons/UI/posts-archive.png" alt="" onerror="this.remove()"><span>${tr("Posts Archive")}</span></h2>` +
+    `<h2 class="with-icon"><img class="vicon" src="icons/UI/posts-archive.png" alt="" onerror="this.remove()"><span>${tr("Posts")}</span></h2>` +
     `<p>${tr("Bar chart race videos, weapon analyses and threads by Fox Invictus.")}</p>`;
   setNote([]);
   const el = document.getElementById("table");
@@ -4698,27 +4716,25 @@ function renderPostsView() {
   if (state.postGame && !games.includes(state.postGame)) state.postGame = "";
   const pick = state.posts.filter(x => !state.postGame || x.game === state.postGame);
   const yt = u => (u.match(/(?:v=|youtu\.be\/|shorts\/|live\/)([\w-]{11})/) || [])[1];
-  const bcr = pick.filter(x => /bar chart/i.test(x.type));
-  const rest = pick.filter(x => !/bar chart/i.test(x.type));
-  const groups = [];
-  for (const x of rest) {
-    const k = x.date + "|" + x.game + "|" + x.title;
-    let g = groups.find(y => y.k === k);
-    if (!g) groups.push(g = { k, date: x.date, game: x.game, title: x.title, links: [] });
+  // one row per post – Reddit + X with the same date, game and title share a row
+  const rows = [];
+  for (const x of pick) {
+    const k = x.date + "|" + x.game + "|" + x.title + "|" + (/bar chart|youtube/i.test(x.type) ? x.url : "");
+    let g = rows.find(y => y.k === k);
+    if (!g) rows.push(g = { k, date: x.date, game: x.game, title: x.title, kind: /bar chart/i.test(x.type) ? "Bar chart race" : /youtube/i.test(x.type) ? "Video" : "Thread", links: [] });
     g.links.push(x);
   }
-  const label = t => /^x$/i.test(t) ? "X (Twitter)" : t;
+  const label = t => /^x$/i.test(t) ? "X (Twitter)" : /bar chart|youtube/i.test(t) ? "YouTube" : t;
   el.innerHTML = `<div class="posts">` +
     `<div class="posts-filter" role="group">${["", ...games].map(g => `<button type="button" data-g="${esc(g)}" aria-pressed="${(state.postGame || "") === g}">${esc(g ? gameName(g) : tr("All games"))}</button>`).join("")}</div>` +
-    (bcr.length ? `<section><h3>${tr("Bar chart races")}</h3><div class="bcr-grid">` + bcr.map(x => {
-      const id = yt(x.url);
-      return `<a class="bcr" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="th">${id ? `<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy">` : ""}</span>` +
-        `<span class="bt"><b>${esc(x.title)}</b><small>${esc(gameName(x.game))} · ${esc(fmtDate(x.date))}</small></span></a>`;
-    }).join("") + `</div></section>` : "") +
-    (groups.length ? `<section><h3>${tr("Analyses & threads")}</h3><ul class="post-list">` + groups.map(g =>
-      `<li><span class="pd">${esc(fmtDate(g.date))}</span><span class="pg">${esc(g.game)}</span><span class="pt">${esc(g.title)}</span>` +
-      `<span class="pl">${g.links.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(label(x.type))}</a>`).join("")}</span></li>`).join("") + `</ul></section>` : "") +
-    (!bcr.length && !groups.length ? `<p class="posts-none">${tr("No posts yet.")}</p>` : "") + `</div>`;
+    (rows.length ? `<table class="posts-t"><thead><tr><th scope="col">${tr("Date")}</th><th scope="col">${tr("Topic")}</th><th scope="col" class="pv"></th><th scope="col">${tr("Link")}</th></tr></thead><tbody>` +
+      rows.map(g => {
+        const id = g.links.map(x => yt(x.url)).find(Boolean);
+        return `<tr><td class="pd">${esc(fmtDate(g.date))}</td>` +
+          `<td class="pt"><b>${esc(g.title)}</b><small><span class="pg">${esc(g.game)}</span>${esc(tr(g.kind))}</small></td>` +
+          `<td class="pv">${id ? `<a href="${esc(g.links[0].url)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${id}/default.jpg" alt="" loading="lazy"></a>` : ""}</td>` +
+          `<td class="pl">${g.links.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(label(x.type))}</a>`).join("")}</td></tr>`;
+      }).join("") + `</tbody></table>` : `<p class="posts-none">${tr("No posts yet.")}</p>`) + `</div>`;
   el.querySelectorAll(".posts-filter button").forEach(b => b.onclick = () => { state.postGame = b.dataset.g; renderPostsView(); });
 }
 function renderHallOfFame() {
@@ -5669,6 +5685,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V198", when: "14.12.2026 18:45", items: [
+    "Posts: shorter tab name, Community gets more room (own row on phones); the archive is now a compact table – date, topic, small preview, links." ] },
   { v: "V197", when: "14.12.2026 18:30", items: [
     "New view: Posts Archive – bar chart race videos with preview, analyses and threads (Reddit · X), filter by game. Loaded from the new \"Beiträge\" tab." ] },
   { v: "V196", when: "14.12.2026 18:05", items: [
