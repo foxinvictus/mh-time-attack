@@ -883,6 +883,9 @@
   .ws-shot .ws-asof span { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--gold); color: #1b1408; font: 800 16px/1.2 "Barlow", "Noto Sans JP", sans-serif; }
   .t3-shot .shot-filters span.shot-asof { border-color: var(--gold); background: var(--gold); color: #1b1408; font-weight: 800; }
   .t3-shot .shot-filters span.shot-asof + span { border-color: var(--ink-3); color: inherit; }
+  .t3-shot .shot-filters span.shot-cat-chip { display: inline-flex; align-items: center; gap: 5px; border-color: var(--gold); color: var(--gold); }
+  .t3-shot .shot-cat-chip img { width: 18px; height: 18px; object-fit: contain; }
+  .t3-shot .shot-cat-note { margin: 10px 2px 2px; font: 600 14px/1.35 "Barlow", "Noto Sans JP", sans-serif; color: var(--muted); }
   .t3-shot .top3 thead th { position: static; }
   .t3-shot .t3-quests th.t3-lab { width: 230px; }
   .t3-shot .t3-weapons th.t3-lab { width: 72px; padding: 4px 6px; }
@@ -2120,6 +2123,12 @@ const JA = {
   "Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.": "武器の強さには通常カテゴリーのみを使用します。爆弾と火事場は結果を大きく歪めるためです。",
   "Rock spamming is still removed. If a run is in the wrong category, please report it.": "岩の連続使用は引き続き削除対象です。カテゴリーが間違っている記録があれば報告してください。",
   "As of {d}": "{d}時点",
+  "Ascendance Open Beta – important update: runs are now split into three categories: Standard, Bombs and Heroics": "アセンダンス オープンベータ – 重要なお知らせ：記録を「通常」「爆弾」「火事場」の3カテゴリーに分けました",
+  "All runs have been re-sorted. Is a run in the wrong category? Please report it via “Report an issue” and add a short note.": "すべての記録を並べ直しました。カテゴリーが違う記録があれば「問題を報告」から、短いメモを添えて報告してください。",
+  "The full analysis will be posted on X once there have been no new reports or submissions for the beta for at least one day.": "最終分析は、ベータの報告・投稿が少なくとも1日間なくなった後にXで公開します。",
+  "Standard: no bombs, no Heroics – Bombs and Heroics are ranked separately.": "通常：爆弾・火事場なし – 爆弾と火事場は別々に集計しています。",
+  "Bombs: runs that used bombs (even a single barrel bomb) – Standard and Heroics are ranked separately.": "爆弾：爆弾を使用した記録（タル爆弾1個でも該当）– 通常と火事場は別々に集計しています。",
+  "Heroics: the meal skill お食事火事場力 triggered – Standard and Bombs are ranked separately.": "火事場：お食事スキル「お食事火事場力」が発動 – 通常と爆弾は別々に集計しています。",
   "Final analysis: Dec 15, 10 pm CET on Reddit & X": "最終分析：12月16日 午前6時（日本時間）にReddit・Xで公開",
   "OBT threads:": "OBTスレッド：",
   "Day {n}": "{n}日目",
@@ -2459,6 +2468,12 @@ const KO = {
   "Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.": "무기 강도에는 일반 카테고리만 사용합니다. 폭탄과 재난대처능력은 결과를 크게 왜곡하기 때문입니다.",
   "Rock spamming is still removed. If a run is in the wrong category, please report it.": "바위 연속 사용은 계속 삭제됩니다. 카테고리가 잘못된 기록이 있으면 신고해 주세요.",
   "As of {d}": "{d} 기준",
+  "Ascendance Open Beta – important update: runs are now split into three categories: Standard, Bombs and Heroics": "어센던스 오픈 베타 – 중요 안내: 기록을 일반·폭탄·재난대처능력 3개 카테고리로 나눴습니다",
+  "All runs have been re-sorted. Is a run in the wrong category? Please report it via “Report an issue” and add a short note.": "모든 기록을 다시 정렬했습니다. 카테고리가 잘못된 기록은 「문제 신고」에서 짧은 메모와 함께 신고해 주세요.",
+  "The full analysis will be posted on X once there have been no new reports or submissions for the beta for at least one day.": "최종 분석은 베타 관련 신고·제출이 최소 하루 동안 없으면 X에 공개합니다.",
+  "Standard: no bombs, no Heroics – Bombs and Heroics are ranked separately.": "일반: 폭탄·재난대처능력 없음 – 폭탄과 재난대처능력은 따로 집계합니다.",
+  "Bombs: runs that used bombs (even a single barrel bomb) – Standard and Heroics are ranked separately.": "폭탄: 폭탄을 사용한 기록(통폭탄 1개도 해당) – 일반과 재난대처능력은 따로 집계합니다.",
+  "Heroics: the meal skill お食事火事場力 triggered – Standard and Bombs are ranked separately.": "재난대처능력: 식사 스킬 お食事火事場力 발동 – 일반과 폭탄은 따로 집계합니다.",
   "Final analysis: Dec 15, 10 pm CET on Reddit & X": "최종 분석: 12월 16일 오전 6시(한국 시간) Reddit·X에 공개",
   "OBT threads:": "OBT 스레드:",
   "Day {n}": "{n}일차",
@@ -2983,6 +2998,12 @@ const ZH = {
   "Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.": "武器強度只使用一般類別——炸彈與火場怪力會讓結果失真太多。",
   "Rock spamming is still removed. If a run is in the wrong category, please report it.": "連續使用岩石仍會被移除。如果紀錄的類別有誤，請回報。",
   "As of {d}": "{d} 時點",
+  "Ascendance Open Beta – important update: runs are now split into three categories: Standard, Bombs and Heroics": "Ascendance 公開測試版——重要更新：紀錄現在分為三個類別：一般、炸彈與火場怪力",
+  "All runs have been re-sorted. Is a run in the wrong category? Please report it via “Report an issue” and add a short note.": "所有紀錄已重新排列。如果紀錄的類別有誤，請透過「回報問題」回報，並附上簡短備註。",
+  "The full analysis will be posted on X once there have been no new reports or submissions for the beta for at least one day.": "完整分析將在至少一天沒有新的回報或投稿後，於 X 上公開。",
+  "Standard: no bombs, no Heroics – Bombs and Heroics are ranked separately.": "一般：不使用炸彈、無火場怪力——炸彈與火場怪力分開計算。",
+  "Bombs: runs that used bombs (even a single barrel bomb) – Standard and Heroics are ranked separately.": "炸彈：使用炸彈的紀錄（即使只有一個大桶爆彈也算）——一般與火場怪力分開計算。",
+  "Heroics: the meal skill お食事火事場力 triggered – Standard and Bombs are ranked separately.": "火場怪力：料理技能 お食事火事場力 發動——一般與炸彈分開計算。",
   "Final analysis: Dec 15, 10 pm CET on Reddit & X": "最終分析：12 月 16 日上午 5 點（台灣時間）於 Reddit 與 X 公開",
   "OBT threads:": "OBT 討論串：",
   "Day {n}": "第 {n} 天",
@@ -3507,6 +3528,12 @@ const DE = {
   "Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.": "Für die Waffenstärke zählt nur die Kategorie Standard – Bomben und Heroics verfälschen sie zu stark.",
   "Rock spamming is still removed. If a run is in the wrong category, please report it.": "Stein-Spam wird weiterhin entfernt. Steht ein Run in der falschen Kategorie, melde ihn bitte.",
   "As of {d}": "Stand: {d}",
+  "Ascendance Open Beta – important update: runs are now split into three categories: Standard, Bombs and Heroics": "Ascendance Open Beta – wichtige Neuerung: Runs sind jetzt in drei Kategorien eingeteilt: Standard, Bomben und Heroics",
+  "All runs have been re-sorted. Is a run in the wrong category? Please report it via “Report an issue” and add a short note.": "Alle Runs wurden neu einsortiert. Steht ein Run in der falschen Kategorie? Bitte über „Problem melden“ melden und kurz eine Notiz dazuschreiben.",
+  "The full analysis will be posted on X once there have been no new reports or submissions for the beta for at least one day.": "Die vollständige Analyse erscheint auf X, sobald es mindestens einen Tag lang keine neuen Meldungen oder Einreichungen zur Beta gab.",
+  "Standard: no bombs, no Heroics – Bombs and Heroics are ranked separately.": "Standard: keine Bomben, keine Heroics – Bomben und Heroics werden getrennt gewertet.",
+  "Bombs: runs that used bombs (even a single barrel bomb) – Standard and Heroics are ranked separately.": "Bomben: Runs mit Bomben (auch eine einzelne Fassbombe) – Standard und Heroics werden getrennt gewertet.",
+  "Heroics: the meal skill お食事火事場力 triggered – Standard and Bombs are ranked separately.": "Heroics: Essensskill お食事火事場力 ausgelöst – Standard und Bomben werden getrennt gewertet.",
   "Final analysis: Dec 15, 10 pm CET on Reddit & X": "Letzte Analyse: 15.12., 22 Uhr auf Reddit & X",
   "OBT threads:": "OBT-Threads:",
   "Day {n}": "Tag {n}",
@@ -4097,12 +4124,10 @@ const FLAG_GB = `<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipP
 /* ---------- announcement (big changes only) ----------
    One entry: id (new id = shown again to everyone), text (EN, JA in the dictionary), view to open, shown until "until".
    ✕ hides it for this browser. */
-const NEWS = { id: "mhwa-obt", text: "Monster Hunter Wilds: Ascendance OBT added", grad: true, game: "MHWAβ", view: "quest", until: "2026-12-18",   // stays a few days after the final analysis
-  // temporary (OBT only): threads with the DPS analysis – remove "extra" after the beta
-  extra: { text: "OBT threads:", final: "Final analysis: Dec 15, 10 pm CET on Reddit & X", days: [
-    { day: 1, reddit: "https://www.reddit.com/r/MHWilds/comments/1yin05i/mhwa_beta_day_1_top_clear_times_teostra/", x: "https://x.com/fox_invictus/status/2131502494291464699" },
-    { day: 2, plus: "ratio vs. base Wilds", reddit: "https://www.reddit.com/r/MHWilds/comments/1yje9eh/ascendance_obt_teostra_weapon_performance_day_2/", x: "https://x.com/fox_invictus/status/2131862534122782952" },
-    { day: 3, plus: "top 5 comparison, DPS output", reddit: "https://www.reddit.com/r/MHWilds/comments/1yk6o17/day_3_mhwa_obt_teostra_weekend_recap/", x: "https://x.com/fox_invictus/status/2132236016769786023" } ] } };
+const NEWS = { id: "mhwa-obt-cats", text: "Ascendance Open Beta – important update: runs are now split into three categories: Standard, Bombs and Heroics", grad: true, game: "MHWAβ", view: "quest", until: "2026-12-31",
+  pinned: true,   // no ✕ – stays until it is removed by hand
+  more: ["All runs have been re-sorted. Is a run in the wrong category? Please report it via “Report an issue” and add a short note.", "The full analysis will be posted on X once there have been no new reports or submissions for the beta for at least one day."] };
+/* old: { id: "mhwa-obt", text: "Monster Hunter Wilds: Ascendance OBT added", extra: { OBT threads day 1–3 (Reddit / X) } } */
 /* old: { id: "ws-extreme", text: "Weapon Strength reworked – new Extreme mode", view: "strength", hash: { wsRuns: "hero" } } */
 /* phone quick bar: scale the brand row (logo, title, Fox Invictus, game logo) so it fills the bar from edge to edge */
 function fitQuickbar() {
@@ -4118,7 +4143,7 @@ function renderNews() {
   const el = document.getElementById("news");
   if (!el) return;
   let gone = false;
-  try { gone = localStorage.getItem("mhlb-news") === NEWS.id; } catch (e) {}
+  try { gone = !NEWS.pinned && localStorage.getItem("mhlb-news") === NEWS.id; } catch (e) {}
   const today = new Date().toISOString().slice(0, 10);
   el.hidden = !NEWS.text || gone || today > NEWS.until;
   if (el.hidden) return;
@@ -4128,8 +4153,11 @@ function renderNews() {
   const ex = NEWS.extra ? `<span class="news-ex"><span>${esc(tr(NEWS.extra.text))}</span>` +
     NEWS.extra.days.map(d => `<span class="news-day"><b>${esc(tr("Day {n}", { n: d.day }))}</b>${d.plus ? `<span>+ ${esc(tr(d.plus))}</span>` : ""}<span class="news-lk">${lk(d.reddit, "Reddit")}${lk(d.x, "X (Twitter)")}</span></span>`).join("") +
     (NEWS.extra.final ? `<span class="news-day news-final">⏰ ${esc(tr(NEWS.extra.final))}</span>` : "") + `</span>` : "";
-  el.classList.toggle("has-ex", !!NEWS.extra);
-  el.innerHTML = `<a href="#" id="newsGo"><b>${tr("NEW")}</b><span>${esc(tr(NEWS.text))}</span></a>${ex}<button type="button" id="newsX" title="${esc(tr("Hide"))}" aria-label="${esc(tr("Hide"))}">✕</button>`;
+  // "more": extra lines below the headline (one line each)
+  const more = NEWS.more ? `<span class="news-ex">${NEWS.more.map(t => `<span class="news-day">${esc(tr(t))}</span>`).join("")}</span>` : "";
+  el.classList.toggle("has-ex", !!(NEWS.extra || NEWS.more));
+  el.innerHTML = `<a href="#" id="newsGo"><b>${tr("NEW")}</b><span>${esc(tr(NEWS.text))}</span></a>${ex}${more}` +
+    (NEWS.pinned ? "" : `<button type="button" id="newsX" title="${esc(tr("Hide"))}" aria-label="${esc(tr("Hide"))}">✕</button>`);
   document.getElementById("newsGo").onclick = e => {
     e.preventDefault();
     if (NEWS.game && state.games.includes(NEWS.game) && state.game !== NEWS.game) selectGame(NEWS.game);
@@ -4138,7 +4166,7 @@ function renderNews() {
     render();
     requestAnimationFrame(() => document.querySelector("main")?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
-  document.getElementById("newsX").onclick = () => { try { localStorage.setItem("mhlb-news", NEWS.id); } catch (e) {} el.hidden = true; };
+  if (!NEWS.pinned) document.getElementById("newsX").onclick = () => { try { localStorage.setItem("mhlb-news", NEWS.id); } catch (e) {} el.hidden = true; };
 }
 function siteVerLabel() {
   const el = document.getElementById("siteVer");
@@ -5901,7 +5929,8 @@ async function t3Shot(toX, btn) {
   const q = state.view === "quest" ? state.quests.find(x => x.game === state.game && x.quest === state.quest) : null;
   const w = state.view === "weapon" ? W[state.weapon] : null;
   const subjTxt = q ? qn(q) : w ? wn(w.k) : "";
-  const postText = `${subjTxt} · Top 3 – MH Speedrun Leaderboards`;
+  const catTxt = heroUntracked(state.game) === "beta" ? " (" + tr(CAT_LABEL[state.cat]) + ")" : "";
+  const postText = `${subjTxt} · Top 3${catTxt} – MH Speedrun Leaderboards`;
   const phoneShare = !!(toX && navigator.canShare && navigator.canShare({ files: [new File([""], "x.jpg", { type: "image/jpeg" })] }));
   const xWin = toX && !phoneShare ? window.open("", "_blank") : null;   // opened right in the click, or the popup blocker stops it
   const old = btn.textContent;
@@ -5912,7 +5941,13 @@ async function t3Shot(toX, btn) {
     const bg = getComputedStyle(document.body).backgroundColor;
     const pressed = id => document.querySelector(`#${id} button[aria-pressed="true"]`)?.textContent.trim() || "";
     const filters = [tr("Top 3"), pressed("metricSeg")];
-    if (heroUntracked(state.game) !== "beta") filters.push(pressed("heroSeg"));
+    const beta = heroUntracked(state.game) === "beta";
+    if (!beta) filters.push(pressed("heroSeg"));
+    // open betas: the category (Standard / Bombs / Heroics) with its icon + one line on what it means
+    const CAT_NOTE = { std: "Standard: no bombs, no Heroics – Bombs and Heroics are ranked separately.",
+      bomb: "Bombs: runs that used bombs (even a single barrel bomb) – Standard and Heroics are ranked separately.",
+      hero: "Heroics: the meal skill お食事火事場力 triggered – Standard and Bombs are ranked separately." };
+    const catChip = beta ? `<span class="shot-cat-chip"><img src="${UI_DIR}${CAT_ICON[state.cat]}" alt="" onerror="this.remove()">${esc(tr(CAT_LABEL[state.cat]))}</span>` : "";
     const other = q ? (qLoc(q) ? q.quest : LANG === "ja" ? "" : q.jp) : w ? (LANG === "en" ? w.jp : w.en) : "";
     box = document.createElement("div");
     box.className = "t3-shot";
@@ -5923,9 +5958,10 @@ async function t3Shot(toX, btn) {
     box.innerHTML = `<div class="t3-top"><div class="t3-left"><div class="shot-head"><img src="icons/UI/favicon.png?v=2" alt="" onerror="this.remove()"><div><strong>MH Speedrun Leaderboards</strong>` +
       `<span class="shot-by">${esc(tr("collected by"))} Fox Invictus</span></div></div>` +
       `<div class="shot-subj">${q ? monsterIcons(q, "shotq") : w ? weaponIcon(w.k, "big") : ""}<div>${esc(subjTxt)}${other ? `<small>${esc(other)}</small>` : ""}</div></div>` +
-      `<div class="shot-filters"><span class="shot-asof">${esc(tr("As of {d}", { d: fmtDate(new Date().toISOString().slice(0, 10)) }))}</span>${filters.filter(Boolean).map(f => `<span>${esc(f)}</span>`).join("")}</div></div>` +
+      `<div class="shot-filters"><span class="shot-asof">${esc(tr("As of {d}", { d: fmtDate(new Date().toISOString().slice(0, 10)) }))}</span>${filters.filter(Boolean).map(f => `<span>${esc(f)}</span>`).join("")}${catChip}</div></div>` +
       (state.game ? `<div class="t3-logo"><img class="t3-lg" src="${esc(lg)}" data-next="${esc(lgNext.join("|"))}" alt="" onerror="monsterIconError(this)">` +
         (/β/.test(state.game) ? `<span class="shot-tag">OBT</span>` : "") + `</div>` : "") + `</div>`;
+    if (beta) box.insertAdjacentHTML("beforeend", `<div class="shot-cat-note">${esc(tr(CAT_NOTE[state.cat]))}</div>`);
     const clone = table.cloneNode(true);
     clone.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = "eager"; const src = im.getAttribute("src"); im.removeAttribute("src"); im.setAttribute("src", src); });
     box.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = "eager"; });
@@ -5950,7 +5986,7 @@ async function t3Shot(toX, btn) {
       onclone: d => { d.documentElement.classList.add("shot"); glossForShot(d); } });
     document.documentElement.classList.remove("shot");
     const blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.92));
-    const name = shotFileName("top3", q ? q.quest : w ? w.en : "");
+    const name = shotFileName(beta && state.cat !== "std" ? "top3-" + state.cat : "top3", q ? q.quest : w ? w.en : "");
     const file = new File([blob], name, { type: "image/jpeg" });
     if (phoneShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file], text: postText + "\n" + pageUrl });
@@ -6342,6 +6378,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V208", when: "15.12.2026 21:40", items: [
+    "Top 3 image (Save image / Post on X) for open betas: shows the category (Standard / Bombs / Heroics) with its icon and one line explaining it; the file name and post text include the category.",
+    "Announcement: new pinned note about the three beta categories (no ✕); the old OBT threads note was removed." ] },
   { v: "V207", when: "15.12.2026 19:45", items: [
     "Open betas: three categories, each with its own top 3 – Standard (no bombs, no Heroics, default), Bombs (any use of bombs, even a single barrel bomb) and Heroics (meal skill お食事火事場力). Bombs + Heroics counts as Heroics.",
     "Weapon Strength and Hall of Fame only use Standard. Submit dialog: category choice for betas. Rules updated." ] },
