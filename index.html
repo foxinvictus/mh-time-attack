@@ -1199,6 +1199,7 @@
   .nb-track i { display: block; height: 100%; }
   .nb-sub { background: var(--gold); }
   .nb-man { background: var(--muted); opacity: .55; }
+  .cat-seg button img { width: 18px; height: 18px; object-fit: contain; vertical-align: -4px; margin-right: 5px; }
   .nb-arc { background: repeating-linear-gradient(135deg, var(--gold) 0 3px, transparent 3px 6px); }
   .nb-leg { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 13px; font-variant-numeric: tabular-nums; }
   .nb-dot { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 2px; vertical-align: 0; }
@@ -1833,6 +1834,11 @@
           <button data-hero="no" aria-pressed="false">No Heroics</button>
           <button data-hero="only" aria-pressed="false">Heroics only</button>
         </div>
+        <div class="seg cat-seg" role="group" aria-label="Category" id="catSeg" hidden>
+          <button data-cat="std" aria-pressed="true"><img src="icons/UI/no-heroics.png" alt="" onerror="this.remove()">Standard</button>
+          <button data-cat="bomb" aria-pressed="false"><img src="icons/UI/bomb.png" alt="" onerror="this.remove()">Bombs</button>
+          <button data-cat="hero" aria-pressed="false"><img src="icons/UI/heroics.png" alt="" onerror="this.remove()">Heroics</button>
+        </div>
         <p class="hero-na" id="heroNa" hidden></p>
       </div></div>
     </div>
@@ -1880,10 +1886,10 @@
     <label class="sub-f"><span>Quest</span><select id="sQuest"></select></label>
     <label class="sub-f"><span>Weapon</span><select id="sWeapon"></select></label>
     <div class="sub-f" id="sHeroF"><span>Heroics</span>
-      <div class="seg need" role="group" aria-label="Heroics" id="sHero"><button type="button" data-h="no" aria-pressed="false">No Heroics</button><button type="button" data-h="yes" aria-pressed="false">Heroics</button></div>
+      <div class="seg need" role="group" aria-label="Heroics" id="sHero"><button type="button" data-h="no" aria-pressed="false">No Heroics</button><button type="button" data-h="std" aria-pressed="false" hidden>Standard</button><button type="button" data-h="bomb" aria-pressed="false" hidden>Bombs</button><button type="button" data-h="yes" aria-pressed="false">Heroics</button></div>
       <small class="sub-small sub-need" id="sHeroHint">Please select: was Heroics active during the run?</small>
     </div>
-    <p class="sub-rule" id="sBetaNote" hidden>ℹ️ Open beta: you don't need to mark Heroics. The meal skill お食事火事場力 (Heroics) may be eaten, but must not trigger during the run – runs where it triggers are archived and not shown.</p>
+    <p class="sub-rule" id="sBetaNote" hidden>ℹ️ Open beta: choose the category – Standard (no bombs, no Heroics), Bombs (even a single barrel bomb) or Heroics (meal skill お食事火事場力 triggered). Bombs + Heroics = Heroics.</p>
     <p class="sub-rule">⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).</p>
     <p class="sub-third" id="sThird" hidden></p>
     <label class="sub-f"><span>Clear time</span><input id="sTime" type="text" placeholder="mm:ss – e.g. 03:24" autocomplete="off" required><small class="sub-small">Format mm:ss – milliseconds are not needed.</small></label>
@@ -1947,9 +1953,9 @@
     </ul>
     <h4>Open betas (OBT)</h4>
     <ul>
-      <li>In the beta, Heroics exists as a meal skill (お食事火事場力). You may eat the meal, but the skill must not trigger during the run. Runs where it triggers are not shown – they go to the archive, because they distort Weapon Strength too much.</li>
-      <li>Runs with rock spamming or heavy use of bombs are moved to the archive as well.</li>
-      <li>If you see such a run on the site, please report it – I'll move it to the archive.</li>
+      <li>Open betas have three categories, each with its own top 3: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered). Bombs + Heroics counts as Heroics.</li>
+      <li>Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.</li>
+      <li>Rock spamming is still removed. If a run is in the wrong category, please report it.</li>
     </ul>
     <h4 class="warn">Legal, but still removed</h4>
     <p class="rules-note">The main goal of this site is calculating Weapon Strength. A strong influence of the environment distorts these values too much, so the corresponding runs are removed.</p>
@@ -2104,11 +2110,15 @@ const JA = {
   "All games": "すべてのゲーム",
   "No posts yet.": "まだ投稿はありません。",
   "Loading…": "読み込み中…",
-  "Open beta: you don't need to mark Heroics. The meal skill お食事火事場力 (Heroics) may be eaten, but must not trigger during the run – runs where it triggers are archived and not shown.": "OBT：火事場の選択は不要です。食事スキル「お食事火事場力」は食べても構いませんが、ラン中に発動してはいけません。発動した記録はアーカイブに保存され、表示されません。",
+  "ℹ️ Open beta: choose the category – Standard (no bombs, no Heroics), Bombs (even a single barrel bomb) or Heroics (meal skill お食事火事場力 triggered). Bombs + Heroics = Heroics.": "ℹ️ オープンベータ：カテゴリーを選んでください – 通常（爆弾・火事場なし）、爆弾（タル爆弾1個でも該当）、火事場（お食事火事場力が発動）。爆弾＋火事場＝火事場。",
   "Open betas (OBT)": "オープンベータ（OBT）",
-  "In the beta, Heroics exists as a meal skill (お食事火事場力). You may eat the meal, but the skill must not trigger during the run. Runs where it triggers are not shown – they go to the archive, because they distort Weapon Strength too much.": "ベータでは火事場が食事スキル（お食事火事場力）として存在します。食事をとるのは問題ありませんが、ラン中にスキルが発動してはいけません。発動した記録は武器の強さを大きく歪めるため表示されず、アーカイブに保存されます。",
-  "Runs with rock spamming or heavy use of bombs are moved to the archive as well.": "岩の連続使用や爆弾を多用した記録もアーカイブに移動します。",
-  "If you see such a run on the site, please report it – I'll move it to the archive.": "そのような記録がサイトに表示されていたら報告してください。アーカイブに移動します。",
+  "Open betas have three categories, each with its own top 3: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered). Bombs + Heroics counts as Heroics.": "オープンベータは3つのカテゴリーに分かれ、それぞれ上位3位を集計します：通常（爆弾・火事場なし）、爆弾（爆弾を使用。タル爆弾1個でも該当）、火事場（お食事スキル「お食事火事場力」が発動）。爆弾＋火事場は火事場扱いです。",
+  "Standard": "通常",
+  "Bombs": "爆弾",
+  "Please select a category.": "カテゴリーを選んでください。",
+  "Category": "カテゴリー",
+  "Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.": "武器の強さには通常カテゴリーのみを使用します。爆弾と火事場は結果を大きく歪めるためです。",
+  "Rock spamming is still removed. If a run is in the wrong category, please report it.": "岩の連続使用は引き続き削除対象です。カテゴリーが間違っている記録があれば報告してください。",
   "As of {d}": "{d}時点",
   "Final analysis: Dec 15, 10 pm CET on Reddit & X": "最終分析：12月16日 午前6時（日本時間）にReddit・Xで公開",
   "OBT threads:": "OBTスレッド：",
@@ -2195,7 +2205,7 @@ const JA = {
   " (open beta test)": "（オープンベータテスト）",
   "{n} recorded run": "{n}件の記録", "{n} recorded runs": "{n}件の記録", "Weapons": "武器",
   // heroics note
-  "Open beta: runs in which the meal skill お食事火事場力 (Heroics / Adrenaline) triggered aren't shown here – they're in the archive (see Rules).": "OBT：食事スキル「お食事火事場力」が発動した記録はここには表示されず、アーカイブにあります（ルール参照）。",
+  "Open beta: bombs (even a single barrel bomb) and Heroics (meal skill お食事火事場力) are ranked separately. Standard = neither.": "オープンベータ：爆弾（タル爆弾1個でも該当）と火事場（お食事火事場力）は別々に集計します。通常＝どちらもなし。",
   "⚠️ Important: for games released before Monster Hunter Rise, Heroics runs are detected automatically from the YouTube video title (YouTube API). Some runs may be marked incorrectly.":
     "⚠️ 注意：モンスターハンターライズより前の作品では、火事場の記録をYouTube動画のタイトルから自動判定しています（YouTube API）。一部の記録は誤って判定されている可能性があります。",
   // rows
@@ -2439,11 +2449,15 @@ const KO = {
   "All games": "모든 게임",
   "No posts yet.": "아직 게시물이 없습니다.",
   "Loading…": "불러오는 중…",
-  "Open beta: you don't need to mark Heroics. The meal skill お食事火事場力 (Heroics) may be eaten, but must not trigger during the run – runs where it triggers are archived and not shown.": "OBT: 재난대처능력은 선택할 필요가 없습니다. 식사 스킬 「お食事火事場力」는 먹어도 되지만 런 중에 발동하면 안 됩니다. 발동한 기록은 보관되며 표시되지 않습니다.",
+  "ℹ️ Open beta: choose the category – Standard (no bombs, no Heroics), Bombs (even a single barrel bomb) or Heroics (meal skill お食事火事場力 triggered). Bombs + Heroics = Heroics.": "ℹ️ 오픈 베타: 카테고리를 선택하세요 – 일반(폭탄·재난대처능력 없음), 폭탄(통폭탄 1개도 해당), 재난대처능력(お食事火事場力 발동). 폭탄+재난대처능력 = 재난대처능력.",
   "Open betas (OBT)": "오픈 베타(OBT)",
-  "In the beta, Heroics exists as a meal skill (お食事火事場力). You may eat the meal, but the skill must not trigger during the run. Runs where it triggers are not shown – they go to the archive, because they distort Weapon Strength too much.": "베타에서는 재난대처능력이 식사 스킬(お食事火事場力)로 존재합니다. 식사는 해도 되지만 런 중에 스킬이 발동하면 안 됩니다. 발동한 기록은 무기 강도를 크게 왜곡하므로 표시되지 않고 보관됩니다.",
-  "Runs with rock spamming or heavy use of bombs are moved to the archive as well.": "바위 연속 사용이나 폭탄을 과도하게 사용한 기록도 보관으로 이동합니다.",
-  "If you see such a run on the site, please report it – I'll move it to the archive.": "그런 기록이 사이트에 보이면 신고해 주세요. 보관으로 옮기겠습니다.",
+  "Open betas have three categories, each with its own top 3: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered). Bombs + Heroics counts as Heroics.": "오픈 베타는 3개 카테고리로 나뉘며 각각 상위 3위를 집계합니다: 일반(폭탄·재난대처능력 없음), 폭탄(폭탄 사용, 통폭탄 1개도 해당), 재난대처능력(식사 스킬 お食事火事場力 발동). 폭탄+재난대처능력은 재난대처능력으로 분류합니다.",
+  "Standard": "일반",
+  "Bombs": "폭탄",
+  "Please select a category.": "카테고리를 선택해 주세요.",
+  "Category": "카테고리",
+  "Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.": "무기 강도에는 일반 카테고리만 사용합니다. 폭탄과 재난대처능력은 결과를 크게 왜곡하기 때문입니다.",
+  "Rock spamming is still removed. If a run is in the wrong category, please report it.": "바위 연속 사용은 계속 삭제됩니다. 카테고리가 잘못된 기록이 있으면 신고해 주세요.",
   "As of {d}": "{d} 기준",
   "Final analysis: Dec 15, 10 pm CET on Reddit & X": "최종 분석: 12월 16일 오전 6시(한국 시간) Reddit·X에 공개",
   "OBT threads:": "OBT 스레드:",
@@ -2598,7 +2612,7 @@ const KO = {
   "{n} recorded run": "등록된 기록 {n}개",
   "{n} recorded runs": "등록된 기록 {n}개",
   "Weapons": "무기",
-  "Open beta: runs in which the meal skill お食事火事場力 (Heroics / Adrenaline) triggered aren't shown here – they're in the archive (see Rules).": "OBT: 식사 스킬 「お食事火事場力」(재난대처능력)가 발동한 기록은 여기에 표시되지 않고 보관되어 있습니다(규칙 참고).",
+  "Open beta: bombs (even a single barrel bomb) and Heroics (meal skill お食事火事場力) are ranked separately. Standard = neither.": "오픈 베타: 폭탄(통폭탄 1개도 해당)과 재난대처능력(식사 스킬 お食事火事場力)은 따로 집계합니다. 일반 = 둘 다 없음.",
   "⚠️ Important: for games released before Monster Hunter Rise, Heroics runs are detected automatically from the YouTube video title (YouTube API). Some runs may be marked incorrectly.": "⚠️ 중요: 몬스터 헌터 라이즈 이전 작품은 재난대처능력 기록을 YouTube 영상 제목에서 자동으로 판별합니다 (YouTube API). 일부 기록이 잘못 표시되어 있을 수 있습니다.",
   "Rank {n} in this quest": "이 퀘스트 {n}위",
   "Rank {n}": "{n}위",
@@ -2959,11 +2973,15 @@ const ZH = {
   "All games": "所有作品",
   "No posts yet.": "目前還沒有文章。",
   "Loading…": "載入中…",
-  "Open beta: you don't need to mark Heroics. The meal skill お食事火事場力 (Heroics) may be eaten, but must not trigger during the run – runs where it triggers are archived and not shown.": "公開測試版：不需要標記火場怪力。可以吃出料理技能「お食事火事場力」（火場怪力），但在狩獵中不得發動——發動的紀錄會移至封存，不會顯示。",
+  "ℹ️ Open beta: choose the category – Standard (no bombs, no Heroics), Bombs (even a single barrel bomb) or Heroics (meal skill お食事火事場力 triggered). Bombs + Heroics = Heroics.": "ℹ️ 公開測試版：請選擇類別——一般（不使用炸彈、無火場怪力）、炸彈（即使只有一個大桶爆彈也算）或火場怪力（料理技能 お食事火事場力 發動）。炸彈＋火場怪力＝火場怪力。",
   "Open betas (OBT)": "公開測試版（OBT）",
-  "In the beta, Heroics exists as a meal skill (お食事火事場力). You may eat the meal, but the skill must not trigger during the run. Runs where it triggers are not shown – they go to the archive, because they distort Weapon Strength too much.": "測試版中，火場怪力以料理技能（お食事火事場力）的形式存在。可以吃料理，但技能在狩獵中不得發動。發動的紀錄不會顯示——會移至封存，因為它們會讓武器強度失真太多。",
-  "Runs with rock spamming or heavy use of bombs are moved to the archive as well.": "連續使用岩石或大量使用炸彈的紀錄也會移至封存。",
-  "If you see such a run on the site, please report it – I'll move it to the archive.": "如果你在網站上看到這類紀錄，請回報——我會將它移至封存。",
+  "Open betas have three categories, each with its own top 3: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered). Bombs + Heroics counts as Heroics.": "公開測試版分為三個類別，各自計算前 3 名：一般（不使用炸彈、無火場怪力）、炸彈（使用炸彈，即使只有一個大桶爆彈也算）、火場怪力（料理技能「お食事火事場力」發動）。炸彈＋火場怪力算作火場怪力。",
+  "Standard": "一般",
+  "Bombs": "炸彈",
+  "Please select a category.": "請選擇類別。",
+  "Category": "類別",
+  "Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.": "武器強度只使用一般類別——炸彈與火場怪力會讓結果失真太多。",
+  "Rock spamming is still removed. If a run is in the wrong category, please report it.": "連續使用岩石仍會被移除。如果紀錄的類別有誤，請回報。",
   "As of {d}": "{d} 時點",
   "Final analysis: Dec 15, 10 pm CET on Reddit & X": "最終分析：12 月 16 日上午 5 點（台灣時間）於 Reddit 與 X 公開",
   "OBT threads:": "OBT 討論串：",
@@ -3118,7 +3136,7 @@ const ZH = {
   "{n} recorded run": "已登錄 {n} 筆紀錄",
   "{n} recorded runs": "已登錄 {n} 筆紀錄",
   "Weapons": "武器",
-  "Open beta: runs in which the meal skill お食事火事場力 (Heroics / Adrenaline) triggered aren't shown here – they're in the archive (see Rules).": "公開測試版：發動料理技能「お食事火事場力」（火場怪力）的紀錄不會顯示在這裡——它們在封存中（請見規則）。",
+  "Open beta: bombs (even a single barrel bomb) and Heroics (meal skill お食事火事場力) are ranked separately. Standard = neither.": "公開測試版：炸彈（即使只有一個大桶爆彈也算）與火場怪力（料理技能 お食事火事場力）分開計算。一般＝兩者皆無。",
   "⚠️ Important: for games released before Monster Hunter Rise, Heroics runs are detected automatically from the YouTube video title (YouTube API). Some runs may be marked incorrectly.": "⚠️ 重要：魔物獵人 崛起之前發售的作品，火場怪力紀錄是依 YouTube 影片標題自動判定（YouTube API）。部分紀錄可能標記錯誤。",
   "Rank {n} in this quest": "此任務第 {n} 名",
   "Rank {n}": "第 {n} 名",
@@ -3479,11 +3497,15 @@ const DE = {
   "All games": "Alle Spiele",
   "No posts yet.": "Noch keine Beiträge.",
   "Loading…": "Lädt …",
-  "Open beta: you don't need to mark Heroics. The meal skill お食事火事場力 (Heroics) may be eaten, but must not trigger during the run – runs where it triggers are archived and not shown.": "OBT: Heroics musst du nicht angeben. Der Mahlzeiten-Skill お食事火事場力 (Heroics) darf gegessen werden, darf im Run aber nicht auslösen – Runs, in denen er auslöst, kommen ins Archiv und werden nicht angezeigt.",
+  "ℹ️ Open beta: choose the category – Standard (no bombs, no Heroics), Bombs (even a single barrel bomb) or Heroics (meal skill お食事火事場力 triggered). Bombs + Heroics = Heroics.": "ℹ️ Open Beta: Wähle die Kategorie – Standard (keine Bomben, keine Heroics), Bomben (auch eine einzelne Fassbombe) oder Heroics (Essensskill お食事火事場力 ausgelöst). Bomben + Heroics = Heroics.",
   "Open betas (OBT)": "Open Betas (OBT)",
-  "In the beta, Heroics exists as a meal skill (お食事火事場力). You may eat the meal, but the skill must not trigger during the run. Runs where it triggers are not shown – they go to the archive, because they distort Weapon Strength too much.": "In der Beta gibt es Heroics als Mahlzeiten-Skill (お食事火事場力). Die Mahlzeit darf gegessen werden, der Skill darf im Run aber nicht auslösen. Runs, in denen er auslöst, werden nicht angezeigt und kommen ins Archiv, weil sie die Waffenstärke zu stark verfälschen.",
-  "Runs with rock spamming or heavy use of bombs are moved to the archive as well.": "Runs mit Rock-Spam oder massivem Einsatz von Bomben kommen ebenfalls ins Archiv.",
-  "If you see such a run on the site, please report it – I'll move it to the archive.": "Falls du so einen Run auf der Seite siehst, melde ihn bitte – ich verschiebe ihn dann ins Archiv.",
+  "Open betas have three categories, each with its own top 3: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered). Bombs + Heroics counts as Heroics.": "Open Betas haben drei Kategorien mit jeweils eigenen Top 3: Standard (keine Bomben, keine Heroics), Bomben (jeder Einsatz von Bomben, auch eine einzelne Fassbombe) und Heroics (Essensskill お食事火事場力 ausgelöst). Bomben + Heroics zählt als Heroics.",
+  "Standard": "Standard",
+  "Bombs": "Bomben",
+  "Please select a category.": "Bitte wähle eine Kategorie.",
+  "Category": "Kategorie",
+  "Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.": "Für die Waffenstärke zählt nur die Kategorie Standard – Bomben und Heroics verfälschen sie zu stark.",
+  "Rock spamming is still removed. If a run is in the wrong category, please report it.": "Stein-Spam wird weiterhin entfernt. Steht ein Run in der falschen Kategorie, melde ihn bitte.",
   "As of {d}": "Stand: {d}",
   "Final analysis: Dec 15, 10 pm CET on Reddit & X": "Letzte Analyse: 15.12., 22 Uhr auf Reddit & X",
   "OBT threads:": "OBT-Threads:",
@@ -3638,7 +3660,7 @@ const DE = {
   "{n} recorded run": "{n} eingetragener Run",
   "{n} recorded runs": "{n} eingetragene Runs",
   "Weapons": "Waffen",
-  "Open beta: runs in which the meal skill お食事火事場力 (Heroics / Adrenaline) triggered aren't shown here – they're in the archive (see Rules).": "OBT: Runs, in denen der Mahlzeiten-Skill お食事火事場力 (Heroics / Adrenalin) ausgelöst hat, werden hier nicht angezeigt – sie liegen im Archiv (siehe Regeln).",
+  "Open beta: bombs (even a single barrel bomb) and Heroics (meal skill お食事火事場力) are ranked separately. Standard = neither.": "Open Beta: Bomben (auch eine einzelne Fassbombe) und Heroics (Essensskill お食事火事場力) werden getrennt gewertet. Standard = beides nicht.",
   "⚠️ Important: for games released before Monster Hunter Rise, Heroics runs are detected automatically from the YouTube video title (YouTube API). Some runs may be marked incorrectly.": "⚠️ Wichtig: Bei Spielen vor Monster Hunter Rise werden Heroics-Runs automatisch am YouTube-Videotitel erkannt (YouTube API). Einige Runs können falsch markiert sein.",
   "Rank {n} in this quest": "Platz {n} in dieser Quest",
   "Rank {n}": "Platz {n}",
@@ -4326,7 +4348,7 @@ function channelTag(r, cls = "ch") {
 
 /* ---------- state ---------- */
 const state = { gameNames: {}, runs: [], quests: [], games: [], updates: [], game: null, view: "table", quest: null, weapon: "GS", depth: 3, hero: "all", metric: "time", sort: "release",
-  wsMode: "updates", trim: 15, wsCol: null, wsRuns: "top3", wsDisp: "bars", wsMinW: 10, wsHero: "no", hofDays: 90, hofScope: "weapon", newestW: [], wfOpen: false };
+  wsMode: "updates", trim: 15, wsCol: null, wsRuns: "top3", wsDisp: "bars", wsMinW: 10, wsHero: "no", cat: "std", hofDays: 90, hofScope: "weapon", newestW: [], wfOpen: false };
 /* Heroics filter of the active view: Weapon Strength has its own setting (default "No Heroics"), all other views share one (default "All runs") */
 const heroMode = () => state.view === "strength" ? state.wsHero : state.hero;
 const VIEWS = ["table", "quest", "weapon", "newest", "strength", "hof", "posts"];
@@ -4334,7 +4356,7 @@ const TRIM_DEFAULT = 15;
 
 function readHash() {
   const p = new URLSearchParams(location.hash.slice(1));
-  return { game: p.get("game"), view: p.get("view"), quest: p.get("quest"), weapon: p.get("weapon"), depth: p.get("top"), hero: p.get("heroics"), metric: p.get("bars"), sort: p.get("order"),
+  return { game: p.get("game"), view: p.get("view"), quest: p.get("quest"), weapon: p.get("weapon"), depth: p.get("top"), hero: p.get("heroics"), cat: p.get("cat"), metric: p.get("bars"), sort: p.get("order"),
     wsMode: p.get("compare"), trim: p.get("trim"), wsCol: p.get("col"), wsRuns: p.get("runs"), wsDisp: p.get("show"), wsMinW: p.get("minw"), hofDays: p.get("days"), hofScope: p.get("active"), nw: p.get("w"), lang: p.get("lang") };
 }
 function writeHash() {
@@ -4351,6 +4373,7 @@ function writeHash() {
   if (state.depth !== 3) p.set("top", state.depth);   // Top 3 is the default
   // Weapon Strength always ignores Heroics runs (no URL parameter needed)
   else if (state.hero !== "all") p.set("heroics", state.hero);
+  if (state.cat !== "std" && heroUntracked(state.game) === "beta" && !["strength", "hof"].includes(state.view)) p.set("cat", state.cat);
   if (state.metric !== "time") p.set("bars", state.metric);
   if (state.sort !== "release") p.set("order", state.sort);
   if (state.view === "strength") {
@@ -4497,6 +4520,7 @@ function init() {
   const wsLink = state.view === "strength";
   state.hero = !wsLink && ["no", "only"].includes(h.hero) ? h.hero : "all";
   state.wsHero = "no";   // Weapon Strength: Heroics runs are always ignored
+  state.cat = ["bomb", "hero"].includes(h.cat) ? h.cat : "std";   // open betas: Standard is the default
   state.metric = ["dps", "ratio"].includes(h.metric) ? h.metric : "time";
   state.quest = h.quest;
   // no "compare" in the link → the game decides (betas start on OBT, see wsDefault)
@@ -4534,9 +4558,15 @@ function heroUntracked(game) {
   const base = tu.find(t => t.game === g && /^base$/i.test(t.label));
   return base && base.date < since ? "old" : "";
 }
+/* open betas: three categories, each with its own top 3 – Standard · Bombs (note "Bomb", even a single barrel bomb) ·
+   Heroics (meal skill お食事火事場力). Bombs + Heroics counts as Heroics. Weapon Strength and Hall of Fame use Standard only. */
+const runCat = r => r.heroics ? "hero" : /\bbombs?\b/i.test(r.note || "") ? "bomb" : "std";
+const CAT_LABEL = { std: "Standard", bomb: "Bombs", hero: "Heroics" };
+const CAT_ICON = { std: "no-heroics.png", bomb: "bomb.png", hero: "heroics.png" };
 function heroOk(r) {
   const h = heroMode();
-  if (heroUntracked(r.game) === "beta") return !r.heroics;   // open betas: Heroics runs (e.g. via a meal) are never shown
+  if (heroUntracked(r.game) === "beta")
+    return runCat(r) === (state.view === "strength" || state.view === "hof" ? "std" : state.cat);
   return h === "all" || (h === "only" ? r.heroics : !r.heroics);
 }
 function runsOf(q, all = false) {
@@ -4845,8 +4875,11 @@ function syncControls() {
   const na = document.getElementById("heroNa");
   na.hidden = !heroNa || state.view === "hof" || state.view === "strength" || state.view === "posts";
   na.classList.toggle("warn", heroNa === "old");
+  const catOff = heroNa !== "beta" || ["hof", "strength", "posts"].includes(state.view);
+  document.getElementById("catSeg").hidden = catOff;
+  document.querySelectorAll("#catSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)));
   na.textContent = heroNa === "beta"
-    ? tr("Open beta: runs in which the meal skill お食事火事場力 (Heroics / Adrenaline) triggered aren't shown here – they're in the archive (see Rules).")
+    ? tr("Open beta: bombs (even a single barrel bomb) and Heroics (meal skill お食事火事場力) are ranked separately. Standard = neither.")
     : tr("⚠️ Important: for games released before Monster Hunter Rise, Heroics runs are detected automatically from the YouTube video title (YouTube API). Some runs may be marked incorrectly.");
   document.querySelectorAll("#metricSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.metric === state.metric));
   document.querySelectorAll("#sortSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.sort === state.sort));
@@ -4919,6 +4952,7 @@ onSeg("quickbar",  d => {
 })();
 onSeg("depthSeg",  d => { state.depth = Number(d.depth); });
 onSeg("heroSeg",   d => { if (state.view !== "strength") state.hero = d.hero; });
+onSeg("catSeg",    d => { state.cat = d.cat; });
 onSeg("metricSeg", d => { state.metric = d.metric; });
 onSeg("sortSeg",   d => { state.sort = d.sort; });
 onSeg("wsModeSeg", d => { state.wsMode = d.wsmode; state.wsCol = null; state.wsAuto = false; });
@@ -5436,10 +5470,11 @@ function renderNewestView() {
     const place = all.indexOf(r) + 1;
     const ratio = board.avg && r.sec ? board.avg / r.sec : null;
     const t = tint(r.weapon, strength(ratio));
-    const cat = tr(r.heroics ? "Heroics" : "No Heroics");
+    const beta = heroUntracked(r.game) === "beta";
+    const cat = tr(beta ? CAT_LABEL[runCat(r)] : r.heroics ? "Heroics" : "No Heroics");
     const medal = place ? `<span class="nr" title="${esc(tr("Rank {n}", { n: place }) + " · " + cat)}">` +
       (MEDALS[place] ? medalImg(place) : `#${place}`) +
-      `<img class="nr-tag" src="${UI_DIR}${r.heroics ? "heroics" : "no-heroics"}.png" alt="" onerror="this.remove()"></span>` : "";
+      `<img class="nr-tag" src="${UI_DIR}${beta ? CAT_ICON[runCat(r)] : r.heroics ? "heroics.png" : "no-heroics.png"}" alt="" onerror="this.remove()"></span>` : "";
     const qp = qparts(q), what = `${wn(r.weapon)} ${qn(q)}`;
     html += `<tr>
       <td class="n-date">${relDate(r.date)}${r.channel ? `<span class="n-ch-m">${channelTag(r)}</span>` : ""}</td>
@@ -6307,6 +6342,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V207", when: "15.12.2026 19:45", items: [
+    "Open betas: three categories, each with its own top 3 – Standard (no bombs, no Heroics, default), Bombs (any use of bombs, even a single barrel bomb) and Heroics (meal skill お食事火事場力). Bombs + Heroics counts as Heroics.",
+    "Weapon Strength and Hall of Fame only use Standard. Submit dialog: category choice for betas. Rules updated." ] },
   { v: "V206", when: "15.12.2026 12:25", items: [
     "Visitor counter: now adds the visitors who came via a language link (?lang=ja / ko / zh / de) – before, only the main address was counted." ] },
   { v: "V205", when: "15.12.2026 10:20", items: [
@@ -6896,24 +6934,33 @@ async function loadSubmitStats() {
 }
 /* open betas (β) have no Heroics split: the Heroics choice is hidden there */
 const submitIsBeta = () => /β/.test(document.getElementById("sGame").value);
-function syncSubmitHero() { const b = submitIsBeta(); document.getElementById("sHeroF").hidden = b; document.getElementById("sBetaNote").hidden = !b; }
+/* open betas: three categories instead of Heroics / No Heroics – Standard · Bombs · Heroics */
+function syncSubmitHero() {
+  const b = submitIsBeta(), seg = document.getElementById("sHero");
+  document.getElementById("sBetaNote").hidden = !b;
+  document.getElementById("sHeroF").querySelector("span").textContent = tr(b ? "Category" : "Heroics");
+  document.getElementById("sHeroHint").textContent = tr(b ? "Please select a category." : "Please select: was Heroics active during the run?");
+  seg.querySelector('[data-h="no"]').hidden = b;
+  seg.querySelector('[data-h="std"]').hidden = !b;
+  seg.querySelector('[data-h="bomb"]').hidden = !b;
+  // a choice that doesn't exist in the other mode is cleared
+  seg.querySelectorAll("button").forEach(x => { if (x.hidden) x.setAttribute("aria-pressed", "false"); });
+}
 /* current 3rd place of the chosen quest + weapon + category, so people know which time they have to beat */
 function showSubmitThird() {
   const el = document.getElementById("sThird");
   const game = document.getElementById("sGame").value, quest = document.getElementById("sQuest").value;
   const weapon = document.getElementById("sWeapon").value;
   const beta = submitIsBeta();
-  const pick = beta ? "no" : document.querySelector('#sHero button[aria-pressed="true"]')?.dataset.h;
+  const pick = document.querySelector('#sHero button[aria-pressed="true"]')?.dataset.h;
   if (!weapon || !quest || !pick) { el.hidden = true; return; }
   const hero = pick === "yes";
-  const secs = state.runs.filter(r => r.game === game && r.quest === quest && r.weapon === weapon && (beta || r.heroics === hero))
+  // betas: Standard / Bombs / Heroics; other games: No Heroics / Heroics
+  const want = beta ? (hero ? "hero" : pick === "bomb" ? "bomb" : "std") : null;
+  const secs = state.runs.filter(r => r.game === game && r.quest === quest && r.weapon === weapon && (beta ? runCat(r) === want : r.heroics === hero))
     .map(r => r.sec).sort((a, b) => a - b);
-  const cat = tr(hero ? "Heroics" : "No Heroics");
-  el.innerHTML = beta
-    ? (secs.length >= 3
-      ? tr("Current 3rd place ({w}): <strong>{t}</strong> – your time must be faster.", { w: esc(wn(weapon)), t: fmtSubmitTime(secs[2]) })
-      : tr("The top 3 for {w} is not full yet – every time counts.", { w: esc(wn(weapon)) }))
-    : secs.length >= 3
+  const cat = beta ? tr(CAT_LABEL[want]) : tr(hero ? "Heroics" : "No Heroics");
+  el.innerHTML = secs.length >= 3
     ? tr("Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.", { w: esc(wn(weapon)), c: cat, t: fmtSubmitTime(secs[2]) })
     : tr("The top 3 for {w} ({c}) is not full yet – every time counts.", { w: esc(wn(weapon)), c: cat });
   el.hidden = false;
@@ -6962,10 +7009,10 @@ function fillSubmitQuests(sel) {
     if (!document.getElementById("sWeapon").value) { say(tr("Please select a weapon."), "err"); return; }
     if (!/(youtu\.be\/|youtube\.com\/(watch|shorts|live)|nicovideo\.jp\/watch\/|nico\.ms\/)/i.test(link)) { say(tr(MSG.link), "err"); return; }
     const pick = heroSeg.querySelector('button[aria-pressed="true"]');
-    if (!pick && !submitIsBeta()) { heroSeg.classList.add("miss"); say(tr("Please select Heroics or No Heroics."), "err"); return; }
-    const hero = !submitIsBeta() && pick.dataset.h === "yes";   // open beta: no Heroics split
+    if (!pick) { heroSeg.classList.add("miss"); say(tr(submitIsBeta() ? "Please select a category." : "Please select Heroics or No Heroics."), "err"); return; }
+    const hero = pick.dataset.h === "yes", bomb = submitIsBeta() && pick.dataset.h === "bomb";   // betas: Bombs = 3rd category
     const data = { game: document.getElementById("sGame").value, quest: document.getElementById("sQuest").value,
-      weapon: document.getElementById("sWeapon").value, heroics: hero, time, link,
+      weapon: document.getElementById("sWeapon").value, heroics: hero, bomb, time, link,
       note: document.getElementById("sNote").value.trim(), website: document.getElementById("sHp").value, lang: LANG };
     send.disabled = true; say(tr("Sending…"));
     try {
@@ -7034,7 +7081,7 @@ function issueRunsOf(game, quest) {
 function fillIssueRuns() {
   const runs = issueRunsOf(document.getElementById("iGame").value, document.getElementById("iQuest").value);
   document.getElementById("iRun").innerHTML = `<option value="" disabled selected>${esc(tr("Please select a run"))}</option>` +
-    runs.map((r, i) => `<option value="${i}">${esc(wn(r.weapon))} · ${esc(fmtSubmitTime(r.sec))} · ${esc(tr(r.heroics ? "Heroics" : "No Heroics"))}${r.channel ? " · " + esc(r.channel) : ""}</option>`).join("");
+    runs.map((r, i) => `<option value="${i}">${esc(wn(r.weapon))} · ${esc(fmtSubmitTime(r.sec))} · ${esc(tr(heroUntracked(r.game) === "beta" ? CAT_LABEL[runCat(r)] : r.heroics ? "Heroics" : "No Heroics"))}${r.channel ? " · " + esc(r.channel) : ""}</option>`).join("");
 }
 (function setupIssue() {
   const dlg = document.getElementById("issueDlg"), form = document.getElementById("issueForm");
