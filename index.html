@@ -4126,10 +4126,13 @@ function siteVerLabel() {
   el.title = tr("Changelog");
 }
 /* Visitor numbers (above the game logos): GoatCounter's public counter (setting "Allow adding visitor counts" is on).
-   Only the page path /mh-time-attack – NOT "TOTAL", which would add the other sites of the same GoatCounter account and
-   the tab events (view-strength …). Tab clicks are events, they never add to the page's visitors.
-   ?start=week = last 7 days. GoatCounter caches the numbers for up to 4 hours. Hidden if it fails. */
-const GC_COUNTER = "https://foxinvictus.goatcounter.com/counter/" + encodeURIComponent("/mh-time-attack") + ".json";
+   The page path /mh-time-attack PLUS the language links (/mh-time-attack/?lang=ja …): a visit is counted once, under the
+   address it was opened with, so the paths are added up. NOT "TOTAL", which would add the other sites of the same
+   GoatCounter account and the tab events (view-strength …) – tab clicks are events, never visitors.
+   ?start=week = last 7 days. GoatCounter caches the numbers for up to 4 hours. A path without visits (404) counts 0;
+   hidden if the main path fails. */
+const GC_PATHS = ["/mh-time-attack", "/mh-time-attack/?lang=ja", "/mh-time-attack/?lang=ko", "/mh-time-attack/?lang=zh", "/mh-time-attack/?lang=de"];
+const gcUrl = path => "https://foxinvictus.goatcounter.com/counter/" + encodeURIComponent(path) + ".json";
 let visitCounts = null;
 function renderVisits() {
   const el = document.getElementById("visits");
@@ -4141,9 +4144,14 @@ function renderVisits() {
 }
 async function loadVisits() {
   try {
-    const get = async q => { const r = await fetch(GC_COUNTER + q); if (!r.ok) throw new Error(r.status); return String((await r.json()).count || "").trim(); };
-    const [t, w] = await Promise.all([get(""), get("?start=week")]);
-    if (t) { visitCounts = { t, w: w || "0" }; renderVisits(); }
+    // counts come formatted ("6 771") → digits only, then summed over all paths
+    const get = async (path, q) => { const r = await fetch(gcUrl(path) + q);
+      if (!r.ok) { if (path !== GC_PATHS[0] && r.status === 404) return 0; throw new Error(r.status); }
+      return +String((await r.json()).count || "0").replace(/\D/g, "") || 0; };
+    const sum = async q => (await Promise.all(GC_PATHS.map(p => get(p, q)))).reduce((a, b) => a + b, 0);
+    const fmt = n => n.toLocaleString("en-US").replace(/,/g, "\u202f");
+    const [t, w] = await Promise.all([sum(""), sum("?start=week")]);
+    if (t) { visitCounts = { t: fmt(t), w: fmt(w) }; renderVisits(); }
   } catch (e) { /* counter off or blocked: just leave it out */ }
 }
 function setLang(l, rerender = true) {
@@ -6299,6 +6307,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V206", when: "15.12.2026 12:25", items: [
+    "Visitor counter: now adds the visitors who came via a language link (?lang=ja / ko / zh / de) – before, only the main address was counted." ] },
   { v: "V205", when: "15.12.2026 10:20", items: [
     "Newest Runs: “Added in the last 7 days” now also counts runs of this week that a faster run has already pushed out of the top 3 (archive, striped part of the bar) – so it matches the upload activity again." ] },
   { v: "V204", when: "14.12.2026 23:10", items: [
