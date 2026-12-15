@@ -4560,7 +4560,7 @@ function heroUntracked(game) {
 }
 /* open betas: three categories, each with its own top 3 – Standard · Bombs (note "Bomb", even a single barrel bomb) ·
    Heroics (meal skill お食事火事場力). Bombs + Heroics counts as Heroics. Weapon Strength and Hall of Fame use Standard only. */
-const runCat = r => r.heroics ? "hero" : /\bbombs?\b/i.test(r.note || "") ? "bomb" : "std";
+const runCat = r => r.heroics ? "hero" : /^\s*bombs?\b/i.test(r.note || "") ? "bomb" : "std";   // note starts with "Bomb"
 const CAT_LABEL = { std: "Standard", bomb: "Bombs", hero: "Heroics" };
 const CAT_ICON = { std: "no-heroics.png", bomb: "bomb.png", hero: "heroics.png" };
 function heroOk(r) {
