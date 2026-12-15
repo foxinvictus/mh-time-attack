@@ -1199,6 +1199,7 @@
   .nb-track i { display: block; height: 100%; }
   .nb-sub { background: var(--gold); }
   .nb-man { background: var(--muted); opacity: .55; }
+  .nb-arc { background: repeating-linear-gradient(135deg, var(--gold) 0 3px, transparent 3px 6px); }
   .nb-leg { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 13px; font-variant-numeric: tabular-nums; }
   .nb-dot { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 2px; vertical-align: 0; }
   /* ---------- UI style picker + "Glossy" style (classic glass look: shiny bars with a moving highlight, gel buttons) ----------
@@ -2405,7 +2406,7 @@ const JA = {
   "Loading submission numbers…": "投稿数を読み込み中…",
   "Last 7 days": "7日間", "Added": "掲載", "Declined": "見送り", "In queue": "確認待ち",
   "Added in the last 7 days: <b>{n}</b>": "直近7日間に追加：<b>{n}</b>件",
-  "{a} submitted by visitors": "訪問者からの投稿 {a}件", "{a} added manually": "手動で追加 {a}件",
+  "{a} submitted by visitors": "訪問者からの投稿 {a}件", "{a} added manually": "手動で追加 {a}件", "{a} replaced since (archive)": "その後更新済み {a}件（アーカイブ）",
   "{a} in queue": "確認待ち {a}件",
   "Upload activity": "投稿アクティビティ", "loading archive…": "アーカイブを読み込み中…", "Title update": "アップデート",
   "runs in the last 7 days": "直近7日間の記録", "busiest day · {d}": "最多の日 · {d}", "busiest day": "最多の日", "runs since release": "発売以降の記録",
@@ -2911,6 +2912,7 @@ const KO = {
   "Added in the last 7 days: <b>{n}</b>": "최근 7일 추가: <b>{n}</b>",
   "{a} submitted by visitors": "방문자 제출 {a}",
   "{a} added manually": "직접 추가 {a}",
+  "{a} replaced since (archive)": "이후 경신됨 {a}(보관)",
   "{a} in queue": "대기 중 {a}",
   "Upload activity": "업로드 활동",
   "loading archive…": "아카이브 불러오는 중…",
@@ -3430,6 +3432,7 @@ const ZH = {
   "Added in the last 7 days: <b>{n}</b>": "過去 7 天加入：<b>{n}</b>",
   "{a} submitted by visitors": "訪客投稿 {a}",
   "{a} added manually": "手動加入 {a}",
+  "{a} replaced since (archive)": "已被超越 {a}（封存）",
   "{a} in queue": "等待中 {a}",
   "Upload activity": "上傳動態",
   "loading archive…": "載入封存中…",
@@ -3949,6 +3952,7 @@ const DE = {
   "Added in the last 7 days: <b>{n}</b>": "In den letzten 7 Tagen aufgenommen: <b>{n}</b>",
   "{a} submitted by visitors": "{a} von Besuchern eingereicht",
   "{a} added manually": "{a} von Hand hinzugefügt",
+  "{a} replaced since (archive)": "{a} inzwischen verdrängt (Archiv)",
   "{a} in queue": "{a} in Warteschlange",
   "Upload activity": "Upload-Aktivität",
   "loading archive…": "Archiv wird geladen…",
@@ -5460,16 +5464,24 @@ function renderNewBar() {
     if (!m || new Date(+m[1], m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)).getTime() < since) continue;
     if (/^einreichung/i.test(r.source)) sub++; else man++;
   }
+  // runs added this week that a faster run has already pushed out of the top 3 ("Archiv Runs", without Ratio-Check
+  // removals). The archive has no "added" column, so the upload date counts – same basis as the upload activity chart.
+  let arc = 0;
+  if (calArchive === null) loadCalArchive();
+  else if (Array.isArray(calArchive)) {
+    const from = isoDay(new Date(since));
+    arc = calArchive.filter(r => r.game === state.game && r.date >= from).length;
+  }
   const s = submitStats && submitStats !== "loading" && submitStats.games ? submitStats.games[state.game] || {} : {};
-  const queue = +s.pending || 0, notAdded = +s.rejectedWeek || 0, tot = sub + man, all = tot + queue;
+  const queue = +s.pending || 0, notAdded = +s.rejectedWeek || 0, tot = sub + man + arc, all = tot + queue;
   if (!all && !notAdded) { el.innerHTML = ""; return; }
   const seg = (n, cls) => n ? `<i class="${cls}" style="width:${n / all * 100}%"></i>` : "";
   const leg = (n, cls, label) => n ? `<span><i class="nb-dot ${cls}"></i>${tr(label, { a: n })}</span>` : "";
   el.innerHTML = `<div class="nb-head"><span>${tr("Added in the last 7 days: <b>{n}</b>", { n: tot })}</span>` +
       (notAdded ? `<span class="nb-pill" title="${esc(tr("Submitted in the last 7 days, checked but not added – usually a faster run was added in the meantime, or the run was already listed."))}">✗ ${tr("{n} declined", { n: notAdded })}</span>` : "") + `</div>` +
-    (all ? `<div class="nb-track" role="img" aria-label="${esc([sub && tr("{a} submitted by visitors", { a: sub }), man && tr("{a} added manually", { a: man }), queue && tr("{a} in queue", { a: queue })].filter(Boolean).join(", "))}">` +
-      seg(sub, "nb-sub") + seg(man, "nb-man") + seg(queue, "nb-que") + `</div>` +
-      `<div class="nb-leg">${leg(sub, "nb-sub", "{a} submitted by visitors")}${leg(man, "nb-man", "{a} added manually")}${leg(queue, "nb-que", "{a} in queue")}</div>` : "");
+    (all ? `<div class="nb-track" role="img" aria-label="${esc([sub && tr("{a} submitted by visitors", { a: sub }), man && tr("{a} added manually", { a: man }), arc && tr("{a} replaced since (archive)", { a: arc }), queue && tr("{a} in queue", { a: queue })].filter(Boolean).join(", "))}">` +
+      seg(sub, "nb-sub") + seg(man, "nb-man") + seg(arc, "nb-arc") + seg(queue, "nb-que") + `</div>` +
+      `<div class="nb-leg">${leg(sub, "nb-sub", "{a} submitted by visitors")}${leg(man, "nb-man", "{a} added manually")}${leg(arc, "nb-arc", "{a} replaced since (archive)")}${leg(queue, "nb-que", "{a} in queue")}</div>` : "");
 }
 
 /* ---------- upload activity (Newest Runs, optional) ----------
@@ -5500,7 +5512,7 @@ async function loadCalArchive() {
         heroics: /^(ja|yes|y|true|x)$/i.test(r["Heroics"]) }))
       .filter(r => r.game && W[r.weapon] && r.date);
   } catch (e) { calArchive = []; }
-  renderCal();
+  renderCal(); renderNewBar();
 }
 const CH_SPANS = [["7d", 7], ["1m", 30], ["3m", 91], ["6m", 182], ["1y", 365], ["All", 0]];
 const CAL_MON_DE = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
@@ -6287,6 +6299,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V205", when: "15.12.2026 10:20", items: [
+    "Newest Runs: “Added in the last 7 days” now also counts runs of this week that a faster run has already pushed out of the top 3 (archive, striped part of the bar) – so it matches the upload activity again." ] },
   { v: "V204", when: "14.12.2026 23:10", items: [
     "Top 3: the NEW / LATEST sticker sits in the top right corner of the cell, so it no longer covers the runner name." ] },
   { v: "V203", when: "14.12.2026 22:05", items: [
