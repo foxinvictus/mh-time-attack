@@ -760,6 +760,15 @@
   /* top right corner, so it never covers the time or the runner name; next to the Heroics icon if there is one */
   .top3 td .t3-fresh { position: absolute; right: 4px; top: 4px; padding: 1px 5px; font-size: 10px; pointer-events: none; }
   .top3 td:has(.hmark) .t3-fresh { right: 28px; }
+  /* open report on this run: ⚠️ bottom right, above the cell link; click opens the report details */
+  .top3 td .rep-flag { position: absolute; right: 4px; bottom: 3px; z-index: 2; padding: 0 2px; border: 0; background: none; font-size: 17px; line-height: 1; cursor: pointer; }
+  .top3 td .rep-flag:hover { transform: scale(1.15); }
+  .rep-lead { margin: 0 0 12px; color: var(--muted); }
+  .rep-item { margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--ink-3); background: var(--ink-2); }
+  .rep-item .rep-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-weight: 700; }
+  .rep-item .rep-prob { color: var(--gold); }
+  .rep-item .rep-note { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .rep-item .rep-note.none { color: var(--muted); font-style: italic; }
   .t3-freshnote { margin: 8px 2px 0; font-size: 14px; color: var(--muted); }
   .t3-shot .t3-freshnote { margin-top: 8px; }
   .newest td.n-watch { width: 44px; text-align: center; }
@@ -1993,6 +2002,14 @@
     <p class="sub-status" id="iStatus" aria-live="polite"></p>
   </form>
 </dialog>
+<dialog class="about submit" id="repDlg" aria-labelledby="repTitle">
+  <div class="about-head">
+    <h2 id="repTitle" class="sub-title"><span class="sub-emoji" aria-hidden="true">⚠️</span><span>Reported run</span></h2>
+    <button class="theme-btn about-x" id="repClose" type="button" aria-label="Close">✕</button>
+  </div>
+  <p class="rep-lead">This run has been reported and is waiting to be checked. The mark disappears once the report has been handled.</p>
+  <div id="repList"></div>
+</dialog>
 <dialog class="about submit" id="voteDlg" aria-labelledby="voteTitle">
   <div class="about-head">
     <h2 id="voteTitle" class="sub-title"><img src="icons/UI/vote.png" alt="" onerror="this.remove()"><span>Vote for the next game</span></h2>
@@ -2123,6 +2140,9 @@ const JA = {
   "Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.": "武器の強さには通常カテゴリーのみを使用します。爆弾と火事場は結果を大きく歪めるためです。",
   "Rock spamming is still removed. If a run is in the wrong category, please report it.": "岩の連続使用は引き続き削除対象です。カテゴリーが間違っている記録があれば報告してください。",
   "As of {d}": "{d}時点",
+  "Reported run": "報告された記録",
+  "This run has been reported and is waiting to be checked. The mark disappears once the report has been handled.": "この記録は報告され、確認待ちです。報告の処理が終わるとこのマークは消えます。",
+  "No note": "メモなし",
   "Ascendance Open Beta – important update: runs are now split into three categories: Standard, Bombs and Heroics": "アセンダンス オープンベータ – 重要なお知らせ：記録を「通常」「爆弾」「火事場」の3カテゴリーに分けました",
   "All runs have been re-sorted. Is a run in the wrong category? Please report it via “Report an issue” and add a short note.": "すべての記録を並べ直しました。カテゴリーが違う記録があれば「問題を報告」から、短いメモを添えて報告してください。",
   "The full analysis will be posted on X once there have been no new reports or submissions for the beta for at least one day.": "最終分析は、ベータの報告・投稿が少なくとも1日間なくなった後にXで公開します。",
@@ -2468,6 +2488,9 @@ const KO = {
   "Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.": "무기 강도에는 일반 카테고리만 사용합니다. 폭탄과 재난대처능력은 결과를 크게 왜곡하기 때문입니다.",
   "Rock spamming is still removed. If a run is in the wrong category, please report it.": "바위 연속 사용은 계속 삭제됩니다. 카테고리가 잘못된 기록이 있으면 신고해 주세요.",
   "As of {d}": "{d} 기준",
+  "Reported run": "신고된 기록",
+  "This run has been reported and is waiting to be checked. The mark disappears once the report has been handled.": "이 기록은 신고되어 확인을 기다리고 있습니다. 신고가 처리되면 이 표시는 사라집니다.",
+  "No note": "메모 없음",
   "Ascendance Open Beta – important update: runs are now split into three categories: Standard, Bombs and Heroics": "어센던스 오픈 베타 – 중요 안내: 기록을 일반·폭탄·재난대처능력 3개 카테고리로 나눴습니다",
   "All runs have been re-sorted. Is a run in the wrong category? Please report it via “Report an issue” and add a short note.": "모든 기록을 다시 정렬했습니다. 카테고리가 잘못된 기록은 「문제 신고」에서 짧은 메모와 함께 신고해 주세요.",
   "The full analysis will be posted on X once there have been no new reports or submissions for the beta for at least one day.": "최종 분석은 베타 관련 신고·제출이 최소 하루 동안 없으면 X에 공개합니다.",
@@ -2998,6 +3021,9 @@ const ZH = {
   "Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.": "武器強度只使用一般類別——炸彈與火場怪力會讓結果失真太多。",
   "Rock spamming is still removed. If a run is in the wrong category, please report it.": "連續使用岩石仍會被移除。如果紀錄的類別有誤，請回報。",
   "As of {d}": "{d} 時點",
+  "Reported run": "被回報的紀錄",
+  "This run has been reported and is waiting to be checked. The mark disappears once the report has been handled.": "此紀錄已被回報，正在等待確認。回報處理完畢後，這個標記就會消失。",
+  "No note": "沒有備註",
   "Ascendance Open Beta – important update: runs are now split into three categories: Standard, Bombs and Heroics": "Ascendance 公開測試版——重要更新：紀錄現在分為三個類別：一般、炸彈與火場怪力",
   "All runs have been re-sorted. Is a run in the wrong category? Please report it via “Report an issue” and add a short note.": "所有紀錄已重新排列。如果紀錄的類別有誤，請透過「回報問題」回報，並附上簡短備註。",
   "The full analysis will be posted on X once there have been no new reports or submissions for the beta for at least one day.": "完整分析將在至少一天沒有新的回報或投稿後，於 X 上公開。",
@@ -3528,6 +3554,9 @@ const DE = {
   "Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.": "Für die Waffenstärke zählt nur die Kategorie Standard – Bomben und Heroics verfälschen sie zu stark.",
   "Rock spamming is still removed. If a run is in the wrong category, please report it.": "Stein-Spam wird weiterhin entfernt. Steht ein Run in der falschen Kategorie, melde ihn bitte.",
   "As of {d}": "Stand: {d}",
+  "Reported run": "Gemeldeter Run",
+  "This run has been reported and is waiting to be checked. The mark disappears once the report has been handled.": "Dieser Run wurde gemeldet und wartet auf die Prüfung. Das Zeichen verschwindet, sobald die Meldung bearbeitet ist.",
+  "No note": "Keine Notiz",
   "Ascendance Open Beta – important update: runs are now split into three categories: Standard, Bombs and Heroics": "Ascendance Open Beta – wichtige Neuerung: Runs sind jetzt in drei Kategorien eingeteilt: Standard, Bomben und Heroics",
   "All runs have been re-sorted. Is a run in the wrong category? Please report it via “Report an issue” and add a short note.": "Alle Runs wurden neu einsortiert. Steht ein Run in der falschen Kategorie? Bitte über „Problem melden“ melden und kurz eine Notiz dazuschreiben.",
   "The full analysis will be posted on X once there have been no new reports or submissions for the beta for at least one day.": "Die vollständige Analyse erscheint auf X, sobald es mindestens einen Tag lang keine neuen Meldungen oder Einreichungen zur Beta gab.",
@@ -5228,6 +5257,7 @@ function freshOf(rows) {
   return { date, kind: age <= FRESH_DAYS ? "new" : "latest" };
 }
 function renderTop3Table(rows, firstHead, cls) {
+  loadReports();   // open reports (⚠️) – loaded once, re-renders when they arrive
   const tableEl = document.getElementById("table");
   const fresh = freshOf(rows);
   const head = `<thead><tr><th class="t3-lab" scope="col">${firstHead}</th>` +
@@ -5247,7 +5277,8 @@ function renderTop3Table(rows, firstHead, cls) {
         videoLink(r, "cell", main, row.what) +   // the whole cell opens the video (no extra YouTube icon)
         (fresh && r.date === fresh.date ? `<span class="t3-fresh ${fresh.kind}">${fresh.kind === "new" ? "NEW" : "LATEST"}</span>` : "") +
         (r.channel ? `<span class="t3-ch" title="${esc("YouTube: " + (r.channelFull || r.channel))}">${esc(r.channel)}</span>` : "") +
-        (r.heroics ? `<span class="hmark himg" title="${esc(tr("Heroics run"))}">${heroIcon()}</span>` : "") + `</td>`;
+        (r.heroics ? `<span class="hmark himg" title="${esc(tr("Heroics run"))}">${heroIcon()}</span>` : "") +
+        (reportsOf(r).length ? `<button type="button" class="rep-flag" data-rep="${esc(repKey(r))}" title="${esc(tr("Reported run"))}" aria-label="${esc(tr("Reported run"))}">⚠️</button>` : "") + `</td>`;
     }).join("");
     return `<tr><th scope="row" class="t3-lab">${lab}</th>${cells}</tr>`;
   }).join("");
@@ -5257,6 +5288,7 @@ function renderTop3Table(rows, firstHead, cls) {
     esc(tr(fresh.kind === "new" ? "= uploaded on {d} (newest upload in this table)" : "= newest run in this table, uploaded on {d}", { d: fmtDate(fresh.date) })) + `</p>` : "";
   tableEl.innerHTML = shot + `<table class="top3 ${cls}">${head}<tbody>${body}</tbody></table>` + freshNote;
   tableEl.querySelectorAll("[data-t3]").forEach(b => b.onclick = () => t3Shot(b.dataset.t3 === "x", b));
+  tableEl.querySelectorAll(".rep-flag").forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); openReports(b.dataset.rep); });
   tableEl.querySelectorAll(".qbtn").forEach(b => b.onclick = () => { state.view = "quest"; state.quest = b.dataset.q; state.depth = 3; render(); });
 }
 
@@ -5963,6 +5995,7 @@ async function t3Shot(toX, btn) {
         (/β/.test(state.game) ? `<span class="shot-tag">OBT</span>` : "") + `</div>` : "") + `</div>`;
     if (beta) box.insertAdjacentHTML("beforeend", `<div class="shot-cat-note">${esc(tr(CAT_NOTE[state.cat]))}</div>`);
     const clone = table.cloneNode(true);
+    clone.querySelectorAll(".rep-flag").forEach(x => x.remove());   // open-report marks are not part of the image
     clone.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = "eager"; const src = im.getAttribute("src"); im.removeAttribute("src"); im.setAttribute("src", src); });
     box.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = "eager"; });
     box.appendChild(clone);
@@ -6378,6 +6411,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V209", when: "16.12.2026 10:20", items: [
+    "Top 3: runs with an open report get a ⚠️ – a click shows when the run was reported, the problem and the reporter's note. The mark disappears once the report has been handled." ] },
   { v: "V208", when: "15.12.2026 21:40", items: [
     "Top 3 image (Save image / Post on X) for open betas: shows the category (Standard / Bombs / Heroics) with its icon and one line explaining it; the file name and post text include the category.",
     "Announcement: new pinned note about the three beta categories (no ✕); the old OBT threads note was removed." ] },
@@ -6959,6 +6994,49 @@ function renderSubmitStats() {
     `<p>${esc(tr("Declined: checked but not added – usually a faster run was added in the meantime, or the run was already listed. In queue: not checked yet."))}</p>`;
   el.hidden = false;
 }
+/* ---------- open reports (tab "Meldungen", not yet marked "Erledigt") ----------
+   Loaded once from the web app (?action=reports, cached there for 2 minutes). A reported run gets a ⚠️ in its top 3 cell;
+   a click shows when it was reported, the problem and the reporter's note. Ticking "Erledigt" makes it disappear. */
+let openReports_ = null;   // null = not loaded · "loading" · false = failed · { key: [report] }
+const repVid = u => (String(u || "").match(/(?:youtu\.be\/|[?&]v=|shorts\/|live\/)([\w-]{11})/) || [])[1] || "";
+const repKey = r => [r.game, r.quest, r.weapon, r.sec].join("|");
+function reportsOf(r) {
+  if (!openReports_ || typeof openReports_ !== "object") return [];
+  const v = repVid(r.video);
+  return (openReports_[repKey(r)] || []).filter(x => !x.v || !v || x.v === v);
+}
+async function loadReports() {
+  if (!SUBMIT_URL || openReports_ !== null) return;
+  openReports_ = "loading";
+  try {
+    const out = await (await fetch(SUBMIT_URL + "?action=reports")).json();
+    const map = {};
+    (out && out.ok && out.reports || []).forEach(x => {
+      const sec = toSeconds(x.t); if (!x.g || !x.q || !x.w || !(sec > 0)) return;
+      (map[[x.g, x.q, x.w, sec].join("|")] = map[[x.g, x.q, x.w, sec].join("|")] || []).push(x);
+    });
+    openReports_ = map;
+    if (Object.keys(map).length && ["quest", "weapon"].includes(state.view)) render();
+  } catch (err) { openReports_ = false; }
+}
+function openReports(key) {
+  const list = (openReports_ && openReports_[key]) || [];
+  const label = k => (ISSUE_PROBLEMS.find(p => p[0] === k) || ISSUE_PROBLEMS[ISSUE_PROBLEMS.length - 1])[1];
+  document.getElementById("repList").innerHTML = list.map(x =>
+    `<div class="rep-item"><div class="rep-meta"><span>${esc(x.d ? fmtDate(x.d) : "")}</span><span class="rep-prob">${esc(tr(label(x.p)))}</span></div>` +
+    (x.n ? `<p class="rep-note">${esc(x.n)}</p>` : `<p class="rep-note none">${esc(tr("No note"))}</p>`) + `</div>`).join("");
+  const dlg = document.getElementById("repDlg");
+  dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
+}
+(function setupRepDlg() {
+  const dlg = document.getElementById("repDlg");
+  document.getElementById("repClose").onclick = () => dlg.close();
+  dlg.addEventListener("click", e => {
+    if (e.target !== dlg) return;
+    const r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+  });
+})();
 async function loadSubmitStats() {
   if (!SUBMIT_URL) return;
   if (submitStats === "loading" || submitStats === false) return;          // on its way / failed once (no retry loop)
