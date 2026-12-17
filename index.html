@@ -759,7 +759,10 @@
   .t3-fresh.latest { background: #6b7a80; }
   /* top right corner, so it never covers the time or the runner name; next to the Heroics icon if there is one */
   .top3 td .t3-fresh { position: absolute; right: 4px; top: 4px; padding: 1px 5px; font-size: 10px; pointer-events: none; }
-  .top3 td:has(.hmark) .t3-fresh { right: 28px; }
+  /* with the Heroics icon in the top right corner, the sticker moves down to the runner line (the time stays free);
+     next to an open-report ⚠️ it shifts a bit further left */
+  .top3 td:has(.hmark) .t3-fresh { top: auto; bottom: 5px; right: 4px; }
+  .top3 td:has(.hmark):has(.rep-flag) .t3-fresh { right: 26px; }
   /* open report on this run: ⚠️ bottom right, above the cell link; click opens the report details */
   .top3 td .rep-flag { position: absolute; right: 4px; bottom: 3px; z-index: 2; padding: 0 2px; border: 0; background: none; font-size: 17px; line-height: 1; cursor: pointer; }
   .top3 td .rep-flag:hover { transform: scale(1.15); }
@@ -2140,6 +2143,8 @@ const JA = {
   "Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.": "武器の強さには通常カテゴリーのみを使用します。爆弾と火事場は結果を大きく歪めるためです。",
   "Rock spamming is still removed. If a run is in the wrong category, please report it.": "岩の連続使用は引き続き削除対象です。カテゴリーが間違っている記録があれば報告してください。",
   "As of {d}": "{d}時点",
+  "NEW": "新着",
+  "LATEST": "最終",
   "Reported run": "報告された記録",
   "This run has been reported and is waiting to be checked. The mark disappears once the report has been handled.": "この記録は報告され、確認待ちです。報告の処理が終わるとこのマークは消えます。",
   "No note": "メモなし",
@@ -2163,7 +2168,7 @@ const JA = {
   "Light mode": "ライトモード", "Dark mode": "ダークモード", "Close": "閉じる", "Version {v}": "バージョン {v}", "Extreme is made for TA runners / speedrunners only.": "火事場モードはTA走者・スピードランナー向けです。",
   "It shows how weapons compare when played to absolute perfection. Not a speedrunner or new to the game? Please use “Realistic” – Extreme needs near-perfect play and can give you a very wrong picture of the weapons.": "完璧に近いプレイをした場合の武器の比較です。スピードランをしない方や初心者の方は「安定」をご利用ください。極めて高い練度が前提のため、武器の印象を大きく誤る恐れがあります。",
   "Switch to Realistic": "「安定」に切り替え",
-  "For safety, the green <b class=\"g\">▼</b> in every bar still shows the weapon's value without Heroics – so a shared chart is not misread.": "念のため、各バーの緑の<b class=\"g\">▼</b>で火事場なしの値も表示しています。画像を共有しても誤解されないようにするためです。", "NEW": "新機能", "Hide": "非表示", "Weapon Strength reworked – new Extreme mode": "武器の強さを刷新 – 新しい火事場モード", "Monster Hunter Wilds: Ascendance OBT added": "モンハンワイルズ：アセンダンス OBT追加", "Best without Heroics: {v}": "火事場なしの最速：{v}", "▼ = best without Heroics": "▼ = 火事場なし最速", "Faint part = best without Heroics": "薄い部分 = 火事場なし最速", "Quest forms (experimental)": "クエスト形式（試験的）", "Quest type & target": "クエスト種別と目標", "Weapon Strength: Extreme mode": "武器の強さ：火事場モード", "Japanese & Korean search versions": "日本語・韓国語の検索対応",
+  "For safety, the green <b class=\"g\">▼</b> in every bar still shows the weapon's value without Heroics – so a shared chart is not misread.": "念のため、各バーの緑の<b class=\"g\">▼</b>で火事場なしの値も表示しています。画像を共有しても誤解されないようにするためです。", "Hide": "非表示", "Weapon Strength reworked – new Extreme mode": "武器の強さを刷新 – 新しい火事場モード", "Monster Hunter Wilds: Ascendance OBT added": "モンハンワイルズ：アセンダンス OBT追加", "Best without Heroics: {v}": "火事場なしの最速：{v}", "▼ = best without Heroics": "▼ = 火事場なし最速", "Faint part = best without Heroics": "薄い部分 = 火事場なし最速", "Quest forms (experimental)": "クエスト形式（試験的）", "Quest type & target": "クエスト種別と目標", "Weapon Strength: Extreme mode": "武器の強さ：火事場モード", "Japanese & Korean search versions": "日本語・韓国語の検索対応",
   "Optional quest": "任意クエスト", "Event quest": "イベントクエスト", "Investigation": "調査クエスト", "Free challenge quest": "フリーチャレンジクエスト",
   "Target: slay": "目標：討伐", "Target: capture": "目標：捕獲", "Build {n}": "ビルド {n}", "Builds": "ビルド",
   "visitors": "訪問者", "last 7 days": "直近7日間", "Visitors since the site started": "サイト開設以来の訪問者数", "Visitors in the last 7 days": "直近7日間の訪問者数", "Visitor counter": "訪問者数の表示",
@@ -2488,6 +2493,8 @@ const KO = {
   "Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.": "무기 강도에는 일반 카테고리만 사용합니다. 폭탄과 재난대처능력은 결과를 크게 왜곡하기 때문입니다.",
   "Rock spamming is still removed. If a run is in the wrong category, please report it.": "바위 연속 사용은 계속 삭제됩니다. 카테고리가 잘못된 기록이 있으면 신고해 주세요.",
   "As of {d}": "{d} 기준",
+  "NEW": "신규",
+  "LATEST": "마지막",
   "Reported run": "신고된 기록",
   "This run has been reported and is waiting to be checked. The mark disappears once the report has been handled.": "이 기록은 신고되어 확인을 기다리고 있습니다. 신고가 처리되면 이 표시는 사라집니다.",
   "No note": "메모 없음",
@@ -2516,7 +2523,6 @@ const KO = {
   "It shows how weapons compare when played to absolute perfection. Not a speedrunner or new to the game? Please use “Realistic” – Extreme needs near-perfect play and can give you a very wrong picture of the weapons.": "완벽에 가까운 플레이를 했을 때 무기끼리 어떻게 비교되는지를 보여줍니다. 스피드러너가 아니거나 게임을 처음 시작했다면 “현실”을 이용해 주세요. 익스트림은 거의 완벽한 플레이가 전제이므로 무기에 대한 인상이 크게 왜곡될 수 있습니다.",
   "Switch to Realistic": "“현실”로 전환",
   "For safety, the green <b class=\"g\">▼</b> in every bar still shows the weapon's value without Heroics – so a shared chart is not misread.": "만일을 위해 각 막대의 초록색 <b class=\"g\">▼</b>로 재난대처능력 없는 값도 표시합니다. 이미지를 공유해도 오해가 없도록 하기 위해서입니다.",
-  "NEW": "NEW",
   "Hide": "숨기기",
   "Weapon Strength reworked – new Extreme mode": "무기 강도 개편 – 새로운 익스트림 모드",
   "Monster Hunter Wilds: Ascendance OBT added": "몬스터 헌터 와일즈: 어센던스 OBT 추가",
@@ -3021,6 +3027,8 @@ const ZH = {
   "Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.": "武器強度只使用一般類別——炸彈與火場怪力會讓結果失真太多。",
   "Rock spamming is still removed. If a run is in the wrong category, please report it.": "連續使用岩石仍會被移除。如果紀錄的類別有誤，請回報。",
   "As of {d}": "{d} 時點",
+  "NEW": "新",
+  "LATEST": "最後",
   "Reported run": "被回報的紀錄",
   "This run has been reported and is waiting to be checked. The mark disappears once the report has been handled.": "此紀錄已被回報，正在等待確認。回報處理完畢後，這個標記就會消失。",
   "No note": "沒有備註",
@@ -3049,7 +3057,6 @@ const ZH = {
   "It shows how weapons compare when played to absolute perfection. Not a speedrunner or new to the game? Please use “Realistic” – Extreme needs near-perfect play and can give you a very wrong picture of the weapons.": "它呈現的是武器在完美操作下的比較。如果你不是速通玩家或剛接觸本作，請使用「Realistic」——Extreme 需要近乎完美的操作，可能讓你對武器產生非常錯誤的印象。",
   "Switch to Realistic": "切換到 Realistic",
   "For safety, the green <b class=\"g\">▼</b> in every bar still shows the weapon's value without Heroics – so a shared chart is not misread.": "為了安全起見，每條長條中的綠色 <b class=\"g\">▼</b> 仍會顯示該武器不含火場怪力的數值——避免分享的圖表被誤讀。",
-  "NEW": "NEW",
   "Hide": "隱藏",
   "Weapon Strength reworked – new Extreme mode": "武器強度改版——新增 Extreme 模式",
   "Monster Hunter Wilds: Ascendance OBT added": "新增 Monster Hunter Wilds: Ascendance OBT",
@@ -3554,6 +3561,8 @@ const DE = {
   "Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.": "Für die Waffenstärke zählt nur die Kategorie Standard – Bomben und Heroics verfälschen sie zu stark.",
   "Rock spamming is still removed. If a run is in the wrong category, please report it.": "Stein-Spam wird weiterhin entfernt. Steht ein Run in der falschen Kategorie, melde ihn bitte.",
   "As of {d}": "Stand: {d}",
+  "NEW": "NEU",
+  "LATEST": "LETZTER",
   "Reported run": "Gemeldeter Run",
   "This run has been reported and is waiting to be checked. The mark disappears once the report has been handled.": "Dieser Run wurde gemeldet und wartet auf die Prüfung. Das Zeichen verschwindet, sobald die Meldung bearbeitet ist.",
   "No note": "Keine Notiz",
@@ -3582,7 +3591,6 @@ const DE = {
   "It shows how weapons compare when played to absolute perfection. Not a speedrunner or new to the game? Please use “Realistic” – Extreme needs near-perfect play and can give you a very wrong picture of the weapons.": "Er zeigt, wie die Waffen im Vergleich abschneiden, wenn man sie in absoluter Perfektion spielt. Kein Speedrunner oder neu im Spiel? Dann nutze bitte „Realistisch“ – Extrem setzt nahezu perfektes Spiel voraus und kann dir ein stark verzerrtes Bild der Waffen vermitteln.",
   "Switch to Realistic": "Zu „Realistisch“ wechseln",
   "For safety, the green <b class=\"g\">▼</b> in every bar still shows the weapon's value without Heroics – so a shared chart is not misread.": "Zur Sicherheit zeigt das grüne <b class=\"g\">▼</b> in jedem Balken trotzdem den Wert der Waffe ohne Heroics – damit ein geteiltes Diagramm nicht falsch verstanden wird.",
-  "NEW": "NEU",
   "Hide": "Ausblenden",
   "Weapon Strength reworked – new Extreme mode": "Waffenstärke überarbeitet – neuer Extrem-Modus",
   "Monster Hunter Wilds: Ascendance OBT added": "Monster Hunter Wilds: Ascendance OBT hinzugefügt",
@@ -5275,7 +5283,7 @@ function renderTop3Table(rows, firstHead, cls) {
       const t = tint(row.k, strength(u.ratioVal) * (j ? 0.75 : 1));
       return `<td style="background:${t.bg};color:${t.fg};--fg:${t.fg}">` +
         videoLink(r, "cell", main, row.what) +   // the whole cell opens the video (no extra YouTube icon)
-        (fresh && r.date === fresh.date ? `<span class="t3-fresh ${fresh.kind}">${fresh.kind === "new" ? "NEW" : "LATEST"}</span>` : "") +
+        (fresh && r.date === fresh.date ? `<span class="t3-fresh ${fresh.kind}">${tr(fresh.kind === "new" ? "NEW" : "LATEST")}</span>` : "") +
         (r.channel ? `<span class="t3-ch" title="${esc("YouTube: " + (r.channelFull || r.channel))}">${esc(r.channel)}</span>` : "") +
         (r.heroics ? `<span class="hmark himg" title="${esc(tr("Heroics run"))}">${heroIcon()}</span>` : "") +
         (reportsOf(r).length ? `<button type="button" class="rep-flag" data-rep="${esc(repKey(r))}" title="${esc(tr("Reported run"))}" aria-label="${esc(tr("Reported run"))}">⚠️</button>` : "") + `</td>`;
@@ -5284,7 +5292,7 @@ function renderTop3Table(rows, firstHead, cls) {
   }).join("");
   const shot = `<div class="t3-shotbar"><button type="button" class="shot-btn" data-t3="save">⤓ ${tr("Save image")}</button>` +
     `<button type="button" class="shot-btn" data-t3="x">${tr("Post on X")}</button></div>`;
-  const freshNote = fresh ? `<p class="t3-freshnote"><span class="t3-fresh ${fresh.kind}">${fresh.kind === "new" ? "NEW" : "LATEST"}</span> ` +
+  const freshNote = fresh ? `<p class="t3-freshnote"><span class="t3-fresh ${fresh.kind}">${tr(fresh.kind === "new" ? "NEW" : "LATEST")}</span> ` +
     esc(tr(fresh.kind === "new" ? "= uploaded on {d} (newest upload in this table)" : "= newest run in this table, uploaded on {d}", { d: fmtDate(fresh.date) })) + `</p>` : "";
   tableEl.innerHTML = shot + `<table class="top3 ${cls}">${head}<tbody>${body}</tbody></table>` + freshNote;
   tableEl.querySelectorAll("[data-t3]").forEach(b => b.onclick = () => t3Shot(b.dataset.t3 === "x", b));
@@ -6411,6 +6419,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V210", when: "17.12.2026 12:45", items: [
+    "Top 3: on Heroics runs the NEW / LAST sticker moves down to the runner line, so it never covers the time. The sticker is now shown in the selected language." ] },
   { v: "V209", when: "16.12.2026 10:20", items: [
     "Top 3: runs with an open report get a ⚠️ – a click shows when the run was reported, the problem and the reporter's note. The mark disappears once the report has been handled." ] },
   { v: "V208", when: "15.12.2026 21:40", items: [
