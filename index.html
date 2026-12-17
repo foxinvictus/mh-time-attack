@@ -758,11 +758,9 @@
   .t3-fresh.new { background: #e8312a; }
   .t3-fresh.latest { background: #6b7a80; }
   /* top right corner, so it never covers the time or the runner name; next to the Heroics icon if there is one */
-  .top3 td .t3-fresh { position: absolute; right: 4px; top: 4px; padding: 1px 5px; font-size: 10px; pointer-events: none; }
-  /* with the Heroics icon in the top right corner, the sticker moves down to the runner line (the time stays free);
-     next to an open-report ⚠️ it shifts a bit further left */
-  .top3 td:has(.hmark) .t3-fresh { top: auto; bottom: 5px; right: 4px; }
-  .top3 td:has(.hmark):has(.rep-flag) .t3-fresh { right: 26px; }
+  /* always in the runner line (bottom right) – it must never cover the time; next to an open-report ⚠️ a bit further left */
+  .top3 td .t3-fresh { position: absolute; right: 4px; bottom: 5px; padding: 1px 5px; font-size: 10px; pointer-events: none; }
+  .top3 td:has(.rep-flag) .t3-fresh { right: 26px; }
   /* open report on this run: ⚠️ bottom right, above the cell link; click opens the report details */
   .top3 td .rep-flag { position: absolute; right: 4px; bottom: 3px; z-index: 2; padding: 0 2px; border: 0; background: none; font-size: 17px; line-height: 1; cursor: pointer; }
   .top3 td .rep-flag:hover { transform: scale(1.15); }
@@ -6420,7 +6418,7 @@ document.fonts?.ready.then(fitRows);
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
   { v: "V210", when: "17.12.2026 12:45", items: [
-    "Top 3: on Heroics runs the NEW / LAST sticker moves down to the runner line, so it never covers the time. The sticker is now shown in the selected language." ] },
+    "Top 3: the NEW / LAST sticker now always sits in the runner line, so it never covers the time. The sticker is now shown in the selected language." ] },
   { v: "V209", when: "16.12.2026 10:20", items: [
     "Top 3: runs with an open report get a ⚠️ – a click shows when the run was reported, the problem and the reporter's note. The mark disappears once the report has been handled." ] },
   { v: "V208", when: "15.12.2026 21:40", items: [
