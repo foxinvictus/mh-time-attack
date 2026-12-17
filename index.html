@@ -159,7 +159,7 @@
     border-top: 1px solid color-mix(in srgb, var(--paper) 15%, transparent); }
   .news .news-day { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
   .news .news-day b { color: #1b1b1b; }
-  .news .news-lk { display: inline-flex; gap: 6px; white-space: nowrap; }
+  .news .news-lk { display: inline-flex; flex-wrap: wrap; gap: 6px; }
   .news .news-final { font-weight: 700; color: var(--paper); }
   .news .news-ex a.news-l { display: inline-block; padding: 3px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
     color: var(--paper); font-weight: 700; text-decoration: none; white-space: nowrap; }
@@ -2146,9 +2146,10 @@ const JA = {
   "Reported run": "報告された記録",
   "This run has been reported and is waiting to be checked. The mark disappears once the report has been handled.": "この記録は報告され、確認待ちです。報告の処理が終わるとこのマークは消えます。",
   "No note": "メモなし",
-  "Ascendance Open Beta – important update: runs are now split into three categories: Standard, Bombs and Heroics": "アセンダンス オープンベータ – 重要なお知らせ：記録を「通常」「爆弾」「火事場」の3カテゴリーに分けました",
-  "All runs have been re-sorted. Is a run in the wrong category? Please report it via “Report an issue” and add a short note.": "すべての記録を並べ直しました。カテゴリーが違う記録があれば「問題を報告」から、短いメモを添えて報告してください。",
-  "The full analysis will be posted on X once there have been no new reports or submissions for the beta for at least one day.": "最終分析は、ベータの報告・投稿が少なくとも1日間なくなった後にXで公開します。",
+  "Ascendance Open Beta – the weapon performance analysis is out": "アセンダンス オープンベータ – 武器性能の分析を公開しました",
+  "Runs are now split into three categories: Standard, Bombs and Heroics. The analysis uses Standard runs only.": "記録は「通常」「爆弾」「火事場」の3カテゴリーに分かれています。分析には通常の記録のみを使用しています。",
+  "Analysis posts:": "分析の投稿：",
+  "{t}: cross-game comparison of weapon performance – the complete 5th and 6th generation": "{t}：作品をまたいだ武器性能の比較 – 第5世代と第6世代すべて",
   "Standard: no bombs, no Heroics – Bombs and Heroics are ranked separately.": "通常：爆弾・火事場なし – 爆弾と火事場は別々に集計しています。",
   "Bombs: runs that used bombs (even a single barrel bomb) – Standard and Heroics are ranked separately.": "爆弾：爆弾を使用した記録（タル爆弾1個でも該当）– 通常と火事場は別々に集計しています。",
   "Heroics: the meal skill お食事火事場力 triggered – Standard and Bombs are ranked separately.": "火事場：お食事スキル「お食事火事場力」が発動 – 通常と爆弾は別々に集計しています。",
@@ -2496,9 +2497,10 @@ const KO = {
   "Reported run": "신고된 기록",
   "This run has been reported and is waiting to be checked. The mark disappears once the report has been handled.": "이 기록은 신고되어 확인을 기다리고 있습니다. 신고가 처리되면 이 표시는 사라집니다.",
   "No note": "메모 없음",
-  "Ascendance Open Beta – important update: runs are now split into three categories: Standard, Bombs and Heroics": "어센던스 오픈 베타 – 중요 안내: 기록을 일반·폭탄·재난대처능력 3개 카테고리로 나눴습니다",
-  "All runs have been re-sorted. Is a run in the wrong category? Please report it via “Report an issue” and add a short note.": "모든 기록을 다시 정렬했습니다. 카테고리가 잘못된 기록은 「문제 신고」에서 짧은 메모와 함께 신고해 주세요.",
-  "The full analysis will be posted on X once there have been no new reports or submissions for the beta for at least one day.": "최종 분석은 베타 관련 신고·제출이 최소 하루 동안 없으면 X에 공개합니다.",
+  "Ascendance Open Beta – the weapon performance analysis is out": "어센던스 오픈 베타 – 무기 성능 분석을 공개했습니다",
+  "Runs are now split into three categories: Standard, Bombs and Heroics. The analysis uses Standard runs only.": "기록은 일반·폭탄·재난대처능력 3개 카테고리로 나뉩니다. 분석에는 일반 기록만 사용했습니다.",
+  "Analysis posts:": "분석 게시물:",
+  "{t}: cross-game comparison of weapon performance – the complete 5th and 6th generation": "{t}: 작품 간 무기 성능 비교 – 5세대와 6세대 전체",
   "Standard: no bombs, no Heroics – Bombs and Heroics are ranked separately.": "일반: 폭탄·재난대처능력 없음 – 폭탄과 재난대처능력은 따로 집계합니다.",
   "Bombs: runs that used bombs (even a single barrel bomb) – Standard and Heroics are ranked separately.": "폭탄: 폭탄을 사용한 기록(통폭탄 1개도 해당) – 일반과 재난대처능력은 따로 집계합니다.",
   "Heroics: the meal skill お食事火事場力 triggered – Standard and Bombs are ranked separately.": "재난대처능력: 식사 스킬 お食事火事場力 발동 – 일반과 폭탄은 따로 집계합니다.",
@@ -3030,9 +3032,10 @@ const ZH = {
   "Reported run": "被回報的紀錄",
   "This run has been reported and is waiting to be checked. The mark disappears once the report has been handled.": "此紀錄已被回報，正在等待確認。回報處理完畢後，這個標記就會消失。",
   "No note": "沒有備註",
-  "Ascendance Open Beta – important update: runs are now split into three categories: Standard, Bombs and Heroics": "Ascendance 公開測試版——重要更新：紀錄現在分為三個類別：一般、炸彈與火場怪力",
-  "All runs have been re-sorted. Is a run in the wrong category? Please report it via “Report an issue” and add a short note.": "所有紀錄已重新排列。如果紀錄的類別有誤，請透過「回報問題」回報，並附上簡短備註。",
-  "The full analysis will be posted on X once there have been no new reports or submissions for the beta for at least one day.": "完整分析將在至少一天沒有新的回報或投稿後，於 X 上公開。",
+  "Ascendance Open Beta – the weapon performance analysis is out": "Ascendance 公開測試版——武器性能分析已發布",
+  "Runs are now split into three categories: Standard, Bombs and Heroics. The analysis uses Standard runs only.": "紀錄分為三個類別：一般、炸彈與火場怪力。分析只使用一般紀錄。",
+  "Analysis posts:": "分析貼文：",
+  "{t}: cross-game comparison of weapon performance – the complete 5th and 6th generation": "{t}：跨作品的武器性能比較——完整的第5與第6世代",
   "Standard: no bombs, no Heroics – Bombs and Heroics are ranked separately.": "一般：不使用炸彈、無火場怪力——炸彈與火場怪力分開計算。",
   "Bombs: runs that used bombs (even a single barrel bomb) – Standard and Heroics are ranked separately.": "炸彈：使用炸彈的紀錄（即使只有一個大桶爆彈也算）——一般與火場怪力分開計算。",
   "Heroics: the meal skill お食事火事場力 triggered – Standard and Bombs are ranked separately.": "火場怪力：料理技能 お食事火事場力 發動——一般與炸彈分開計算。",
@@ -3564,9 +3567,10 @@ const DE = {
   "Reported run": "Gemeldeter Run",
   "This run has been reported and is waiting to be checked. The mark disappears once the report has been handled.": "Dieser Run wurde gemeldet und wartet auf die Prüfung. Das Zeichen verschwindet, sobald die Meldung bearbeitet ist.",
   "No note": "Keine Notiz",
-  "Ascendance Open Beta – important update: runs are now split into three categories: Standard, Bombs and Heroics": "Ascendance Open Beta – wichtige Neuerung: Runs sind jetzt in drei Kategorien eingeteilt: Standard, Bomben und Heroics",
-  "All runs have been re-sorted. Is a run in the wrong category? Please report it via “Report an issue” and add a short note.": "Alle Runs wurden neu einsortiert. Steht ein Run in der falschen Kategorie? Bitte über „Problem melden“ melden und kurz eine Notiz dazuschreiben.",
-  "The full analysis will be posted on X once there have been no new reports or submissions for the beta for at least one day.": "Die vollständige Analyse erscheint auf X, sobald es mindestens einen Tag lang keine neuen Meldungen oder Einreichungen zur Beta gab.",
+  "Ascendance Open Beta – the weapon performance analysis is out": "Ascendance Open Beta – die Waffen-Performance-Analyse ist veröffentlicht",
+  "Runs are now split into three categories: Standard, Bombs and Heroics. The analysis uses Standard runs only.": "Runs sind in drei Kategorien eingeteilt: Standard, Bomben und Heroics. Die Analyse nutzt nur Standard-Runs.",
+  "Analysis posts:": "Analyse-Beiträge:",
+  "{t}: cross-game comparison of weapon performance – the complete 5th and 6th generation": "{t}: spielübergreifender Vergleich der Waffen-Performance – komplette 5. und 6. Generation",
   "Standard: no bombs, no Heroics – Bombs and Heroics are ranked separately.": "Standard: keine Bomben, keine Heroics – Bomben und Heroics werden getrennt gewertet.",
   "Bombs: runs that used bombs (even a single barrel bomb) – Standard and Heroics are ranked separately.": "Bomben: Runs mit Bomben (auch eine einzelne Fassbombe) – Standard und Heroics werden getrennt gewertet.",
   "Heroics: the meal skill お食事火事場力 triggered – Standard and Bombs are ranked separately.": "Heroics: Essensskill お食事火事場力 ausgelöst – Standard und Bomben werden getrennt gewertet.",
@@ -4159,9 +4163,16 @@ const FLAG_GB = `<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipP
 /* ---------- announcement (big changes only) ----------
    One entry: id (new id = shown again to everyone), text (EN, JA in the dictionary), view to open, shown until "until".
    ✕ hides it for this browser. */
-const NEWS = { id: "mhwa-obt-cats", text: "Ascendance Open Beta – important update: runs are now split into three categories: Standard, Bombs and Heroics", grad: true, game: "MHWAβ", view: "quest", until: "2026-12-31",
+const NEWS = { id: "mhwa-obt-analysis", text: "Ascendance Open Beta – the weapon performance analysis is out", grad: true, game: "MHWAβ", view: "quest", until: "2026-12-31",
   pinned: true,   // no ✕ – stays until it is removed by hand
-  more: ["All runs have been re-sorted. Is a run in the wrong category? Please report it via “Report an issue” and add a short note.", "The full analysis will be posted on X once there have been no new reports or submissions for the beta for at least one day."] };
+  more: ["Runs are now split into three categories: Standard, Bombs and Heroics. The analysis uses Standard runs only."],
+  links: { text: "Analysis posts:", items: [
+    { t: "X (Twitter)", u: "https://x.com/fox_invictus/status/2133663052071612667" },
+    { t: "r/MHWilds", u: "https://www.reddit.com/r/MHWilds/comments/1ynd2xr/mhwa_obt_weapon_performance_runs_recategorized_no/" },
+    { t: "r/MonsterHunterMeta", u: "https://www.reddit.com/r/MonsterHunterMeta/comments/1ynd5by/mhwa_obt_teostra_top_3_per_weapon_comparison_to/" } ] },
+  // shown in the viewer's own time zone (22:00 German time)
+  next: { text: "{t}: cross-game comparison of weapon performance – the complete 5th and 6th generation", at: "2026-12-18T21:00:00Z" } };
+/* old: { id: "mhwa-obt-cats", text: "Ascendance Open Beta – important update: runs are now split into three categories …", more: [re-sorted / report wrong category; analysis on X after one day without reports] } */
 /* old: { id: "mhwa-obt", text: "Monster Hunter Wilds: Ascendance OBT added", extra: { OBT threads day 1–3 (Reddit / X) } } */
 /* old: { id: "ws-extreme", text: "Weapon Strength reworked – new Extreme mode", view: "strength", hash: { wsRuns: "hero" } } */
 /* phone quick bar: scale the brand row (logo, title, Fox Invictus, game logo) so it fills the bar from edge to edge */
@@ -4189,8 +4200,14 @@ function renderNews() {
     NEWS.extra.days.map(d => `<span class="news-day"><b>${esc(tr("Day {n}", { n: d.day }))}</b>${d.plus ? `<span>+ ${esc(tr(d.plus))}</span>` : ""}<span class="news-lk">${lk(d.reddit, "Reddit")}${lk(d.x, "X (Twitter)")}</span></span>`).join("") +
     (NEWS.extra.final ? `<span class="news-day news-final">⏰ ${esc(tr(NEWS.extra.final))}</span>` : "") + `</span>` : "";
   // "more": extra lines below the headline (one line each)
-  const more = NEWS.more ? `<span class="news-ex">${NEWS.more.map(t => `<span class="news-day">${esc(tr(t))}</span>`).join("")}</span>` : "";
-  el.classList.toggle("has-ex", !!(NEWS.extra || NEWS.more));
+  // "links": one line with link buttons; "next": an upcoming post, time in the viewer's own time zone
+  const LOC = { ja: "ja-JP", ko: "ko-KR", zh: "zh-TW", de: "de-DE" }[LANG] || "en-GB";
+  const when = NEWS.next ? new Date(NEWS.next.at).toLocaleString(LOC, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+  const moreRows = [...(NEWS.more || []).map(t => `<span class="news-day">${esc(tr(t))}</span>`),
+    NEWS.links ? `<span class="news-day"><span>${esc(tr(NEWS.links.text))}</span><span class="news-lk">${NEWS.links.items.map(x => lk(x.u, esc(x.t))).join("")}</span></span>` : "",
+    NEWS.next ? `<span class="news-day news-final">⏰ ${esc(tr(NEWS.next.text, { t: when }))}</span>` : ""].filter(Boolean);
+  const more = moreRows.length ? `<span class="news-ex">${moreRows.join("")}</span>` : "";
+  el.classList.toggle("has-ex", !!(NEWS.extra || moreRows.length));
   el.innerHTML = `<a href="#" id="newsGo"><b>${tr("NEW")}</b><span>${esc(tr(NEWS.text))}</span></a>${ex}${more}` +
     (NEWS.pinned ? "" : `<button type="button" id="newsX" title="${esc(tr("Hide"))}" aria-label="${esc(tr("Hide"))}">✕</button>`);
   document.getElementById("newsGo").onclick = e => {
@@ -6417,6 +6434,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V211", when: "17.12.2026 21:55", items: [
+    "Announcement: the Ascendance Open Beta weapon performance analysis is out – with links to the posts on X, r/MHWilds and r/MonsterHunterMeta, plus a note on tomorrow's cross-game comparison (5th and 6th generation), shown in your own time zone." ] },
   { v: "V210", when: "17.12.2026 12:45", items: [
     "Top 3: the NEW / LAST sticker now always sits in the runner line, so it never covers the time. The sticker is now shown in the selected language." ] },
   { v: "V209", when: "16.12.2026 10:20", items: [
