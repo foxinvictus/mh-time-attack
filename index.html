@@ -2149,6 +2149,9 @@ const JA = {
   "Ascendance Open Beta – the weapon performance analysis is out": "アセンダンス オープンベータ – 武器性能の分析を公開しました",
   "Runs are now split into three categories: Standard, Bombs and Heroics. The analysis uses Standard runs only.": "記録は「通常」「爆弾」「火事場」の3カテゴリーに分かれています。分析には通常の記録のみを使用しています。",
   "Analysis posts:": "分析の投稿：",
+  "New analysis: weapon balancing across the 5th and 6th generation – how every weapon performed": "新しい分析：第5・第6世代の武器バランス – 各武器の性能",
+  "Weapon balancing (5th & 6th gen):": "武器バランス（第5・第6世代）：",
+  "Ascendance Open Beta analysis:": "アセンダンス オープンベータの分析：",
   "{t}: cross-game comparison of weapon performance – the complete 5th and 6th generation": "{t}：作品をまたいだ武器性能の比較 – 第5世代と第6世代すべて",
   "Standard: no bombs, no Heroics – Bombs and Heroics are ranked separately.": "通常：爆弾・火事場なし – 爆弾と火事場は別々に集計しています。",
   "Bombs: runs that used bombs (even a single barrel bomb) – Standard and Heroics are ranked separately.": "爆弾：爆弾を使用した記録（タル爆弾1個でも該当）– 通常と火事場は別々に集計しています。",
@@ -2502,6 +2505,9 @@ const KO = {
   "Ascendance Open Beta – the weapon performance analysis is out": "어센던스 오픈 베타 – 무기 성능 분석을 공개했습니다",
   "Runs are now split into three categories: Standard, Bombs and Heroics. The analysis uses Standard runs only.": "기록은 일반·폭탄·재난대처능력 3개 카테고리로 나뉩니다. 분석에는 일반 기록만 사용했습니다.",
   "Analysis posts:": "분석 게시물:",
+  "New analysis: weapon balancing across the 5th and 6th generation – how every weapon performed": "새 분석: 5·6세대 무기 밸런스 – 각 무기의 성능",
+  "Weapon balancing (5th & 6th gen):": "무기 밸런스 (5·6세대):",
+  "Ascendance Open Beta analysis:": "어센던스 오픈 베타 분석:",
   "{t}: cross-game comparison of weapon performance – the complete 5th and 6th generation": "{t}: 작품 간 무기 성능 비교 – 5세대와 6세대 전체",
   "Standard: no bombs, no Heroics – Bombs and Heroics are ranked separately.": "일반: 폭탄·재난대처능력 없음 – 폭탄과 재난대처능력은 따로 집계합니다.",
   "Bombs: runs that used bombs (even a single barrel bomb) – Standard and Heroics are ranked separately.": "폭탄: 폭탄을 사용한 기록(통폭탄 1개도 해당) – 일반과 재난대처능력은 따로 집계합니다.",
@@ -3039,6 +3045,9 @@ const ZH = {
   "Ascendance Open Beta – the weapon performance analysis is out": "Ascendance 公開測試版——武器性能分析已發布",
   "Runs are now split into three categories: Standard, Bombs and Heroics. The analysis uses Standard runs only.": "紀錄分為三個類別：一般、炸彈與火場怪力。分析只使用一般紀錄。",
   "Analysis posts:": "分析貼文：",
+  "New analysis: weapon balancing across the 5th and 6th generation – how every weapon performed": "新分析：第5與第6世代的武器平衡——每種武器的表現",
+  "Weapon balancing (5th & 6th gen):": "武器平衡（第5與第6世代）：",
+  "Ascendance Open Beta analysis:": "Ascendance 公開測試版分析：",
   "{t}: cross-game comparison of weapon performance – the complete 5th and 6th generation": "{t}：跨作品的武器性能比較——完整的第5與第6世代",
   "Standard: no bombs, no Heroics – Bombs and Heroics are ranked separately.": "一般：不使用炸彈、無火場怪力——炸彈與火場怪力分開計算。",
   "Bombs: runs that used bombs (even a single barrel bomb) – Standard and Heroics are ranked separately.": "炸彈：使用炸彈的紀錄（即使只有一個大桶爆彈也算）——一般與火場怪力分開計算。",
@@ -3576,6 +3585,9 @@ const DE = {
   "Ascendance Open Beta – the weapon performance analysis is out": "Ascendance Open Beta – die Waffen-Performance-Analyse ist veröffentlicht",
   "Runs are now split into three categories: Standard, Bombs and Heroics. The analysis uses Standard runs only.": "Runs sind in drei Kategorien eingeteilt: Standard, Bomben und Heroics. Die Analyse nutzt nur Standard-Runs.",
   "Analysis posts:": "Analyse-Beiträge:",
+  "New analysis: weapon balancing across the 5th and 6th generation – how every weapon performed": "Neue Analyse: Waffen-Balancing der 5. und 6. Generation – wie jede Waffe abgeschnitten hat",
+  "Weapon balancing (5th & 6th gen):": "Waffen-Balancing (5. & 6. Gen):",
+  "Ascendance Open Beta analysis:": "Analyse der Ascendance Open Beta:",
   "{t}: cross-game comparison of weapon performance – the complete 5th and 6th generation": "{t}: spielübergreifender Vergleich der Waffen-Performance – komplette 5. und 6. Generation",
   "Standard: no bombs, no Heroics – Bombs and Heroics are ranked separately.": "Standard: keine Bomben, keine Heroics – Bomben und Heroics werden getrennt gewertet.",
   "Bombs: runs that used bombs (even a single barrel bomb) – Standard and Heroics are ranked separately.": "Bomben: Runs mit Bomben (auch eine einzelne Fassbombe) – Standard und Heroics werden getrennt gewertet.",
@@ -4171,15 +4183,17 @@ const FLAG_GB = `<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipP
 /* ---------- announcement (big changes only) ----------
    One entry: id (new id = shown again to everyone), text (EN, JA in the dictionary), view to open, shown until "until".
    ✕ hides it for this browser. */
-const NEWS = { id: "mhwa-obt-analysis", text: "Ascendance Open Beta – the weapon performance analysis is out", grad: true, game: "MHWAβ", view: "quest", until: "2026-12-31",
+const NEWS = { id: "gen5-6-balance", text: "New analysis: weapon balancing across the 5th and 6th generation – how every weapon performed", grad: true, view: "strength", until: "2027-01-31",
   pinned: true,   // no ✕ – stays until it is removed by hand
-  more: ["Runs are now split into three categories: Standard, Bombs and Heroics. The analysis uses Standard runs only."],
-  links: { text: "Analysis posts:", items: [
-    { t: "X (Twitter)", u: "https://x.com/fox_invictus/status/2133663052071612667" },
-    { t: "r/MHWilds", u: "https://www.reddit.com/r/MHWilds/comments/1ynd2xr/mhwa_obt_weapon_performance_runs_recategorized_no/" },
-    { t: "r/MonsterHunterMeta", u: "https://www.reddit.com/r/MonsterHunterMeta/comments/1ynd5by/mhwa_obt_teostra_top_3_per_weapon_comparison_to/" } ] },
-  // shown in the viewer's own time zone (22:00 German time)
-  next: { text: "{t}: cross-game comparison of weapon performance – the complete 5th and 6th generation", at: "2026-12-18T21:00:00Z" } };
+  // one line per post group: label + link buttons
+  links: [
+    { text: "Weapon balancing (5th & 6th gen):", items: [
+      { t: "X (Twitter)", u: "https://x.com/fox_invictus/status/2134029571758432388" },
+      { t: "r/MonsterHunter", u: "https://www.reddit.com/r/MonsterHunter/comments/1yo654c/weapon_balancing_across_5th_and_6th_gen_and_the/" } ] },
+    { text: "Ascendance Open Beta analysis:", items: [
+      { t: "X (Twitter)", u: "https://x.com/fox_invictus/status/2133663052071612667" },
+      { t: "r/MHWilds", u: "https://www.reddit.com/r/MHWilds/comments/1ynd2xr/mhwa_obt_weapon_performance_runs_recategorized_no/" } ] } ] };
+/* old: { id: "mhwa-obt-analysis", text: "Ascendance Open Beta – the weapon performance analysis is out", game: "MHWAβ", links: X / r/MHWilds / r/MonsterHunterMeta, next: 18.12. 22:00 cross-game comparison } */
 /* old: { id: "mhwa-obt-cats", text: "Ascendance Open Beta – important update: runs are now split into three categories …", more: [re-sorted / report wrong category; analysis on X after one day without reports] } */
 /* old: { id: "mhwa-obt", text: "Monster Hunter Wilds: Ascendance OBT added", extra: { OBT threads day 1–3 (Reddit / X) } } */
 /* old: { id: "ws-extreme", text: "Weapon Strength reworked – new Extreme mode", view: "strength", hash: { wsRuns: "hero" } } */
@@ -4212,7 +4226,7 @@ function renderNews() {
   const LOC = { ja: "ja-JP", ko: "ko-KR", zh: "zh-TW", de: "de-DE" }[LANG] || "en-GB";
   const when = NEWS.next ? new Date(NEWS.next.at).toLocaleString(LOC, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
   const moreRows = [...(NEWS.more || []).map(t => `<span class="news-day">${esc(tr(t))}</span>`),
-    NEWS.links ? `<span class="news-day"><span>${esc(tr(NEWS.links.text))}</span><span class="news-lk">${NEWS.links.items.map(x => lk(x.u, esc(x.t))).join("")}</span></span>` : "",
+    ...[].concat(NEWS.links || []).map(L => `<span class="news-day"><span>${esc(tr(L.text))}</span><span class="news-lk">${L.items.map(x => lk(x.u, esc(x.t))).join("")}</span></span>`),
     NEWS.next ? `<span class="news-day news-final">⏰ ${esc(tr(NEWS.next.text, { t: when }))}</span>` : ""].filter(Boolean);
   const more = moreRows.length ? `<span class="news-ex">${moreRows.join("")}</span>` : "";
   el.classList.toggle("has-ex", !!(NEWS.extra || moreRows.length));
@@ -6451,6 +6465,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V213", when: "18.12.2026 22:15", items: [
+    "Announcement: new analysis of weapon balancing across the 5th and 6th generation, with links to the posts on X and r/MonsterHunter. The Ascendance Open Beta analysis stays linked below (X, r/MHWilds)." ] },
   { v: "V212", when: "18.12.2026 18:15", items: [
     "Weapon Strength tier list: tiers now use the standard score z = (ratio − 1.00) ÷ σ, where σ is the spread of the ratios in the list. Every game is measured by its own balance, so games with very strong outliers no longer push the rest down. The formula and σ are shown under the tier list and in the saved image." ] },
   { v: "V211", when: "17.12.2026 21:55", items: [
