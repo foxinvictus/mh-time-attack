@@ -2444,6 +2444,8 @@ const JA = {
   "Sheet": "表", "Bar chart": "棒グラフ", "Tier list": "ティアリスト", "Display": "表示", "Column": "列",
   "Tier list · {x}": "ティアリスト · {x}",
   "Tiers are set automatically by ratio (1.00 = quest average).": "ティアはレシオから自動で決まります（1.00＝クエスト平均）。",
+  "Tier = standard score z: how far a weapon stands out from the other weapons of the same game. So every game is measured by its own balance and stays comparable.": "ティア = 標準得点 z：同じ作品の他の武器と比べてどれだけ突出しているか。各作品のバランスに合わせて測るため、作品同士でも比較できます。",
+  "σ = spread of the ratios in this list · n = number of weapons": "σ = このリストのレシオのばらつき · n = 武器の数",
   "The line in each bar spans the lowest to the highest ratio that still counts.": "各バーの線は、集計対象となる最低〜最高のレシオの範囲を示します。",
   "Counted runs: ratio {a} to {b}": "集計対象：レシオ {a}〜{b}",
   "Loading submission numbers…": "投稿数を読み込み中…",
@@ -2960,6 +2962,8 @@ const KO = {
   "Column": "열",
   "Tier list · {x}": "티어 리스트 · {x}",
   "Tiers are set automatically by ratio (1.00 = quest average).": "티어는 비율에 따라 자동으로 정해집니다 (1.00 = 퀘스트 평균).",
+  "Tier = standard score z: how far a weapon stands out from the other weapons of the same game. So every game is measured by its own balance and stays comparable.": "티어 = 표준 점수 z: 같은 작품의 다른 무기와 비교해 얼마나 두드러지는지. 각 작품의 밸런스를 기준으로 측정하므로 작품끼리도 비교할 수 있습니다.",
+  "σ = spread of the ratios in this list · n = number of weapons": "σ = 이 목록의 비율 분산 · n = 무기 수",
   "The line in each bar spans the lowest to the highest ratio that still counts.": "각 막대의 선은 집계되는 가장 낮은 비율부터 가장 높은 비율까지를 나타냅니다.",
   "Counted runs: ratio {a} to {b}": "집계된 기록: 비율 {a} ~ {b}",
   "Loading submission numbers…": "제출 통계 불러오는 중…",
@@ -3495,6 +3499,8 @@ const ZH = {
   "Column": "欄位",
   "Tier list · {x}": "強度排行・{x}",
   "Tiers are set automatically by ratio (1.00 = quest average).": "等級依比率自動決定（1.00 = 任務平均）。",
+  "Tier = standard score z: how far a weapon stands out from the other weapons of the same game. So every game is measured by its own balance and stays comparable.": "等級 = 標準分數 z：與同一作品的其他武器相比突出的程度。每部作品以自身的平衡來衡量，因此作品之間也能比較。",
+  "σ = spread of the ratios in this list · n = number of weapons": "σ = 此列表中比率的離散程度 · n = 武器數量",
   "The line in each bar spans the lowest to the highest ratio that still counts.": "每條長條中的線表示仍計入的最低到最高比率。",
   "Counted runs: ratio {a} to {b}": "計入的紀錄：比率 {a} 至 {b}",
   "Loading submission numbers…": "載入投稿數據中…",
@@ -4030,6 +4036,8 @@ const DE = {
   "Column": "Spalte",
   "Tier list · {x}": "Tierliste · {x}",
   "Tiers are set automatically by ratio (1.00 = quest average).": "Tiers werden automatisch nach Ratio festgelegt (1.00 = Quest-Durchschnitt).",
+  "Tier = standard score z: how far a weapon stands out from the other weapons of the same game. So every game is measured by its own balance and stays comparable.": "Tier = Standardwert z: wie stark eine Waffe aus den anderen Waffen desselben Spiels heraussticht. So wird jedes Spiel an seiner eigenen Balance gemessen und bleibt vergleichbar.",
+  "σ = spread of the ratios in this list · n = number of weapons": "σ = Streuung der Ratios in dieser Liste · n = Anzahl der Waffen",
   "The line in each bar spans the lowest to the highest ratio that still counts.": "Die Linie in jedem Balken reicht von der niedrigsten bis zur höchsten Ratio, die noch zählt.",
   "Counted runs: ratio {a} to {b}": "Gezählte Runs: Ratio {a} bis {b}",
   "Loading submission numbers…": "Einreichungszahlen werden geladen…",
@@ -4310,12 +4318,15 @@ function weaponIcon(k, cls = "") {
 /* Ratio -> colour strength. Ratio 0.6 or lower is very transparent, 1.6 or higher is full colour. */
 const strength = ratio => ratio ? 0.12 + 0.88 * Math.min(1, Math.max(0, (ratio - 0.6) / 1.0)) : 0.12;
 
-/* Weapon Strength tier list: fixed ratio limits (1.00 = quest average) */
+/* Weapon Strength tier list: standard score z = (ratio − 1.00) ÷ σ, σ = spread of the ratios in the list.
+   Every game is measured by its own balance (a 1.19 in a well balanced game can be S, in an unbalanced one only B). */
 const TIERS = [
-  { l: "S", min: 1.20, c: "#f24b24" }, { l: "A", min: 1.10, c: "#ffa62f", dark: true }, { l: "B", min: 1.03, c: "#ffd02f", dark: true },
-  { l: "C", min: 0.97, c: "#17b05a" }, { l: "D", min: 0.90, c: "#0e98ff" }, { l: "E", min: 0.80, c: "#9b4cff" }, { l: "F", min: 0, c: "#ff45f3" },
+  { l: "S", z: 1.5, c: "#f24b24" }, { l: "A", z: 0.75, c: "#ffa62f", dark: true }, { l: "B", z: 0.25, c: "#ffd02f", dark: true },
+  { l: "C", z: -0.25, c: "#17b05a" }, { l: "D", z: -0.75, c: "#0e98ff" }, { l: "E", z: -1.5, c: "#9b4cff" }, { l: "F", z: -Infinity, c: "#ff45f3" },
 ];
-const tierOf = v => TIERS.find(t => v >= t.min);
+const sigmaOf = vs => Math.sqrt(vs.reduce((t, v) => t + (v - 1) ** 2, 0) / (vs.length || 1)) || 1;
+const tierOf = (v, sd) => TIERS.find(t => (v - 1) / sd >= t.z);
+const fmtZ = z => (z > 0 ? "+" : z < 0 ? "−" : "") + Math.abs(z).toFixed(2).replace(/0$/, "");
 /* the weighting as short formulas under the ranking */
 function wsFormula() {
   const w = `w<sub>q</sub>`;
@@ -6357,9 +6368,15 @@ function renderStrengthView() {
     : tr("<b>No Heroics</b> – Heroics runs are ignored (they distort the results and are not realistic)"));
   if (state.wsMinW > 1) fl.push(tr("<b>Quality {n}/14</b> – only quests where at least {n} weapons have a run", { n: state.wsMinW }));
   fl.push(extreme ? tr("<b>Ignore extremes off</b> – Extreme uses the fastest runs as they are") : state.trim ? tr("<b>Ignore extremes {p} %</b> – outliers at the top and bottom are left out", { p: state.trim }) : tr("<b>Ignore extremes off</b> – every value counts"));
+  // tier list: standard score – the formula is always shown (also in the saved image)
+  const sd = sigmaOf(rows.map(o => o.x.v));
+  const zFormula = `<div class="ws-formula ws-z"><p><span class="f">z = (${tr("Ratio")} − 1.00) ÷ σ</span><span class="f">σ = √( Σ (${tr("Ratio")} − 1.00)² ÷ n ) = ${sd.toFixed(3)}</span><span class="f">n = ${rows.length}</span></p>` +
+    `<p><span class="f">${TIERS.map(t => `${t.l} ${isFinite(t.z) ? "≥ " + fmtZ(t.z) : "< " + fmtZ(TIERS[TIERS.length - 2].z)}`).join(" · ")}</span></p>` +
+    `<p class="leg">${tr("Tier = standard score z: how far a weapon stands out from the other weapons of the same game. So every game is measured by its own balance and stays comparable.")}</p>` +
+    `<p class="leg">${tr("σ = spread of the ratios in this list · n = number of weapons")}</p></div>`;
   const filterLine = `<div class="ws-filters"><p>${tr("Active filters:")}</p><ul>${fl.map(x => `<li>${x}</li>`).join("")}</ul>` +
     (top3 && disp === "bars" ? `<p>${tr("The line in each bar spans the lowest to the highest ratio that still counts.")}</p>` : "") +
-    (disp === "tier" ? `<p>${tr("Tiers are set automatically by ratio (1.00 = quest average).")}</p>` : "") + `</div>` + wsFormula();
+    `</div>` + (disp === "tier" ? zFormula : "") + wsFormula();
   // runs used + accuracy, clearly visible under the heading
   const acc = accOf(colAcc[sel.key]);
   const accTitle = esc(tr("Accuracy = how well the ranking is backed by runs: per quest and weapon the 1st run counts 60 %, the 2nd 25 %, the 3rd 15 %. The dot after each bar shows the accuracy of that weapon (green = high, yellow = medium, red = low)."));
@@ -6372,12 +6389,12 @@ function renderStrengthView() {
   const shotBtns = `<span class="shot-btns"><button type="button" class="shot-btn" data-shot="save">⤓ ${tr("Save image")}</button>` +
     (navigator.canShare ? `<button type="button" class="shot-btn" data-shot="share">↗ ${tr("Share")}</button>` : "") + `</span>`;
   if (disp === "tier") {
-    const tiers = TIERS.map(t => ({ ...t, list: rows.filter(o => tierOf(o.x.v) === t) }));
+    const tiers = TIERS.map(t => ({ ...t, list: rows.filter(o => tierOf(o.x.v, sd) === t) }));
     chartEl.innerHTML = colPick + (rows.length
       ? `<h3 class="ws-tier-h">${tr("Tier list · {x}", { x: esc(sel.label) })}${byUpdate ? "" : " – " + esc(gname(sel.key))}` +
         shotBtns + `</h3>` +
-        `<div class="ws-split"><div class="tiers">` + tiers.map(t => `<div class="tier"><div class="tier-l${t.dark ? " dark" : ""}" style="background:${t.c}">${t.l}<small>${t.min ? "≥ " + fmtRatio(t.min) : "< " + fmtRatio(TIERS[TIERS.length - 2].min)}</small></div>` +
-          `<div class="tier-c">${t.list.map(o => `<span class="tchip" title="${esc(`${o.en}: ${fmtRatio(o.x.v)} (${trn(o.x.n, "{n} run", "{n} runs")})`)}">${weaponIcon(o.k, "th")}<span class="tv">${fmtRatio(o.x.v)}${accDot(wAcc[sel.key][o.k], o.en)}</span></span>`).join("")}</div></div>`).join("") + `</div>` +
+        `<div class="ws-split"><div class="tiers">` + tiers.map(t => `<div class="tier"><div class="tier-l${t.dark ? " dark" : ""}" style="background:${t.c}">${t.l}<small>${isFinite(t.z) ? "z ≥ " + fmtZ(t.z) : "z < " + fmtZ(TIERS[TIERS.length - 2].z)}</small></div>` +
+          `<div class="tier-c">${t.list.map(o => `<span class="tchip" title="${esc(`${o.en}: ${fmtRatio(o.x.v)} · z ${fmtZ((o.x.v - 1) / sd)} (${trn(o.x.n, "{n} run", "{n} runs")})`)}">${weaponIcon(o.k, "th")}<span class="tv">${fmtRatio(o.x.v)}${accDot(wAcc[sel.key][o.k], o.en)}</span></span>`).join("")}</div></div>`).join("") + `</div>` +
         `<div class="ws-side">${stats}${filterLine}</div></div>`
       : stats + `<p class="status">${tr(state.wsMinW > 4 ? "No quests with at least {n} weapons yet – move the slider to the left." : "No runs in {x} yet.", { x: esc(sel.label), n: state.wsMinW })}</p>`);
   } else
@@ -6434,6 +6451,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V212", when: "18.12.2026 18:15", items: [
+    "Weapon Strength tier list: tiers now use the standard score z = (ratio − 1.00) ÷ σ, where σ is the spread of the ratios in the list. Every game is measured by its own balance, so games with very strong outliers no longer push the rest down. The formula and σ are shown under the tier list and in the saved image." ] },
   { v: "V211", when: "17.12.2026 21:55", items: [
     "Announcement: the Ascendance Open Beta weapon performance analysis is out – with links to the posts on X, r/MHWilds and r/MonsterHunterMeta, plus a note on tomorrow's cross-game comparison (5th and 6th generation), shown in your own time zone." ] },
   { v: "V210", when: "17.12.2026 12:45", items: [
