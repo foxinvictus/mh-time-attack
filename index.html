@@ -208,6 +208,9 @@
   .game-meta, .gbreak, .gobt { display: none; }
   .game-src { margin: 4px 0 0; font: 500 13px/1.35 "Barlow", "Noto Sans JP", sans-serif; color: var(--muted); }
   .game-src a { color: var(--gold); }
+  .game-cred { display: block; margin-bottom: 2px; }
+  .game-cred b { color: var(--cc); text-shadow: 0 0 6px color-mix(in srgb, var(--cc) 45%, transparent); }
+  .game-cred .gc-id { user-select: all; color: var(--paper); }
   /* phones: no swiping – every game visible, full games in one row, open betas below (dashed, "OBT") */
   @media (max-width: 820px) {
     .games { flex-wrap: wrap; overflow: visible; gap: 6px; border-bottom: 0; }
@@ -2201,6 +2204,7 @@ const JA = {
   "Posts": "投稿",
   "Traditional Chinese": "繁体字中国語",
   "Monster Hunter Freedom Unite": "モンスターハンターポータブル 2nd G",
+  "Runs originally collected by {n}": "記録の収集：{n}",
   "by {n}": "提供：{n}",
   "Quest group": "クエストグループ",
   "Rulesets (TA / Non-TA / Unverified)": "ルール区分（TA／TA外／未検証）",
@@ -2600,6 +2604,7 @@ const KO = {
   "Posts": "게시물",
   "Traditional Chinese": "중국어 번체",
   "Monster Hunter Freedom Unite": "몬스터 헌터 포터블 2nd G",
+  "Runs originally collected by {n}": "기록 수집: {n}",
   "by {n}": "제공: {n}",
   "Quest group": "퀘스트 그룹",
   "Rulesets (TA / Non-TA / Unverified)": "규칙 구분 (TA / TA 외 / 미검증)",
@@ -3161,6 +3166,7 @@ const KO = {
 const ZH = {
   "Traditional Chinese": "繁體中文",
   "Monster Hunter Freedom Unite": "魔物獵人 攜帶版 2nd G",
+  "Runs originally collected by {n}": "紀錄原收集者：{n}",
   "by {n}": "提供：{n}",
   "Quest group": "任務分組",
   "Rulesets (TA / Non-TA / Unverified)": "規則分類（TA／非TA／未驗證）",
@@ -3740,6 +3746,7 @@ const DE = {
   "Posts": "Beiträge",
   "Traditional Chinese": "Traditionelles Chinesisch",
   "Monster Hunter Freedom Unite": "Monster Hunter Freedom Unite",
+  "Runs originally collected by {n}": "Runs ursprünglich gesammelt von {n}",
   "by {n}": "von {n}",
   "Quest group": "Questgruppe",
   "Rulesets (TA / Non-TA / Unverified)": "Regelsätze (TA / Nicht-TA / Ungeprüft)",
@@ -4873,7 +4880,8 @@ function init() {
    "pop" = most recorded runs first. Remaining ties fall back to the "Reihenfolge" column. */
 /* games where all quests came out together (no release dates, e.g. MHFU) have no "Release" order → difficulty instead */
 const hasReleases = game => state.quests.some(q => q.game === game && q.release);
-const sortOf = game => state.sort === "release" && !hasReleases(game) ? "diff" : state.sort;
+// default "Release" (newest quests first); games without quest release dates (all quests at once, e.g. MHFU/MHGU) → Popularity
+const sortOf = game => state.sort === "release" && !hasReleases(game) ? "pop" : state.sort;
 function questsOf(game) {
   const qs = state.quests.filter(q => q.game === game);
   const n = new Map(qs.map(q => [q, countRuns(q.game, q.quest)]));
@@ -5130,9 +5138,16 @@ const GAME_SOURCE = {
     closed: "Runs for this game are taken only from Jeck95's archive – they can't be submitted or reported here. New runs go to the archive." },
 };
 /* who collected the runs of a game (shown under its logo) */
-const GAME_CREDIT = { MHGU: "Jeck95", MHFU: "MHP2G TA wiki", MHWI: "String" };
-/* name colour per game (matches the logo): Iceborne icy light blue, MHGU violet, MHFU dark green – with a soft glow */
-const GAME_CREDIT_COLOR = { MHWI: "#c8eeff", MHGU: "#d2b3ff", MHFU: "#5fcf7a" };
+const GAME_CREDIT = { MHW: "ShinSeiKen", MHWI: "String", MHGU: "Jeck95", MHFU: "MHP2G TA wiki" };
+/* name colour per game (matches the logo): World gold, Iceborne icy light blue, MHGU violet, MHFU green – with a soft glow */
+const GAME_CREDIT_COLOR = { MHW: "#f0d28a", MHWI: "#c8eeff", MHGU: "#d2b3ff", MHFU: "#5fcf7a" };
+/* socials of the collectors – shown in a line below the game tabs; Discord names are plain text (no link) */
+const GAME_CREDIT_LINKS = {
+  MHW:  [{ label: "X", url: "https://x.com/ShinSeiKenX" }],
+  MHWI: [{ label: "Discord", text: "String#8918" }],
+  MHGU: [{ label: "Discord", text: "Jeck95#4374" }, { label: "Reddit", url: "https://www.reddit.com/user/jeck95" }],
+  MHFU: [{ label: "atwiki", url: "https://w.atwiki.jp/mhp2gta/" }],
+};
 /* games that take their runs only from an outside list: no submitting, no reporting */
 const gameClosed = g => !!(GAME_SOURCE[g] && GAME_SOURCE[g].closed);
 const NOVID_NOTE = "= no public video – the run was checked and confirmed by the admin of the record list.";
@@ -5175,9 +5190,13 @@ function selectGame(game, wantedQuest) {
   { const nq = state.quests.filter(q => q.game === game).length, nr = state.runs.filter(r => r.game === game).length;
     document.getElementById("gameMeta").textContent = gameName(game) + " · " + trn(nq, "{n} quest", "{n} quests") + " · " + trn(nr, "{n} run", "{n} runs", { n: fmtNum(nr) }); }
   // where the runs of a game come from, if not collected here (GAME_SOURCE)
-  { const src = GAME_SOURCE[game], el = document.getElementById("gameSrc");
-    el.hidden = !src;
-    if (src) el.innerHTML = `📚 ${tr(src.text, { link: `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(tr(src.name))}</a>` })}` +
+  { const src = GAME_SOURCE[game], el = document.getElementById("gameSrc"), cr = GAME_CREDIT[game];
+    el.hidden = !src && !cr;
+    // who originally collected the runs of this game + their socials
+    const credit = cr ? `<span class="game-cred">👤 ${tr("Runs originally collected by {n}", { n: `<b style="--cc:${GAME_CREDIT_COLOR[game] || "var(--gold)"}">${esc(cr)}</b>` })}` +
+      (GAME_CREDIT_LINKS[game] || []).map(l => l.url ? ` · <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>` : ` · ${esc(l.label)}: <span class="gc-id">${esc(l.text)}</span>`).join("") + `</span>` : "";
+    el.innerHTML = credit;
+    if (src) el.innerHTML += `📚 ${tr(src.text, { link: `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(tr(src.name))}</a>` })}` +
       (src.rules ? `<details class="game-rules"><summary>${esc(tr("Rulesets (TA / Non-TA / Unverified)"))}</summary>${esc(tr(src.rules))}</details>` : ""); }
   nav.scrollLeft = keep;
   updateGameBadges();
@@ -6842,6 +6861,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V224", when: "20.12.2026 20:11", items: [
+    "Below the game tabs: who originally collected the runs of the selected game, with their socials (World: ShinSeiKen, Iceborne: String, MHGU: Jeck95, MHFU: MHP2G TA wiki). World's logo shows ShinSeiKen too.",
+    "Quest order: games with quest release dates start with the newest quests; games where all quests came out together (MHFU, MHGU) start sorted by popularity." ] },
   { v: "V223", when: "20.12.2026 19:35", items: [
     "The collector’s name now sits inside the game logo (bottom edge) instead of below it – in the logo’s colour with a soft glow (Iceborne icy blue, MHGU violet, MHFU green); the game tiles keep their size." ] },
   { v: "V222", when: "20.12.2026 18:56", items: [
