@@ -7,7 +7,7 @@ Collected by **Fox Invictus**.
 
 ## Games
 
-Monster Hunter **Wilds: Ascendance** (open beta), **Wilds**, **Rise / Sunbreak** and **World / Iceborne** – including their open betas.
+Monster Hunter **Wilds: Ascendance** (open beta), **Wilds**, **Rise / Sunbreak**, **World / Iceborne** – including their open betas – and **Freedom Unite** (MHP2G, runs mainly from the Japanese MHP2G TA records wiki).
 
 ## Features
 

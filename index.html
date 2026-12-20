@@ -206,6 +206,8 @@
   @media (prefers-reduced-motion: reduce) { .games-wrap.can-right .gr { animation: none; } }
   .games::-webkit-scrollbar { display: none; }
   .game-meta, .gbreak, .gobt { display: none; }
+  .game-src { margin: 4px 0 0; font: 500 13px/1.35 "Barlow", "Noto Sans JP", sans-serif; color: var(--muted); }
+  .game-src a { color: var(--gold); }
   /* phones: no swiping – every game visible, full games in one row, open betas below (dashed, "OBT") */
   @media (max-width: 820px) {
     .games { flex-wrap: wrap; overflow: visible; gap: 6px; border-bottom: 0; }
@@ -1717,6 +1719,7 @@
     <p class="game-meta" id="gameMeta"></p>
     <button class="gscroll gr" type="button" tabindex="-1" aria-hidden="true">›</button>
   </div>
+  <p class="game-src" id="gameSrc" hidden></p>
   <div class="top-actions">
     <div class="ta-grp ta-main">
       <span class="ta-cap">Contribute</span>
@@ -2123,6 +2126,7 @@ const JA = {
   "Video": "動画",
   "Posts": "投稿",
   "Traditional Chinese": "繁体字中国語",
+  "Monster Hunter Freedom Unite": "モンスターハンターポータブル 2nd G",
   "Posts Archive": "投稿アーカイブ",
   "Analyses, threads & bar chart races": "分析・スレッド・バーチャートレース",
   "Bar chart race videos, weapon analyses and threads.": "バーチャートレース動画、武器分析、スレッド。",
@@ -2149,6 +2153,9 @@ const JA = {
   "Ascendance Open Beta – the weapon performance analysis is out": "アセンダンス オープンベータ – 武器性能の分析を公開しました",
   "Runs are now split into three categories: Standard, Bombs and Heroics. The analysis uses Standard runs only.": "記録は「通常」「爆弾」「火事場」の3カテゴリーに分かれています。分析には通常の記録のみを使用しています。",
   "Analysis posts:": "分析の投稿：",
+  "MHP2G TA records wiki": "MHP2G TA記録まとめ wiki",
+  "All runs of this game are without Heroics – the rules of its record list don't allow it.": "この作品の記録はすべて火事場なしです（記録まとめのルールで禁止されています）。",
+  "Runs for this game come mainly from the {link} (Japanese). Runs without a video were checked and confirmed by its admin.": "この作品の記録は主に{link}から掲載しています。動画のない記録は、同wikiの管理者が確認済みです。",
   "New analysis: weapon balancing across the 5th and 6th generation – how every weapon performed": "新しい分析：第5・第6世代の武器バランス – 各武器の性能",
   "Weapon balancing (5th & 6th gen):": "武器バランス（第5・第6世代）：",
   "Ascendance Open Beta analysis:": "アセンダンス オープンベータの分析：",
@@ -2479,6 +2486,7 @@ const KO = {
   "Thread": "스레드",
   "Posts": "게시물",
   "Traditional Chinese": "중국어 번체",
+  "Monster Hunter Freedom Unite": "몬스터 헌터 포터블 2nd G",
   "Posts Archive": "게시물 아카이브",
   "Analyses, threads & bar chart races": "분석, 스레드, 바 차트 레이스",
   "Bar chart race videos, weapon analyses and threads.": "바 차트 레이스 영상, 무기 분석, 스레드.",
@@ -2505,6 +2513,9 @@ const KO = {
   "Ascendance Open Beta – the weapon performance analysis is out": "어센던스 오픈 베타 – 무기 성능 분석을 공개했습니다",
   "Runs are now split into three categories: Standard, Bombs and Heroics. The analysis uses Standard runs only.": "기록은 일반·폭탄·재난대처능력 3개 카테고리로 나뉩니다. 분석에는 일반 기록만 사용했습니다.",
   "Analysis posts:": "분석 게시물:",
+  "MHP2G TA records wiki": "MHP2G TA 기록 위키",
+  "All runs of this game are without Heroics – the rules of its record list don't allow it.": "이 게임의 기록은 모두 재난대처능력 없이 진행되었습니다 – 기록 목록의 규칙에서 허용하지 않습니다.",
+  "Runs for this game come mainly from the {link} (Japanese). Runs without a video were checked and confirmed by its admin.": "이 게임의 기록은 주로 {link}(일본어)에서 가져왔습니다. 영상이 없는 기록은 해당 위키 관리자가 확인했습니다.",
   "New analysis: weapon balancing across the 5th and 6th generation – how every weapon performed": "새 분석: 5·6세대 무기 밸런스 – 각 무기의 성능",
   "Weapon balancing (5th & 6th gen):": "무기 밸런스 (5·6세대):",
   "Ascendance Open Beta analysis:": "어센던스 오픈 베타 분석:",
@@ -3010,6 +3021,7 @@ const KO = {
 /* Traditional Chinese (Taiwan / Hong Kong): same keys as JA / KO. Quest names from the "Chinesisch" column. */
 const ZH = {
   "Traditional Chinese": "繁體中文",
+  "Monster Hunter Freedom Unite": "魔物獵人 攜帶版 2nd G",
   "= uploaded on {d} (newest upload in this table)": "= {d} 上傳（本表中最新的上傳）",
   "= newest run in this table, uploaded on {d}": "= 本表中最新的紀錄（{d} 上傳）",
   "Spreadsheet": "試算表",
@@ -3045,6 +3057,9 @@ const ZH = {
   "Ascendance Open Beta – the weapon performance analysis is out": "Ascendance 公開測試版——武器性能分析已發布",
   "Runs are now split into three categories: Standard, Bombs and Heroics. The analysis uses Standard runs only.": "紀錄分為三個類別：一般、炸彈與火場怪力。分析只使用一般紀錄。",
   "Analysis posts:": "分析貼文：",
+  "MHP2G TA records wiki": "MHP2G TA 紀錄 wiki",
+  "All runs of this game are without Heroics – the rules of its record list don't allow it.": "本作的所有紀錄皆未使用火場怪力——其紀錄列表的規則不允許使用。",
+  "Runs for this game come mainly from the {link} (Japanese). Runs without a video were checked and confirmed by its admin.": "本作的紀錄主要來自{link}（日文）。沒有影片的紀錄已由該 wiki 管理員確認。",
   "New analysis: weapon balancing across the 5th and 6th generation – how every weapon performed": "新分析：第5與第6世代的武器平衡——每種武器的表現",
   "Weapon balancing (5th & 6th gen):": "武器平衡（第5與第6世代）：",
   "Ascendance Open Beta analysis:": "Ascendance 公開測試版分析：",
@@ -3559,6 +3574,7 @@ const DE = {
   "Thread": "Thread",
   "Posts": "Beiträge",
   "Traditional Chinese": "Traditionelles Chinesisch",
+  "Monster Hunter Freedom Unite": "Monster Hunter Freedom Unite",
   "Posts Archive": "Beitragsarchiv",
   "Analyses, threads & bar chart races": "Analysen, Threads & Bar Chart Races",
   "Bar chart race videos, weapon analyses and threads.": "Bar-Chart-Race-Videos, Waffenanalysen und Threads.",
@@ -3585,6 +3601,9 @@ const DE = {
   "Ascendance Open Beta – the weapon performance analysis is out": "Ascendance Open Beta – die Waffen-Performance-Analyse ist veröffentlicht",
   "Runs are now split into three categories: Standard, Bombs and Heroics. The analysis uses Standard runs only.": "Runs sind in drei Kategorien eingeteilt: Standard, Bomben und Heroics. Die Analyse nutzt nur Standard-Runs.",
   "Analysis posts:": "Analyse-Beiträge:",
+  "MHP2G TA records wiki": "MHP2G-TA-Rekord-Wiki",
+  "All runs of this game are without Heroics – the rules of its record list don't allow it.": "Alle Runs dieses Spiels sind ohne Heroics – die Regeln der Rekordliste erlauben es nicht.",
+  "Runs for this game come mainly from the {link} (Japanese). Runs without a video were checked and confirmed by its admin.": "Die Runs dieses Spiels stammen hauptsächlich aus dem {link} (Japanisch). Runs ohne Video wurden vom dortigen Admin geprüft und bestätigt.",
   "New analysis: weapon balancing across the 5th and 6th generation – how every weapon performed": "Neue Analyse: Waffen-Balancing der 5. und 6. Generation – wie jede Waffe abgeschnitten hat",
   "Weapon balancing (5th & 6th gen):": "Waffen-Balancing (5. & 6. Gen):",
   "Ascendance Open Beta analysis:": "Analyse der Ascendance Open Beta:",
@@ -4113,6 +4132,7 @@ const GAME_JA = {
   "MHR": "モンスターハンターライズ", "MHRβ": "モンスターハンターライズ 体験版",
   "MHWI": "モンスターハンターワールド：アイスボーン", "MHWIβ": "モンスターハンターワールド：アイスボーン ベータテスト",
   "MHW": "モンスターハンター：ワールド", "MHWβ": "モンスターハンター：ワールド ベータテスト",
+  "MHFU": "モンスターハンターポータブル 2nd G",
 };
 const GAME_ZH = {
   "MHWs": "魔物獵人 荒野", "MHWsβ": "魔物獵人 荒野 公開測試版",
@@ -4121,6 +4141,7 @@ const GAME_ZH = {
   "MHR": "魔物獵人 崛起", "MHRβ": "魔物獵人 崛起 體驗版",
   "MHWI": "魔物獵人 世界：Iceborne", "MHWIβ": "魔物獵人 世界：Iceborne 公開測試版",
   "MHW": "魔物獵人 世界", "MHWβ": "魔物獵人 世界 公開測試版",
+  "MHFU": "魔物獵人 攜帶版 2nd G",
 };
 const GAME_KO = {
   "MHWs": "몬스터 헌터 와일즈", "MHWsβ": "몬스터 헌터 와일즈 베타 테스트",
@@ -4129,6 +4150,7 @@ const GAME_KO = {
   "MHR": "몬스터 헌터 라이즈", "MHRβ": "몬스터 헌터 라이즈 체험판",
   "MHWI": "몬스터 헌터 월드: 아이스본", "MHWIβ": "몬스터 헌터 월드: 아이스본 베타 테스트",
   "MHW": "몬스터 헌터: 월드", "MHWβ": "몬스터 헌터: 월드 베타 테스트",
+  "MHFU": "몬스터 헌터 포터블 2nd G",
 };
 const gameName = g => (LANG === "ja" && GAME_JA[g]) || (LANG === "ko" && GAME_KO[g]) || (LANG === "zh" && GAME_ZH[g]) || state.gameNames[g] || g;
 /* quest name in the active language: stars + title. Japanese / Korean / Chinese use the
@@ -4649,6 +4671,8 @@ function init() {
 function questsOf(game) {
   const qs = state.quests.filter(q => q.game === game);
   const n = new Map(qs.map(q => [q, countRuns(q.game, q.quest)]));
+  // games without quest release dates (e.g. MHFU: everything came out at once) keep the "Reihenfolge" order (easy → hard)
+  if (state.sort === "release" && !qs.some(q => q.release)) return qs.sort((a, b) => a.order - b.order);
   if (state.sort === "release")
     return qs.sort((a, b) => (b.release || "").localeCompare(a.release || "") || n.get(b) - n.get(a) || a.order - b.order);
   return qs.sort((a, b) => n.get(b) - n.get(a) || a.order - b.order);
@@ -4850,6 +4874,12 @@ function videoLink(r, cls, txt, what) {
 }
 
 /* ---------- game + sidebar ---------- */
+/* games whose runs come mainly from another record list – shown as a line below the game tabs */
+const GAME_SOURCE = {
+  MHFU: { name: "MHP2G TA records wiki", url: "https://w.atwiki.jp/mhp2gta/pages/10.html",
+    text: "Runs for this game come mainly from the {link} (Japanese). Runs without a video were checked and confirmed by its admin.",
+    noHeroics: true },
+};
 function selectGame(game, wantedQuest) {
   if (state.game && game !== state.game) state.wsAuto = true;   // not on the first load (the link decides then)
   state.game = game;
@@ -4877,6 +4907,10 @@ function selectGame(game, wantedQuest) {
   if (state.games.some(g => /\u03b2/.test(g))) nav.insertAdjacentHTML("beforeend", `<span class="gbreak" aria-hidden="true"></span><span class="gobt" aria-hidden="true">OBT</span>`);
   { const nq = state.quests.filter(q => q.game === game).length, nr = state.runs.filter(r => r.game === game).length;
     document.getElementById("gameMeta").textContent = gameName(game) + " · " + trn(nq, "{n} quest", "{n} quests") + " · " + trn(nr, "{n} run", "{n} runs", { n: fmtNum(nr) }); }
+  // where the runs of a game come from, if not collected here (GAME_SOURCE)
+  { const src = GAME_SOURCE[game], el = document.getElementById("gameSrc");
+    el.hidden = !src;
+    if (src) el.innerHTML = `📚 ${tr(src.text, { link: `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(tr(src.name))}</a>` })}`; }
   nav.scrollLeft = keep;
   showActiveGame();
   updateGameScroll();
@@ -4974,9 +5008,11 @@ function syncControls() {
   document.querySelectorAll("#heroSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.hero === heroMode()));
   // betas: no Heroics switcher (no skill). Games before Rise: switcher plus a note that Heroics is detected automatically.
   // Weapon Strength "By title" keeps the switcher without note, "By OBT" counts as beta.
+  // games whose record list does not allow Heroics at all (GAME_SOURCE.noHeroics): no switcher, just a short note
   const heroNa = state.view === "strength" && state.wsMode === "titles" ? ""
-    : state.view === "strength" && state.wsMode === "obt" ? "beta" : heroUntracked(state.game);
-  document.getElementById("heroSeg").hidden = heroNa === "beta" || state.view === "hof" || state.view === "strength" || state.view === "posts";
+    : state.view === "strength" && state.wsMode === "obt" ? "beta"
+    : GAME_SOURCE[state.game]?.noHeroics ? "none" : heroUntracked(state.game);
+  document.getElementById("heroSeg").hidden = heroNa === "beta" || heroNa === "none" || state.view === "hof" || state.view === "strength" || state.view === "posts";
   const na = document.getElementById("heroNa");
   na.hidden = !heroNa || state.view === "hof" || state.view === "strength" || state.view === "posts";
   na.classList.toggle("warn", heroNa === "old");
@@ -4985,6 +5021,7 @@ function syncControls() {
   document.querySelectorAll("#catSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)));
   na.textContent = heroNa === "beta"
     ? tr("Open beta: bombs (even a single barrel bomb) and Heroics (meal skill お食事火事場力) are ranked separately. Standard = neither.")
+    : heroNa === "none" ? tr("All runs of this game are without Heroics – the rules of its record list don't allow it.")
     : tr("⚠️ Important: for games released before Monster Hunter Rise, Heroics runs are detected automatically from the YouTube video title (YouTube API). Some runs may be marked incorrectly.");
   document.querySelectorAll("#metricSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.metric === state.metric));
   document.querySelectorAll("#sortSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.sort === state.sort));
@@ -6465,6 +6502,10 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V214", when: "20.12.2026 14:30", items: [
+    "New game: Monster Hunter Freedom Unite (MHP2G) with 22 quests. Its runs come mainly from the Japanese MHP2G TA records wiki – a note with a link is shown below the game tabs.",
+    "Games without quest release dates keep their own quest order (easy → hard).",
+    "MHFU has no Heroics switch – its record list does not allow Heroics." ] },
   { v: "V213", when: "18.12.2026 22:15", items: [
     "Announcement: new analysis of weapon balancing across the 5th and 6th generation, with links to the posts on X and r/MonsterHunter. The Ascendance Open Beta analysis stays linked below (X, r/MHWilds)." ] },
   { v: "V212", when: "18.12.2026 18:15", items: [
@@ -6983,6 +7024,7 @@ const RELEASES = [
   { ver: "3.13.1", from: 176, title: "Fixes" },
   { ver: "3.14", from: 197, title: "Posts Archive" },
   { ver: "3.15", from: 203, title: "Traditional Chinese" },
+  { ver: "3.16", from: 214, title: "Monster Hunter Freedom Unite" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
