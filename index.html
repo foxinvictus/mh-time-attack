@@ -781,7 +781,16 @@
   .t3-fresh { display: inline-block; padding: 2px 6px; border-radius: 4px; font: 800 11px/1.1 "Barlow", sans-serif; letter-spacing: .05em; color: #fff; }
   .t3-fresh.new { background: #e8312a; }
   .t3-fresh.latest { background: #6b7a80; }
-  .t3-fresh.novid { background: #5b4a8a; }   /* run without a public video (e.g. MHFU, confirmed by the record list admin) */
+  .t3-fresh.novid { background: #5b4a8a; }
+  .t3-fresh.photo { background: #2f7a8c; }
+  /* MHGU: hunter style / ruleset tags */
+  .t3-tag, .rtag { display: inline-block; font: 600 10px/1.3 "Barlow", sans-serif; letter-spacing: .02em; padding: 0 4px; border-radius: 3px;
+    border: 1px solid currentColor; opacity: .8; margin-left: 4px; vertical-align: middle; white-space: nowrap; }
+  .t3-tag.ph, .rtag.ph { background: #2f7a8c; color: #fff; border-color: transparent; opacity: 1; }
+  .t3-tag[class*="rl-"], .rtag[class*="rl-"] { background: rgba(0,0,0,.45); color: #fff; border-color: transparent; opacity: 1; }
+  .game-rules { display: block; margin-top: 4px; font-size: 12px; opacity: .8; }
+  .style-seg { flex-wrap: wrap; max-width: 100%; }
+  .style-seg button { padding-left: 8px; padding-right: 8px; }
   /* top right corner, so it never covers the time or the runner name; next to the Heroics icon if there is one */
   /* always in the runner line (bottom right) – it must never cover the time; next to an open-report ⚠️ a bit further left */
   .top3 td .t3-fresh { position: absolute; right: 4px; bottom: 5px; padding: 1px 5px; font-size: 10px; pointer-events: none; }
@@ -1647,6 +1656,8 @@
     body[data-view="quest"] .side-group { display: block; }
     body[data-view="quest"] .side-group h2 { display: none; }
     body[data-view="quest"] .side-select { display: none !important; }
+    body.manyq[data-view="quest"] .side-group { display: none; }
+    body.manyq[data-view="quest"] .side-select { display: block !important; }
     .qgrid { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 5px; }
     .side-select {
       display: block; width: 100%; padding: 12px; border-radius: var(--radius);
@@ -1878,6 +1889,21 @@
           <button data-cat="std" aria-pressed="true"><img src="icons/UI/no-heroics.png" alt="" onerror="this.remove()">Standard</button>
           <button data-cat="bomb" aria-pressed="false"><img src="icons/UI/bomb.png" alt="" onerror="this.remove()">Bombs</button>
           <button data-cat="hero" aria-pressed="false"><img src="icons/UI/heroics.png" alt="" onerror="this.remove()">Heroics</button>
+        </div>
+        <div class="seg" role="group" aria-label="Ruleset" id="ruleSeg" hidden>
+          <button data-rule="ta" aria-pressed="true" title="Runs under TA Wiki rules">TA</button>
+          <button data-rule="nonta" aria-pressed="false" title="Runs that break the TA Wiki rules (e.g. restricted items, HR gear, armorless)">Non-TA</button>
+          <button data-rule="unv" aria-pressed="false" title="Runs that have not been checked yet">Unverified</button>
+          <button data-rule="all" aria-pressed="false" title="All three lists together">All runs</button>
+        </div>
+        <div class="seg style-seg" role="group" aria-label="Hunter style" id="styleSeg" hidden>
+          <button data-style="all" aria-pressed="true">All styles</button>
+          <button data-style="Guild" aria-pressed="false">Guild</button>
+          <button data-style="Striker" aria-pressed="false">Striker</button>
+          <button data-style="Aerial" aria-pressed="false">Aerial</button>
+          <button data-style="Adept" aria-pressed="false">Adept</button>
+          <button data-style="Valor" aria-pressed="false">Valor</button>
+          <button data-style="Alchemy" aria-pressed="false">Alchemy</button>
         </div>
         <p class="hero-na" id="heroNa" hidden></p>
       </div></div>
@@ -2116,19 +2142,23 @@ const WEAPONS = [
   ["LBG", "Light Bowgun",   "ライト"],
   ["HBG", "Heavy Bowgun",   "ヘビィ"],
   ["Bow", "Bow",            "弓"],
+  ["Prowler", "Prowler",    "ニャンター"],   // MHGU only (GAME_EXTRA_WEAPONS)
 ];
 /* Korean weapon names (common short forms) */
 const WEAPON_KO = { GS: "대검", LS: "태도", SnS: "한손검", DB: "쌍검", LA: "랜스", GL: "건랜스", HA: "해머", HH: "수렵피리",
-  SA: "슬래시액스", CB: "차지액스", IG: "조충곤", LBG: "라이트보우건", HBG: "헤비보우건", Bow: "활" };
+  SA: "슬래시액스", CB: "차지액스", IG: "조충곤", LBG: "라이트보우건", HBG: "헤비보우건", Bow: "활", Prowler: "냥터" };
 /* Traditional Chinese weapon names (official Taiwanese names) */
 const WEAPON_ZH = { GS: "大劍", LS: "太刀", SnS: "單手劍", DB: "雙劍", LA: "長槍", GL: "銃槍", HA: "大錘", HH: "狩獵笛",
-  SA: "斬擊斧", CB: "充能斧", IG: "操蟲棍", LBG: "輕弩槍", HBG: "重弩槍", Bow: "弓" };
+  SA: "斬擊斧", CB: "充能斧", IG: "操蟲棍", LBG: "輕弩槍", HBG: "重弩槍", Bow: "弓", Prowler: "貓獵人" };
 /* German weapon names (official German game names) */
 const WEAPON_DE = { GS: "Großschwert", LS: "Langschwert", SnS: "Schwert & Schild", DB: "Doppelklingen", LA: "Lanze", GL: "Gewehrlanze",
   HA: "Hammer", HH: "Jagdhorn", SA: "Morph-Axt", CB: "Energieklinge", IG: "Insektengleve", LBG: "Leichtes Bogengewehr", HBG: "Schweres Bogengewehr", Bow: "Bogen" };
 /* weapon types that did not exist in a game yet – hidden everywhere while that game is selected */
 const GAME_NO_WEAPONS = { MHFU: ["SA", "CB", "IG"] };
-const gameWeapons = g => WEAPONS.filter(([k]) => !(GAME_NO_WEAPONS[g] || []).includes(k));
+/* weapons only some games have: Prowler (play as a Felyne) in MHGU */
+const GAME_EXTRA_WEAPONS = { MHGU: ["Prowler"] };
+const EXTRA_WEAPONS = new Set(Object.values(GAME_EXTRA_WEAPONS).flat());
+const gameWeapons = g => WEAPONS.filter(([k]) => !(GAME_NO_WEAPONS[g] || []).includes(k) && (!EXTRA_WEAPONS.has(k) || (GAME_EXTRA_WEAPONS[g] || []).includes(k)));
 const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko: WEAPON_KO[k] || en, zh: WEAPON_ZH[k] || en, de: WEAPON_DE[k] || en, i }]));
 
 /* =========================================================
@@ -2154,6 +2184,35 @@ const JA = {
   "Posts": "投稿",
   "Traditional Chinese": "繁体字中国語",
   "Monster Hunter Freedom Unite": "モンスターハンターポータブル 2nd G",
+  "PHOTO": "写真",
+  "= no video – the clear time is only proven by a photo (the link opens it).": "＝動画なし。クリアタイムは写真のみで証明されています（リンクで開きます）。",
+  "Photo of the {what} run": "{what}の記録の写真",
+  "<b>TA runs only</b> – Non-TA and unverified runs are not counted": "<b>TAのみ</b> – TA外と未検証の記録は数えません",
+  "Monster Hunter Generations Ultimate": "モンスターハンターダブルクロス",
+  "Non-TA": "TA外",
+  "Unverified": "未検証",
+  "All styles": "全スタイル",
+  "Hunter style": "狩猟スタイル",
+  "Guild": "ギルド",
+  "Striker": "ストライカー",
+  "Aerial": "エリアル",
+  "Adept": "ブシドー",
+  "Valor": "ブレイヴ",
+  "Alchemy": "レンキン",
+  "Charisma": "カリスマ",
+  "Fighting": "ファイト",
+  "Protection": "ガード",
+  "Assist": "アシスト",
+  "Bombing": "ボマー",
+  "Gathering": "コレクト",
+  "Beast": "ビースト",
+  "Runs under TA Wiki rules": "TA wikiルールの記録",
+  "Runs that break the TA Wiki rules (e.g. restricted items, HR gear, armorless)": "TA wikiルール外の記録（禁止アイテム、HR装備、裸など）",
+  "Runs that have not been checked yet": "まだ確認されていない記録",
+  "All three lists together": "3つのリストをまとめて表示",
+  "Runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs).": "この作品の記録はJeck95さんの{link}から掲載しています（G級・闘技大会クエスト、エミュレーターの記録は除く）。",
+  "TA = TA Wiki rules: no capturing, no traps, flash or sonic bombs, large barrel bombs, throwing knives or other restricted items (small barrel bombs only to cancel animations, all Prowler support moves are allowed). Non-TA = runs outside these rules (e.g. HR gear, armorless). Unverified = not checked yet.": "TA＝TA wikiルール：捕獲禁止。罠・閃光玉・音爆弾・大タル爆弾・投げナイフなどの禁止アイテムは使用不可（小タル爆弾はモーションキャンセルのみ可、ニャンターのサポート行動はすべて可）。TA外＝このルール外の記録（HR装備、裸など）。未検証＝まだ確認されていない記録。",
+  "= the video was deleted or set to private – the run is kept from the record archive.": "＝動画は削除または非公開になりました。記録はアーカイブから掲載しています。",
   "Posts Archive": "投稿アーカイブ",
   "Analyses, threads & bar chart races": "分析・スレッド・バーチャートレース",
   "Bar chart race videos, weapon analyses and threads.": "バーチャートレース動画、武器分析、スレッド。",
@@ -2520,6 +2579,22 @@ const KO = {
   "Posts": "게시물",
   "Traditional Chinese": "중국어 번체",
   "Monster Hunter Freedom Unite": "몬스터 헌터 포터블 2nd G",
+  "PHOTO": "사진",
+  "= no video – the clear time is only proven by a photo (the link opens it).": "= 영상 없음 – 클리어 타임은 사진으로만 증명됩니다 (링크로 열림).",
+  "Photo of the {what} run": "{what} 기록 사진",
+  "<b>TA runs only</b> – Non-TA and unverified runs are not counted": "<b>TA만</b> – TA 외 및 미검증 기록은 제외",
+  "Monster Hunter Generations Ultimate": "몬스터 헌터 더블 크로스",
+  "Non-TA": "TA 외",
+  "Unverified": "미검증",
+  "All styles": "모든 스타일",
+  "Hunter style": "수렵 스타일",
+  "Runs under TA Wiki rules": "TA 위키 규칙을 따른 기록",
+  "Runs that break the TA Wiki rules (e.g. restricted items, HR gear, armorless)": "TA 위키 규칙 밖의 기록 (금지 아이템, HR 장비, 맨몸 등)",
+  "Runs that have not been checked yet": "아직 확인되지 않은 기록",
+  "All three lists together": "세 목록을 함께 표시",
+  "Runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs).": "이 게임의 기록은 Jeck95의 {link}에서 가져왔습니다 (G급·투기장 퀘스트, 에뮬레이터 기록 제외).",
+  "TA = TA Wiki rules: no capturing, no traps, flash or sonic bombs, large barrel bombs, throwing knives or other restricted items (small barrel bombs only to cancel animations, all Prowler support moves are allowed). Non-TA = runs outside these rules (e.g. HR gear, armorless). Unverified = not checked yet.": "TA = TA 위키 규칙: 포획 금지, 함정·섬광탄·음폭탄·대통폭탄·투척 나이프 등 금지 아이템 사용 불가 (소통폭탄은 모션 캔슬용으로만 허용, 냥터 서포트 행동은 모두 허용). TA 외 = 이 규칙 밖의 기록 (HR 장비, 맨몸 등). 미검증 = 아직 확인되지 않음.",
+  "= the video was deleted or set to private – the run is kept from the record archive.": "= 영상이 삭제되었거나 비공개로 전환되었습니다. 기록은 아카이브에서 가져왔습니다.",
   "Posts Archive": "게시물 아카이브",
   "Analyses, threads & bar chart races": "분석, 스레드, 바 차트 레이스",
   "Bar chart race videos, weapon analyses and threads.": "바 차트 레이스 영상, 무기 분석, 스레드.",
@@ -3061,6 +3136,22 @@ const KO = {
 const ZH = {
   "Traditional Chinese": "繁體中文",
   "Monster Hunter Freedom Unite": "魔物獵人 攜帶版 2nd G",
+  "PHOTO": "照片",
+  "= no video – the clear time is only proven by a photo (the link opens it).": "＝無影片，通關時間僅以照片證明（點連結開啟）。",
+  "Photo of the {what} run": "{what} 紀錄的照片",
+  "<b>TA runs only</b> – Non-TA and unverified runs are not counted": "<b>僅限 TA</b>——不計入非TA與未驗證紀錄",
+  "Monster Hunter Generations Ultimate": "魔物獵人 XX",
+  "Non-TA": "非TA",
+  "Unverified": "未驗證",
+  "All styles": "所有風格",
+  "Hunter style": "狩獵風格",
+  "Runs under TA Wiki rules": "遵守 TA wiki 規則的紀錄",
+  "Runs that break the TA Wiki rules (e.g. restricted items, HR gear, armorless)": "不符合 TA wiki 規則的紀錄（禁用道具、HR 裝備、裸裝等）",
+  "Runs that have not been checked yet": "尚未確認的紀錄",
+  "All three lists together": "三個列表合併顯示",
+  "Runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs).": "本作的紀錄來自 Jeck95 的{link}（G 級與競技場任務，不含模擬器紀錄）。",
+  "TA = TA Wiki rules: no capturing, no traps, flash or sonic bombs, large barrel bombs, throwing knives or other restricted items (small barrel bombs only to cancel animations, all Prowler support moves are allowed). Non-TA = runs outside these rules (e.g. HR gear, armorless). Unverified = not checked yet.": "TA＝TA wiki 規則：禁止捕獲，不可使用陷阱、閃光彈、音爆彈、大桶爆彈、投擲小刀等禁用道具（小桶爆彈僅可用於取消動作，貓獵人的支援行動皆可使用）。非TA＝不符合此規則的紀錄（HR 裝備、裸裝等）。未驗證＝尚未確認。",
+  "= the video was deleted or set to private – the run is kept from the record archive.": "＝影片已刪除或設為私人，紀錄取自紀錄檔案。",
   "= uploaded on {d} (newest upload in this table)": "= {d} 上傳（本表中最新的上傳）",
   "= newest run in this table, uploaded on {d}": "= 本表中最新的紀錄（{d} 上傳）",
   "Spreadsheet": "試算表",
@@ -3620,6 +3711,22 @@ const DE = {
   "Posts": "Beiträge",
   "Traditional Chinese": "Traditionelles Chinesisch",
   "Monster Hunter Freedom Unite": "Monster Hunter Freedom Unite",
+  "PHOTO": "FOTO",
+  "= no video – the clear time is only proven by a photo (the link opens it).": "= kein Video – die Zeit ist nur per Foto belegt (der Link öffnet es).",
+  "Photo of the {what} run": "Foto des {what}-Runs",
+  "<b>TA runs only</b> – Non-TA and unverified runs are not counted": "<b>Nur TA-Runs</b> – Nicht-TA- und ungeprüfte Runs zählen nicht",
+  "Monster Hunter Generations Ultimate": "Monster Hunter Generations Ultimate",
+  "Non-TA": "Nicht-TA",
+  "Unverified": "Ungeprüft",
+  "All styles": "Alle Stile",
+  "Hunter style": "Jagdstil",
+  "Runs under TA Wiki rules": "Runs nach den TA-Wiki-Regeln",
+  "Runs that break the TA Wiki rules (e.g. restricted items, HR gear, armorless)": "Runs außerhalb der TA-Wiki-Regeln (z. B. verbotene Items, HR-Ausrüstung, ohne Rüstung)",
+  "Runs that have not been checked yet": "Noch nicht geprüfte Runs",
+  "All three lists together": "Alle drei Listen zusammen",
+  "Runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs).": "Die Runs dieses Spiels stammen aus dem {link} von Jeck95 (G-Rang- und Arena-Quests, keine Emulator-Runs).",
+  "TA = TA Wiki rules: no capturing, no traps, flash or sonic bombs, large barrel bombs, throwing knives or other restricted items (small barrel bombs only to cancel animations, all Prowler support moves are allowed). Non-TA = runs outside these rules (e.g. HR gear, armorless). Unverified = not checked yet.": "TA = TA-Wiki-Regeln: kein Fangen, keine Fallen, Blend- oder Schallbomben, großen Fassbomben, Wurfmesser oder andere verbotenen Items (kleine Fassbomben nur zum Abbrechen von Animationen, alle Prowler-Unterstützungsaktionen sind erlaubt). Nicht-TA = Runs außerhalb dieser Regeln (z. B. HR-Ausrüstung, ohne Rüstung). Ungeprüft = noch nicht geprüft.",
+  "= the video was deleted or set to private – the run is kept from the record archive.": "= Das Video wurde gelöscht oder auf privat gestellt – der Run bleibt aus dem Rekord-Archiv erhalten.",
   "Posts Archive": "Beitragsarchiv",
   "Analyses, threads & bar chart races": "Analysen, Threads & Bar Chart Races",
   "Bar chart race videos, weapon analyses and threads.": "Bar-Chart-Race-Videos, Waffenanalysen und Threads.",
@@ -4184,6 +4291,7 @@ const GAME_JA = {
   "MHWI": "モンスターハンターワールド：アイスボーン", "MHWIβ": "モンスターハンターワールド：アイスボーン ベータテスト",
   "MHW": "モンスターハンター：ワールド", "MHWβ": "モンスターハンター：ワールド ベータテスト",
   "MHFU": "モンスターハンターポータブル 2nd G",
+  "MHGU": "モンスターハンターダブルクロス",
 };
 const GAME_ZH = {
   "MHWs": "魔物獵人 荒野", "MHWsβ": "魔物獵人 荒野 公開測試版",
@@ -4193,6 +4301,7 @@ const GAME_ZH = {
   "MHWI": "魔物獵人 世界：Iceborne", "MHWIβ": "魔物獵人 世界：Iceborne 公開測試版",
   "MHW": "魔物獵人 世界", "MHWβ": "魔物獵人 世界 公開測試版",
   "MHFU": "魔物獵人 攜帶版 2nd G",
+  "MHGU": "魔物獵人 XX",
 };
 const GAME_KO = {
   "MHWs": "몬스터 헌터 와일즈", "MHWsβ": "몬스터 헌터 와일즈 베타 테스트",
@@ -4202,6 +4311,7 @@ const GAME_KO = {
   "MHWI": "몬스터 헌터 월드: 아이스본", "MHWIβ": "몬스터 헌터 월드: 아이스본 베타 테스트",
   "MHW": "몬스터 헌터: 월드", "MHWβ": "몬스터 헌터: 월드 베타 테스트",
   "MHFU": "몬스터 헌터 포터블 2nd G",
+  "MHGU": "몬스터 헌터 더블 크로스",
 };
 const gameName = g => (LANG === "ja" && GAME_JA[g]) || (LANG === "ko" && GAME_KO[g]) || (LANG === "zh" && GAME_ZH[g]) || state.gameNames[g] || g;
 /* quest name in the active language: stars + title. Japanese / Korean / Chinese use the
@@ -4377,7 +4487,7 @@ function setLang(l, rerender = true) {
 /* weapon colours */
 const WEAPON_COLORS = {
   GS: "#ff000a", LS: "#ffa100", SnS: "#fff302", DB: "#cdc001", LA: "#ff7a00", GL: "#b20092", HA: "#c82848",
-  HH: "#008c8b", SA: "#00a855", CB: "#3a9b1a", IG: "#01b0ae", LBG: "#0065b8", HBG: "#004d91", Bow: "#5188cb",
+  HH: "#008c8b", SA: "#00a855", CB: "#3a9b1a", IG: "#01b0ae", LBG: "#0065b8", HBG: "#004d91", Bow: "#5188cb", Prowler: "#c08a3e",
 };
 const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 function pageRgb() {
@@ -4526,7 +4636,7 @@ function channelTag(r, cls = "ch") {
 
 /* ---------- state ---------- */
 const state = { gameNames: {}, runs: [], quests: [], games: [], updates: [], game: null, view: "table", quest: null, weapon: "GS", depth: 3, hero: "all", metric: "time", sort: "release",
-  wsMode: "updates", trim: 15, wsCol: null, wsRuns: "top3", wsDisp: "bars", wsMinW: 10, wsHero: "no", cat: "std", hofDays: 90, hofScope: "weapon", newestW: [], wfOpen: false };
+  wsMode: "updates", trim: 15, wsCol: null, wsRuns: "top3", wsDisp: "bars", wsMinW: 10, wsHero: "no", cat: "std", rule: "ta", style: "all", hofDays: 90, hofScope: "weapon", newestW: [], wfOpen: false };
 /* Heroics filter of the active view: Weapon Strength has its own setting (default "No Heroics"), all other views share one (default "All runs") */
 const heroMode = () => state.view === "strength" ? state.wsHero : state.hero;
 const VIEWS = ["table", "quest", "weapon", "newest", "strength", "hof", "posts"];
@@ -4535,7 +4645,7 @@ const TRIM_DEFAULT = 15;
 function readHash() {
   const p = new URLSearchParams(location.hash.slice(1));
   return { game: p.get("game"), view: p.get("view"), quest: p.get("quest"), weapon: p.get("weapon"), depth: p.get("top"), hero: p.get("heroics"), cat: p.get("cat"), metric: p.get("bars"), sort: p.get("order"),
-    wsMode: p.get("compare"), trim: p.get("trim"), wsCol: p.get("col"), wsRuns: p.get("runs"), wsDisp: p.get("show"), wsMinW: p.get("minw"), hofDays: p.get("days"), hofScope: p.get("active"), nw: p.get("w"), lang: p.get("lang") };
+    wsMode: p.get("compare"), trim: p.get("trim"), wsCol: p.get("col"), wsRuns: p.get("runs"), wsDisp: p.get("show"), wsMinW: p.get("minw"), hofDays: p.get("days"), hofScope: p.get("active"), nw: p.get("w"), lang: p.get("lang"), rule: p.get("rules"), style: p.get("style") };
 }
 function writeHash() {
   const p = new URLSearchParams();
@@ -4552,6 +4662,10 @@ function writeHash() {
   // Weapon Strength always ignores Heroics runs (no URL parameter needed)
   else if (state.hero !== "all") p.set("heroics", state.hero);
   if (state.cat !== "std" && heroUntracked(state.game) === "beta" && !["strength", "hof"].includes(state.view)) p.set("cat", state.cat);
+  if (GAME_RULES[state.game] && !["strength", "hof"].includes(state.view)) {
+    if (state.rule !== "ta") p.set("rules", state.rule);
+    if (state.style !== "all") p.set("style", state.style);
+  }
   if (state.metric !== "time") p.set("bars", state.metric);
   if (state.sort !== "release") p.set("order", state.sort);
   if (state.view === "strength") {
@@ -4639,6 +4753,8 @@ async function load() {
         heroics: /^(ja|yes|y|true|x)$/i.test(r["Heroics"]), video: r["Video"], note: r["Notiz"],
         channel: shortChannel(r["Kanal"]), channelFull: String(r["Kanal"] || "").trim(),
         added: String(r["Hinzugefügt"] || "").trim(), source: String(r["Quelle"] || "").trim(),
+        // MHGU: ruleset (TA / Non-TA / Unverified) and hunter style (Valor, Striker …; Prowler: support type)
+        rule: ruleKey(r["Regelsatz"]), style: String(r["Stil"] || "").trim(),
       }))
       .filter(r => r.game && r.quest && W[r.weapon] && !isNaN(r.sec));
 
@@ -4654,6 +4770,7 @@ async function load() {
         upd: String(q["Update"] || "").trim(),
         // quest type (Optional / Event / Investigation / Free Challenge) and optional target (Slay / Capture)
         qtype: String(q["Questtyp"] || "").trim().toLowerCase().replace(/\s+/g, "-"),
+        group: String(q["Questtyp"] || "").trim(),   // MHGU: quest group (G1–G2, G3–G4, Hyper …) for the sidebar
         target: String(q["Ziel"] || "").trim().toLowerCase(),
         hp: toInt(q["Effektive HP"]) || toInt(q["HP"]),          // ΔHP: what the weapon has to remove
         hpTotal: toInt(q["HP"]) || toInt(q["Effektive HP"]),     // ΣHP: total monster HP
@@ -4699,6 +4816,8 @@ function init() {
   state.hero = !wsLink && ["no", "only"].includes(h.hero) ? h.hero : "all";
   state.wsHero = "no";   // Weapon Strength: Heroics runs are always ignored
   state.cat = ["bomb", "hero"].includes(h.cat) ? h.cat : "std";   // open betas: Standard is the default
+  state.rule = RULES.some(x => x.k === h.rule) ? h.rule : "ta";      // MHGU: TA is the default
+  state.style = STYLES.includes(h.style) ? h.style : "all";
   state.metric = ["dps", "ratio"].includes(h.metric) ? h.metric : "time";
   state.quest = h.quest;
   // no "compare" in the link → the game decides (betas start on OBT, see wsDefault)
@@ -4753,7 +4872,36 @@ function heroUntracked(game) {
 const runCat = r => r.heroics ? "hero" : /^\s*bombs?\b/i.test(r.note || "") ? "bomb" : "std";   // note starts with "Bomb"
 const CAT_LABEL = { std: "Standard", bomb: "Bombs", hero: "Heroics" };
 const CAT_ICON = { std: "no-heroics.png", bomb: "bomb.png", hero: "heroics.png" };
+/* MHGU: three rulesets, each with its own top 3, plus "All runs"; hunter styles can be filtered.
+   Weapon Strength and Hall of Fame always use TA runs of every style. */
+const GAME_RULES = { MHGU: true };
+const RULES = [{ k: "ta", label: "TA" }, { k: "nonta", label: "Non-TA" }, { k: "unv", label: "Unverified" }, { k: "all", label: "All runs" }];
+const STYLES = ["Guild", "Striker", "Aerial", "Adept", "Valor", "Alchemy"];
+function ruleKey(v) {
+  const t = String(v || "").trim().toLowerCase().replace(/[\s_-]+/g, "");
+  return t === "ta" ? "ta" : t === "nonta" ? "nonta" : t.startsWith("unverif") ? "unv" : "";
+}
+const RULE_LABEL = { ta: "TA", nonta: "Non-TA", unv: "Unverified" };
+/* MHGU quest tile label: rank prefix + map / Double / DLC from the quest name, e.g. "Hyper Nerscylla (Double) (DLC)" → "Hyper ×2 DLC" */
+function questTag(name) {
+  const pre = (String(name).match(/^(Hyper|G\d|EX|Arena)\b/) || [])[1] || "";
+  const par = [...String(name).matchAll(/\(([^)]*)\)/g)].map(m => m[1] === "Double" ? "×2" : m[1]);
+  return [pre, ...par].filter(Boolean).join(" ");
+}
+/* small tags on a MHGU run: style (Valor …) and, in "All runs", the ruleset if it is not TA */
+function runTags(r, cls) {
+  if (!GAME_RULES[r.game]) return "";
+  let h = isPhoto(r) && cls !== "t3-tag" ? `<span class="${cls} ph" title="${esc(tr(PHOTO_NOTE))}">${esc(tr("PHOTO"))}</span>` : "";
+  if (r.style) h += `<span class="${cls} sty" title="${esc(tr("Hunter style"))}">${esc(tr(r.style))}</span>`;
+  const rk = r.rule || "unv";
+  if (state.rule === "all" && rk !== "ta") h += `<span class="${cls} rl-${rk}">${esc(tr(RULE_LABEL[rk]))}</span>`;
+  return h;
+}
 function heroOk(r) {
+  if (GAME_RULES[r.game]) {
+    if (state.view === "strength" || state.view === "hof") return r.rule === "ta";
+    return (state.rule === "all" || (r.rule || "unv") === state.rule) && (state.style === "all" || r.style === state.style);
+  }
   const h = heroMode();
   if (heroUntracked(r.game) === "beta")
     return runCat(r) === (state.view === "strength" || state.view === "hof" ? "std" : state.cat);
@@ -4923,6 +5071,7 @@ function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;
 function watchLink(r, what) {
   if (!r.video) return "";
   const bili = /bilibili\.com|b23\.tv/i.test(r.video), yt = /youtu/i.test(r.video);
+  if (isPhoto(r)) return `<a class="watch" href="${esc(r.video)}" target="_blank" rel="noopener" title="${esc(tr("Photo of the {what} run", { what }))}"><span class="wtxt">📷</span></a>`;
   const name = bili ? "Bilibili" : yt ? "YouTube" : "video";
   const img = bili ? "bilibili" : yt ? "youtube" : "";
   return `<a class="watch" href="${esc(r.video)}" target="_blank" rel="noopener" title="${esc(tr("Watch the {what} run on {site}", { what, site: name }))}">` +
@@ -4940,8 +5089,16 @@ const GAME_SOURCE = {
   MHFU: { name: "MHP2G TA records wiki", url: "https://w.atwiki.jp/mhp2gta/pages/10.html",
     text: "Runs for this game come mainly from the {link} (Japanese). Runs without a video were checked and confirmed by its admin.",
     noHeroics: true },
+  MHGU: { name: "MHXX/GU Speedrun Archive", url: "https://docs.google.com/spreadsheets/d/15u3SeYxvTXHwvl_S6yM5AXppdbisezKUczMQ6DB58Fo/htmlview",
+    text: "Runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs).",
+    rules: "TA = TA Wiki rules: no capturing, no traps, flash or sonic bombs, large barrel bombs, throwing knives or other restricted items (small barrel bombs only to cancel animations, all Prowler support moves are allowed). Non-TA = runs outside these rules (e.g. HR gear, armorless). Unverified = not checked yet.",
+    novid: "= the video was deleted or set to private – the run is kept from the record archive." },
 };
 const NOVID_NOTE = "= no public video – the run was checked and confirmed by the admin of the record list.";
+const novidNote = g => (GAME_SOURCE[g] || {}).novid || NOVID_NOTE;
+/* photo runs (MHGU archive "Faster Photo Record"): no video, only a photo of the clear time – note starts with "Photo" */
+const isPhoto = r => /^\s*photo\b/i.test(r.note || "");
+const PHOTO_NOTE = "= no video – the clear time is only proven by a photo (the link opens it).";
 function selectGame(game, wantedQuest) {
   if (state.game && game !== state.game) state.wsAuto = true;   // not on the first load (the link decides then)
   state.game = game;
@@ -4977,7 +5134,8 @@ function selectGame(game, wantedQuest) {
   // where the runs of a game come from, if not collected here (GAME_SOURCE)
   { const src = GAME_SOURCE[game], el = document.getElementById("gameSrc");
     el.hidden = !src;
-    if (src) el.innerHTML = `📚 ${tr(src.text, { link: `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(tr(src.name))}</a>` })}`; }
+    if (src) el.innerHTML = `📚 ${tr(src.text, { link: `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(tr(src.name))}</a>` })}` +
+      (src.rules ? `<span class="game-rules">${esc(tr(src.rules))}</span>` : ""); }
   nav.scrollLeft = keep;
   updateGameBadges();
   if (calArchive === null) setTimeout(loadCalArchive, 1500);   // the archive adds replaced runs of this week to the counters
@@ -5020,16 +5178,24 @@ function renderSidebar() {
   wrap.innerHTML = ""; sel.innerHTML = "";
   if (state.view === "quest") {
     const qs = questsOf(state.game);
+    // phones: with very many quests (MHGU: ~300) a dropdown instead of the tile grid
+    document.body.classList.toggle("manyq", qs.length > 80);
     // one list, in the order of the "Reihenfolge" column
-    for (const [label, list] of [[tr("Quests"), qs]]) {
+    // MHGU: quests grouped like the record archive (G1–G2, G3–G4, Hyper, Deviants, EX & Arena)
+    const groups = GAME_RULES[state.game] && state.sort !== "pop"
+      ? [...new Set(qs.map(q => q.group))].map(gn => [gn ? tr(gn) : tr("Quests"), qs.filter(q => q.group === gn)])
+      : [[tr("Quests"), qs]];
+    for (const [label, list] of groups) {
       if (!list.length) continue;
       const g = document.createElement("div"); g.className = "side-group";
       g.innerHTML = `<h2>${label}</h2>`;
       const ul = document.createElement("ul"); ul.className = "qgrid";
-      const og = sel;
+      let og = sel;
+      if (groups.length > 1) { og = document.createElement("optgroup"); og.label = label; sel.append(og); }
       for (const q of list) {
         const n = countRuns(q.game, q.quest);
-        const { stars, name: title } = qparts(q);
+        let { stars, name: title } = qparts(q);
+        if (!stars && GAME_RULES[q.game]) stars = questTag(q.quest);   // MHGU: "Hyper", "G3", map "ML", "×2" …
         const b = document.createElement("button");
         b.className = "qtile"; b.dataset.key = q.quest;
         b.setAttribute("aria-current", q.quest === state.quest);
@@ -5081,9 +5247,15 @@ function syncControls() {
   const heroNa = state.view === "strength" && state.wsMode === "titles" ? ""
     : state.view === "strength" && state.wsMode === "obt" ? "beta"
     : GAME_SOURCE[state.game]?.noHeroics ? "none" : heroUntracked(state.game);
-  document.getElementById("heroSeg").hidden = heroNa === "beta" || heroNa === "none" || state.view === "hof" || state.view === "strength" || state.view === "posts";
+  // MHGU: ruleset + style switchers instead of Heroics
+  const rules = !!GAME_RULES[state.game], rulesOff = !rules || ["hof", "strength", "posts"].includes(state.view);
+  document.getElementById("ruleSeg").hidden = rulesOff;
+  document.getElementById("styleSeg").hidden = rulesOff;
+  document.querySelectorAll("#ruleSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.rule === state.rule)));
+  document.querySelectorAll("#styleSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.style === state.style)));
+  document.getElementById("heroSeg").hidden = rules || heroNa === "beta" || heroNa === "none" || state.view === "hof" || state.view === "strength" || state.view === "posts";
   const na = document.getElementById("heroNa");
-  na.hidden = !heroNa || state.view === "hof" || state.view === "strength" || state.view === "posts";
+  na.hidden = rules || !heroNa || state.view === "hof" || state.view === "strength" || state.view === "posts";
   na.classList.toggle("warn", heroNa === "old");
   const catOff = heroNa !== "beta" || ["hof", "strength", "posts"].includes(state.view);
   document.getElementById("catSeg").hidden = catOff;
@@ -5167,6 +5339,8 @@ onSeg("quickbar",  d => {
 onSeg("depthSeg",  d => { state.depth = Number(d.depth); });
 onSeg("heroSeg",   d => { if (state.view !== "strength") state.hero = d.hero; });
 onSeg("catSeg",    d => { state.cat = d.cat; });
+onSeg("ruleSeg",   d => { state.rule = d.rule; });
+onSeg("styleSeg",  d => { state.style = d.style; });
 onSeg("metricSeg", d => { state.metric = d.metric; });
 onSeg("sortSeg",   d => { state.sort = d.sort; });
 onSeg("wsModeSeg", d => { state.wsMode = d.wsmode; state.wsCol = null; state.wsAuto = false; });
@@ -5281,7 +5455,7 @@ function rowHtml({ rank, rankHtml, top, name, sub, subJp, list, q, avg, scale, d
     }
     return `<div class="run${j ? " minor" : ""}">
       <div class="bar-wrap" style="--fg:${t.fg}"><div class="bar" style="width:${pct}%;background:${t.bg};animation-delay:${delay}ms"></div>${nhMark}${videoLink(r, "time", onBar, what)}</div>
-      <div class="meta">${state.depth > 1 ? `<span class="p">#${j + 1}</span>` : ""}<span class="hb">${r.heroics ? `<span class="hbadge" title="${esc(tr("Heroics run"))}"><img class="hicon" src="${UI_DIR}heroics.png" alt="Heroics" onerror="this.parentNode.classList.add('badge');this.replaceWith(document.createTextNode('${tr("Heroics")}'))"></span>` : ""}</span><span class="wl">${watchLink(r, what)}</span>${beside}${channelTag(r) || `<span class="ch"></span>`}${dateTag(r.date)}</div>
+      <div class="meta">${state.depth > 1 ? `<span class="p">#${j + 1}</span>` : ""}<span class="hb">${r.heroics ? `<span class="hbadge" title="${esc(tr("Heroics run"))}"><img class="hicon" src="${UI_DIR}heroics.png" alt="Heroics" onerror="this.parentNode.classList.add('badge');this.replaceWith(document.createTextNode('${tr("Heroics")}'))"></span>` : ""}</span><span class="wl">${watchLink(r, what)}</span>${runTags(r, "rtag")}${beside}${channelTag(r) || `<span class="ch"></span>`}${dateTag(r.date)}</div>
     </div>`;
   }).join("");
   const nameBlock = icon ? `<div class="weapon icon-only">${weaponIcon(icon)}</div>` : `<div class="weapon">`;
@@ -5433,7 +5607,9 @@ function renderTop3Table(rows, firstHead, cls) {
       return `<td style="background:${t.bg};color:${t.fg};--fg:${t.fg}">` +
         videoLink(r, "cell", main, row.what) +   // the whole cell opens the video (no extra YouTube icon)
         (fresh && r.date === fresh.date ? `<span class="t3-fresh ${fresh.kind}">${tr(fresh.kind === "new" ? "NEW" : "LATEST")}</span>`
-          : !r.video ? `<span class="t3-fresh novid" title="${esc(tr(NOVID_NOTE))}">${tr("NO VIDEO")}</span>` : "") +
+          : isPhoto(r) ? `<span class="t3-fresh photo" title="${esc(tr(PHOTO_NOTE))}">${tr("PHOTO")}</span>`
+          : !r.video ? `<span class="t3-fresh novid" title="${esc(tr(novidNote(r.game)))}">${tr("NO VIDEO")}</span>` : "") +
+        runTags(r, "t3-tag") +
         (r.channel ? `<span class="t3-ch" title="${esc("YouTube: " + (r.channelFull || r.channel))}">${esc(r.channel)}</span>` : "") +
         (r.heroics ? `<span class="hmark himg" title="${esc(tr("Heroics run"))}">${heroIcon()}</span>` : "") +
         (reportsOf(r).length ? `<button type="button" class="rep-flag" data-rep="${esc(repKey(r))}" title="${esc(tr("Reported run"))}" aria-label="${esc(tr("Reported run"))}">⚠️</button>` : "") + `</td>`;
@@ -5444,8 +5620,10 @@ function renderTop3Table(rows, firstHead, cls) {
     `<button type="button" class="shot-btn" data-t3="x">${tr("Post on X")}</button></div>`;
   const freshNote = fresh ? `<p class="t3-freshnote"><span class="t3-fresh ${fresh.kind}">${tr(fresh.kind === "new" ? "NEW" : "LATEST")}</span> ` +
     esc(tr(fresh.kind === "new" ? "= uploaded on {d} (newest upload in this table)" : "= newest run in this table, uploaded on {d}", { d: fmtDate(fresh.date) })) + `</p>` : "";
-  const novidNote = rows.some(row => row.list.slice(0, 3).some(r => r && !r.video))
-    ? `<p class="t3-freshnote"><span class="t3-fresh novid">${tr("NO VIDEO")}</span> ${esc(tr(NOVID_NOTE))}</p>` : "";
+  const novidNote = (rows.some(row => row.list.slice(0, 3).some(r => r && !r.video && !isPhoto(r)))
+    ? `<p class="t3-freshnote"><span class="t3-fresh novid">${tr("NO VIDEO")}</span> ${esc(tr(novidNote(state.game)))}</p>` : "") +
+    (rows.some(row => row.list.slice(0, 3).some(r => r && isPhoto(r)))
+    ? `<p class="t3-freshnote"><span class="t3-fresh photo">${tr("PHOTO")}</span> ${esc(tr(PHOTO_NOTE))}</p>` : "");
   tableEl.innerHTML = shot + `<table class="top3 ${cls}">${head}<tbody>${body}</tbody></table>` + freshNote + novidNote;
   tableEl.querySelectorAll("[data-t3]").forEach(b => b.onclick = () => t3Shot(b.dataset.t3 === "x", b));
   tableEl.querySelectorAll(".rep-flag").forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); openReports(b.dataset.rep); });
@@ -6073,7 +6251,10 @@ function wsStats(all, minW) {
   const mine = ranked.map(([x, rk]) => ({ ...x, place: rk, ratio: avgOf(refs[x.r.quest + "|" + rk]) / x.r.sec }));
   // quest weight = (weapons with a run in this quest ÷ 14)²: a quest with only 3–4 weapons counts very little
   const qW = {};
-  Object.keys(cover).forEach(q => qW[q] = Math.pow(cover[q].size / WEAPONS.length, 2));
+  // weapons the games of this column have (MHFU: 11, MHGU: 15 with Prowler, otherwise 14)
+  const games = [...new Set(all.map(x => x.r.game))];
+  const WL = WEAPONS.filter(([k]) => games.some(g => gameWeapons(g).some(w => w[0] === k)));
+  Object.keys(cover).forEach(q => qW[q] = Math.pow(cover[q].size / WL.length, 2));
   // accuracy per weapon: per quest the 1st run counts 60 %, the 2nd 25 %, the 3rd 15 % ("Maximum performance": 1st run only).
   // Overall = average of all weapons, pulled down by the weakest one.
   const quests = new Set(picked.map(x => x.r.quest)), nq = quests.size;
@@ -6083,14 +6264,14 @@ function wsStats(all, minW) {
   const wAcc = {};
   const wSum = [...quests].reduce((a, q) => a + qW[q], 0);
   let raw = 0;                                   // unweighted fill of all slots (for the curve)
-  for (const [k] of WEAPONS) {
+  for (const [k] of WL) {
     let sc = 0;
     quests.forEach(q => { const n = Math.min(per[q + "|" + k] || 0, W8.length); let f = 0; for (let i = 0; i < n; i++) f += W8[i]; sc += f * qW[q]; raw += f; });
     wAcc[k] = wSum ? sc / wSum : 0;
   }
   const accs = Object.values(wAcc);
   const mean = accs.reduce((a, b) => a + b, 0) / accs.length;
-  return { mine, qW, wAcc, acc: nq ? 0.8 * mean + 0.2 * Math.min(...accs) : 0, fill: nq ? raw / (nq * WEAPONS.length) : 0 };
+  return { mine, qW, wAcc, acc: nq ? 0.8 * mean + 0.2 * Math.min(...accs) : 0, fill: nq ? raw / (nq * WL.length) : 0 };
 }
 /* ---------- tier list as image (JPEG): tier list left, info right – same layout as the desktop view ----------
    html2canvas is loaded only when needed. */
@@ -6515,7 +6696,8 @@ function renderStrengthView() {
     ? tr("<b>Realistic</b> – up to 3 runs per quest and weapon, so more runs are used")
     : extreme ? tr("<b>Extreme</b> – only the fastest Heroics run per quest and weapon")
     : tr("<b>Best</b> – only the fastest run per quest and weapon")];
-  if (!noHeroSkill) fl.push(extreme ? tr("<b>Heroics only</b> – values are not comparable with Realistic / Best")
+  if (byUpdate && GAME_RULES[state.game]) fl.push(tr("<b>TA runs only</b> – Non-TA and unverified runs are not counted"));
+  else if (!noHeroSkill) fl.push(extreme ? tr("<b>Heroics only</b> – values are not comparable with Realistic / Best")
     : tr("<b>No Heroics</b> – Heroics runs are ignored (they distort the results and are not realistic)"));
   if (state.wsMinW > 1) fl.push(tr("<b>Quality {n}/14</b> – only quests where at least {n} weapons have a run", { n: state.wsMinW }));
   fl.push(extreme ? tr("<b>Ignore extremes off</b> – Extreme uses the fastest runs as they are") : state.trim ? tr("<b>Ignore extremes {p} %</b> – outliers at the top and bottom are left out", { p: state.trim }) : tr("<b>Ignore extremes off</b> – every value counts"));
@@ -6602,6 +6784,13 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V220", when: "20.12.2026 17:36", items: [
+    "New game: Monster Hunter Generations Ultimate (MHXX) – runs from the MHXX/GU Speedrun Archive by Jeck95.",
+    "MHGU has three rulesets instead of Heroics, each with its own top 3: TA (TA Wiki rules), Non-TA and Unverified – plus “All runs”.",
+    "MHGU: filter by hunter style (Guild, Striker, Aerial, Adept, Valor, Alchemy); every run shows its style.",
+    "MHGU: Prowler is its own weapon. Weapon Strength uses TA runs only.",
+    "MHGU: runs only proven by a photo get a “PHOTO” sticker; the link opens the photo.",
+    "Weapon Strength accuracy now counts only the weapons a game really has (MHFU 11, MHGU 15)." ] },
   { v: "V219", when: "20.12.2026 16:15", items: [
     "Quest sorting: “Difficulty” renamed to “Quest rank” (DE: Queststufe)." ] },
   { v: "V218", when: "20.12.2026 16:20", items: [
@@ -7139,6 +7328,7 @@ const RELEASES = [
   { ver: "3.14", from: 197, title: "Posts Archive" },
   { ver: "3.15", from: 203, title: "Traditional Chinese" },
   { ver: "3.16", from: 214, title: "Monster Hunter Freedom Unite" },
+  { ver: "3.17", from: 220, title: "Monster Hunter Generations Ultimate" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
@@ -7280,6 +7470,10 @@ function syncSubmitHero() {
   seg.querySelector('[data-h="bomb"]').hidden = !b;
   // a choice that doesn't exist in the other mode is cleared
   seg.querySelectorAll("button").forEach(x => { if (x.hidden) x.setAttribute("aria-pressed", "false"); });
+  // MHGU: no Heroics question (rulesets instead) – a submitted run is listed as "Unverified" until it is checked
+  const ru = !!GAME_RULES[document.getElementById("sGame").value];
+  document.getElementById("sHeroF").hidden = ru;
+  if (ru) seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.h === "no")));
 }
 /* current 3rd place of the chosen quest + weapon + category, so people know which time they have to beat */
 function showSubmitThird() {
@@ -7292,9 +7486,10 @@ function showSubmitThird() {
   const hero = pick === "yes";
   // betas: Standard / Bombs / Heroics; other games: No Heroics / Heroics
   const want = beta ? (hero ? "hero" : pick === "bomb" ? "bomb" : "std") : null;
-  const secs = state.runs.filter(r => r.game === game && r.quest === quest && r.weapon === weapon && (beta ? runCat(r) === want : r.heroics === hero))
+  const ru = !!GAME_RULES[game];
+  const secs = state.runs.filter(r => r.game === game && r.quest === quest && r.weapon === weapon && (ru ? (r.rule || "unv") === "unv" : beta ? runCat(r) === want : r.heroics === hero))
     .map(r => r.sec).sort((a, b) => a - b);
-  const cat = beta ? tr(CAT_LABEL[want]) : tr(hero ? "Heroics" : "No Heroics");
+  const cat = ru ? tr("Unverified") : beta ? tr(CAT_LABEL[want]) : tr(hero ? "Heroics" : "No Heroics");
   el.innerHTML = secs.length >= 3
     ? tr("Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.", { w: esc(wn(weapon)), c: cat, t: fmtSubmitTime(secs[2]) })
     : tr("The top 3 for {w} ({c}) is not full yet – every time counts.", { w: esc(wn(weapon)), c: cat });
