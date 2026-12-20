@@ -2102,6 +2102,9 @@ const WEAPON_ZH = { GS: "大劍", LS: "太刀", SnS: "單手劍", DB: "雙劍", 
 /* German weapon names (official German game names) */
 const WEAPON_DE = { GS: "Großschwert", LS: "Langschwert", SnS: "Schwert & Schild", DB: "Doppelklingen", LA: "Lanze", GL: "Gewehrlanze",
   HA: "Hammer", HH: "Jagdhorn", SA: "Morph-Axt", CB: "Energieklinge", IG: "Insektengleve", LBG: "Leichtes Bogengewehr", HBG: "Schweres Bogengewehr", Bow: "Bogen" };
+/* weapon types that did not exist in a game yet – hidden everywhere while that game is selected */
+const GAME_NO_WEAPONS = { MHFU: ["SA", "CB", "IG"] };
+const gameWeapons = g => WEAPONS.filter(([k]) => !(GAME_NO_WEAPONS[g] || []).includes(k));
 const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko: WEAPON_KO[k] || en, zh: WEAPON_ZH[k] || en, de: WEAPON_DE[k] || en, i }]));
 
 /* =========================================================
@@ -4883,6 +4886,8 @@ const GAME_SOURCE = {
 function selectGame(game, wantedQuest) {
   if (state.game && game !== state.game) state.wsAuto = true;   // not on the first load (the link decides then)
   state.game = game;
+  // a weapon this game doesn't have (e.g. Switch Axe in MHFU) → first weapon of the game
+  if (!gameWeapons(game).some(([k]) => k === state.weapon)) state.weapon = gameWeapons(game)[0][0];
   const nav = document.getElementById("games");
   const keep = nav.scrollLeft;   // rebuilding the tabs must not jump the bar back to the start
   nav.innerHTML = "";
@@ -4982,7 +4987,7 @@ function renderSidebar() {
     g.innerHTML = `<h2>${tr("Weapons")}</h2>`;
     const ul = document.createElement("ul"); ul.className = "side-list weapons";
     const gameRuns = state.runs.filter(r => r.game === state.game);
-    for (const [k, en, jp] of WEAPONS) {
+    for (const [k, en, jp] of gameWeapons(state.game)) {
       const n = gameRuns.filter(r => r.weapon === k).length;
       const b = document.createElement("button");
       b.className = "side-btn"; b.dataset.key = k;
@@ -5253,7 +5258,7 @@ function renderQuestView() {
   if (state.depth === 3) {
     const rows = board.order.map(k => ({ k, q, avg: board.avg, list: board.lists[k].slice(0, 3),
       label: `<span class="t3-rank">${board.rank[k]}</span>${weaponIcon(k, "small")}`, title: wn(k), what: wn(k) }));
-    for (const [k] of WEAPONS) if (!board.lists[k].length)
+    for (const [k] of gameWeapons(state.game)) if (!board.lists[k].length)
       rows.push({ k, q, avg: board.avg, list: [], label: `<span class="t3-rank"></span>${weaponIcon(k, "small")}`, title: wn(k), what: wn(k) });
     renderTop3Table(rows, tr("Weapon"), "t3-weapons");
     return;
@@ -5270,7 +5275,7 @@ function renderQuestView() {
     list: board.lists[k].slice(0, state.depth), q, avg: board.avg, scale, delay: i * 35, what: wn(k),
     color: (r, ratio, j) => ({ k, a: j ? 0.5 : 1 }), icon: k,
   }));
-  for (const [k] of WEAPONS) if (!board.lists[k].length) html.push(rowHtml({ list: [], q, icon: k }));
+  for (const [k] of gameWeapons(state.game)) if (!board.lists[k].length) html.push(rowHtml({ list: [], q, icon: k }));
   rowsEl.innerHTML = html.join("");
 }
 
@@ -5387,7 +5392,7 @@ function renderTableView() {
   const groups = [["", qs]];
 
   let html = `<table class="matrix"><thead><tr><th class="qcol" scope="col">${tr("Quest")}</th>` +
-    WEAPONS.map(([k]) => `<th scope="col" style="box-shadow: inset 0 -4px 0 ${WEAPON_COLORS[k]}"><button class="wbtn" data-w="${k}" title="${esc(tr("{w}: all quests", { w: wn(k) }))}">${weaponIcon(k, "th")}</button></th>`).join("") +
+    gameWeapons(state.game).map(([k]) => `<th scope="col" style="box-shadow: inset 0 -4px 0 ${WEAPON_COLORS[k]}"><button class="wbtn" data-w="${k}" title="${esc(tr("{w}: all quests", { w: wn(k) }))}">${weaponIcon(k, "th")}</button></th>`).join("") +
     `</tr></thead>`;
   for (const [label, list] of groups) {
     if (!list.length) continue;
@@ -5396,7 +5401,7 @@ function renderTableView() {
       const board = weaponBoard(q);
       const { stars, name: qname } = qparts(q);
       html += `<tr><th class="qcol" scope="row"><button class="qbtn" data-q="${esc(q.quest)}" title="${esc(qTitle(q))}">${monsterIcons(q, "ov")}<span class="qlabel">${stars ? `<span class="qstar">${esc(stars)}</span>` : ""}<span class="qname">${esc(qname)}</span></span></button></th>`;
-      for (const [k, en] of WEAPONS) {
+      for (const [k, en] of gameWeapons(state.game)) {
         const r = board.lists[k][0];
         if (!r) { html += `<td class="none">–</td>`; continue; }
         const u = unitsOf(q, board.avg, r);
@@ -5582,7 +5587,7 @@ function renderNewestView() {
   title.innerHTML = `<h2>${tr("Newest runs")}</h2>` +
     `<div class="nbar" id="newBar"></div><div class="cal" id="calBox"></div>` +
     `<details class="wfilter" id="wfilter"${state.wfOpen ? " open" : ""}><summary>${sel.length ? tr("Weapons: {list}", { list: sel.map(k => esc(k)).join(", ") }) : tr("Show only certain weapons")}</summary>` +
-    `<div class="wf-grid">${WEAPONS.map(([k]) => `<button type="button" class="wf-btn" data-w="${k}" aria-pressed="${sel.includes(k)}" title="${esc(wn(k))}">${weaponIcon(k, "small")}<span>${k}</span></button>`).join("")}</div>` +
+    `<div class="wf-grid">${gameWeapons(state.game).map(([k]) => `<button type="button" class="wf-btn" data-w="${k}" aria-pressed="${sel.includes(k)}" title="${esc(wn(k))}">${weaponIcon(k, "small")}<span>${k}</span></button>`).join("")}</div>` +
     `<button type="button" class="wf-all" id="wfAll"${sel.length ? "" : " disabled"}>${tr("Show all weapons")}</button></details>`;
   const wf = document.getElementById("wfilter");
   wf.addEventListener("toggle", () => { state.wfOpen = wf.open; });
@@ -5891,7 +5896,9 @@ function wsBase() {
     const s = sum.get(r.game + "|" + r.quest);
     const ratio = s && r.sec ? (s.t / s.n) / r.sec : null;
     let upd = null;
-    if (/^\d{4}-\d\d-\d\d$/.test(r.date || "")) for (const u of byGame[r.game] || []) if (u.date <= r.date) upd = u.label;
+    if (/^\d{4}-\d\d-\d\d$/.test(r.date || "")) { for (const u of byGame[r.game] || []) if (u.date <= r.date) upd = u.label; }
+    // a game that never got a title update (e.g. MHFU): every run belongs to its only version, with or without date
+    else if ((byGame[r.game] || []).length === 1) upd = byGame[r.game][0].label;
     return { r, ratio, upd };
   }).filter(x => x.ratio);
   return (wsCache = wsCacheBy[hero] = { runs: state.runs, updates: state.updates, hero, items, byGame });
@@ -6376,7 +6383,7 @@ function renderStrengthView() {
   // table
   const head = `<thead><tr><th class="ws-lab" scope="col">${tr("Weapon")}</th>` + cols.map(c =>
     `<th scope="col"><button class="colbtn" data-col="${esc(c.key)}" aria-pressed="${c === sel}" title="${esc(c.title)}">${esc(c.label)}${c.sub ? `<small>${esc(c.sub)}</small>` : ""}</button></th>`).join("") + `</tr></thead>`;
-  const body = WEAPONS.map(([k]) => {
+  const body = gameWeapons(state.game).map(([k]) => {
     const en = wnShort(k);
     const tds = cols.map(c => {
       const x = cell[c.key][k];
@@ -6505,7 +6512,8 @@ const CHANGELOG = [
   { v: "V214", when: "20.12.2026 14:30", items: [
     "New game: Monster Hunter Freedom Unite (MHP2G) with 22 quests. Its runs come mainly from the Japanese MHP2G TA records wiki – a note with a link is shown below the game tabs.",
     "Games without quest release dates keep their own quest order (easy → hard).",
-    "MHFU has no Heroics switch – its record list does not allow Heroics." ] },
+    "MHFU has no Heroics switch – its record list does not allow Heroics.",
+    "Weapon types that did not exist in a game yet (Switch Axe, Charge Blade and Insect Glaive in MHFU) are hidden everywhere while that game is selected." ] },
   { v: "V213", when: "18.12.2026 22:15", items: [
     "Announcement: new analysis of weapon balancing across the 5th and 6th generation, with links to the posts on X and r/MonsterHunter. The Ascendance Open Beta analysis stays linked below (X, r/MHWilds)." ] },
   { v: "V212", when: "18.12.2026 18:15", items: [
@@ -7069,7 +7077,7 @@ function openSubmit(game, quest, weapon) {
   fillSubmitQuests(quest || (sg.value === state.game ? state.quest : null));
   // no weapon preselected, so nobody sends Great Sword by accident
   sw.innerHTML = `<option value="" disabled selected>${esc(tr("Please select a weapon"))}</option>` +
-    WEAPONS.map(([k]) => `<option value="${k}">${esc(wn(k))}</option>`).join("");
+    gameWeapons(sg.value).map(([k]) => `<option value="${k}">${esc(wn(k))}</option>`).join("");
   sw.value = weapon || "";
   const st = document.getElementById("sStatus"); st.textContent = ""; st.className = "sub-status";
   // Heroics: no preselection – must be chosen every time
