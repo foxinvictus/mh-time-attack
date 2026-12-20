@@ -279,7 +279,10 @@
   .gbn { display: none; }
   .gcred { position: absolute; left: 50%; bottom: -3px; transform: translateX(-50%); font: 700 11px/1 "Barlow Condensed", "Barlow", sans-serif;
     letter-spacing: .03em; color: var(--cc); white-space: nowrap; pointer-events: none;
-    text-shadow: 0 1px 1px rgba(0,0,0,.95), 0 0 4px color-mix(in srgb, var(--cc) 75%, transparent), 0 0 9px color-mix(in srgb, var(--cc) 35%, transparent); }
+    text-shadow: 0 1px 1px rgba(0,0,0,.95), 0 0 4px color-mix(in srgb, var(--cg) 75%, transparent), 0 0 9px color-mix(in srgb, var(--cg) 35%, transparent); }
+  /* light (beige) theme: darker name colour with a white glow */
+  :root[data-theme="light"] .gcred { color: var(--cl); text-shadow: 0 0 2px #fff, 0 0 4px #fff, 0 0 8px rgba(255,255,255,.8); }
+  :root[data-theme="light"] .game-cred b { color: var(--cl); text-shadow: none; }
   .qclosed { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
   .qgroups { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
   .qgroups button { font: 600 13px/1 "Barlow", sans-serif; padding: 7px 10px; border-radius: 14px; border: 1px solid var(--ink-3); background: none; color: var(--paper); cursor: pointer; }
@@ -5141,6 +5144,11 @@ const GAME_SOURCE = {
 const GAME_CREDIT = { MHW: "ShinSeiKen", MHWI: "String", MHGU: "Jeck95", MHFU: "MHP2G TA wiki" };
 /* name colour per game (matches the logo): World gold, Iceborne icy light blue, MHGU violet, MHFU green – with a soft glow */
 const GAME_CREDIT_COLOR = { MHW: "#f0d28a", MHWI: "#c8eeff", MHGU: "#d2b3ff", MHFU: "#5fcf7a" };
+/* light (beige) theme: darker versions of the same colours, so the name stays readable */
+const GAME_CREDIT_COLOR_LIGHT = { MHW: "#8a5a00", MHWI: "#1d6a94", MHGU: "#6a3cb0", MHFU: "#1d7633" };
+/* glow around the name inside the logo: white on the yellow MHFU logo, otherwise the name colour */
+const GAME_CREDIT_GLOW = { MHFU: "#ffffff" };
+const creditStyle = g => `--cc:${GAME_CREDIT_COLOR[g] || "var(--gold)"};--cl:${GAME_CREDIT_COLOR_LIGHT[g] || "var(--gold)"};--cg:${GAME_CREDIT_GLOW[g] || GAME_CREDIT_COLOR[g] || "var(--gold)"}`;
 /* socials of the collectors – shown in a line below the game tabs; Discord names are plain text (no link) */
 const GAME_CREDIT_LINKS = {
   MHW:  [{ label: "X", url: "https://x.com/ShinSeiKenX" }],
@@ -5175,7 +5183,7 @@ function selectGame(game, wantedQuest) {
     // phones: betas are small chips with a short name ("Wilds: Ascendance", "Rise: Sunbreak")
     const shortBeta = /\u03b2/.test(g) ? gameName(g).replace(/^Monster Hunter:?\s*/i, "").replace(/\s*(Open\s+)?Beta(\s+Test)?$/i, "") : "";
     // who collected the runs: written into the logo itself (bottom edge), so the tile keeps its size
-    const cred = GAME_CREDIT[g] ? `<span class="gcred" style="--cc:${GAME_CREDIT_COLOR[g] || "var(--gold)"}">${esc(tr("by {n}", { n: GAME_CREDIT[g] }))}</span>` : "";
+    const cred = GAME_CREDIT[g] ? `<span class="gcred" style="${creditStyle(g)}">${esc(tr("by {n}", { n: GAME_CREDIT[g] }))}</span>` : "";
     b.innerHTML = gameLogo(g).replace(/<\/span>$/, cred + "</span>") + (shortBeta ? `<span class="gbn">${esc(shortBeta)}</span>` : "") + `<span class="gtxt">${esc(g)}${full && g === game ? `<small>${esc(full)}</small>` : ""}</span>` +
       `<span class="gstat">${trn(nq, "{n} quest", "{n} quests")} · ${trn(nr, "{n} run", "{n} runs", { n: fmtNum(nr) })}</span>`;
     b.title = (full || g) + (/\u03b2/.test(g) ? tr(" (open beta test)") : "");
@@ -5193,7 +5201,7 @@ function selectGame(game, wantedQuest) {
   { const src = GAME_SOURCE[game], el = document.getElementById("gameSrc"), cr = GAME_CREDIT[game];
     el.hidden = !src && !cr;
     // who originally collected the runs of this game + their socials
-    const credit = cr ? `<span class="game-cred">👤 ${tr("Runs originally collected by {n}", { n: `<b style="--cc:${GAME_CREDIT_COLOR[game] || "var(--gold)"}">${esc(cr)}</b>` })}` +
+    const credit = cr ? `<span class="game-cred">👤 ${tr("Runs originally collected by {n}", { n: `<b style="${creditStyle(game)}">${esc(cr)}</b>` })}` +
       (GAME_CREDIT_LINKS[game] || []).map(l => l.url ? ` · <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>` : ` · ${esc(l.label)}: <span class="gc-id">${esc(l.text)}</span>`).join("") + `</span>` : "";
     el.innerHTML = credit;
     if (src) el.innerHTML += `📚 ${tr(src.text, { link: `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(tr(src.name))}</a>` })}` +
@@ -6861,6 +6869,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V225", when: "20.12.2026 20:23", items: [
+    "Collector names: white glow on the yellow Freedom Unite logo; in the light (beige) theme the names use darker colours so they stay readable." ] },
   { v: "V224", when: "20.12.2026 20:11", items: [
     "Below the game tabs: who originally collected the runs of the selected game, with their socials (World: ShinSeiKen, Iceborne: String, MHGU: Jeck95, MHFU: MHP2G TA wiki). World's logo shows ShinSeiKen too.",
     "Quest order: games with quest release dates start with the newest quests; games where all quests came out together (MHFU, MHGU) start sorted by popularity." ] },
