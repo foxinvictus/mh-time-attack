@@ -321,7 +321,7 @@
     position: absolute; font: 600 max(9px, 15cqw)/1 "Barlow Condensed", sans-serif; letter-spacing: .02em;
     color: var(--muted); font-variant-numeric: tabular-nums; pointer-events: none;
   }
-  .qtile .qst { left: 4px; bottom: 3px; }
+  .qtile .qst { left: 4px; bottom: 3px; max-width: calc(100% - 8px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .qtile .qn { right: 4px; top: 3px; font-weight: 500; opacity: .8; }
   .qtile[aria-current="true"] .qst { color: var(--gold); }
   .qtile .qfb { display: none; padding: 0 4px 10cqw; font: 600 max(9px, 15cqw)/1.05 "Barlow Condensed", sans-serif; text-align: center; overflow-wrap: break-word; hyphens: auto; }
@@ -4882,7 +4882,8 @@ function ruleKey(v) {
   return t === "ta" ? "ta" : t === "nonta" ? "nonta" : t.startsWith("unverif") ? "unv" : "";
 }
 const RULE_LABEL = { ta: "TA", nonta: "Non-TA", unv: "Unverified" };
-/* MHGU quest tile label: rank prefix + map / Double / DLC from the quest name, e.g. "Hyper Nerscylla (Double) (DLC)" → "Hyper ×2 DLC" */
+/* MHGU quest tile label: rank prefix + map / Double / DLC from the quest name, e.g. "Hyper Nerscylla (Double) (DLC)" → "Hyper ×2 DLC",
+   "Basarios (Marshlands)" → "Marshlands" (cut with … on the tile, the full name is in the tooltip) */
 function questTag(name) {
   const pre = (String(name).match(/^(Hyper|G\d|EX|Arena)\b/) || [])[1] || "";
   const par = [...String(name).matchAll(/\(([^)]*)\)/g)].map(m => m[1] === "Double" ? "×2" : m[1]);
@@ -6784,6 +6785,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V221", when: "20.12.2026 18:27", items: [
+    "MHGU: map names are written out in quest names (e.g. “Basarios (Marshlands)” instead of “(ML)”); long labels on the quest tiles are shortened with “…”." ] },
   { v: "V220", when: "20.12.2026 17:36", items: [
     "New game: Monster Hunter Generations Ultimate (MHXX) – runs from the MHXX/GU Speedrun Archive by Jeck95.",
     "MHGU has three rulesets instead of Heroics, each with its own top 3: TA (TA Wiki rules), Non-TA and Unverified – plus “All runs”.",
