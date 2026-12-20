@@ -274,7 +274,8 @@
   /* new-runs counter on each game (runs added in the last 7 days), like an app notification badge */
   .game-tab { position: relative; }
   .gbn { display: none; }
-  .gcred { display: block; font: 600 10px/1.2 "Barlow", sans-serif; color: var(--gold); opacity: .85; margin-top: 2px; white-space: nowrap; }
+  .gcred { position: absolute; left: 50%; bottom: -1px; transform: translateX(-50%); font: 700 9px/1 "Barlow", sans-serif; color: var(--gold);
+    white-space: nowrap; pointer-events: none; text-shadow: 0 0 3px #000, 0 0 2px #000, 0 1px 1px #000; }
   .qclosed { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
   .qgroups { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
   .qgroups button { font: 600 13px/1 "Barlow", sans-serif; padding: 7px 10px; border-radius: 14px; border: 1px solid var(--ink-3); background: none; color: var(--paper); cursor: pointer; }
@@ -5155,8 +5156,9 @@ function selectGame(game, wantedQuest) {
     const nq = state.quests.filter(q => q.game === g).length, nr = state.runs.filter(r => r.game === g).length;
     // phones: betas are small chips with a short name ("Wilds: Ascendance", "Rise: Sunbreak")
     const shortBeta = /\u03b2/.test(g) ? gameName(g).replace(/^Monster Hunter:?\s*/i, "").replace(/\s*(Open\s+)?Beta(\s+Test)?$/i, "") : "";
-    b.innerHTML = gameLogo(g) + (shortBeta ? `<span class="gbn">${esc(shortBeta)}</span>` : "") + `<span class="gtxt">${esc(g)}${full && g === game ? `<small>${esc(full)}</small>` : ""}</span>` +
-      (GAME_CREDIT[g] ? `<span class="gcred">${esc(tr("by {n}", { n: GAME_CREDIT[g] }))}</span>` : "") +
+    // who collected the runs: written into the logo itself (bottom edge), so the tile keeps its size
+    const cred = GAME_CREDIT[g] ? `<span class="gcred">${esc(tr("by {n}", { n: GAME_CREDIT[g] }))}</span>` : "";
+    b.innerHTML = gameLogo(g).replace(/<\/span>$/, cred + "</span>") + (shortBeta ? `<span class="gbn">${esc(shortBeta)}</span>` : "") + `<span class="gtxt">${esc(g)}${full && g === game ? `<small>${esc(full)}</small>` : ""}</span>` +
       `<span class="gstat">${trn(nq, "{n} quest", "{n} quests")} · ${trn(nr, "{n} run", "{n} runs", { n: fmtNum(nr) })}</span>`;
     b.title = (full || g) + (/\u03b2/.test(g) ? tr(" (open beta test)") : "");
     b.setAttribute("aria-label", b.title);
@@ -6837,6 +6839,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V223", when: "20.12.2026 19:35", items: [
+    "The collector’s name now sits inside the game logo (bottom edge) instead of below it – the game tiles keep their size." ] },
   { v: "V222", when: "20.12.2026 18:56", items: [
     "Game logos now show who collected the runs (MHGU: Jeck95, MHFU: MHP2G TA wiki, Iceborne: String).",
     "MHGU: runs come only from Jeck95's archive – no submitting or reporting for this game (a short note on the quest page).",
