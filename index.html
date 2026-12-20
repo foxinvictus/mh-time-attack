@@ -5705,11 +5705,11 @@ function renderTop3Table(rows, firstHead, cls) {
     `<button type="button" class="shot-btn" data-t3="x">${tr("Post on X")}</button></div>`;
   const freshNote = fresh ? `<p class="t3-freshnote"><span class="t3-fresh ${fresh.kind}">${tr(fresh.kind === "new" ? "NEW" : "LATEST")}</span> ` +
     esc(tr(fresh.kind === "new" ? "= uploaded on {d} (newest upload in this table)" : "= newest run in this table, uploaded on {d}", { d: fmtDate(fresh.date) })) + `</p>` : "";
-  const novidNote = (rows.some(row => row.list.slice(0, 3).some(r => r && !r.video && !isPhoto(r)))
+  const novidHtml = (rows.some(row => row.list.slice(0, 3).some(r => r && !r.video && !isPhoto(r)))
     ? `<p class="t3-freshnote"><span class="t3-fresh novid">${tr("NO VIDEO")}</span> ${esc(tr(novidNote(state.game)))}</p>` : "") +
     (rows.some(row => row.list.slice(0, 3).some(r => r && isPhoto(r)))
     ? `<p class="t3-freshnote"><span class="t3-fresh photo">${tr("PHOTO")}</span> ${esc(tr(PHOTO_NOTE))}</p>` : "");
-  tableEl.innerHTML = shot + `<table class="top3 ${cls}">${head}<tbody>${body}</tbody></table>` + freshNote + novidNote;
+  tableEl.innerHTML = shot + `<table class="top3 ${cls}">${head}<tbody>${body}</tbody></table>` + freshNote + novidHtml;
   tableEl.querySelectorAll("[data-t3]").forEach(b => b.onclick = () => t3Shot(b.dataset.t3 === "x", b));
   tableEl.querySelectorAll(".rep-flag").forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); openReports(b.dataset.rep); });
   tableEl.querySelectorAll(".qbtn").forEach(b => b.onclick = () => { state.view = "quest"; state.quest = b.dataset.q; state.depth = 3; render(); });
@@ -6869,6 +6869,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V227", when: "20.12.2026 20:41", items: [
+    "Fixed: in “By quest” with Top 3, switching to MHGU or MHFU kept showing the previous game’s table (an error in the NO VIDEO / PHOTO note stopped the table from updating)." ] },
   { v: "V226", when: "20.12.2026 20:32", items: [
     "Quest IDs (sheet column “Reihenfolge”) now follow one system: generation, game, number (e.g. Wilds 61001…, MHGU 41001…); quests without an ID go to the end of their game." ] },
   { v: "V225", when: "20.12.2026 20:23", items: [
