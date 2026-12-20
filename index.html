@@ -1841,7 +1841,7 @@
           <span class="seg-label">Quests</span>
           <button data-sort="release" aria-pressed="true" title="Newest quests first; quests released on the same day: most recorded runs first">Release</button>
           <button data-sort="pop" aria-pressed="false" title="Quests with the most recorded runs first">Popularity</button>
-          <button data-sort="diff" aria-pressed="false" title="Easiest quests first (lowest rank / star level first)">Difficulty</button>
+          <button data-sort="diff" aria-pressed="false" title="Lowest quest rank / star level first">Quest rank</button>
         </div>
         <div class="seg" role="group" aria-label="Ranking depth" id="depthSeg">
           <button data-depth="3" class="d3" aria-pressed="true">Top 3</button>
@@ -2287,9 +2287,9 @@ const JA = {
   "Weapon": "武器", "Quest": "クエスト", "{q} – open this quest": "{q} – このクエストを開く", "Open this quest": "このクエストを開く",
   "Newest quests come first.": "新しいクエストが先に表示されます。",
   "Quests with the most recorded runs come first.": "記録数の多いクエストが先に表示されます。",
-  "Difficulty": "難易度",
-  "Easiest quests first (lowest rank / star level first)": "簡単なクエストから表示（ランク・★の低い順）",
-  "Easiest quests come first.": "簡単なクエストが先に表示されます。",
+  "Quest rank": "クエストランク",
+  "Lowest quest rank / star level first": "クエストランク・★の低い順",
+  "Lowest quest rank comes first.": "クエストランクの低い順に表示されます。",
   "NO VIDEO": "動画なし",
   "= no public video – the run was checked and confirmed by the admin of the record list.": "= 公開動画なし（記録まとめの管理者が確認済み）",
   "{n} runs added in the last 7 days": "直近7日間に{n}件の記録を追加",
@@ -2723,9 +2723,9 @@ const KO = {
   "Open this quest": "이 퀘스트 열기",
   "Newest quests come first.": "최신 퀘스트가 먼저 표시됩니다.",
   "Quests with the most recorded runs come first.": "기록이 많은 퀘스트가 먼저 표시됩니다.",
-  "Difficulty": "난이도",
-  "Easiest quests first (lowest rank / star level first)": "쉬운 퀘스트부터 (랭크·★ 낮은 순)",
-  "Easiest quests come first.": "쉬운 퀘스트가 먼저 표시됩니다.",
+  "Quest rank": "퀘스트 등급",
+  "Lowest quest rank / star level first": "퀘스트 등급·★ 낮은 순",
+  "Lowest quest rank comes first.": "퀘스트 등급이 낮은 순으로 표시됩니다.",
   "NO VIDEO": "영상 없음",
   "= no public video – the run was checked and confirmed by the admin of the record list.": "= 공개 영상 없음 – 기록 목록 관리자가 확인한 기록입니다.",
   "{n} runs added in the last 7 days": "최근 7일간 기록 {n}개 추가",
@@ -3273,9 +3273,9 @@ const ZH = {
   "Open this quest": "開啟此任務",
   "Newest quests come first.": "最新任務排在前面。",
   "Quests with the most recorded runs come first.": "紀錄數最多的任務排在前面。",
-  "Difficulty": "難度",
-  "Easiest quests first (lowest rank / star level first)": "從簡單的任務開始（等級·★ 由低到高）",
-  "Easiest quests come first.": "簡單的任務排在前面。",
+  "Quest rank": "任務等級",
+  "Lowest quest rank / star level first": "任務等級·★ 由低到高",
+  "Lowest quest rank comes first.": "任務等級由低到高排列。",
   "NO VIDEO": "無影片",
   "= no public video – the run was checked and confirmed by the admin of the record list.": "= 沒有公開影片——已由紀錄列表的管理員確認。",
   "{n} runs added in the last 7 days": "最近 7 天新增 {n} 筆紀錄",
@@ -3823,9 +3823,9 @@ const DE = {
   "Open this quest": "Diese Quest öffnen",
   "Newest quests come first.": "Neueste Quests zuerst.",
   "Quests with the most recorded runs come first.": "Quests mit den meisten Runs zuerst.",
-  "Difficulty": "Schwierigkeit",
-  "Easiest quests first (lowest rank / star level first)": "Leichteste Quests zuerst (niedrigster Rang / Sterne zuerst)",
-  "Easiest quests come first.": "Leichteste Quests zuerst.",
+  "Quest rank": "Queststufe",
+  "Lowest quest rank / star level first": "Niedrigste Queststufe / Sterne zuerst",
+  "Lowest quest rank comes first.": "Niedrigste Queststufe zuerst.",
   "NO VIDEO": "KEIN VIDEO",
   "= no public video – the run was checked and confirmed by the admin of the record list.": "= kein öffentliches Video – der Run wurde vom Admin der Rekordliste geprüft und bestätigt.",
   "{n} runs added in the last 7 days": "{n} Runs in den letzten 7 Tagen hinzugefügt",
@@ -5352,7 +5352,7 @@ function renderWeaponView() {
   const title = document.getElementById("boardTitle");
   const rowsEl = document.getElementById("rows");
   title.innerHTML = `<h2 class="with-icon">${weaponIcon(w.k, "big")}<span>${wn(w.k)}</span></h2>`;
-  const order = tr({ release: "Newest quests come first.", pop: "Quests with the most recorded runs come first.", diff: "Easiest quests come first." }[sortOf(state.game)]);
+  const order = tr({ release: "Newest quests come first.", pop: "Quests with the most recorded runs come first.", diff: "Lowest quest rank comes first." }[sortOf(state.game)]);
   setNote([state.depth === 3
     ? tr("Top 3 runs of this weapon in every quest. {order} Stronger colour = higher ratio, H = Heroics.", { order })
     : tr("#4 = this weapon's rank in that quest, 🥇🥈🥉 = places 1 to 3. {order} Stronger colour = higher ratio. ΣHP = total monster HP, ΔHP = HP removed by the weapon alone.", { order })].concat(metricHints()));
@@ -6602,6 +6602,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V219", when: "20.12.2026 16:15", items: [
+    "Quest sorting: “Difficulty” renamed to “Quest rank” (DE: Queststufe)." ] },
   { v: "V218", when: "20.12.2026 16:20", items: [
     "Phones: the full games are now a tile grid (3 per row, bigger logos); the open betas are small text chips after “OBT”." ] },
   { v: "V217", when: "20.12.2026 16:45", items: [
