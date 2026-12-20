@@ -4808,7 +4808,7 @@ async function load() {
         game: q["Spiel"], quest: q["Quest"], jp: q["Japanisch"], ko: q["Koreanisch"], zh: q["Chinesisch"],
         // "Monster" column: comma-separated list, entered once per quest
         monsters: String(q["Monster"] || "").split(/[,;\n]/).map(m => m.trim()).filter(Boolean),
-        order: Number(q["Reihenfolge"]) || 999, hint: q["Hinweis"],
+        order: Number(q["Reihenfolge"]) || 99999, hint: q["Hinweis"],   // Quest-ID G S NNN (e.g. 61017); missing → last
         release: toISO(q["Release"]),
         upd: String(q["Update"] || "").trim(),
         // quest type (Optional / Event / Investigation / Free Challenge) and optional target (Slay / Capture)
@@ -4833,7 +4833,7 @@ async function load() {
     // quests that only exist in "Runs" still show up
     for (const r of state.runs) {
       const key = r.game + "|" + r.quest;
-      if (!known.has(key)) { known.add(key); state.quests.push({ game: r.game, quest: r.quest, order: 999 }); }
+      if (!known.has(key)) { known.add(key); state.quests.push({ game: r.game, quest: r.quest, order: 99999 }); }
     }
     // only games that have quests or runs get a tab, newest first
     state.games = [...new Set(state.quests.map(q => q.game))]
@@ -6869,6 +6869,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V226", when: "20.12.2026 20:32", items: [
+    "Quest IDs (sheet column “Reihenfolge”) now follow one system: generation, game, number (e.g. Wilds 61001…, MHGU 41001…); quests without an ID go to the end of their game." ] },
   { v: "V225", when: "20.12.2026 20:23", items: [
     "Collector names: white glow on the yellow Freedom Unite logo; in the light (beige) theme the names use darker colours so they stay readable." ] },
   { v: "V224", when: "20.12.2026 20:11", items: [
