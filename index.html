@@ -256,6 +256,22 @@
     background: var(--gold); color: var(--on-gold); box-shadow: 0 0 0 1px var(--ink); pointer-events: none;
   }
   @media (max-width: 820px) { .glogo { height: 38px; } }
+  /* PC: full games first (same order as the "Spiele" tab), then a thin "OBT" divider and the open betas – smaller and fainter */
+  @media (min-width: 821px) {
+    .game-tab { order: var(--o, 0); }
+    .gobt { display: flex; order: 99; align-items: center; flex: none; margin: 8px 2px 10px 10px; padding-left: 12px;
+      border-left: 1px solid var(--ink-3); font: 700 11px/1 "Barlow", sans-serif; letter-spacing: .08em; color: var(--muted); writing-mode: vertical-rl; transform: rotate(180deg); }
+    .game-tab.beta.has-logo { opacity: .35; padding: 10px 6px 8px; }
+    .game-tab.beta.has-logo:hover, .game-tab.beta.has-logo[aria-selected="true"] { opacity: 1; }
+    .game-tab.beta .glogo { height: 40px; }
+    .game-tab.beta .gstat { font-size: 10px; }
+  }
+  /* new-runs counter on each game (runs added in the last 7 days), like an app notification badge */
+  .game-tab { position: relative; }
+  .gnew { position: absolute; top: 2px; right: 2px; z-index: 2; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px;
+    background: #e5484d; color: #fff; font: 700 12px/20px "Barlow", sans-serif; text-align: center; box-shadow: 0 0 0 2px var(--ink); pointer-events: none; }
+  .game-tab.has-logo .gnew { opacity: 1; }
+  @media (max-width: 820px) { .gnew { top: -6px; right: -4px; min-width: 18px; height: 18px; font-size: 11px; line-height: 18px; padding: 0 5px; } }
 
   /* ---------- layout ---------- */
   main {
@@ -759,6 +775,7 @@
   .t3-fresh { display: inline-block; padding: 2px 6px; border-radius: 4px; font: 800 11px/1.1 "Barlow", sans-serif; letter-spacing: .05em; color: #fff; }
   .t3-fresh.new { background: #e8312a; }
   .t3-fresh.latest { background: #6b7a80; }
+  .t3-fresh.novid { background: #5b4a8a; }   /* run without a public video (e.g. MHFU, confirmed by the record list admin) */
   /* top right corner, so it never covers the time or the runner name; next to the Heroics icon if there is one */
   /* always in the runner line (bottom right) – it must never cover the time; next to an open-report ⚠️ a bit further left */
   .top3 td .t3-fresh { position: absolute; right: 4px; bottom: 5px; padding: 1px 5px; font-size: 10px; pointer-events: none; }
@@ -1818,6 +1835,7 @@
           <span class="seg-label">Quests</span>
           <button data-sort="release" aria-pressed="true" title="Newest quests first; quests released on the same day: most recorded runs first">Release</button>
           <button data-sort="pop" aria-pressed="false" title="Quests with the most recorded runs first">Popularity</button>
+          <button data-sort="diff" aria-pressed="false" title="Easiest quests first (lowest rank / star level first)">Difficulty</button>
         </div>
         <div class="seg" role="group" aria-label="Ranking depth" id="depthSeg">
           <button data-depth="3" class="d3" aria-pressed="true">Top 3</button>
@@ -2263,6 +2281,12 @@ const JA = {
   "Weapon": "武器", "Quest": "クエスト", "{q} – open this quest": "{q} – このクエストを開く", "Open this quest": "このクエストを開く",
   "Newest quests come first.": "新しいクエストが先に表示されます。",
   "Quests with the most recorded runs come first.": "記録数の多いクエストが先に表示されます。",
+  "Difficulty": "難易度",
+  "Easiest quests first (lowest rank / star level first)": "簡単なクエストから表示（ランク・★の低い順）",
+  "Easiest quests come first.": "簡単なクエストが先に表示されます。",
+  "NO VIDEO": "動画なし",
+  "= no public video – the run was checked and confirmed by the admin of the record list.": "= 公開動画なし（記録まとめの管理者が確認済み）",
+  "{n} runs added in the last 7 days": "直近7日間に{n}件の記録を追加",
   "Top 3 runs of this weapon in every quest. {order} Stronger colour = higher ratio, H = Heroics.":
     "全クエストにおけるこの武器の上位3記録。{order}色が濃いほどレシオが高く、H = 火事場です。",
   "#4 = this weapon's rank in that quest, 🥇🥈🥉 = places 1 to 3. {order} Stronger colour = higher ratio. ΣHP = total monster HP, ΔHP = HP removed by the weapon alone.":
@@ -2693,6 +2717,12 @@ const KO = {
   "Open this quest": "이 퀘스트 열기",
   "Newest quests come first.": "최신 퀘스트가 먼저 표시됩니다.",
   "Quests with the most recorded runs come first.": "기록이 많은 퀘스트가 먼저 표시됩니다.",
+  "Difficulty": "난이도",
+  "Easiest quests first (lowest rank / star level first)": "쉬운 퀘스트부터 (랭크·★ 낮은 순)",
+  "Easiest quests come first.": "쉬운 퀘스트가 먼저 표시됩니다.",
+  "NO VIDEO": "영상 없음",
+  "= no public video – the run was checked and confirmed by the admin of the record list.": "= 공개 영상 없음 – 기록 목록 관리자가 확인한 기록입니다.",
+  "{n} runs added in the last 7 days": "최근 7일간 기록 {n}개 추가",
   "Top 3 runs of this weapon in every quest. {order} Stronger colour = higher ratio, H = Heroics.": "모든 퀘스트에서 이 무기의 상위 3개 기록. {order} 색이 진할수록 비율이 높음, H = 재난대처능력.",
   "#4 = this weapon's rank in that quest, 🥇🥈🥉 = places 1 to 3. {order} Stronger colour = higher ratio. ΣHP = total monster HP, ΔHP = HP removed by the weapon alone.": "#4 = 그 퀘스트에서 이 무기의 순위, 🥇🥈🥉 = 1~3위. {order} 색이 진할수록 비율이 높음. ΣHP = 몬스터 체력 합계, ΔHP = 무기만으로 깎은 체력.",
   "All quests": "모든 퀘스트",
@@ -3237,6 +3267,12 @@ const ZH = {
   "Open this quest": "開啟此任務",
   "Newest quests come first.": "最新任務排在前面。",
   "Quests with the most recorded runs come first.": "紀錄數最多的任務排在前面。",
+  "Difficulty": "難度",
+  "Easiest quests first (lowest rank / star level first)": "從簡單的任務開始（等級·★ 由低到高）",
+  "Easiest quests come first.": "簡單的任務排在前面。",
+  "NO VIDEO": "無影片",
+  "= no public video – the run was checked and confirmed by the admin of the record list.": "= 沒有公開影片——已由紀錄列表的管理員確認。",
+  "{n} runs added in the last 7 days": "最近 7 天新增 {n} 筆紀錄",
   "Top 3 runs of this weapon in every quest. {order} Stronger colour = higher ratio, H = Heroics.": "此武器在每個任務的前 3 名紀錄。{order} 顏色越深 = 比率越高，H = 火場怪力。",
   "#4 = this weapon's rank in that quest, 🥇🥈🥉 = places 1 to 3. {order} Stronger colour = higher ratio. ΣHP = total monster HP, ΔHP = HP removed by the weapon alone.": "#4 = 此武器在該任務的名次，🥇🥈🥉 = 第 1 至 3 名。{order} 顏色越深 = 比率越高。ΣHP = 魔物總 HP，ΔHP = 僅由武器造成的 HP 減少量。",
   "All quests": "所有任務",
@@ -3781,6 +3817,12 @@ const DE = {
   "Open this quest": "Diese Quest öffnen",
   "Newest quests come first.": "Neueste Quests zuerst.",
   "Quests with the most recorded runs come first.": "Quests mit den meisten Runs zuerst.",
+  "Difficulty": "Schwierigkeit",
+  "Easiest quests first (lowest rank / star level first)": "Leichteste Quests zuerst (niedrigster Rang / Sterne zuerst)",
+  "Easiest quests come first.": "Leichteste Quests zuerst.",
+  "NO VIDEO": "KEIN VIDEO",
+  "= no public video – the run was checked and confirmed by the admin of the record list.": "= kein öffentliches Video – der Run wurde vom Admin der Rekordliste geprüft und bestätigt.",
+  "{n} runs added in the last 7 days": "{n} Runs in den letzten 7 Tagen hinzugefügt",
   "Top 3 runs of this weapon in every quest. {order} Stronger colour = higher ratio, H = Heroics.": "Top-3-Runs dieser Waffe in jeder Quest. {order} Kräftigere Farbe = höhere Ratio, H = Heroics.",
   "#4 = this weapon's rank in that quest, 🥇🥈🥉 = places 1 to 3. {order} Stronger colour = higher ratio. ΣHP = total monster HP, ΔHP = HP removed by the weapon alone.": "#4 = Platz dieser Waffe in der Quest, 🥇🥈🥉 = Plätze 1 bis 3. {order} Kräftigere Farbe = höhere Ratio. ΣHP = Gesamt-HP der Monster, ΔHP = HP, die nur die Waffe abzieht.",
   "All quests": "Alle Quests",
@@ -4643,7 +4685,7 @@ const defaultView = () => window.matchMedia("(max-width: 820px)").matches ? "new
 function init() {
   const h = readHash();
   state.view = VIEWS.includes(h.view) ? h.view : defaultView();
-  state.sort = h.sort === "pop" ? "pop" : "release";
+  state.sort = h.sort === "pop" || h.sort === "diff" ? h.sort : "release";
   state.weapon = W[h.weapon] ? h.weapon : "GS";
   state.depth = h.depth === "1" ? 1 : 3;
   // in a Weapon Strength link "heroics" belongs to Weapon Strength (default "no"), otherwise to the other views (default "all")
@@ -4671,12 +4713,22 @@ function init() {
 /* ---------- helpers ---------- */
 /* Quest order for every view: "release" (default) = newest quest first, quests of the same day by most recorded runs;
    "pop" = most recorded runs first. Remaining ties fall back to the "Reihenfolge" column. */
+/* games where all quests came out together (no release dates, e.g. MHFU) have no "Release" order → difficulty instead */
+const hasReleases = game => state.quests.some(q => q.game === game && q.release);
+const sortOf = game => state.sort === "release" && !hasReleases(game) ? "diff" : state.sort;
 function questsOf(game) {
   const qs = state.quests.filter(q => q.game === game);
   const n = new Map(qs.map(q => [q, countRuns(q.game, q.quest)]));
-  // games without quest release dates (e.g. MHFU: everything came out at once) keep the "Reihenfolge" order (easy → hard)
-  if (state.sort === "release" && !qs.some(q => q.release)) return qs.sort((a, b) => a.order - b.order);
-  if (state.sort === "release")
+  const sort = sortOf(game);
+  // difficulty: games without quest release dates (e.g. MHFU) are entered easy → hard ("Reihenfolge");
+  // all others: star level (G★ after ★), then Tempered level ✦, then monster HP
+  if (sort === "diff") {
+    if (!qs.some(q => q.release)) return qs.sort((a, b) => a.order - b.order);
+    const key = q => { const m = q.quest.match(/^(G)?★?(\d+)★?/), t = q.quest.match(/(\d+)✦/);
+      return [m ? (m[1] ? 100 : 0) + +m[2] : 999, t ? +t[1] : 0, q.hp || 0]; };
+    return qs.sort((a, b) => { const x = key(a), y = key(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || a.order - b.order; });
+  }
+  if (sort === "release")
     return qs.sort((a, b) => (b.release || "").localeCompare(a.release || "") || n.get(b) - n.get(a) || a.order - b.order);
   return qs.sort((a, b) => n.get(b) - n.get(a) || a.order - b.order);
 }
@@ -4883,6 +4935,7 @@ const GAME_SOURCE = {
     text: "Runs for this game come mainly from the {link} (Japanese). Runs without a video were checked and confirmed by its admin.",
     noHeroics: true },
 };
+const NOVID_NOTE = "= no public video – the run was checked and confirmed by the admin of the record list.";
 function selectGame(game, wantedQuest) {
   if (state.game && game !== state.game) state.wsAuto = true;   // not on the first load (the link decides then)
   state.game = game;
@@ -4905,7 +4958,8 @@ function selectGame(game, wantedQuest) {
     b.title = (full || g) + (/\u03b2/.test(g) ? tr(" (open beta test)") : "");
     b.setAttribute("aria-label", b.title);
     b.setAttribute("aria-selected", g === game);
-    b.onclick = () => selectGame(g);
+    b.dataset.g = g;
+    b.onclick = () => { if (g !== state.game) gcEvent("game-" + g, "Game: " + g); selectGame(g); };
     nav.append(b);
   }
   // phones: all games at once – full games in the first row, open betas in a second row after an "OBT" label
@@ -4917,6 +4971,8 @@ function selectGame(game, wantedQuest) {
     el.hidden = !src;
     if (src) el.innerHTML = `📚 ${tr(src.text, { link: `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(tr(src.name))}</a>` })}`; }
   nav.scrollLeft = keep;
+  updateGameBadges();
+  if (calArchive === null) setTimeout(loadCalArchive, 1500);   // the archive adds replaced runs of this week to the counters
   showActiveGame();
   updateGameScroll();
   const qs = questsOf(game);
@@ -5029,7 +5085,10 @@ function syncControls() {
     : heroNa === "none" ? tr("All runs of this game are without Heroics – the rules of its record list don't allow it.")
     : tr("⚠️ Important: for games released before Monster Hunter Rise, Heroics runs are detected automatically from the YouTube video title (YouTube API). Some runs may be marked incorrectly.");
   document.querySelectorAll("#metricSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.metric === state.metric));
-  document.querySelectorAll("#sortSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.sort === state.sort));
+  document.querySelectorAll("#sortSeg button").forEach(b => {
+    b.setAttribute("aria-pressed", b.dataset.sort === sortOf(state.game));
+    if (b.dataset.sort === "release") b.hidden = !hasReleases(state.game);
+  });
   const ws = state.view === "strength";
   document.querySelectorAll("#wsModeSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.wsmode === state.wsMode));
   document.getElementById("wsModeSeg").hidden = !ws;
@@ -5285,7 +5344,7 @@ function renderWeaponView() {
   const title = document.getElementById("boardTitle");
   const rowsEl = document.getElementById("rows");
   title.innerHTML = `<h2 class="with-icon">${weaponIcon(w.k, "big")}<span>${wn(w.k)}</span></h2>`;
-  const order = tr(state.sort === "release" ? "Newest quests come first." : "Quests with the most recorded runs come first.");
+  const order = tr({ release: "Newest quests come first.", pop: "Quests with the most recorded runs come first.", diff: "Easiest quests come first." }[sortOf(state.game)]);
   setNote([state.depth === 3
     ? tr("Top 3 runs of this weapon in every quest. {order} Stronger colour = higher ratio, H = Heroics.", { order })
     : tr("#4 = this weapon's rank in that quest, 🥇🥈🥉 = places 1 to 3. {order} Stronger colour = higher ratio. ΣHP = total monster HP, ΔHP = HP removed by the weapon alone.", { order })].concat(metricHints()));
@@ -5365,7 +5424,8 @@ function renderTop3Table(rows, firstHead, cls) {
       const t = tint(row.k, strength(u.ratioVal) * (j ? 0.75 : 1));
       return `<td style="background:${t.bg};color:${t.fg};--fg:${t.fg}">` +
         videoLink(r, "cell", main, row.what) +   // the whole cell opens the video (no extra YouTube icon)
-        (fresh && r.date === fresh.date ? `<span class="t3-fresh ${fresh.kind}">${tr(fresh.kind === "new" ? "NEW" : "LATEST")}</span>` : "") +
+        (fresh && r.date === fresh.date ? `<span class="t3-fresh ${fresh.kind}">${tr(fresh.kind === "new" ? "NEW" : "LATEST")}</span>`
+          : !r.video ? `<span class="t3-fresh novid" title="${esc(tr(NOVID_NOTE))}">${tr("NO VIDEO")}</span>` : "") +
         (r.channel ? `<span class="t3-ch" title="${esc("YouTube: " + (r.channelFull || r.channel))}">${esc(r.channel)}</span>` : "") +
         (r.heroics ? `<span class="hmark himg" title="${esc(tr("Heroics run"))}">${heroIcon()}</span>` : "") +
         (reportsOf(r).length ? `<button type="button" class="rep-flag" data-rep="${esc(repKey(r))}" title="${esc(tr("Reported run"))}" aria-label="${esc(tr("Reported run"))}">⚠️</button>` : "") + `</td>`;
@@ -5376,7 +5436,9 @@ function renderTop3Table(rows, firstHead, cls) {
     `<button type="button" class="shot-btn" data-t3="x">${tr("Post on X")}</button></div>`;
   const freshNote = fresh ? `<p class="t3-freshnote"><span class="t3-fresh ${fresh.kind}">${tr(fresh.kind === "new" ? "NEW" : "LATEST")}</span> ` +
     esc(tr(fresh.kind === "new" ? "= uploaded on {d} (newest upload in this table)" : "= newest run in this table, uploaded on {d}", { d: fmtDate(fresh.date) })) + `</p>` : "";
-  tableEl.innerHTML = shot + `<table class="top3 ${cls}">${head}<tbody>${body}</tbody></table>` + freshNote;
+  const novidNote = rows.some(row => row.list.slice(0, 3).some(r => r && !r.video))
+    ? `<p class="t3-freshnote"><span class="t3-fresh novid">${tr("NO VIDEO")}</span> ${esc(tr(NOVID_NOTE))}</p>` : "";
+  tableEl.innerHTML = shot + `<table class="top3 ${cls}">${head}<tbody>${body}</tbody></table>` + freshNote + novidNote;
   tableEl.querySelectorAll("[data-t3]").forEach(b => b.onclick = () => t3Shot(b.dataset.t3 === "x", b));
   tableEl.querySelectorAll(".rep-flag").forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); openReports(b.dataset.rep); });
   tableEl.querySelectorAll(".qbtn").forEach(b => b.onclick = () => { state.view = "quest"; state.quest = b.dataset.q; state.depth = 3; render(); });
@@ -5705,7 +5767,30 @@ async function loadCalArchive() {
         heroics: /^(ja|yes|y|true|x)$/i.test(r["Heroics"]) }))
       .filter(r => r.game && W[r.weapon] && r.date);
   } catch (e) { calArchive = []; }
-  renderCal(); renderNewBar();
+  renderCal(); renderNewBar(); updateGameBadges();
+}
+/* runs added in the last 7 days per game – same count as "Added in the last 7 days" above Newest Runs
+   (Runs "Hinzugefügt" + this week's runs already replaced in "Archiv Runs", by upload date) */
+function addedThisWeek(game) {
+  const since = Date.now() - 7 * 864e5;
+  let n = 0;
+  for (const r of state.runs) {
+    if (r.game !== game) continue;
+    const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/.exec(r.added || "");
+    if (m && new Date(+m[1], m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)).getTime() >= since) n++;
+  }
+  if (Array.isArray(calArchive)) { const from = isoDay(new Date(since)); n += calArchive.filter(r => r.game === game && r.date >= from).length; }
+  return n;
+}
+function updateGameBadges() {
+  document.querySelectorAll("#games .game-tab").forEach(b => {
+    const n = addedThisWeek(b.dataset.g);
+    let el = b.querySelector(".gnew");
+    if (!n) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement("span"); el.className = "gnew"; b.append(el); }
+    el.textContent = n > 99 ? "99+" : n;
+    el.title = tr("{n} runs added in the last 7 days", { n });
+  });
 }
 const CH_SPANS = [["7d", 7], ["1m", 30], ["3m", 91], ["6m", 182], ["1y", 365], ["All", 0]];
 const CAL_MON_DE = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
@@ -6509,6 +6594,15 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V217", when: "20.12.2026 16:45", items: [
+    "Top 3: runs without a public video (e.g. MHFU, confirmed by the record list admin) get a small “NO VIDEO” sticker, explained below the table." ] },
+  { v: "V216", when: "20.12.2026 16:30", items: [
+    "Game bar (PC): the open betas now sit after a small “OBT” divider, smaller and fainter than the full games.",
+    "Every game shows a red counter with the runs added in the last 7 days.",
+    "Anonymous visitor statistics now also count which game is opened (no personal data)." ] },
+  { v: "V215", when: "20.12.2026 16:10", items: [
+    "Quest order: new option “Difficulty” – easiest quests first (lowest rank / star level, then monster HP). Games where all quests came out together (MHFU) have no “Release” order and use Difficulty instead.",
+    "Report an issue now also works for MHFU." ] },
   { v: "V214", when: "20.12.2026 14:30", items: [
     "New game: Monster Hunter Freedom Unite (MHP2G) with 22 quests. Its runs come mainly from the Japanese MHP2G TA records wiki – a note with a link is shown below the game tabs.",
     "Games without quest release dates keep their own quest order (easy → hard).",
@@ -7276,6 +7370,7 @@ function issueGames() {
   const base = g => (state.titleUpdates || []).find(t => t.game === g && /^base$/i.test(t.label))?.date || "";
   const wilds = base("MHWs");
   return state.games.filter(g => {
+    if (GAME_SOURCE[g]) return true;   // games from an outside record list (MHFU) can be reported too
     if (!wilds) return /^MHWs/.test(g);
     const d = base(String(g).replace(/β/g, ""));
     // a beta of a game that isn't out yet (no "Base" date, e.g. MHWAβ) is newer than Wilds as well
