@@ -367,24 +367,29 @@
   .oarr, .oval { position: relative; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; color: var(--ot); touch-action: manipulation; }
   .oarr { font: 10px/1 sans-serif; } .oarr::after { content: ""; position: absolute; inset: -14px -5px; }   /* bigger touch area */
   .oval { height: 26px; display: grid; place-items: center; border: 1.5px solid var(--ob); border-radius: 3px; background: var(--obg); color: var(--ov); font: 600 12px/1.1 "Barlow", "Noto Sans JP", sans-serif; }
+  .oval { grid-template-columns: minmax(0, 1fr) auto; padding: 0 5px 0 4px; } .oval i { font: 9px/1 sans-serif; opacity: .75; }
+  .ohint { margin: 0 !important; padding: 2px 0 5px; text-align: center; font: 500 11px/1.2 "Barlow", "Noto Sans JP", sans-serif !important; color: var(--ov) !important; }
   .oval::after { content: ""; position: absolute; inset: -6px 0; }
-  .oval span { max-width: 100%; padding: 0 4px; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .oval span { max-width: 100%; padding: 0 2px; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .oval[aria-expanded="true"] { box-shadow: 0 0 0 2px color-mix(in srgb, var(--ov) 40%, transparent); }
   .olist { position: absolute; z-index: 20; top: calc(100% - 3px); left: 5px; right: 5px; display: grid; border: 1.5px solid var(--ob); border-radius: 3px; background: var(--obg); box-shadow: 0 6px 16px rgba(0,0,0,.35); overflow: hidden; }
   .olist button { min-height: 38px; padding: 6px 10px; border: 0; background: none; color: var(--ov); font: 600 13.5px/1.15 "Barlow", "Noto Sans JP", sans-serif; text-align: center; cursor: pointer; }
   .olist button + button { border-top: 1px dashed var(--od); }
   .olist button[aria-selected="true"] { background: var(--osel); color: #fff; }
   :lang(ja) .olab { font-size: 11.5px; white-space: nowrap; }
-  @media (max-width: 349px) { .qhalf { grid-template-columns: minmax(0, 1fr); } }   /* very small phones: one below the other */
+  @media (max-width: 349px) { .qhalf, #boardTitle .qhalf.wpn { grid-template-columns: minmax(0, 1fr); } }   /* very small phones: one below the other */
   @media (max-width: 820px) {
-    body[data-view="quest"] .hero-na { margin: 8px 0 0; }
+    body:is([data-view="quest"], [data-view="weapon"]) .hero-na { margin: 8px 0 0; }
     body[data-view="quest"] .qclosed { font-size: 12.5px; line-height: 1.4; }
-    body[data-view="quest"] #controls .seg { display: none !important; }
-    body[data-view="quest"] .board-head { gap: 0; }
-    body[data-view="quest"] #boardTitle { width: 100%; }
+    body:is([data-view="quest"], [data-view="weapon"]) #controls .seg { display: none !important; }
+    body:is([data-view="quest"], [data-view="weapon"]) .board-head { gap: 0; }
+    body:is([data-view="quest"], [data-view="weapon"]) #boardTitle { width: 100%; }
+    .qhalf.wpn { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); }
+    #boardTitle .qhalf.wpn h2 { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; margin: 0; text-align: center; font-size: 24px; line-height: 1.05; overflow-wrap: anywhere; }
+    .qhalf.wpn h2 .wi { width: 76px; height: 76px; }
     body[data-view="quest"] .qhalf + .qactions { flex-wrap: wrap; gap: 7px; margin: 0; }
     body[data-view="quest"] .qhalf + .qactions .qsubmit { flex: 1 1 auto; justify-content: center; margin: 0; padding: 5px 9px; font-size: 13px; }
-    body[data-view="quest"] #note { margin: 6px 0 8px; font-size: 12.5px; line-height: 1.4; }
+    body:is([data-view="quest"], [data-view="weapon"]) #note { margin: 6px 0 8px; font-size: 12.5px; line-height: 1.4; }
   }
   .qtile:hover { border-color: var(--muted); }
   /* red "new runs" badge on quest tiles / group buttons (same style as on the game tabs) */
@@ -1321,6 +1326,23 @@
   .rules-aim { font-weight: 700; }
 
   .rules-body { padding: 4px 10px 6px !important; }
+  .mfold { margin: 6px 0; border: 1px solid var(--ink-3); border-radius: 8px; background: var(--ink-2); padding: 0 12px; }
+  .mfold > summary { padding: 9px 0; cursor: pointer; font-size: 14px; line-height: 1.35; font-weight: 600; color: var(--gold); }
+  .mfold[open] { padding-bottom: 10px; } .mfold .ws-hints { margin: 0; }
+  .mfold.share { margin: 0 0 10px; border-left: 3px solid var(--gold); } .mfold.share > summary { font-weight: 500; font-size: 13.5px; color: var(--paper); }
+  .mfold.share b { color: #e2625a; font-weight: 800; } :root[data-theme="light"] .mfold.share b { color: #b0302a; }
+  .mfold.share .shot-note { margin: 0; padding: 0; border: 0; background: none; }
+  /* phones: the switches fill the whole line */
+  @media (max-width: 820px) {
+    body[data-view="strength"] .board-head .controls, body[data-view="weapon"] .board-head .controls, body[data-view="table"] .board-head .controls { width: 100%; }
+    .board-head .ctl-slot { width: 100%; }
+    .board-head .controls > .seg, .board-head .controls .wsr-wrap, .board-head .controls > .trim-ctl { flex: 1 1 auto; }
+    .board-head .controls .wsr { display: flex; }
+    .board-head .controls .ws-disp:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+    body[data-view="strength"] #boardTitle > p { display: none; }   /* part of "How is this calculated?" */
+    .board-head .controls .seg button { flex: 1 1 auto; text-align: center; justify-content: center; }
+    .board-head .controls .trim-ctl input { flex: 1; min-width: 60px; }
+  }
   .shot-note b { color: #e2625a; font-weight: 800; }
   :root[data-theme="light"] .shot-note b { color: #b0302a; }
   .shot-note { margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid var(--gold); border-radius: 6px; background: var(--ink-2); font-size: 13.5px; line-height: 1.45; color: var(--muted); }
@@ -2355,6 +2377,9 @@ const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko
    (with {placeholders}) to Japanese. Missing entries simply stay English.
    ========================================================= */
 const JA = {
+  "Tap to change": "タップで変更",
+  "How is this calculated?": "計算方法",
+  "Sharing is welcome – <b>please only the full image</b>": "シェア歓迎 – <b>画像は切り抜かずそのままで</b>",
   "Sorting": "並び順",
   "Places": "順位",
   "Values": "表示",
@@ -2778,6 +2803,9 @@ const JA = {
 };
 /* Korean: same keys as JA (English text → Korean). Quest and monster names stay English. */
 const KO = {
+  "Tap to change": "탭하여 변경",
+  "How is this calculated?": "어떻게 계산하나요?",
+  "Sharing is welcome – <b>please only the full image</b>": "공유 환영 – <b>자르지 않은 전체 이미지로 부탁드려요</b>",
   "Sorting": "정렬",
   "Places": "순위",
   "Values": "표시",
@@ -3369,6 +3397,9 @@ const KO = {
 };
 /* Traditional Chinese (Taiwan / Hong Kong): same keys as JA / KO. Quest names from the "Chinesisch" column. */
 const ZH = {
+  "Tap to change": "點一下即可更改",
+  "How is this calculated?": "計算方式",
+  "Sharing is welcome – <b>please only the full image</b>": "歡迎分享——<b>請使用完整圖片</b>",
   "Sorting": "排序",
   "Places": "名次",
   "Values": "顯示",
@@ -3960,6 +3991,9 @@ const ZH = {
 };
 /* German: same keys as JA / KO. Quest and monster names stay English. */
 const DE = {
+  "Tap to change": "Antippen zum Ändern",
+  "How is this calculated?": "Wie wird das berechnet?",
+  "Sharing is welcome – <b>please only the full image</b>": "Teilen erwünscht – <b>bitte nur das komplette Bild</b>",
   "Sorting": "Sortierung",
   "Places": "Plätze",
   "Values": "Werte",
@@ -5851,7 +5885,11 @@ function rowHtml({ rank, rankHtml, top, name, sub, subJp, list, q, avg, scale, d
    (#sortSeg, #depthSeg …): "◀ value ▶", a tap on the value opens the list of all choices below the line.
    Every choice just clicks the real switch, so there is only one logic. The desktop layout is unchanged. */
 const PHONE = matchMedia("(max-width: 820px)");
-PHONE.addEventListener("change", () => { if (state.view === "quest" && state.game) render(); });
+PHONE.addEventListener("change", () => { if (["quest", "weapon", "strength"].includes(state.view) && state.game) render(); });
+/* phones: long texts folded into one line; a text the visitor opened stays open when the view is drawn again */
+const foldOpen = {};
+const foldHtml = (id, title, html, cls = "") => `<details class="mfold ${cls}" data-fold="${id}"${foldOpen[id] ? " open" : ""}><summary>${title}</summary>${html}</details>`;
+document.addEventListener("toggle", e => { const f = e.target.dataset?.fold; if (f) foldOpen[f] = e.target.open; }, true);
 function questNotice(q, other) {
   let { stars, name } = qparts(q);
   if (!stars && GAME_RULES[q.game]) stars = questTag(q.quest);
@@ -5877,14 +5915,16 @@ function renderOptMenu(box) {
   // one box width for all lines: wide enough for the longest choice, but never wider than the menu allows
   const cx = document.createElement("canvas").getContext("2d");
   cx.font = '600 12px "Barlow", "Noto Sans JP", sans-serif';
-  const need = Math.max(...rows.flatMap(r => r.btns.map(b => cx.measureText(txt(b)).width))) + 14;
-  box.style.setProperty("--vw", Math.round(Math.min(104, Math.max(76, need))) + "px");
+  const need = Math.max(...rows.flatMap(r => r.btns.map(b => cx.measureText(txt(b)).width))) + 21;   // + padding and ▾
+  cx.font = '500 12.5px "Barlow", "Noto Sans JP", sans-serif';
+  const room = box.clientWidth - 58 - Math.max(...rows.map(r => cx.measureText(r.label).width));   // what is left next to the longest label
+  box.style.setProperty("--vw", Math.floor(Math.max(66, Math.min(room, Math.max(78, need)))) + "px");
   const cur = r => Math.max(0, r.btns.findIndex(b => b.getAttribute("aria-pressed") === "true"));
-  box.innerHTML = rows.map(r => {
+  box.innerHTML = `<p class="ohint">👆 ${esc(tr("Tap to change"))}</p>` + rows.map(r => {
     const c = cur(r), open = optOpen === r.id;
     return `<div class="orow${optLast === r.id ? " olast" : ""}" data-id="${r.id}"><span class="olab">${esc(r.label)}</span>` +
       `<button type="button" class="oarr" data-d="-1" aria-label="${esc(r.label + ": " + tr("previous option"))}">◀</button>` +
-      `<button type="button" class="oval" aria-haspopup="listbox" aria-expanded="${open}" aria-label="${esc(r.label + ": " + txt(r.btns[c]))}"><span>${esc(txt(r.btns[c]))}</span></button>` +
+      `<button type="button" class="oval" aria-haspopup="listbox" aria-expanded="${open}" aria-label="${esc(r.label + ": " + txt(r.btns[c]))}"><span>${esc(txt(r.btns[c]))}</span><i aria-hidden="true">▾</i></button>` +
       `<button type="button" class="oarr" data-d="1" aria-label="${esc(r.label + ": " + tr("next option"))}">▶</button>` +
       (open ? `<div class="olist" role="listbox" aria-label="${esc(r.label)}">${r.btns.map((b, i) => `<button type="button" role="option" aria-selected="${i === c}" data-i="${i}">${esc(txt(b))}</button>`).join("")}</div>` : "") + `</div>`;
   }).join("");
@@ -5966,7 +6006,10 @@ function renderWeaponView() {
   const w = W[state.weapon];
   const title = document.getElementById("boardTitle");
   const rowsEl = document.getElementById("rows");
-  title.innerHTML = `<h2 class="with-icon">${weaponIcon(w.k, "big")}<span>${wn(w.k)}</span></h2>`;
+  const wTitle = `<h2 class="with-icon">${weaponIcon(w.k, "big")}<span>${wn(w.k)}</span></h2>`;
+  // phones: weapon left, the same options menu as in "By quest" right
+  title.innerHTML = PHONE.matches ? `<div class="qhalf wpn">${wTitle}<div class="optmenu" id="optMenu" role="group" aria-label="${esc(tr("Options"))}"></div></div>` : wTitle;
+  if (PHONE.matches) renderOptMenu(document.getElementById("optMenu"));
   const order = tr({ release: "Newest quests come first.", pop: "Quests with the most recorded runs come first.", diff: "Lowest quest rank comes first." }[sortOf(state.game)]);
   setNote([state.depth === 3
     ? tr("Top 3 runs of this weapon in every quest. {order} Stronger colour = higher ratio, H = Heroics.", { order })
@@ -7120,7 +7163,9 @@ function renderStrengthView() {
   if (state.wsDisp === "sheet") hints.push(tr("Faded cells marked * are based on fewer than {n} runs.", { n: WS_FEW }));
   const noteEl = document.getElementById("note");
   noteEl.hidden = false;
-  noteEl.innerHTML = `<ul class="ws-hints">${hints.filter(Boolean).map(h => `<li>${h}</li>`).join("")}</ul>`;
+  if (PHONE.matches) hints.unshift(title.querySelector("p")?.innerHTML || "");
+  const hintList = `<ul class="ws-hints">${hints.filter(Boolean).map(h => `<li>${h}</li>`).join("")}</ul>`;
+  noteEl.innerHTML = PHONE.matches ? foldHtml("wsHow", esc(tr("How is this calculated?")), hintList) : hintList;
   const warn = document.getElementById("wsWarn");
   const warnings = [];
   // Heroics runs included ("All runs" or "Heroics only"): the skill distorts the comparison
@@ -7223,7 +7268,8 @@ function renderStrengthView() {
     `<small class="qq-v" id="wsQQv">${qqLabel(state.wsMinW, colQ[sel.key])}</small></label>`;
   const runners = disp !== "tier" && wsRunnersOn ? wsRunnerCounts(sel, base.byGame) : null;
   if (runners && !Array.isArray(calArchive)) loadCalArchive();
-  const shotNote = `<p class="shot-note">📣 ${tr("Sharing is very welcome! Please share the <b>full image from “Save image” or “Share”</b> – it includes the calculation and all settings, so everyone can see what the values are based on. Please <b>don't post cropped screenshots</b> that only show the bars or tiers.")}</p>`;
+  const shotFull = `<p class="shot-note">📣 ${tr("Sharing is very welcome! Please share the <b>full image from “Save image” or “Share”</b> – it includes the calculation and all settings, so everyone can see what the values are based on. Please <b>don't post cropped screenshots</b> that only show the bars or tiers.")}</p>`;
+  const shotNote = PHONE.matches ? foldHtml("wsShare", "📣 " + tr("Sharing is welcome – <b>please only the full image</b>"), shotFull.replace("📣 ", ""), "share") : shotFull;
   const shotBtns = `<span class="shot-btns"><button type="button" class="shot-btn" data-shot="save">⤓ ${tr("Save image")}</button>` +
     (navigator.canShare ? `<button type="button" class="shot-btn" data-shot="share">↗ ${tr("Share")}</button>` : "") + `</span>`;
   if (disp === "tier") {
@@ -7294,6 +7340,12 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V238", when: "21.12.2026 22:17", items: [
+    "Phones, By weapon: the same options menu as in By quest, next to the weapon." ] },
+  { v: "V237", when: "21.12.2026 22:11", items: [
+    "Phones, Weapon Strength: the long explanation is folded into “How is this calculated?”, the sharing note into one line – the chart comes much earlier.",
+    "Phones, By quest: hint “Tap to change” in the options menu.",
+    "Phones: the switches fill the whole line." ] },
   { v: "V236", when: "21.12.2026 21:58", items: [
     "Phones, By quest: the quest is now shown as a pinned notice (target, ΣHP / ΔHP, runs) with a compact options menu next to it – ◀ ▶ to switch, or tap the value for a list of all choices. The desktop layout is unchanged." ] },
   { v: "V235", when: "21.12.2026 21:15", items: [
