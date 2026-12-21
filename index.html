@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MH Speedrun Leaderboards – Monster Hunter Time Attack Rankings &amp; Weapon Tier Lists</title>
 <link rel="icon" href="icons/UI/favicon.png?v=2">
-<meta name="description" content="Monster Hunter time attack (TA) speedrun leaderboards for Wilds, Rise / Sunbreak and World / Iceborne: top 3 per quest and weapon, separate Heroics rankings and automatic weapon tier lists per title update. モンハン タイムアタック ランキング・武器ティア表。">
+<meta name="description" content="Monster Hunter time attack (TA) speedrun leaderboards for Wilds, Rise / Sunbreak, World / Iceborne, Generations Ultimate and Freedom Unite: top 3 per quest and weapon, separate Heroics rankings and automatic weapon tier lists per title update. モンハン タイムアタック ランキング・武器ティア表。">
 <!-- language versions for Google: ?lang=ja = Japanese site, ?lang=ko = Korean site (quest names stay English).
      Canonical is set by the script below (one per language), so there is deliberately none in the HTML. -->
 <link rel="alternate" hreflang="en" href="https://foxinvictus.github.io/mh-time-attack/">
@@ -21,16 +21,16 @@
   var l = new URLSearchParams(location.search).get("lang");
   var SEO = {
     ja: { t: "モンハンワイルズ TAランキング｜タイムアタック 武器別・クエスト別 最速記録 – MH Speedrun Leaderboards",
-          d: "モンハンワイルズ・ライズ・ワールドのTA（タイムアタック）ランキング。クエスト別・武器別に上位3記録を掲載し、火事場あり／なしも分けて表示。アップデートごとの武器の強さ（ティアリスト）や新着記録もチェックできます。フリースタイルの記録をまとめたサイトです（TA wikiとは別ルール）。",
+          d: "モンハンワイルズ・ライズ・ワールド・ダブルクロス（MHXX）・MHP2GのTA（タイムアタック）ランキング。クエスト別・武器別に上位3記録を掲載し、火事場あり／なしも分けて表示。アップデートごとの武器の強さ（ティアリスト）や新着記録もチェックできます。フリースタイルの記録をまとめたサイトです（TA wikiとは別ルール）。",
           o: "ja_JP" },
     de: { t: "MH Speedrun Leaderboards – Monster Hunter TA-Ranglisten & Waffen-Tierlisten",
-          d: "Speedrun-Rekorde für Monster Hunter Wilds, Rise und World: Top 3 pro Quest und Waffe, getrennt mit und ohne Heroics, automatische Waffen-Tierlisten pro Title Update und neueste Runs. Freestyle-Runs (andere Regeln als das TA Wiki). Auf Deutsch verfügbar.",
+          d: "Speedrun-Rekorde für Monster Hunter Wilds, Rise, World, Generations Ultimate und Freedom Unite: Top 3 pro Quest und Waffe, getrennt mit und ohne Heroics, automatische Waffen-Tierlisten pro Title Update und neueste Runs. Freestyle-Runs (andere Regeln als das TA Wiki). Auf Deutsch verfügbar.",
           o: "de_DE" },
     ko: { t: "몬헌 와일즈 TA 랭킹 · 타임어택 사이트 – MH Speedrun Leaderboards",
-          d: "몬스터헌터 와일즈·라이즈·월드 TA(타임어택) 랭킹 사이트. 퀘스트별·무기별 상위 3기록, 재난대처능력 유무 구분, 업데이트별 무기 티어 리스트와 최신 기록을 볼 수 있습니다. 프리스타일 기록 모음 (TA wiki와는 다른 규칙). 한국어로 이용할 수 있습니다.",
+          d: "몬스터헌터 와일즈·라이즈·월드·더블 크로스·포터블 2nd G TA(타임어택) 랭킹 사이트. 퀘스트별·무기별 상위 3기록, 재난대처능력 유무 구분, 업데이트별 무기 티어 리스트와 최신 기록을 볼 수 있습니다. 프리스타일 기록 모음 (TA wiki와는 다른 규칙). 한국어로 이용할 수 있습니다.",
           o: "ko_KR" },
     zh: { t: "魔物獵人 荒野 TA 排行榜｜速通紀錄 依武器・依任務 – MH Speedrun Leaderboards",
-          d: "魔物獵人 荒野・崛起・世界的 TA（速通）排行榜。依任務、依武器列出前 3 名紀錄，區分有無火場怪力，並依版本更新自動產生武器強度排行。",
+          d: "魔物獵人 荒野・崛起・世界・XX・P2G 的 TA（速通）排行榜。依任務、依武器列出前 3 名紀錄，區分有無火場怪力，並依版本更新自動產生武器強度排行。",
           o: "zh_TW" }
   };
   var x = SEO[l];
@@ -50,14 +50,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MH Speedrun Leaderboards">
 <meta property="og:title" content="MH Speedrun Leaderboards – Time Attack Rankings &amp; Weapon Tier Lists">
-<meta property="og:description" content="Monster Hunter time attack rankings for Wilds, Rise and World – top 3 per weapon, Heroics split and automatic weapon tier lists.">
+<meta property="og:description" content="Monster Hunter time attack rankings for Wilds, Rise, World, Generations Ultimate and Freedom Unite – top 3 per weapon, Heroics split and automatic weapon tier lists.">
 <meta property="og:url" content="https://foxinvictus.github.io/mh-time-attack/">
-<meta property="og:image" content="https://foxinvictus.github.io/mh-time-attack/icons/UI/favicon.png">
+<meta property="og:image" content="https://foxinvictus.github.io/mh-time-attack/icons/UI/link-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MH Speedrun Leaderboards – top 3 per quest and weapon, automatic weapon tier lists">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="de_DE">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@fox_invictus">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebSite", "name": "MH Speedrun Leaderboards",
@@ -323,7 +326,7 @@
   .side-btn[aria-current="true"] { background: var(--ink-2); border-left-color: var(--gold); }
   .s-name { font: 600 18px/1.15 "Barlow Condensed", sans-serif; }
   .s-count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .s-sub { grid-column: 1 / -1; font-size: 13px; color: var(--muted); line-height: 1.3; }
+
   .side-select { display: none; }
 
   /* By quest: square monster tiles – stars bottom left, number of runs top right, name only as tooltip */
@@ -340,6 +343,8 @@
   .qnew:has(img) { background: none; box-shadow: none; width: 22px; height: 22px; border-radius: 0; }
   .qnew img { width: 100%; height: 100%; object-fit: contain; }
   .qgroups button { position: relative; }
+  #qgBar { margin: 4px 0 14px; } #qgBar[hidden] { display: none; }
+  @media (max-width: 820px) { #qgBar button { padding: 10px 12px; } }
   .qgroups .qnew { top: -7px; left: auto; right: -6px; box-shadow: 0 0 0 2px var(--ink); }
   .qtile[aria-current="true"] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
   .qtile .micons.qt { --s: 72cqw; margin: 0; }
@@ -543,8 +548,8 @@
   .hpx { margin-left: 14px; font-size: 13px; color: var(--muted); }
   .w-jp.latin .hpv { font-size: 11px; }
   .w-jp.latin .hpv b { font-weight: 600; }
-  .qhp { display: block; font-size: 11px; color: var(--muted); line-height: 1.3; }
-  .qhp:empty { display: none; }
+
+
   .badge {
     font-size: 12px; font-weight: 600; color: var(--hero);
     border: 1px solid currentColor; border-radius: 999px; padding: 0 7px; line-height: 18px;
@@ -713,7 +718,7 @@
   .w-en.jump { cursor: pointer; }
   .w-en.jump:hover { text-decoration: underline; }
   .w-jp.latin { font-family: "Barlow", sans-serif; }
-  .s-sub.jp { font-family: "Noto Sans JP", sans-serif; }
+
   body[data-view="weapon"] .row { grid-template-columns: 46px 320px 1fr; }
   /* quest rows in the weapon view: never squeeze below their content */
   body[data-view="weapon"] .rows.fit .row { height: auto; min-height: var(--row-h); padding-block: 4px; }
@@ -763,7 +768,7 @@
     position: absolute; top: 3px; left: 4px; font-size: 10px; font-weight: 700; line-height: 14px;
     min-width: 14px; height: 14px; border-radius: 7px; text-align: center; color: #102f37;
   }
-  .rk1 { background: #edbc60; } .rk2 { background: #d6dfe2; } .rk3 { background: #d39565; }
+
   .hmark {
     position: absolute; top: 3px; right: 4px; font-size: 9px; font-weight: 700; color: var(--hero); line-height: 1;
   }
@@ -1077,13 +1082,12 @@
   .ws-filters b { color: var(--paper); }
   .ws-hints strong { color: var(--gold); }
   /* runs analysed + accuracy badges */
-  .ws-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
-  .ws-runs, .ws-acc { position: relative; display: inline-flex; align-items: baseline; gap: 6px; padding: 6px 12px; border-radius: 8px;
-    background: var(--ink-2); border: 1px solid var(--ink-3); font-size: 14px; color: var(--muted); overflow: hidden; }
-  .ws-runs strong, .ws-acc strong { font: 700 22px/1 "Barlow Condensed", sans-serif; color: var(--paper); }
-  .ws-acc i { position: absolute; left: 0; bottom: 0; height: 3px; background: currentColor; }
-  .ws-acc.acc-hi { color: #3fbf6a; } .ws-acc.acc-mid { color: #e2b23a; } .ws-acc.acc-lo { color: #ef6a55; }
-  .ws-acc { font-weight: 600; }
+
+
+
+
+
+
   .ws-qq { display: grid; grid-template-columns: auto minmax(120px, 1fr) auto; align-items: end; gap: 2px 12px; padding: 8px 14px; border-radius: 10px;
     background: var(--ink-2); border: 1px solid var(--ink-3); font-size: 13px; color: var(--muted); max-width: 520px; margin: 0 0 14px; }
   .qq-side { display: grid; justify-items: center; line-height: 1.05; padding-bottom: 14px; min-width: 52px; }
@@ -1211,7 +1215,7 @@
   .changelog ul { margin: 4px 0 0; padding-left: 18px; font-size: 14px; }
   .changelog ul li { display: list-item; border: 0; padding: 1px 0; }
   /* about: small round ⓘ button + "Made by" dialog with link cards */
-  .about-btn { width: 28px; height: 28px; padding: 0; border-radius: 50%; display: inline-grid; place-items: center; font-size: 16px; line-height: 1; }
+
   dialog.about {
     width: min(400px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 20px 20px 16px;
     background: var(--ink-2); color: var(--paper); border: 1px solid var(--ink-3); border-radius: 10px;
@@ -1265,7 +1269,7 @@
   .rules-body .faq-q.rg > ul { margin-bottom: 10px; }
   .rules-body .faq-q.rg .rules-lead { margin: 0 0 6px; }
   .rules-aim { font-weight: 700; }
-  .rules-old { margin: 14px 2px 4px !important; color: var(--muted) !important; font-style: italic; }
+
   .rules-body { padding: 4px 10px 6px !important; }
   .shot-note b { color: #e2625a; font-weight: 800; }
   :root[data-theme="light"] .shot-note b { color: #b0302a; }
@@ -1474,7 +1478,7 @@
   .wd-c.top .wd-b i { background: var(--gold); }
   .wd-c.top .wd-p { color: var(--gold); }
   .wd-n { font-size: 12px; color: var(--muted); }
-  .cal-note { margin: 6px 0 0; font-size: 11px; color: var(--muted); }
+
   :root[data-style="glossy"] .wd-b { border: 1px solid rgba(0,0,0,.4); box-shadow: inset 0 1px 2px rgba(0,0,0,.4); }
   :root[data-style="glossy"] .wd-b i { position: relative; background-image: linear-gradient(to right, rgba(255,255,255,.45), rgba(255,255,255,.15) 48%, rgba(0,0,0,.08) 52%, rgba(255,255,255,.12)); }
   .sub-rule { margin: 0; font-size: 13px; color: var(--gold); }
@@ -1712,6 +1716,9 @@
     .top3 td { padding: 5px 6px; height: 42px; }
     .top3 td .cell { font-size: 16px; }
     .t3-ch { font-size: 11px; }
+    /* NEW / LATEST / NO VIDEO / PHOTO sticker: own line on phones, so it never covers the style or the runner name */
+    #table .top3 td .t3-fresh { position: static; display: block; width: fit-content; max-width: 100%; margin: 2px 0; font-size: 9px; }
+    #table .top3 td .t3-tag { width: fit-content; }
     .top3 .medal { font-size: 17px; }
     .newest th { padding: 8px 6px; }
     .newest .n-date { width: auto; font-size: 13px; }
@@ -1829,7 +1836,7 @@
 </style>
 </head>
 <body>
-<noscript><p style="padding:16px;max-width:760px">MH Speedrun Leaderboards – Monster Hunter time attack rankings for Wilds, Rise / Sunbreak and World / Iceborne, with the top 3 runs per quest and weapon, separate Heroics rankings and automatic weapon tier lists. Please enable JavaScript to see the leaderboards.</p></noscript>
+<noscript><p style="padding:16px;max-width:760px">MH Speedrun Leaderboards – Monster Hunter time attack rankings for Wilds, Rise / Sunbreak, World / Iceborne, Generations Ultimate and Freedom Unite, with the top 3 runs per quest and weapon, separate Heroics rankings and automatic weapon tier lists. Please enable JavaScript to see the leaderboards.</p></noscript>
 
 <header>
   <div class="brand">
@@ -1853,7 +1860,7 @@
       <div class="ta-row">
     <button class="theme-btn submit-btn" id="submitBtn" type="button" aria-haspopup="dialog" hidden><img class="bicon" src="icons/UI/submit-run.png" alt="" onerror="this.remove()"><span>Submit a run</span></button>
     <button class="theme-btn issue-btn" id="issueBtn" type="button" aria-haspopup="dialog" hidden><span class="bicon-emoji" aria-hidden="true">⚠️</span><span>Report</span></button>
-    <button class="theme-btn vote-btn" id="voteBtn" type="button" aria-haspopup="dialog" hidden><img class="bicon" src="icons/UI/vote.png" alt="" onerror="this.replaceWith('🗳️')"><span>Vote</span></button>
+    <button class="theme-btn vote-btn" id="voteBtn" type="button" aria-haspopup="dialog" hidden><span class="bicon-emoji" aria-hidden="true">🗳️</span><span>Vote</span></button>
       </div>
     </div>
     <div class="ta-tools">
@@ -1999,6 +2006,7 @@
     <div class="note ws-warn" id="wsWarn" hidden></div>
     <p class="note" id="note" hidden></p>
     <ol class="rows" id="rows"><li class="status">Loading runs…</li></ol>
+    <div class="qgroups" id="qgBar" role="group" hidden></div>
     <div class="table-wrap" id="table" hidden></div>
     <div class="ws-chart" id="wsChart" hidden></div>
   </section>
@@ -2192,7 +2200,7 @@
 </dialog>
 <dialog class="about submit" id="voteDlg" aria-labelledby="voteTitle">
   <div class="about-head">
-    <h2 id="voteTitle" class="sub-title"><img src="icons/UI/vote.png" alt="" onerror="this.remove()"><span>Vote for the next game</span></h2>
+    <h2 id="voteTitle" class="sub-title"><span>Vote for the next game</span></h2>
     <button class="theme-btn about-x" id="voteClose" type="button" aria-label="Close">✕</button>
   </div>
   <p class="sub-lead">Which game should be added next? Vote for it – you can vote for several games.</p>
@@ -2306,7 +2314,6 @@ const JA = {
   "🆕 Weapon Strength heavily reworked – especially the image export. It now also shows the number of runners, including archived runs of runners who were in a top 3 at least once.": "🆕 武器の強さを大幅に改良しました。特に画像の書き出しが新しくなりました。走者数も表示され、一度でも上位3位に入った走者のアーカイブ記録も含まれます。",
   "Sharing is very welcome! Please share the <b>full image from “Save image” or “Share”</b> – it includes the calculation and all settings, so everyone can see what the values are based on. Please <b>don't post cropped screenshots</b> that only show the bars or tiers.": "シェア大歓迎です！<b>「画像を保存」または「共有」で作った画像をそのまま</b>シェアしてください。計算方法とすべての設定が含まれ、数値の根拠が誰にでも分かります。バーやティアだけを<b>切り抜いたスクリーンショットは投稿しないでください</b>。",
   "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher.": "<b>走者数</b> – この武器で記録を持つ異なる走者（チャンネル）の数。上位3位に一度でも入った走者のみを集計（ランキング＋アーカイブ）。つまりトップ走者だけで、TA動画を投稿した実際のプレイヤー数ははるかに多くなります。",
-  "Show how many different speedrunners made it into a top 3 with each weapon (leaderboard + archive)": "各武器で上位3位に入ったことのある異なる走者の数を表示（ランキング＋アーカイブ）",
   "Runners": "走者数",
   "Different speedrunners": "異なる走者の数",
   "Tier": "ティア",
@@ -2319,8 +2326,6 @@ const JA = {
   "They apply to every run on this site – including runs that are already listed. Older games follow the rules of their original leaderboards (see below).": "サイト上のすべての記録に適用されます（掲載済みの記録も含む）。古い作品は元のランキングのルールに従います（下記参照）。",
   "Heroics (5th & 6th generation)": "火事場（第5・第6世代）",
   "Since the 5th generation (World, Iceborne, Rise, Sunbreak, Wilds), Heroics and No Heroics runs are strictly separated – each has its own top 3.": "第5世代（ワールド、アイスボーン、ライズ、サンブレイク、ワイルズ）以降、火事場ありと火事場なしの記録は厳密に分けられ、それぞれに上位3があります。",
-  "A run counts as Heroics if the Heroics skill was used.": "火事場スキルを使用した記録は火事場ありとして扱います。",
-  "Weapon Strength uses No Heroics runs (Realistic / Best) – Heroics runs only count in Extreme.": "武器の強さは火事場なしの記録を使います（リアル／ベスト）。火事場ありの記録はエクストリームでのみ使います。",
   "Offline mods that let you play the beta outside the official beta dates are allowed – as long as the gameplay itself is not changed.": "公式のベータ期間外にベータを遊べるオフラインMODは許可されています（ゲームプレイ自体を変えない場合に限る）。",
   "The reason: this site wants as much data as possible on how strong the weapons are – it's not a competition with equal conditions for everyone.": "理由：このサイトは武器の強さについてできるだけ多くのデータを集めたいからです。全員が同じ条件で競う大会ではありません。",
   "All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.": "すべての記録はJeck95さんのMHXX/GU Speedrun Archiveからのもので、そのルールが適用されます。MHXXの記録はここでは投稿・報告できません。",
@@ -2404,7 +2409,6 @@ const JA = {
   "Loading…": "読み込み中…",
   "ℹ️ Open beta: choose the category – Standard (no bombs, no Heroics), Bombs (even a single barrel bomb) or Heroics (meal skill お食事火事場力 triggered). Bombs + Heroics = Heroics.": "ℹ️ オープンベータ：カテゴリーを選んでください – 通常（爆弾・火事場なし）、爆弾（タル爆弾1個でも該当）、火事場（お食事火事場力が発動）。爆弾＋火事場＝火事場。",
   "Open betas (OBT)": "オープンベータ（OBT）",
-  "Open betas have three categories, each with its own top 3: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered). Bombs + Heroics counts as Heroics.": "オープンベータは3つのカテゴリーに分かれ、それぞれ上位3位を集計します：通常（爆弾・火事場なし）、爆弾（爆弾を使用。タル爆弾1個でも該当）、火事場（お食事スキル「お食事火事場力」が発動）。爆弾＋火事場は火事場扱いです。",
   "Standard": "通常",
   "Bombs": "爆弾",
   "Please select a category.": "カテゴリーを選んでください。",
@@ -2418,7 +2422,6 @@ const JA = {
   "This run has been reported and is waiting to be checked. The mark disappears once the report has been handled.": "この記録は報告され、確認待ちです。報告の処理が終わるとこのマークは消えます。",
   "No note": "メモなし",
   "Ascendance Open Beta – the weapon performance analysis is out": "アセンダンス オープンベータ – 武器性能の分析を公開しました",
-  "Runs are now split into three categories: Standard, Bombs and Heroics. The analysis uses Standard runs only.": "記録は「通常」「爆弾」「火事場」の3カテゴリーに分かれています。分析には通常の記録のみを使用しています。",
   "Analysis posts:": "分析の投稿：",
   "MHP2G TA records wiki": "MHP2G TA記録まとめ wiki",
   "All runs of this game are without Heroics – the rules of its record list don't allow it.": "この作品の記録はすべて火事場なしです（記録まとめのルールで禁止されています）。",
@@ -2426,15 +2429,12 @@ const JA = {
   "New analysis: weapon balancing across the 5th and 6th generation – how every weapon performed": "新しい分析：第5・第6世代の武器バランス – 各武器の性能",
   "Weapon balancing (5th & 6th gen):": "武器バランス（第5・第6世代）：",
   "Ascendance Open Beta analysis:": "アセンダンス オープンベータの分析：",
-  "{t}: cross-game comparison of weapon performance – the complete 5th and 6th generation": "{t}：作品をまたいだ武器性能の比較 – 第5世代と第6世代すべて",
   "Standard: no bombs, no Heroics – Bombs and Heroics are ranked separately.": "通常：爆弾・火事場なし – 爆弾と火事場は別々に集計しています。",
   "Bombs: runs that used bombs (even a single barrel bomb) – Standard and Heroics are ranked separately.": "爆弾：爆弾を使用した記録（タル爆弾1個でも該当）– 通常と火事場は別々に集計しています。",
   "Heroics: the meal skill お食事火事場力 triggered – Standard and Bombs are ranked separately.": "火事場：お食事スキル「お食事火事場力」が発動 – 通常と爆弾は別々に集計しています。",
-  "Final analysis: Dec 15, 10 pm CET on Reddit & X": "最終分析：12月16日 午前6時（日本時間）にReddit・Xで公開",
   "OBT threads:": "OBTスレッド：",
   "Day {n}": "{n}日目",
   "ratio vs. base Wilds": "無印ワイルズとのレシオ比較",
-  "top 5 comparison, DPS output": "上位5比較・DPS",
   "Reddit thread": "Redditスレッド",
   "X thread": "Xスレッド",
   // header, view switcher, controls, dialogs, footer (static HTML)
@@ -2474,8 +2474,6 @@ const JA = {
   "All full games side by side": "製品版タイトルを並べて比較",
   "All open beta tests side by side": "オープンベータテストを並べて比較",
   "Runs per quest": "クエストごとの記録", "Runs": "記録", "Best": "最速",
-  "Only the fastest run per quest and weapon": "クエスト・武器ごとの最速記録のみ",
-  "The 3 fastest runs (different channels) per quest and weapon": "クエスト・武器ごとの上位3記録（別チャンネル）",
   "Ignore extremes": "極端な値を除外",
   "Share of runs ignored at the top and at the bottom of every weapon": "各武器の上位と下位から除外する記録の割合",
   "Heroics": "火事場", "All runs": "全記録", "No Heroics": "火事場なし", "Heroics only": "火事場のみ",
@@ -2532,7 +2530,6 @@ const JA = {
   "Lowest quest rank comes first.": "クエストランクの低い順に表示されます。",
   "NO VIDEO": "動画なし",
   "= no public video – the run was checked and confirmed by the admin of the record list.": "= 公開動画なし（記録まとめの管理者が確認済み）",
-  "{n} runs added in the last 7 days": "直近7日間に{n}件の記録を追加",
   "Top 3 runs of this weapon in every quest. {order} Stronger colour = higher ratio, H = Heroics.":
     "全クエストにおけるこの武器の上位3記録。{order}色が濃いほどレシオが高く、H = 火事場です。",
   "#4 = this weapon's rank in that quest, 🥇🥈🥉 = places 1 to 3. {order} Stronger colour = higher ratio. ΣHP = total monster HP, ΔHP = HP removed by the weapon alone.":
@@ -2559,10 +2556,7 @@ const JA = {
   "Videos uploaded {when}, placings ignored, {scope}.": "{when}に投稿された動画の数（順位は問わない・{scope}）。",
   "all weapons": "全武器", "{w} only": "{w}のみ", "Period": "期間", "All weapons": "全武器",
   // newest runs
-  "Newest runs": "新着記録", " of the selected weapons": "（選択した武器のみ）",
-  "The {n} most recently recorded runs{sel}. Rank = place of the run among all runs of that weapon in the quest, counted separately for Heroics and No Heroics (small icon on the medal). Stronger colour = higher ratio.":
-    "最近登録された{n}件の記録{sel}。順位 = そのクエストにおける同じ武器の記録の中での順位（火事場あり・なしは別々に集計。メダル右上の小さなアイコンで表示）。色が濃いほどレシオが高い。",
-  "Weapons: {list}": "武器：{list}", "Show only certain weapons": "特定の武器だけを表示", "Show all weapons": "全武器を表示",
+  "Newest runs": "新着記録",  "Weapons: {list}": "武器：{list}", "Show only certain weapons": "特定の武器だけを表示", "Show all weapons": "全武器を表示",
   "No runs for the selected weapons yet.": "選択した武器の記録はまだありません。", "No runs recorded yet.": "記録はまだありません。",
   "Date": "日付", "Video": "動画", "Channel": "チャンネル", "Rank": "順位",
   // weapon strength
@@ -2572,30 +2566,17 @@ const JA = {
   "Average ratio of every weapon after each title update. Click a column to see its ranking.": "各アップデート後の全武器の平均レシオ。列をクリックするとランキングを表示します。",
   "Average ratio of every weapon per open beta test (OBT). Click a column to see its ranking.": "オープンベータテスト（OBT）ごとの全武器の平均レシオ。列をクリックするとランキングを表示します。",
   "Average ratio of every weapon per game (without open betas). Click a column to see its ranking.": "作品ごとの全武器の平均レシオ（オープンベータを除く）。列をクリックするとランキングを表示します。",
-  "Best: only the fastest run per quest and weapon counts.": "最速：クエスト・武器ごとの最速記録のみを集計します。",
-  "Top 3: the 3 fastest runs per quest and weapon count.": "トップ3：クエスト・武器ごとの上位3記録を集計します。",
-  "If only a few runs have been submitted for a weapon in a quest, their clear times have a very strong effect on the average (the weapon's ratio). To avoid this, these extreme values can be ignored: the slider removes the top and bottom {p} % of each weapon's runs.":
-    "あるクエストで特定の武器の記録が少ないと、そのクリアタイムが平均（武器のレシオ）に非常に大きく影響します。これを避けるため、極端な値を除外できます。スライダーで各武器の記録の上位と下位{p}%を除外します。",
-  "Ratio = average best time of all weapons in the quest ÷ clear time; 1.00 = quest average, higher = faster.": "レシオ = クエスト内の全武器の最速タイムの平均 ÷ クリアタイム。1.00 = クエスト平均、高いほど速い。",
   "Runs are assigned to a title update by their YouTube upload date.": "記録はYouTubeの投稿日によってアップデートに割り当てられます。",
   "{n} run without upload date is not counted here (but in “By title”).": "投稿日のない{n}件の記録はここでは集計されません（「タイトル別」では集計されます）。",
   "{n} runs without upload date are not counted here (but in “By title”).": "投稿日のない{n}件の記録はここでは集計されません（「タイトル別」では集計されます）。",
   "No runs yet for: {list}.": "まだ記録がないもの：{list}。",
   "Faded cells marked * are based on fewer than {n} runs.": "* 付きの薄いセルは{n}件未満の記録に基づいています。",
-  "⚠️ Top 3 is active: the 3 fastest runs (different channels) per quest and weapon count. These values can be very misleading – often a weapon has only one run in a quest, and if that single run is very good or very bad, the result becomes unrealistic. Use Top 3 for a rough look only, not as an exact ranking.":
-    "⚠️ トップ3が有効です：クエスト・武器ごとの上位3記録（別チャンネル）を集計します。この値は大きく偏ることがあります。1つのクエストに記録が1件しかない武器も多く、その記録が極端に良い・悪いと結果が非現実的になります。正確なランキングではなく、おおまかな目安としてお使いください。",
-  "❗ Heroics is included: Heroics is a 30 % damage buff and strongly changes the natural damage output of the weapons. The skill is used only by speedrunners and is not recommended for a realistic comparison. Choose “No Heroics” for a fair view.":
-    "❗ 火事場を含んでいます：火事場は30%のダメージアップで、武器本来の火力を大きく変えてしまいます。このスキルはスピードランナーだけが使うもので、実戦に近い比較にはおすすめしません。公平な比較には「火事場なし」を選んでください。",
   "No title updates for {g} in the “Updates” tab yet.": "「Updates」タブに{g}のアップデートはまだありません。",
   "No open beta with runs yet.": "記録のあるオープンベータはまだありません。", "No game with runs yet.": "記録のある作品はまだありません。",
   "rank {r}, {runs}": "{r}位、{runs}", "vs. {p}": "（{p}との差）",
-  "Ranking · {x}": "ランキング · {x}", " · arrows: change vs. {p}": " · 矢印：{p}からの変化",
-  "No runs in {x} yet.": "{x}にはまだ記録がありません。",
+  "Ranking · {x}": "ランキング · {x}",  "No runs in {x} yet.": "{x}にはまだ記録がありません。",
   "{g}, title update {u}": "{g}・アップデート {u}",
-  "top 3 runs per quest and weapon": "クエスト・武器ごとの上位3記録", "best run per quest and weapon": "クエスト・武器ごとの最速記録",
-  "without Heroics": "火事場なし", "Heroics runs only": "火事場のみ", "with and without Heroics": "火事場あり・なし両方",
-  "top and bottom {p} % ignored": "上下{p}%を除外", "no values ignored": "除外なし",
-  "Active filters: {x}.": "適用中のフィルター：{x}。",
+  "top 3 runs per quest and weapon": "クエスト・武器ごとの上位3記録",  "without Heroics": "火事場なし", "Heroics runs only": "火事場のみ", "with and without Heroics": "火事場あり・なし両方",
   "Maximum performance": "最大パフォーマンス", "Realistic": "安定", "Extreme": "火事場",
   "Top 3 No Heroics runs per weapon.": "火事場なし・上位3記録", "Fastest No Heroics run per weapon.": "火事場なし・最速記録のみ", "Fastest Heroics run per weapon.": "火事場あり・最速記録のみ",
   "No Heroics data for this game": "このタイトルには火事場のデータがありません",
@@ -2603,13 +2584,9 @@ const JA = {
   "<b>Extreme</b> – only the fastest Heroics run per quest and weapon": "<b>火事場</b> – クエスト・武器ごとの火事場ありの最速記録のみ",
   "<b>Heroics only</b> – values are not comparable with Realistic / Best": "<b>火事場のみ</b> – 安定 / 最速とは比較できません",
   "Extreme: only Heroics runs (+30 % damage at low HP) – a ranking of its own, not comparable with Realistic / Best.": "火事場：火事場ありの記録のみ（低体力時に攻撃力+30%）。安定 / 最速とは別のランキングで、比較はできません。",
-  "Only the fastest run per quest and weapon": "クエスト・武器ごとの最速記録のみ",
-  "Up to 3 runs per quest and weapon – recommended": "クエスト・武器ごとに最大3記録 – おすすめ",
-  "Recommended: “Realistic” + “No Heroics”.": "おすすめ設定：「安定」＋「火事場なし」",
   "Recommended: “Realistic”.": "おすすめ設定：「安定」",
   "Heroics runs are ignored here: the Heroics damage buff (+30 %) distorts the results too much and is not realistic for normal play.": "ここでは火事場の記録は除外しています：火事場（攻撃力+30%）は結果を大きくゆがめ、通常のプレイとはかけ離れているためです。",
   "<b>No Heroics</b> – Heroics runs are ignored (they distort the results and are not realistic)": "<b>火事場なし</b> – 火事場の記録は除外（結果をゆがめ、実戦的ではないため）",
-  "Ratio = average best time of all weapons in the quest ÷ clear time (1.00 = average, higher = faster).": "レシオ＝クエスト内の全武器の最速タイム平均 ÷ クリアタイム（1.00＝平均、高いほど速い）。",
   "Ratio = average time of the same place (1st, 2nd, 3rd) of all weapons in the quest ÷ clear time, normalised so that the weapon average is 1.00 (higher = faster).": "レシオ＝クエスト内の全武器の同順位（1位・2位・3位）タイムの平均 ÷ クリアタイム。武器平均が1.00になるよう正規化（高いほど速い）。",
   "Ignore extremes: removes the top and bottom {p} % of each weapon's values, so single outliers count less.": "極端な値を除外：各武器の上下{p}%の値を除き、単発の外れ値の影響を減らします。",
   "Accuracy = how well the ranking is backed by runs: per quest and weapon the 1st run counts 60 %, the 2nd 25 %, the 3rd 15 %. The dot after each bar shows the accuracy of that weapon (green = high, yellow = medium, red = low).": "精度＝ランキングを支える記録の充実度。クエスト・武器ごとに1件目の記録が60%、2件目が25%、3件目が15%として計算します。各バーの後ろの点はその武器の精度です（緑＝高、黄＝中、赤＝低）。",
@@ -2641,10 +2618,6 @@ const JA = {
   "Quests count by how many weapons have a run there: fully covered quests count fully, quests with only a few weapons count very little.": "クエストは記録のある武器の数に応じて重み付けされます。全武器がそろったクエストは100%、少数の武器しか記録がないクエストはごくわずかしか影響しません。",
   "Active filters:": "適用中のフィルター：",
   "<b>Realistic</b> – up to 3 runs per quest and weapon, so more runs are used": "<b>安定</b> – クエスト・武器ごとに最大3記録を使用。より多くの記録で集計",
-  "<b>Maximum performance</b> – only the fastest run per quest and weapon": "<b>最大パフォーマンス</b> – クエスト・武器ごとの最速記録のみ",
-  "<b>No Heroics</b> – runs without the Heroics damage buff": "<b>火事場なし</b> – 火事場（攻撃力アップ）なしの記録",
-  "<b>Heroics only</b> – only runs with the Heroics damage buff": "<b>火事場のみ</b> – 火事場ありの記録だけ",
-  "<b>All runs</b> – with and without Heroics": "<b>全記録</b> – 火事場あり・なし両方",
   "<b>Ignore extremes {p} %</b> – outliers at the top and bottom are left out": "<b>極端な値を除外 {p}%</b> – 上下の外れ値を除外",
   "<b>Ignore extremes off</b> – every value counts": "<b>除外なし</b> – すべての値を集計",
   "run analysed": "記録を分析", "runs analysed": "記録を分析", "Accuracy": "精度", "High": "高", "Medium": "中", "Low": "低",
@@ -2686,9 +2659,8 @@ const JA = {
   "Report an issue": "問題を報告", "Run": "記録", "Problem": "問題", "Send report": "報告を送信",
   "Runs are collected semi-automatically: an API script reads the videos from YouTube, Heroics and everything else is checked by hand.": "記録は半自動で集めています。APIスクリプトがYouTubeの動画を読み取り、火事場などは手動で確認しています。",
   "If something still doesn't add up with an existing run – wrong time, wrong quest, NPC hunters or additional players in the quest – I'm very grateful for every report!": "それでも掲載中の記録におかしな点があれば（タイムの違い、クエストの違い、クエストにNPCハンターや他のプレイヤーが参加しているなど）、ぜひ教えてください！",
-  "Rules": "ルール", "These rules apply to every run on this site – including runs that are already listed.": "このルールはサイトに掲載されるすべての記録に適用されます（掲載済みの記録も含みます）。", "Run": "記録", "Solo runs only. Your Palico is allowed – NPC hunters, Support Hunters and other players are not.": "ソロのみ。オトモアイルーは可、NPCハンター・救援ハンター・他のプレイヤーは不可。", "The video must show the whole quest, from the start to the end.": "動画はクエスト開始から終了まですべて映っていること。", "The quest clear time must be visible in the video.": "クエストのクリアタイムが動画内で確認できること。", "All platforms are allowed (PC, PlayStation, Xbox) and ranked together.": "全機種（PC・PlayStation・Xbox）可。ランキングは共通です。", "Key UI elements must always be on: HP, stamina, damage numbers, sharpness, ammo pouch and weapon-related UI.": "主要なUIは常に表示すること：体力、スタミナ、ダメージ表示、斬れ味、弾ポーチ、武器関連のUI。", "Mods (PC)": "MOD（PC）", "Mods are common on PC and can't all be detected. Listing them is not required, but it helps a lot: please name the mods you used in the video description.": "PCではMODが一般的で、すべてを見分けることはできません。記載は必須ではありませんが、使用したMODを動画の説明欄に書いていただけるととても助かります。", "Allowed": "許可", "Cosmetic mods that don't change physics or weapon hitboxes.": "物理挙動や武器の当たり判定を変えない見た目のMOD。", "Fixing the monster's starting position, if that position is possible in normal gameplay.": "モンスターの初期位置の固定（通常プレイで起こり得る位置に限る）。", "Changing a monster's HP or size to values that are possible in normal gameplay.": "モンスターの体力やサイズを、通常プレイで起こり得る値に変更すること。", "Editing charms to charms that are possible in normal gameplay (check the charm tables).": "通常プレイで入手可能な護石への編集（護石テーブルを確認してください）。", "Counts as cheating": "チート扱い", "Changing the physics or movement of characters that take part in the hunt.": "狩猟に参加するキャラクターの物理挙動や動きを変えること。", "Changing data to values that are not possible in normal gameplay, for example:": "通常プレイではあり得ない値にデータを変更すること。例：", "mods that use motion values from an older game version": "旧バージョンのモーション値を使うMOD", "charms that are impossible in normal gameplay": "通常プレイでは入手できない護石", "monster HP outside the 5 normal HP rolls, or a monster size that is not possible in normal gameplay": "通常の5段階の体力以外の体力、または通常プレイではあり得ないモンスターのサイズ", "Runs that break these rules are removed. If you notice one, please report it.": "ルール違反の記録は削除します。見つけた場合はご報告ください。", "Open rules": "ルールを開く", "Please read the rules before reporting a run.": "記録を報告する前に、ルールをお読みください。", "Please read the rules before submitting a run.": "記録を申請する前に、ルールをお読みください。", "Breaks the rules (UI off, mods, edited video …)": "ルール違反（UI非表示・MOD・動画の編集など）",
-  "These rules are a compilation from many well-known leaderboards – I picked the rules that appear most often.": "このルールは、多くの有名なランキングサイトのルールをまとめたものです。特によく採用されているルールを選んでいます。", "They apply to every run on this site – including runs that are already listed.": "サイトに掲載されるすべての記録に適用されます（掲載済みの記録も含みます）。", "Lowest HP roll mod, or changing a monster's size to values that are possible in normal gameplay.": "体力を最低値に固定するMOD、またはモンスターのサイズを通常プレイで起こり得る値に変更すること。", "Allowed, but still removed": "許可されているが削除する", "So the Weapon Strength values are not distorted:": "「武器の強さ」の値が偏らないようにするため：", "Rock spamming.": "岩（落石など）を連続で使う戦法。", "Very strong use of the environment against monsters with low HP.": "体力の少ないモンスターに対して、環境を極端に利用すること。",
-  "Legal, but still removed": "ルール上は問題ないが削除する", "The main goal of this site is calculating Weapon Strength. A strong influence of the environment distorts these values too much, so the corresponding runs are removed.": "このサイトの主な目的は「武器の強さ」の算出です。環境の影響が強いと値が大きく偏るため、該当する記録は削除します。", "Turf wars or very strong use of the environment against relatively weak monsters or monsters with low HP.": "比較的弱いモンスターや体力の少ないモンスターに対する縄張り争い、または環境の極端な利用。", "This is my own judgement, made as objectively as possible for each run – you are welcome to judge such runs yourselves and report them.": "これは記録ごとにできるだけ客観的に行う私自身の判断です。皆さんが自分で判断して報告していただいても構いません。", "Runs that break these rules are removed. The video is put on a ban list, so the link can never be submitted again. If you notice a run like this, please report it.": "ルール違反の記録は削除し、動画はBANリストに登録します。そのリンクは二度と申請できません。見つけた場合はご報告ください。",
+  "Rules": "ルール","Run": "記録", "Solo runs only. Your Palico is allowed – NPC hunters, Support Hunters and other players are not.": "ソロのみ。オトモアイルーは可、NPCハンター・救援ハンター・他のプレイヤーは不可。", "The video must show the whole quest, from the start to the end.": "動画はクエスト開始から終了まですべて映っていること。", "The quest clear time must be visible in the video.": "クエストのクリアタイムが動画内で確認できること。","Key UI elements must always be on: HP, stamina, damage numbers, sharpness, ammo pouch and weapon-related UI.": "主要なUIは常に表示すること：体力、スタミナ、ダメージ表示、斬れ味、弾ポーチ、武器関連のUI。", "Mods (PC)": "MOD（PC）", "Mods are common on PC and can't all be detected. Listing them is not required, but it helps a lot: please name the mods you used in the video description.": "PCではMODが一般的で、すべてを見分けることはできません。記載は必須ではありませんが、使用したMODを動画の説明欄に書いていただけるととても助かります。", "Allowed": "許可", "Cosmetic mods that don't change physics or weapon hitboxes.": "物理挙動や武器の当たり判定を変えない見た目のMOD。", "Fixing the monster's starting position, if that position is possible in normal gameplay.": "モンスターの初期位置の固定（通常プレイで起こり得る位置に限る）。","Editing charms to charms that are possible in normal gameplay (check the charm tables).": "通常プレイで入手可能な護石への編集（護石テーブルを確認してください）。", "Counts as cheating": "チート扱い", "Changing the physics or movement of characters that take part in the hunt.": "狩猟に参加するキャラクターの物理挙動や動きを変えること。", "Changing data to values that are not possible in normal gameplay, for example:": "通常プレイではあり得ない値にデータを変更すること。例：", "mods that use motion values from an older game version": "旧バージョンのモーション値を使うMOD", "charms that are impossible in normal gameplay": "通常プレイでは入手できない護石", "monster HP outside the 5 normal HP rolls, or a monster size that is not possible in normal gameplay": "通常の5段階の体力以外の体力、または通常プレイではあり得ないモンスターのサイズ","Open rules": "ルールを開く", "Please read the rules before reporting a run.": "記録を報告する前に、ルールをお読みください。", "Please read the rules before submitting a run.": "記録を申請する前に、ルールをお読みください。", "Breaks the rules (UI off, mods, edited video …)": "ルール違反（UI非表示・MOD・動画の編集など）",
+  "These rules are a compilation from many well-known leaderboards – I picked the rules that appear most often.": "このルールは、多くの有名なランキングサイトのルールをまとめたものです。特によく採用されているルールを選んでいます。", "They apply to every run on this site – including runs that are already listed.": "サイトに掲載されるすべての記録に適用されます（掲載済みの記録も含みます）。", "Lowest HP roll mod, or changing a monster's size to values that are possible in normal gameplay.": "体力を最低値に固定するMOD、またはモンスターのサイズを通常プレイで起こり得る値に変更すること。", "Allowed, but still removed": "許可されているが削除する","Rock spamming.": "岩（落石など）を連続で使う戦法。",  "Legal, but still removed": "ルール上は問題ないが削除する", "The main goal of this site is calculating Weapon Strength. A strong influence of the environment distorts these values too much, so the corresponding runs are removed.": "このサイトの主な目的は「武器の強さ」の算出です。環境の影響が強いと値が大きく偏るため、該当する記録は削除します。", "Turf wars or very strong use of the environment against relatively weak monsters or monsters with low HP.": "比較的弱いモンスターや体力の少ないモンスターに対する縄張り争い、または環境の極端な利用。", "This is my own judgement, made as objectively as possible for each run – you are welcome to judge such runs yourselves and report them.": "これは記録ごとにできるだけ客観的に行う私自身の判断です。皆さんが自分で判断して報告していただいても構いません。", "Runs that break these rules are removed. The video is put on a ban list, so the link can never be submitted again. If you notice a run like this, please report it.": "ルール違反の記録は削除し、動画はBANリストに登録します。そのリンクは二度と申請できません。見つけた場合はご報告ください。",
   "Please read the FAQ first before reporting a run – many questions are already answered there.": "記録を報告する前に、まずFAQをお読みください。多くの質問にはすでに回答しています。",
   "Open FAQ": "FAQを開く",
   "ℹ️ Reports are possible for Monster Hunter Wilds and newer games.": "ℹ️ 報告できるのはモンスターハンターワイルズ以降のタイトルです。",
@@ -2714,8 +2686,6 @@ const JA = {
   "Which game should be added next? Vote for it – you can vote for several games.": "次に追加してほしいタイトルに投票してください。複数のタイトルに投票できます。",
   "Important: no matter how many votes a game gets, someone first has to contact me via DM and take care of that game. I would program everything for them – automatic quest detection, Heroics detection and weapon detection. The only thing they would have to do is quickly watch the found videos and approve them. As long as a game is still in this list, nobody has volunteered yet.": "重要：投票数に関係なく、まずそのタイトルを担当してくれる方からDMで連絡をいただく必要があります。クエストの自動判定、火事場の自動判定、武器の自動判定など、必要なものはすべて私がプログラムします。担当の方にお願いするのは、見つかった動画を軽く確認して承認することだけです。このリストに残っているタイトルは、まだ担当者が見つかっていません。",
   "⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).": "⚠️ 投稿できるのは、その武器・カテゴリー（火事場あり／なし）の現在の3位より速い記録だけです。",
-  "Current 3rd place ({w}): <strong>{t}</strong> – your time must be faster.": "現在の3位（{w}）：<strong>{t}</strong> – これより速いタイムが必要です。",
-  "The top 3 for {w} is not full yet – every time counts.": "{w}の上位3枠はまだ埋まっていません – どのタイムでも歓迎です。",
   "Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.": "現在の3位（{w}・{c}）：<strong>{t}</strong> – これより速いタイムが必要です。",
   "The top 3 for {w} ({c}) is not full yet – every time counts.": "{w}（{c}）のトップ3はまだ埋まっていません。どのタイムでも投稿できます。", "Please select a weapon.": "武器を選択してください。",
   "Please enter a YouTube or Niconico link to the run.": "記録のYouTubeまたはニコニコ動画のリンクを入力してください。",
@@ -2726,7 +2696,6 @@ const JA = {
   "Something went wrong. Please try again later.": "エラーが発生しました。しばらくしてからもう一度お試しください。",
   "Sheet": "表", "Bar chart": "棒グラフ", "Tier list": "ティアリスト", "Display": "表示", "Column": "列",
   "Tier list · {x}": "ティアリスト · {x}",
-  "Tiers are set automatically by ratio (1.00 = quest average).": "ティアはレシオから自動で決まります（1.00＝クエスト平均）。",
   "Tier = standard score z: how far a weapon stands out from the other weapons of the same game. So every game is measured by its own balance and stays comparable.": "ティア = 標準得点 z：同じ作品の他の武器と比べてどれだけ突出しているか。各作品のバランスに合わせて測るため、作品同士でも比較できます。",
   "σ = spread of the ratios in this list · n = number of weapons": "σ = このリストのレシオのばらつき · n = 武器の数",
   "The line in each bar spans the lowest to the highest ratio that still counts.": "各バーの線は、集計対象となる最低〜最高のレシオの範囲を示します。",
@@ -2758,7 +2727,6 @@ const KO = {
   "🆕 Weapon Strength heavily reworked – especially the image export. It now also shows the number of runners, including archived runs of runners who were in a top 3 at least once.": "🆕 무기 강도를 크게 개편했습니다 – 특히 이미지 내보내기. 이제 러너 수도 표시되며, 한 번이라도 상위 3위에 든 러너의 아카이브 기록도 포함됩니다.",
   "Sharing is very welcome! Please share the <b>full image from “Save image” or “Share”</b> – it includes the calculation and all settings, so everyone can see what the values are based on. Please <b>don't post cropped screenshots</b> that only show the bars or tiers.": "공유 대환영! <b>'이미지 저장' 또는 '공유'로 만든 전체 이미지</b>를 공유해 주세요 – 계산 방식과 모든 설정이 포함되어 수치의 근거를 누구나 알 수 있습니다. 막대나 티어만 보이는 <b>잘라낸 스크린샷은 올리지 말아 주세요</b>.",
   "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher.": "<b>러너</b> – 이 무기로 기록을 낸 서로 다른 스피드러너(채널) 수. 한 번이라도 상위 3위에 든 러너만 셉니다(랭킹 + 아카이브). 즉 최상위 러너만이며, 타임어택 영상을 올린 실제 플레이어 수는 훨씬 많습니다.",
-  "Show how many different speedrunners made it into a top 3 with each weapon (leaderboard + archive)": "각 무기로 상위 3위에 든 적이 있는 서로 다른 스피드러너 수 표시 (랭킹 + 아카이브)",
   "Runners": "러너",
   "Different speedrunners": "서로 다른 스피드러너 수",
   "Tier": "티어",
@@ -2771,8 +2739,6 @@ const KO = {
   "They apply to every run on this site – including runs that are already listed. Older games follow the rules of their original leaderboards (see below).": "이 사이트의 모든 기록에 적용됩니다(이미 등록된 기록 포함). 옛 작품은 원래 랭킹의 규칙을 따릅니다(아래 참고).",
   "Heroics (5th & 6th generation)": "히어로즈 (5·6세대)",
   "Since the 5th generation (World, Iceborne, Rise, Sunbreak, Wilds), Heroics and No Heroics runs are strictly separated – each has its own top 3.": "5세대(월드, 아이스본, 라이즈, 선브레이크, 와일즈)부터 히어로즈와 노 히어로즈 기록은 엄격히 구분되며 각각 별도의 상위 3이 있습니다.",
-  "A run counts as Heroics if the Heroics skill was used.": "히어로즈 스킬을 사용한 기록은 히어로즈로 분류됩니다.",
-  "Weapon Strength uses No Heroics runs (Realistic / Best) – Heroics runs only count in Extreme.": "무기 강도는 노 히어로즈 기록을 사용합니다(현실적 / 최고). 히어로즈 기록은 익스트림에서만 사용됩니다.",
   "Offline mods that let you play the beta outside the official beta dates are allowed – as long as the gameplay itself is not changed.": "공식 베타 기간 외에도 베타를 플레이할 수 있는 오프라인 모드는 허용됩니다 – 게임플레이 자체를 바꾸지 않는 한.",
   "The reason: this site wants as much data as possible on how strong the weapons are – it's not a competition with equal conditions for everyone.": "이유: 이 사이트는 무기 강도에 대한 데이터를 최대한 많이 모으려는 것이며, 모두가 같은 조건에서 겨루는 대회가 아닙니다.",
   "All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.": "모든 기록은 Jeck95의 MHXX/GU Speedrun Archive에서 가져왔으며 그의 규칙이 적용됩니다. MHGU 기록은 여기서 제출하거나 신고할 수 없습니다.",
@@ -2841,7 +2807,6 @@ const KO = {
   "Loading…": "불러오는 중…",
   "ℹ️ Open beta: choose the category – Standard (no bombs, no Heroics), Bombs (even a single barrel bomb) or Heroics (meal skill お食事火事場力 triggered). Bombs + Heroics = Heroics.": "ℹ️ 오픈 베타: 카테고리를 선택하세요 – 일반(폭탄·재난대처능력 없음), 폭탄(통폭탄 1개도 해당), 재난대처능력(お食事火事場力 발동). 폭탄+재난대처능력 = 재난대처능력.",
   "Open betas (OBT)": "오픈 베타(OBT)",
-  "Open betas have three categories, each with its own top 3: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered). Bombs + Heroics counts as Heroics.": "오픈 베타는 3개 카테고리로 나뉘며 각각 상위 3위를 집계합니다: 일반(폭탄·재난대처능력 없음), 폭탄(폭탄 사용, 통폭탄 1개도 해당), 재난대처능력(식사 스킬 お食事火事場力 발동). 폭탄+재난대처능력은 재난대처능력으로 분류합니다.",
   "Standard": "일반",
   "Bombs": "폭탄",
   "Please select a category.": "카테고리를 선택해 주세요.",
@@ -2855,7 +2820,6 @@ const KO = {
   "This run has been reported and is waiting to be checked. The mark disappears once the report has been handled.": "이 기록은 신고되어 확인을 기다리고 있습니다. 신고가 처리되면 이 표시는 사라집니다.",
   "No note": "메모 없음",
   "Ascendance Open Beta – the weapon performance analysis is out": "어센던스 오픈 베타 – 무기 성능 분석을 공개했습니다",
-  "Runs are now split into three categories: Standard, Bombs and Heroics. The analysis uses Standard runs only.": "기록은 일반·폭탄·재난대처능력 3개 카테고리로 나뉩니다. 분석에는 일반 기록만 사용했습니다.",
   "Analysis posts:": "분석 게시물:",
   "MHP2G TA records wiki": "MHP2G TA 기록 위키",
   "All runs of this game are without Heroics – the rules of its record list don't allow it.": "이 게임의 기록은 모두 재난대처능력 없이 진행되었습니다 – 기록 목록의 규칙에서 허용하지 않습니다.",
@@ -2863,15 +2827,12 @@ const KO = {
   "New analysis: weapon balancing across the 5th and 6th generation – how every weapon performed": "새 분석: 5·6세대 무기 밸런스 – 각 무기의 성능",
   "Weapon balancing (5th & 6th gen):": "무기 밸런스 (5·6세대):",
   "Ascendance Open Beta analysis:": "어센던스 오픈 베타 분석:",
-  "{t}: cross-game comparison of weapon performance – the complete 5th and 6th generation": "{t}: 작품 간 무기 성능 비교 – 5세대와 6세대 전체",
   "Standard: no bombs, no Heroics – Bombs and Heroics are ranked separately.": "일반: 폭탄·재난대처능력 없음 – 폭탄과 재난대처능력은 따로 집계합니다.",
   "Bombs: runs that used bombs (even a single barrel bomb) – Standard and Heroics are ranked separately.": "폭탄: 폭탄을 사용한 기록(통폭탄 1개도 해당) – 일반과 재난대처능력은 따로 집계합니다.",
   "Heroics: the meal skill お食事火事場力 triggered – Standard and Bombs are ranked separately.": "재난대처능력: 식사 스킬 お食事火事場力 발동 – 일반과 폭탄은 따로 집계합니다.",
-  "Final analysis: Dec 15, 10 pm CET on Reddit & X": "최종 분석: 12월 16일 오전 6시(한국 시간) Reddit·X에 공개",
   "OBT threads:": "OBT 스레드:",
   "Day {n}": "{n}일차",
   "ratio vs. base Wilds": "기본 와일즈와 비율 비교",
-  "top 5 comparison, DPS output": "상위 5 비교, DPS",
   "Reddit thread": "Reddit 스레드",
   "X thread": "X 스레드",
   "collected by": "수집:",
@@ -2970,8 +2931,6 @@ const KO = {
   "Runs per quest": "퀘스트당 기록",
   "Runs": "기록",
   "Best": "최속",
-  "Only the fastest run per quest and weapon": "퀘스트·무기별 가장 빠른 기록만",
-  "The 3 fastest runs (different channels) per quest and weapon": "퀘스트·무기별 가장 빠른 3개 기록 (서로 다른 채널)",
   "Ignore extremes": "극단값 제외",
   "Share of runs ignored at the top and at the bottom of every weapon": "각 무기의 상위·하위에서 제외할 기록의 비율",
   "Heroics": "재난대처능력",
@@ -3039,7 +2998,6 @@ const KO = {
   "Lowest quest rank comes first.": "퀘스트 등급이 낮은 순으로 표시됩니다.",
   "NO VIDEO": "영상 없음",
   "= no public video – the run was checked and confirmed by the admin of the record list.": "= 공개 영상 없음 – 기록 목록 관리자가 확인한 기록입니다.",
-  "{n} runs added in the last 7 days": "최근 7일간 기록 {n}개 추가",
   "Top 3 runs of this weapon in every quest. {order} Stronger colour = higher ratio, H = Heroics.": "모든 퀘스트에서 이 무기의 상위 3개 기록. {order} 색이 진할수록 비율이 높음, H = 재난대처능력.",
   "#4 = this weapon's rank in that quest, 🥇🥈🥉 = places 1 to 3. {order} Stronger colour = higher ratio. ΣHP = total monster HP, ΔHP = HP removed by the weapon alone.": "#4 = 그 퀘스트에서 이 무기의 순위, 🥇🥈🥉 = 1~3위. {order} 색이 진할수록 비율이 높음. ΣHP = 몬스터 체력 합계, ΔHP = 무기만으로 깎은 체력.",
   "All quests": "모든 퀘스트",
@@ -3073,8 +3031,6 @@ const KO = {
   "Period": "기간",
   "All weapons": "모든 무기",
   "Newest runs": "최신 기록",
-  " of the selected weapons": " (선택한 무기)",
-  "The {n} most recently recorded runs{sel}. Rank = place of the run among all runs of that weapon in the quest, counted separately for Heroics and No Heroics (small icon on the medal). Stronger colour = higher ratio.": "가장 최근에 등록된 기록 {n}개{sel}. 순위 = 그 퀘스트에서 해당 무기의 모든 기록 중 순위이며, 재난대처능력와 재난대처능력 없음은 따로 집계합니다 (메달의 작은 아이콘). 색이 진할수록 비율이 높음.",
   "Weapons: {list}": "무기: {list}",
   "Show only certain weapons": "특정 무기만 표시",
   "Show all weapons": "모든 무기 표시",
@@ -3093,34 +3049,23 @@ const KO = {
   "Average ratio of every weapon after each title update. Click a column to see its ranking.": "타이틀 업데이트마다 모든 무기의 평균 비율. 열을 클릭하면 순위가 표시됩니다.",
   "Average ratio of every weapon per open beta test (OBT). Click a column to see its ranking.": "오픈 베타 테스트(OBT)별 모든 무기의 평균 비율. 열을 클릭하면 순위가 표시됩니다.",
   "Average ratio of every weapon per game (without open betas). Click a column to see its ranking.": "게임별 모든 무기의 평균 비율 (오픈 베타 제외). 열을 클릭하면 순위가 표시됩니다.",
-  "Best: only the fastest run per quest and weapon counts.": "최속: 퀘스트·무기별 가장 빠른 기록만 집계합니다.",
-  "Top 3: the 3 fastest runs per quest and weapon count.": "Top 3: 퀘스트·무기별 가장 빠른 3개 기록을 집계합니다.",
-  "If only a few runs have been submitted for a weapon in a quest, their clear times have a very strong effect on the average (the weapon's ratio). To avoid this, these extreme values can be ignored: the slider removes the top and bottom {p} % of each weapon's runs.": "어떤 퀘스트에서 무기의 기록이 몇 개뿐이면 그 클리어 타임이 평균(무기의 비율)에 아주 큰 영향을 줍니다. 이를 막기 위해 극단값을 제외할 수 있습니다: 슬라이더는 각 무기 기록의 상위·하위 {p} %를 제외합니다.",
-  "Ratio = average best time of all weapons in the quest ÷ clear time; 1.00 = quest average, higher = faster.": "비율 = 퀘스트 내 모든 무기의 평균 최고 기록 ÷ 클리어 타임. 1.00 = 퀘스트 평균, 높을수록 빠름.",
   "Runs are assigned to a title update by their YouTube upload date.": "기록은 YouTube 업로드 날짜로 타이틀 업데이트에 배정됩니다.",
   "{n} run without upload date is not counted here (but in “By title”).": "업로드 날짜가 없는 기록 {n}개는 여기서 집계되지 않습니다 (“타이틀별”에서는 집계).",
   "{n} runs without upload date are not counted here (but in “By title”).": "업로드 날짜가 없는 기록 {n}개는 여기서 집계되지 않습니다 (“타이틀별”에서는 집계).",
   "No runs yet for: {list}.": "아직 기록 없음: {list}.",
   "Faded cells marked * are based on fewer than {n} runs.": "*가 붙은 옅은 칸은 기록이 {n}개 미만입니다.",
-  "⚠️ Top 3 is active: the 3 fastest runs (different channels) per quest and weapon count. These values can be very misleading – often a weapon has only one run in a quest, and if that single run is very good or very bad, the result becomes unrealistic. Use Top 3 for a rough look only, not as an exact ranking.": "⚠️ Top 3 사용 중: 퀘스트·무기별 가장 빠른 3개 기록(서로 다른 채널)을 집계합니다. 이 값은 크게 오해를 부를 수 있습니다 – 한 퀘스트에 무기 기록이 하나뿐인 경우가 많고, 그 하나가 아주 좋거나 나쁘면 결과가 비현실적이 됩니다. Top 3는 대략적인 참고용으로만 쓰고 정확한 순위로 보지 마세요.",
-  "❗ Heroics is included: Heroics is a 30 % damage buff and strongly changes the natural damage output of the weapons. The skill is used only by speedrunners and is not recommended for a realistic comparison. Choose “No Heroics” for a fair view.": "❗ 재난대처능력 포함: 재난대처능력는 30 % 대미지 버프로 무기 본래의 화력을 크게 바꿉니다. 이 스킬은 스피드러너만 사용하므로 현실적인 비교에는 권장하지 않습니다. 공정하게 보려면 “재난대처능력 없음”을 선택하세요.",
   "No title updates for {g} in the “Updates” tab yet.": "“Updates” 탭에 아직 {g}의 타이틀 업데이트가 없습니다.",
   "No open beta with runs yet.": "아직 기록이 있는 오픈 베타가 없습니다.",
   "No game with runs yet.": "아직 기록이 있는 게임이 없습니다.",
   "rank {r}, {runs}": "{r}위, {runs}",
   "vs. {p}": "vs. {p}",
   "Ranking · {x}": "순위 · {x}",
-  " · arrows: change vs. {p}": " · 화살표: {p} 대비 변화",
   "No runs in {x} yet.": "{x}에는 아직 기록이 없습니다.",
   "{g}, title update {u}": "{g}, 타이틀 업데이트 {u}",
   "top 3 runs per quest and weapon": "퀘스트·무기별 상위 3개 기록",
-  "best run per quest and weapon": "퀘스트·무기별 최고 기록",
   "without Heroics": "재난대처능력 없음",
   "Heroics runs only": "재난대처능력 기록만",
   "with and without Heroics": "재난대처능력 포함·미포함",
-  "top and bottom {p} % ignored": "상위·하위 {p} % 제외",
-  "no values ignored": "제외한 값 없음",
-  "Active filters: {x}.": "적용 중인 필터: {x}.",
   "Maximum performance": "최대 성능",
   "Realistic": "현실",
   "Extreme": "익스트림",
@@ -3132,12 +3077,9 @@ const KO = {
   "<b>Extreme</b> – only the fastest Heroics run per quest and weapon": "<b>익스트림</b> – 퀘스트·무기별 가장 빠른 재난대처능력 기록만",
   "<b>Heroics only</b> – values are not comparable with Realistic / Best": "<b>재난대처능력만</b> – 현실 / 최속과 비교할 수 없습니다",
   "Extreme: only Heroics runs (+30 % damage at low HP) – a ranking of its own, not comparable with Realistic / Best.": "익스트림: 재난대처능력 기록만 (체력이 낮을 때 대미지 +30 %) – 별도 순위이며 현실 / 최속과 비교할 수 없습니다.",
-  "Up to 3 runs per quest and weapon – recommended": "퀘스트·무기별 최대 3개 기록 – 추천",
-  "Recommended: “Realistic” + “No Heroics”.": "추천: “현실” + “재난대처능력 없음”.",
   "Recommended: “Realistic”.": "추천: “현실”.",
   "Heroics runs are ignored here: the Heroics damage buff (+30 %) distorts the results too much and is not realistic for normal play.": "여기서는 재난대처능력 기록을 제외합니다: 재난대처능력 대미지 버프(+30 %)는 결과를 너무 크게 왜곡하고 일반 플레이에는 현실적이지 않습니다.",
   "<b>No Heroics</b> – Heroics runs are ignored (they distort the results and are not realistic)": "<b>재난대처능력 없음</b> – 재난대처능력 기록은 제외 (결과를 왜곡하고 현실적이지 않음)",
-  "Ratio = average best time of all weapons in the quest ÷ clear time (1.00 = average, higher = faster).": "비율 = 퀘스트 내 모든 무기의 평균 최고 기록 ÷ 클리어 타임 (1.00 = 평균, 높을수록 빠름).",
   "Ratio = average time of the same place (1st, 2nd, 3rd) of all weapons in the quest ÷ clear time, normalised so that the weapon average is 1.00 (higher = faster).": "비율 = 퀘스트 내 모든 무기의 같은 순위(1위, 2위, 3위) 평균 타임 ÷ 클리어 타임. 무기 평균이 1.00이 되도록 정규화 (높을수록 빠름).",
   "Ignore extremes: removes the top and bottom {p} % of each weapon's values, so single outliers count less.": "극단값 제외: 각 무기 값의 상위·하위 {p} %를 제외하여 튀는 값의 영향을 줄입니다.",
   "Accuracy = how well the ranking is backed by runs: per quest and weapon the 1st run counts 60 %, the 2nd 25 %, the 3rd 15 %. The dot after each bar shows the accuracy of that weapon (green = high, yellow = medium, red = low).": "정확도 = 순위가 기록으로 얼마나 뒷받침되는지: 퀘스트·무기별 1번째 기록 60 %, 2번째 25 %, 3번째 15 %. 각 막대 뒤의 점은 그 무기의 정확도입니다 (초록 = 높음, 노랑 = 보통, 빨강 = 낮음).",
@@ -3181,10 +3123,6 @@ const KO = {
   "Quests count by how many weapons have a run there: fully covered quests count fully, quests with only a few weapons count very little.": "퀘스트는 기록이 있는 무기 수에 따라 반영됩니다: 모든 무기가 있는 퀘스트는 온전히, 무기가 적은 퀘스트는 아주 조금만 반영됩니다.",
   "Active filters:": "적용 중인 필터:",
   "<b>Realistic</b> – up to 3 runs per quest and weapon, so more runs are used": "<b>현실</b> – 퀘스트·무기별 최대 3개 기록, 더 많은 기록을 사용",
-  "<b>Maximum performance</b> – only the fastest run per quest and weapon": "<b>최대 성능</b> – 퀘스트·무기별 가장 빠른 기록만",
-  "<b>No Heroics</b> – runs without the Heroics damage buff": "<b>재난대처능력 없음</b> – 재난대처능력 대미지 버프 없는 기록",
-  "<b>Heroics only</b> – only runs with the Heroics damage buff": "<b>재난대처능력만</b> – 재난대처능력 대미지 버프가 있는 기록만",
-  "<b>All runs</b> – with and without Heroics": "<b>모든 기록</b> – 재난대처능력 포함·미포함",
   "<b>Ignore extremes {p} %</b> – outliers at the top and bottom are left out": "<b>극단값 제외 {p} %</b> – 상위·하위의 튀는 값을 뺌",
   "<b>Ignore extremes off</b> – every value counts": "<b>극단값 제외 끔</b> – 모든 값을 집계",
   "run analysed": "분석한 기록",
@@ -3239,18 +3177,15 @@ const KO = {
   "Runs are collected semi-automatically: an API script reads the videos from YouTube, Heroics and everything else is checked by hand.": "기록은 반자동으로 수집합니다: API 스크립트가 YouTube에서 영상을 읽고, 재난대처능력와 그 밖의 모든 것은 직접 확인합니다.",
   "If something still doesn't add up with an existing run – wrong time, wrong quest, NPC hunters or additional players in the quest – I'm very grateful for every report!": "그래도 기존 기록에 맞지 않는 점이 있다면 – 잘못된 타임, 잘못된 퀘스트, 퀘스트 내 NPC 헌터나 추가 플레이어 – 어떤 신고든 정말 감사합니다!",
   "Rules": "규칙",
-  "These rules apply to every run on this site – including runs that are already listed.": "이 규칙은 이 사이트의 모든 기록에 적용됩니다 – 이미 등록된 기록도 포함합니다.",
   "Solo runs only. Your Palico is allowed – NPC hunters, Support Hunters and other players are not.": "솔로 기록만 가능합니다. 동반자는 허용 – NPC 헌터, 서포트 헌터, 다른 플레이어는 불가.",
   "The video must show the whole quest, from the start to the end.": "영상은 퀘스트 시작부터 끝까지 전부 보여야 합니다.",
   "The quest clear time must be visible in the video.": "퀘스트 클리어 타임이 영상에서 보여야 합니다.",
-  "All platforms are allowed (PC, PlayStation, Xbox) and ranked together.": "모든 플랫폼(PC, PlayStation, Xbox) 허용, 순위는 함께 집계합니다.",
   "Key UI elements must always be on: HP, stamina, damage numbers, sharpness, ammo pouch and weapon-related UI.": "주요 UI는 항상 켜져 있어야 합니다: 체력, 스태미나, 대미지 숫자, 예리도, 탄 파우치, 무기 관련 UI.",
   "Mods (PC)": "모드 (PC)",
   "Mods are common on PC and can't all be detected. Listing them is not required, but it helps a lot: please name the mods you used in the video description.": "PC에서는 모드가 흔하고 모두 알아낼 수는 없습니다. 기재는 필수가 아니지만 큰 도움이 됩니다: 사용한 모드를 영상 설명란에 적어 주세요.",
   "Allowed": "허용",
   "Cosmetic mods that don't change physics or weapon hitboxes.": "물리나 무기 히트박스를 바꾸지 않는 외형 모드.",
   "Fixing the monster's starting position, if that position is possible in normal gameplay.": "몬스터의 시작 위치 고정 (일반 플레이에서 가능한 위치인 경우).",
-  "Changing a monster's HP or size to values that are possible in normal gameplay.": "몬스터의 체력이나 크기를 일반 플레이에서 가능한 값으로 변경.",
   "Editing charms to charms that are possible in normal gameplay (check the charm tables).": "일반 플레이에서 얻을 수 있는 호석으로 편집 (호석 테이블을 확인하세요).",
   "Counts as cheating": "치트로 간주",
   "Changing the physics or movement of characters that take part in the hunt.": "사냥에 참여하는 캐릭터의 물리나 움직임을 바꾸는 것.",
@@ -3258,7 +3193,6 @@ const KO = {
   "mods that use motion values from an older game version": "이전 게임 버전의 모션 값을 사용하는 모드",
   "charms that are impossible in normal gameplay": "일반 플레이에서 얻을 수 없는 호석",
   "monster HP outside the 5 normal HP rolls, or a monster size that is not possible in normal gameplay": "일반적인 5단계 체력 롤 밖의 체력, 또는 일반 플레이에서 불가능한 몬스터 크기",
-  "Runs that break these rules are removed. If you notice one, please report it.": "규칙을 어긴 기록은 삭제합니다. 발견하면 신고해 주세요.",
   "Open rules": "규칙 열기",
   "Please read the rules before reporting a run.": "기록을 신고하기 전에 규칙을 읽어 주세요.",
   "Please read the rules before submitting a run.": "기록을 제출하기 전에 규칙을 읽어 주세요.",
@@ -3267,9 +3201,7 @@ const KO = {
   "They apply to every run on this site – including runs that are already listed.": "이 사이트의 모든 기록에 적용됩니다 – 이미 등록된 기록도 포함합니다.",
   "Lowest HP roll mod, or changing a monster's size to values that are possible in normal gameplay.": "최저 체력 롤 모드, 또는 몬스터 크기를 일반 플레이에서 가능한 값으로 변경.",
   "Allowed, but still removed": "허용되지만 그래도 삭제",
-  "So the Weapon Strength values are not distorted:": "무기 강도 값이 왜곡되지 않도록:",
   "Rock spamming.": "돌 연타 (Rock spamming).",
-  "Very strong use of the environment against monsters with low HP.": "체력이 낮은 몬스터에게 환경을 아주 강하게 이용하는 것.",
   "Legal, but still removed": "규칙상 문제없지만 삭제",
   "The main goal of this site is calculating Weapon Strength. A strong influence of the environment distorts these values too much, so the corresponding runs are removed.": "이 사이트의 주목적은 무기 강도 계산입니다. 환경의 영향이 크면 값이 너무 왜곡되므로 해당 기록은 삭제합니다.",
   "Turf wars or very strong use of the environment against relatively weak monsters or monsters with low HP.": "비교적 약한 몬스터나 체력이 낮은 몬스터를 상대로 한 영역 싸움, 또는 환경의 극단적인 이용.",
@@ -3310,8 +3242,6 @@ const KO = {
   "Which game should be added next? Vote for it – you can vote for several games.": "다음에 어떤 게임을 추가할까요? 투표해 주세요 – 여러 게임에 투표할 수 있습니다.",
   "Important: no matter how many votes a game gets, someone first has to contact me via DM and take care of that game. I would program everything for them – automatic quest detection, Heroics detection and weapon detection. The only thing they would have to do is quickly watch the found videos and approve them. As long as a game is still in this list, nobody has volunteered yet.": "중요: 표가 아무리 많아도, 먼저 누군가 DM으로 연락해서 그 게임을 맡아 주어야 합니다. 퀘스트 판별, 재난대처능력 판별, 무기 판별 등은 모두 제가 프로그래밍합니다. 맡아 주시는 분은 찾아낸 영상을 빠르게 보고 승인만 하면 됩니다. 이 목록에 남아 있는 게임은 아직 아무도 지원하지 않은 게임입니다.",
   "⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).": "⚠️ 기록은 이 무기·분류(재난대처능력 포함 / 미포함)의 현재 3위보다 빨라야 합니다.",
-  "Current 3rd place ({w}): <strong>{t}</strong> – your time must be faster.": "현재 3위 ({w}): <strong>{t}</strong> – 이보다 빠른 타임이어야 합니다.",
-  "The top 3 for {w} is not full yet – every time counts.": "{w}의 Top 3는 아직 다 차지 않았습니다 – 어떤 타임이든 환영합니다.",
   "Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.": "현재 3위 ({w}, {c}): <strong>{t}</strong> – 이보다 빠른 타임이어야 합니다.",
   "The top 3 for {w} ({c}) is not full yet – every time counts.": "{w} ({c})의 Top 3는 아직 다 차지 않았습니다 – 어떤 타임이든 환영합니다.",
   "Please select a weapon.": "무기를 선택해 주세요.",
@@ -3328,7 +3258,6 @@ const KO = {
   "Display": "표시 방식",
   "Column": "열",
   "Tier list · {x}": "티어 리스트 · {x}",
-  "Tiers are set automatically by ratio (1.00 = quest average).": "티어는 비율에 따라 자동으로 정해집니다 (1.00 = 퀘스트 평균).",
   "Tier = standard score z: how far a weapon stands out from the other weapons of the same game. So every game is measured by its own balance and stays comparable.": "티어 = 표준 점수 z: 같은 작품의 다른 무기와 비교해 얼마나 두드러지는지. 각 작품의 밸런스를 기준으로 측정하므로 작품끼리도 비교할 수 있습니다.",
   "σ = spread of the ratios in this list · n = number of weapons": "σ = 이 목록의 비율 분산 · n = 무기 수",
   "The line in each bar spans the lowest to the highest ratio that still counts.": "각 막대의 선은 집계되는 가장 낮은 비율부터 가장 높은 비율까지를 나타냅니다.",
@@ -3379,7 +3308,6 @@ const ZH = {
   "🆕 Weapon Strength heavily reworked – especially the image export. It now also shows the number of runners, including archived runs of runners who were in a top 3 at least once.": "🆕 武器強度大幅改版——特別是圖片匯出。現在也會顯示跑者數，包括曾進入前3名的跑者的存檔紀錄。",
   "Sharing is very welcome! Please share the <b>full image from “Save image” or “Share”</b> – it includes the calculation and all settings, so everyone can see what the values are based on. Please <b>don't post cropped screenshots</b> that only show the bars or tiers.": "非常歡迎分享！請分享<b>以「儲存圖片」或「分享」產生的完整圖片</b>——其中包含計算方式與所有設定，讓每個人都能看到數值的依據。請<b>不要發布裁切過的截圖</b>（只有長條或等級）。",
   "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher.": "<b>跑者</b> – 以此武器留下紀錄的不同速通玩家（頻道）數。只計算曾經至少一次進入前3名的跑者（排行榜＋存檔）——也就是只有頂尖跑者，實際上傳過 TA 影片的玩家數遠高於此。",
-  "Show how many different speedrunners made it into a top 3 with each weapon (leaderboard + archive)": "顯示每種武器曾進入前3名的不同速通玩家數（排行榜＋存檔）",
   "Runners": "跑者",
   "Different speedrunners": "不同的速通玩家",
   "Tier": "等級",
@@ -3392,8 +3320,6 @@ const ZH = {
   "They apply to every run on this site – including runs that are already listed. Older games follow the rules of their original leaderboards (see below).": "適用於本站所有紀錄（包括已登錄的紀錄）。較舊作品依照其原排行榜的規則（見下方）。",
   "Heroics (5th & 6th generation)": "火事場（第5・第6世代）",
   "Since the 5th generation (World, Iceborne, Rise, Sunbreak, Wilds), Heroics and No Heroics runs are strictly separated – each has its own top 3.": "從第5世代（World、Iceborne、Rise、Sunbreak、Wilds）開始，火事場與無火事場紀錄嚴格分開，各有自己的前3名。",
-  "A run counts as Heroics if the Heroics skill was used.": "使用了火事場技能的紀錄算作火事場。",
-  "Weapon Strength uses No Heroics runs (Realistic / Best) – Heroics runs only count in Extreme.": "武器強度使用無火事場紀錄（實戰／最佳）——火事場紀錄只計入極限。",
   "Offline mods that let you play the beta outside the official beta dates are allowed – as long as the gameplay itself is not changed.": "允許使用能在官方測試期間以外遊玩測試版的離線模組——前提是不改變遊戲玩法本身。",
   "The reason: this site wants as much data as possible on how strong the weapons are – it's not a competition with equal conditions for everyone.": "原因：本站希望盡可能收集武器強度的資料——這不是所有人條件相同的比賽。",
   "All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.": "所有紀錄均來自 Jeck95 的 MHXX/GU Speedrun Archive，適用他的規則。MHGU 紀錄無法在此投稿或回報。",
@@ -3462,7 +3388,6 @@ const ZH = {
   "Loading…": "載入中…",
   "ℹ️ Open beta: choose the category – Standard (no bombs, no Heroics), Bombs (even a single barrel bomb) or Heroics (meal skill お食事火事場力 triggered). Bombs + Heroics = Heroics.": "ℹ️ 公開測試版：請選擇類別——一般（不使用炸彈、無火場怪力）、炸彈（即使只有一個大桶爆彈也算）或火場怪力（料理技能 お食事火事場力 發動）。炸彈＋火場怪力＝火場怪力。",
   "Open betas (OBT)": "公開測試版（OBT）",
-  "Open betas have three categories, each with its own top 3: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered). Bombs + Heroics counts as Heroics.": "公開測試版分為三個類別，各自計算前 3 名：一般（不使用炸彈、無火場怪力）、炸彈（使用炸彈，即使只有一個大桶爆彈也算）、火場怪力（料理技能「お食事火事場力」發動）。炸彈＋火場怪力算作火場怪力。",
   "Standard": "一般",
   "Bombs": "炸彈",
   "Please select a category.": "請選擇類別。",
@@ -3476,7 +3401,6 @@ const ZH = {
   "This run has been reported and is waiting to be checked. The mark disappears once the report has been handled.": "此紀錄已被回報，正在等待確認。回報處理完畢後，這個標記就會消失。",
   "No note": "沒有備註",
   "Ascendance Open Beta – the weapon performance analysis is out": "Ascendance 公開測試版——武器性能分析已發布",
-  "Runs are now split into three categories: Standard, Bombs and Heroics. The analysis uses Standard runs only.": "紀錄分為三個類別：一般、炸彈與火場怪力。分析只使用一般紀錄。",
   "Analysis posts:": "分析貼文：",
   "MHP2G TA records wiki": "MHP2G TA 紀錄 wiki",
   "All runs of this game are without Heroics – the rules of its record list don't allow it.": "本作的所有紀錄皆未使用火場怪力——其紀錄列表的規則不允許使用。",
@@ -3484,15 +3408,12 @@ const ZH = {
   "New analysis: weapon balancing across the 5th and 6th generation – how every weapon performed": "新分析：第5與第6世代的武器平衡——每種武器的表現",
   "Weapon balancing (5th & 6th gen):": "武器平衡（第5與第6世代）：",
   "Ascendance Open Beta analysis:": "Ascendance 公開測試版分析：",
-  "{t}: cross-game comparison of weapon performance – the complete 5th and 6th generation": "{t}：跨作品的武器性能比較——完整的第5與第6世代",
   "Standard: no bombs, no Heroics – Bombs and Heroics are ranked separately.": "一般：不使用炸彈、無火場怪力——炸彈與火場怪力分開計算。",
   "Bombs: runs that used bombs (even a single barrel bomb) – Standard and Heroics are ranked separately.": "炸彈：使用炸彈的紀錄（即使只有一個大桶爆彈也算）——一般與火場怪力分開計算。",
   "Heroics: the meal skill お食事火事場力 triggered – Standard and Bombs are ranked separately.": "火場怪力：料理技能 お食事火事場力 發動——一般與炸彈分開計算。",
-  "Final analysis: Dec 15, 10 pm CET on Reddit & X": "最終分析：12 月 16 日上午 5 點（台灣時間）於 Reddit 與 X 公開",
   "OBT threads:": "OBT 討論串：",
   "Day {n}": "第 {n} 天",
   "ratio vs. base Wilds": "與無印 Wilds 的比率比較",
-  "top 5 comparison, DPS output": "前 5 名比較、DPS",
   "Reddit thread": "Reddit 討論串",
   "X thread": "X 討論串",
   "collected by": "整理：",
@@ -3591,8 +3512,6 @@ const ZH = {
   "Runs per quest": "每個任務的紀錄數",
   "Runs": "紀錄",
   "Best": "最佳",
-  "Only the fastest run per quest and weapon": "每個任務與武器只取最快的紀錄",
-  "The 3 fastest runs (different channels) per quest and weapon": "每個任務與武器最快的 3 筆紀錄（不同頻道）",
   "Ignore extremes": "忽略極端值",
   "Share of runs ignored at the top and at the bottom of every weapon": "每種武器的紀錄中，從最快與最慢兩端排除的比例",
   "Heroics": "火場怪力",
@@ -3660,7 +3579,6 @@ const ZH = {
   "Lowest quest rank comes first.": "任務等級由低到高排列。",
   "NO VIDEO": "無影片",
   "= no public video – the run was checked and confirmed by the admin of the record list.": "= 沒有公開影片——已由紀錄列表的管理員確認。",
-  "{n} runs added in the last 7 days": "最近 7 天新增 {n} 筆紀錄",
   "Top 3 runs of this weapon in every quest. {order} Stronger colour = higher ratio, H = Heroics.": "此武器在每個任務的前 3 名紀錄。{order} 顏色越深 = 比率越高，H = 火場怪力。",
   "#4 = this weapon's rank in that quest, 🥇🥈🥉 = places 1 to 3. {order} Stronger colour = higher ratio. ΣHP = total monster HP, ΔHP = HP removed by the weapon alone.": "#4 = 此武器在該任務的名次，🥇🥈🥉 = 第 1 至 3 名。{order} 顏色越深 = 比率越高。ΣHP = 魔物總 HP，ΔHP = 僅由武器造成的 HP 減少量。",
   "All quests": "所有任務",
@@ -3694,8 +3612,6 @@ const ZH = {
   "Period": "期間",
   "All weapons": "所有武器",
   "Newest runs": "最新紀錄",
-  " of the selected weapons": "（所選武器）",
-  "The {n} most recently recorded runs{sel}. Rank = place of the run among all runs of that weapon in the quest, counted separately for Heroics and No Heroics (small icon on the medal). Stronger colour = higher ratio.": "最近登錄的 {n} 筆紀錄{sel}。名次 = 該紀錄在此任務中該武器所有紀錄的名次，火場怪力與無火場怪力分開計算（獎牌上的小圖示）。顏色越深 = 比率越高。",
   "Weapons: {list}": "武器：{list}",
   "Show only certain weapons": "只顯示特定武器",
   "Show all weapons": "顯示所有武器",
@@ -3714,34 +3630,23 @@ const ZH = {
   "Average ratio of every weapon after each title update. Click a column to see its ranking.": "各武器在每次版本更新後的平均比率。點擊欄位可查看排名。",
   "Average ratio of every weapon per open beta test (OBT). Click a column to see its ranking.": "各武器在每次公開測試（OBT）中的平均比率。點擊欄位可查看排名。",
   "Average ratio of every weapon per game (without open betas). Click a column to see its ranking.": "各武器在每款作品中的平均比率（不含公開測試版）。點擊欄位可查看排名。",
-  "Best: only the fastest run per quest and weapon counts.": "Best：每個任務與武器只計算最快的紀錄。",
-  "Top 3: the 3 fastest runs per quest and weapon count.": "Top 3：每個任務與武器計算最快的 3 筆紀錄。",
-  "If only a few runs have been submitted for a weapon in a quest, their clear times have a very strong effect on the average (the weapon's ratio). To avoid this, these extreme values can be ignored: the slider removes the top and bottom {p} % of each weapon's runs.": "如果某任務中某武器只有少數紀錄，它們的完成時間會對平均值（該武器的比率）影響很大。為避免這點，可以忽略這些極端值：滑桿會移除每種武器紀錄中最快與最慢各 {p} %。",
-  "Ratio = average best time of all weapons in the quest ÷ clear time; 1.00 = quest average, higher = faster.": "比率 = 該任務全武器平均最佳時間 ÷ 完成時間；1.00 = 任務平均，越高 = 越快。",
   "Runs are assigned to a title update by their YouTube upload date.": "紀錄依 YouTube 上傳日期歸入各版本更新。",
   "{n} run without upload date is not counted here (but in “By title”).": "有 {n} 筆沒有上傳日期的紀錄未計入此處（但計入「依作品」）。",
   "{n} runs without upload date are not counted here (but in “By title”).": "有 {n} 筆沒有上傳日期的紀錄未計入此處（但計入「依作品」）。",
   "No runs yet for: {list}.": "尚無紀錄：{list}。",
   "Faded cells marked * are based on fewer than {n} runs.": "標有 * 的淡色格子是基於少於 {n} 筆紀錄。",
-  "⚠️ Top 3 is active: the 3 fastest runs (different channels) per quest and weapon count. These values can be very misleading – often a weapon has only one run in a quest, and if that single run is very good or very bad, the result becomes unrealistic. Use Top 3 for a rough look only, not as an exact ranking.": "⚠️ Top 3 已啟用：每個任務與武器計算最快的 3 筆紀錄（不同頻道）。這些數值可能非常容易誤導——某武器在一個任務中常常只有一筆紀錄，如果那筆紀錄特別好或特別差，結果就會不切實際。Top 3 僅供粗略參考，不是精確排名。",
-  "❗ Heroics is included: Heroics is a 30 % damage buff and strongly changes the natural damage output of the weapons. The skill is used only by speedrunners and is not recommended for a realistic comparison. Choose “No Heroics” for a fair view.": "❗ 包含火場怪力：火場怪力是 30% 的傷害增益，會大幅改變武器原本的傷害輸出。此技能只有速通玩家使用，不建議用於實際比較。請選擇「無火場怪力」以獲得公平的結果。",
   "No title updates for {g} in the “Updates” tab yet.": "「Updates」分頁中尚無 {g} 的版本更新。",
   "No open beta with runs yet.": "尚無有紀錄的公開測試版。",
   "No game with runs yet.": "尚無有紀錄的作品。",
   "rank {r}, {runs}": "第 {r} 名，{runs}",
   "vs. {p}": "對比 {p}",
   "Ranking · {x}": "排名・{x}",
-  " · arrows: change vs. {p}": "・箭頭：與 {p} 相比的變化",
   "No runs in {x} yet.": "{x} 尚無紀錄。",
   "{g}, title update {u}": "{g}，版本更新 {u}",
   "top 3 runs per quest and weapon": "每個任務與武器的前 3 名紀錄",
-  "best run per quest and weapon": "每個任務與武器的最佳紀錄",
   "without Heroics": "無火場怪力",
   "Heroics runs only": "僅火場怪力紀錄",
   "with and without Heroics": "含與不含火場怪力",
-  "top and bottom {p} % ignored": "最快與最慢各 {p} % 已忽略",
-  "no values ignored": "未忽略任何數值",
-  "Active filters: {x}.": "目前的篩選：{x}。",
   "Maximum performance": "最大性能",
   "Realistic": "Realistic",
   "Extreme": "Extreme",
@@ -3753,12 +3658,9 @@ const ZH = {
   "<b>Extreme</b> – only the fastest Heroics run per quest and weapon": "<b>Extreme</b>——每個任務與武器只取最快的火場怪力紀錄",
   "<b>Heroics only</b> – values are not comparable with Realistic / Best": "<b>僅火場怪力</b>——數值無法與 Realistic / Best 比較",
   "Extreme: only Heroics runs (+30 % damage at low HP) – a ranking of its own, not comparable with Realistic / Best.": "Extreme：只計算火場怪力紀錄（低 HP 時傷害 +30%）——屬於獨立的排名，無法與 Realistic / Best 比較。",
-  "Up to 3 runs per quest and weapon – recommended": "每個任務與武器最多 3 筆紀錄——推薦",
-  "Recommended: “Realistic” + “No Heroics”.": "推薦：「Realistic」+「無火場怪力」。",
   "Recommended: “Realistic”.": "推薦：「Realistic」。",
   "Heroics runs are ignored here: the Heroics damage buff (+30 %) distorts the results too much and is not realistic for normal play.": "此處忽略火場怪力紀錄：火場怪力的傷害增益（+30%）會讓結果失真太多，也不符合一般遊玩的實際情況。",
   "<b>No Heroics</b> – Heroics runs are ignored (they distort the results and are not realistic)": "<b>無火場怪力</b>——忽略火場怪力紀錄（會讓結果失真，也不符合實際）",
-  "Ratio = average best time of all weapons in the quest ÷ clear time (1.00 = average, higher = faster).": "比率 = 該任務全武器平均最佳時間 ÷ 完成時間（1.00 = 平均，越高 = 越快）。",
   "Ratio = average time of the same place (1st, 2nd, 3rd) of all weapons in the quest ÷ clear time, normalised so that the weapon average is 1.00 (higher = faster).": "比率 = 該任務全武器同名次（第 1、2、3 名）的平均時間 ÷ 完成時間，並標準化使武器平均為 1.00（越高 = 越快）。",
   "Ignore extremes: removes the top and bottom {p} % of each weapon's values, so single outliers count less.": "忽略極端值：移除每種武器數值中最高與最低各 {p} %，讓單一離群值影響較小。",
   "Accuracy = how well the ranking is backed by runs: per quest and weapon the 1st run counts 60 %, the 2nd 25 %, the 3rd 15 %. The dot after each bar shows the accuracy of that weapon (green = high, yellow = medium, red = low).": "準確度 = 排名有多少紀錄支撐：每個任務與武器中，第 1 筆紀錄佔 60%，第 2 筆佔 25%，第 3 筆佔 15%。每條長條後的圓點顯示該武器的準確度（綠 = 高，黃 = 中，紅 = 低）。",
@@ -3802,10 +3704,6 @@ const ZH = {
   "Quests count by how many weapons have a run there: fully covered quests count fully, quests with only a few weapons count very little.": "任務依有紀錄的武器數計算權重：完整覆蓋的任務完全計入，只有少數武器的任務幾乎不計入。",
   "Active filters:": "目前的篩選：",
   "<b>Realistic</b> – up to 3 runs per quest and weapon, so more runs are used": "<b>Realistic</b>——每個任務與武器最多 3 筆紀錄，因此使用更多紀錄",
-  "<b>Maximum performance</b> – only the fastest run per quest and weapon": "<b>最大性能</b>——每個任務與武器只取最快的紀錄",
-  "<b>No Heroics</b> – runs without the Heroics damage buff": "<b>無火場怪力</b>——不含火場怪力傷害增益的紀錄",
-  "<b>Heroics only</b> – only runs with the Heroics damage buff": "<b>僅火場怪力</b>——只含火場怪力傷害增益的紀錄",
-  "<b>All runs</b> – with and without Heroics": "<b>所有紀錄</b>——含與不含火場怪力",
   "<b>Ignore extremes {p} %</b> – outliers at the top and bottom are left out": "<b>忽略極端值 {p} %</b>——排除最高與最低的離群值",
   "<b>Ignore extremes off</b> – every value counts": "<b>忽略極端值：關</b>——所有數值都計入",
   "run analysed": "筆紀錄已分析",
@@ -3860,18 +3758,15 @@ const ZH = {
   "Runs are collected semi-automatically: an API script reads the videos from YouTube, Heroics and everything else is checked by hand.": "紀錄是半自動收集的：API 腳本從 YouTube 讀取影片，火場怪力及其他一切由人工確認。",
   "If something still doesn't add up with an existing run – wrong time, wrong quest, NPC hunters or additional players in the quest – I'm very grateful for every report!": "如果現有的紀錄仍有不對的地方——時間錯誤、任務錯誤、任務中有 NPC 獵人或額外的玩家——非常感謝每一則回報！",
   "Rules": "規則",
-  "These rules apply to every run on this site – including runs that are already listed.": "這些規則適用於本站的每一筆紀錄——包括已經列出的紀錄。",
   "Solo runs only. Your Palico is allowed – NPC hunters, Support Hunters and other players are not.": "僅限單人紀錄。可以帶隨從艾路——NPC 獵人、支援獵人及其他玩家不行。",
   "The video must show the whole quest, from the start to the end.": "影片必須完整呈現任務，從開始到結束。",
   "The quest clear time must be visible in the video.": "影片中必須能看到任務完成時間。",
-  "All platforms are allowed (PC, PlayStation, Xbox) and ranked together.": "所有平台皆可（PC、PlayStation、Xbox），並一起排名。",
   "Key UI elements must always be on: HP, stamina, damage numbers, sharpness, ammo pouch and weapon-related UI.": "重要的 UI 必須一直開啟：HP、耐力、傷害數字、斬味、彈藥袋及武器相關 UI。",
   "Mods (PC)": "模組（PC）",
   "Mods are common on PC and can't all be detected. Listing them is not required, but it helps a lot: please name the mods you used in the video description.": "PC 上模組很常見，無法全部偵測。不強制列出，但很有幫助：請在影片說明中寫出使用的模組。",
   "Allowed": "允許",
   "Cosmetic mods that don't change physics or weapon hitboxes.": "不改變物理或武器判定的外觀模組。",
   "Fixing the monster's starting position, if that position is possible in normal gameplay.": "固定魔物的初始位置（如果該位置在正常遊玩中可能出現）。",
-  "Changing a monster's HP or size to values that are possible in normal gameplay.": "將魔物的 HP 或尺寸改為正常遊玩中可能出現的數值。",
   "Editing charms to charms that are possible in normal gameplay (check the charm tables).": "將護石改為正常遊玩中可能取得的護石（請查看護石表）。",
   "Counts as cheating": "視為作弊",
   "Changing the physics or movement of characters that take part in the hunt.": "改變參與狩獵的角色的物理或動作。",
@@ -3879,7 +3774,6 @@ const ZH = {
   "mods that use motion values from an older game version": "使用舊版本動作值的模組",
   "charms that are impossible in normal gameplay": "正常遊玩中不可能取得的護石",
   "monster HP outside the 5 normal HP rolls, or a monster size that is not possible in normal gameplay": "超出 5 種正常 HP 浮動的魔物 HP，或正常遊玩中不可能的魔物尺寸",
-  "Runs that break these rules are removed. If you notice one, please report it.": "違反這些規則的紀錄會被移除。如果你發現了，請回報。",
   "Open rules": "開啟規則",
   "Please read the rules before reporting a run.": "回報紀錄前請先閱讀規則。",
   "Please read the rules before submitting a run.": "投稿紀錄前請先閱讀規則。",
@@ -3888,9 +3782,7 @@ const ZH = {
   "They apply to every run on this site – including runs that are already listed.": "它們適用於本站的每一筆紀錄——包括已經列出的紀錄。",
   "Lowest HP roll mod, or changing a monster's size to values that are possible in normal gameplay.": "最低 HP 浮動模組，或將魔物尺寸改為正常遊玩中可能出現的數值。",
   "Allowed, but still removed": "允許，但仍會移除",
-  "So the Weapon Strength values are not distorted:": "為了不讓武器強度的數值失真：",
   "Rock spamming.": "連續使用岩石。",
-  "Very strong use of the environment against monsters with low HP.": "對低 HP 的魔物大量利用環境。",
   "Legal, but still removed": "合法，但仍會移除",
   "The main goal of this site is calculating Weapon Strength. A strong influence of the environment distorts these values too much, so the corresponding runs are removed.": "本站的主要目標是計算武器強度。環境的強烈影響會讓這些數值失真太多，因此相關紀錄會被移除。",
   "Turf wars or very strong use of the environment against relatively weak monsters or monsters with low HP.": "地盤爭奪戰，或對較弱或低 HP 的魔物大量利用環境。",
@@ -3931,8 +3823,6 @@ const ZH = {
   "Which game should be added next? Vote for it – you can vote for several games.": "下一款應該加入哪款作品？投票吧——可以投給多款作品。",
   "Important: no matter how many votes a game gets, someone first has to contact me via DM and take care of that game. I would program everything for them – automatic quest detection, Heroics detection and weapon detection. The only thing they would have to do is quickly watch the found videos and approve them. As long as a game is still in this list, nobody has volunteered yet.": "重要：無論一款作品得到多少票，都必須先有人私訊我並負責該作品。我會為他寫好一切程式——自動任務偵測、火場怪力偵測和武器偵測。他唯一要做的就是快速看過找到的影片並核准。只要一款作品還在這個列表中，就表示還沒有人自願。",
   "⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).": "⚠️ 紀錄必須比此武器與類別（有 / 無火場怪力）目前的第 3 名更快。",
-  "Current 3rd place ({w}): <strong>{t}</strong> – your time must be faster.": "目前第 3 名（{w}）：<strong>{t}</strong>——你的時間必須更快。",
-  "The top 3 for {w} is not full yet – every time counts.": "{w} 的前 3 名尚未額滿——任何時間都算。",
   "Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.": "目前第 3 名（{w}，{c}）：<strong>{t}</strong>——你的時間必須更快。",
   "The top 3 for {w} ({c}) is not full yet – every time counts.": "{w}（{c}）的前 3 名尚未額滿——任何時間都算。",
   "Please select a weapon.": "請選擇武器。",
@@ -3949,7 +3839,6 @@ const ZH = {
   "Display": "顯示方式",
   "Column": "欄位",
   "Tier list · {x}": "強度排行・{x}",
-  "Tiers are set automatically by ratio (1.00 = quest average).": "等級依比率自動決定（1.00 = 任務平均）。",
   "Tier = standard score z: how far a weapon stands out from the other weapons of the same game. So every game is measured by its own balance and stays comparable.": "等級 = 標準分數 z：與同一作品的其他武器相比突出的程度。每部作品以自身的平衡來衡量，因此作品之間也能比較。",
   "σ = spread of the ratios in this list · n = number of weapons": "σ = 此列表中比率的離散程度 · n = 武器數量",
   "The line in each bar spans the lowest to the highest ratio that still counts.": "每條長條中的線表示仍計入的最低到最高比率。",
@@ -4000,7 +3889,6 @@ const DE = {
   "🆕 Weapon Strength heavily reworked – especially the image export. It now also shows the number of runners, including archived runs of runners who were in a top 3 at least once.": "🆕 Waffenstärke stark überarbeitet – insbesondere die Exportfunktion. Es wird jetzt auch die Anzahl der Runner angezeigt, auch die im Archiv, die sich einmal in einer Top 3 befunden haben.",
   "Sharing is very welcome! Please share the <b>full image from “Save image” or “Share”</b> – it includes the calculation and all settings, so everyone can see what the values are based on. Please <b>don't post cropped screenshots</b> that only show the bars or tiers.": "Teilen ist sehr erwünscht! Bitte teile das <b>komplette Bild über „Bild speichern“ oder „Teilen“</b> – es enthält die Berechnung und alle Einstellungen, damit jeder sieht, auf welcher Datengrundlage die Werte beruhen. Bitte <b>keine zugeschnittenen Screenshots posten</b>, die nur die Balken oder Tiers zeigen.",
   "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher.": "<b>Runner</b> – verschiedene Speedrunner (Kanäle) mit dieser Waffe hier. Gezählt werden nur Runner, die es mindestens einmal in eine Top 3 geschafft haben (Bestenliste + Archiv) – also nur absolute Spitzenrunner, die echte Zahl der Spieler, die Time-Attack-Videos hochgeladen haben, ist weit höher.",
-  "Show how many different speedrunners made it into a top 3 with each weapon (leaderboard + archive)": "Zeigt, wie viele verschiedene Speedrunner es mit jeder Waffe in eine Top 3 geschafft haben (Bestenliste + Archiv)",
   "Runners": "Runner",
   "Different speedrunners": "Verschiedene Speedrunner",
   "Tier": "Tier",
@@ -4013,8 +3901,6 @@ const DE = {
   "They apply to every run on this site – including runs that are already listed. Older games follow the rules of their original leaderboards (see below).": "Sie gelten für jeden Run auf dieser Seite – auch für bereits gelistete. Ältere Spiele folgen den Regeln ihrer ursprünglichen Leaderboards (siehe unten).",
   "Heroics (5th & 6th generation)": "Heroics (5. & 6. Generation)",
   "Since the 5th generation (World, Iceborne, Rise, Sunbreak, Wilds), Heroics and No Heroics runs are strictly separated – each has its own top 3.": "Seit der 5. Generation (World, Iceborne, Rise, Sunbreak, Wilds) werden Heroics- und No-Heroics-Runs strikt getrennt – jede Kategorie hat ihre eigenen Top 3.",
-  "A run counts as Heroics if the Heroics skill was used.": "Ein Run zählt als Heroics, wenn der Heroics-Skill genutzt wurde.",
-  "Weapon Strength uses No Heroics runs (Realistic / Best) – Heroics runs only count in Extreme.": "Die Waffenstärke nutzt No-Heroics-Runs (Realistisch / Bestwert) – Heroics-Runs zählen nur bei Extrem.",
   "Offline mods that let you play the beta outside the official beta dates are allowed – as long as the gameplay itself is not changed.": "Offline-Mods, mit denen man die Beta außerhalb der offiziellen Beta-Termine spielen kann, sind erlaubt – solange das Gameplay selbst nicht verändert wird.",
   "The reason: this site wants as much data as possible on how strong the weapons are – it's not a competition with equal conditions for everyone.": "Der Grund: Diese Seite will so viele Daten wie möglich zur Waffenstärke – es ist kein Wettkampf mit gleichen Bedingungen für alle.",
   "All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.": "Alle Runs stammen aus Jeck95s MHXX/GU Speedrun Archive – es gelten seine Regeln. MHGU-Runs können hier nicht eingereicht oder gemeldet werden.",
@@ -4083,7 +3969,6 @@ const DE = {
   "Loading…": "Lädt …",
   "ℹ️ Open beta: choose the category – Standard (no bombs, no Heroics), Bombs (even a single barrel bomb) or Heroics (meal skill お食事火事場力 triggered). Bombs + Heroics = Heroics.": "ℹ️ Open Beta: Wähle die Kategorie – Standard (keine Bomben, keine Heroics), Bomben (auch eine einzelne Fassbombe) oder Heroics (Essensskill お食事火事場力 ausgelöst). Bomben + Heroics = Heroics.",
   "Open betas (OBT)": "Open Betas (OBT)",
-  "Open betas have three categories, each with its own top 3: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered). Bombs + Heroics counts as Heroics.": "Open Betas haben drei Kategorien mit jeweils eigenen Top 3: Standard (keine Bomben, keine Heroics), Bomben (jeder Einsatz von Bomben, auch eine einzelne Fassbombe) und Heroics (Essensskill お食事火事場力 ausgelöst). Bomben + Heroics zählt als Heroics.",
   "Standard": "Standard",
   "Bombs": "Bomben",
   "Please select a category.": "Bitte wähle eine Kategorie.",
@@ -4097,7 +3982,6 @@ const DE = {
   "This run has been reported and is waiting to be checked. The mark disappears once the report has been handled.": "Dieser Run wurde gemeldet und wartet auf die Prüfung. Das Zeichen verschwindet, sobald die Meldung bearbeitet ist.",
   "No note": "Keine Notiz",
   "Ascendance Open Beta – the weapon performance analysis is out": "Ascendance Open Beta – die Waffen-Performance-Analyse ist veröffentlicht",
-  "Runs are now split into three categories: Standard, Bombs and Heroics. The analysis uses Standard runs only.": "Runs sind in drei Kategorien eingeteilt: Standard, Bomben und Heroics. Die Analyse nutzt nur Standard-Runs.",
   "Analysis posts:": "Analyse-Beiträge:",
   "MHP2G TA records wiki": "MHP2G-TA-Rekord-Wiki",
   "All runs of this game are without Heroics – the rules of its record list don't allow it.": "Alle Runs dieses Spiels sind ohne Heroics – die Regeln der Rekordliste erlauben es nicht.",
@@ -4105,15 +3989,12 @@ const DE = {
   "New analysis: weapon balancing across the 5th and 6th generation – how every weapon performed": "Neue Analyse: Waffen-Balancing der 5. und 6. Generation – wie jede Waffe abgeschnitten hat",
   "Weapon balancing (5th & 6th gen):": "Waffen-Balancing (5. & 6. Gen):",
   "Ascendance Open Beta analysis:": "Analyse der Ascendance Open Beta:",
-  "{t}: cross-game comparison of weapon performance – the complete 5th and 6th generation": "{t}: spielübergreifender Vergleich der Waffen-Performance – komplette 5. und 6. Generation",
   "Standard: no bombs, no Heroics – Bombs and Heroics are ranked separately.": "Standard: keine Bomben, keine Heroics – Bomben und Heroics werden getrennt gewertet.",
   "Bombs: runs that used bombs (even a single barrel bomb) – Standard and Heroics are ranked separately.": "Bomben: Runs mit Bomben (auch eine einzelne Fassbombe) – Standard und Heroics werden getrennt gewertet.",
   "Heroics: the meal skill お食事火事場力 triggered – Standard and Bombs are ranked separately.": "Heroics: Essensskill お食事火事場力 ausgelöst – Standard und Bomben werden getrennt gewertet.",
-  "Final analysis: Dec 15, 10 pm CET on Reddit & X": "Letzte Analyse: 15.12., 22 Uhr auf Reddit & X",
   "OBT threads:": "OBT-Threads:",
   "Day {n}": "Tag {n}",
   "ratio vs. base Wilds": "Ratio-Vergleich mit Wilds",
-  "top 5 comparison, DPS output": "Top-5-Vergleich, DPS",
   "Reddit thread": "Reddit-Thread",
   "X thread": "X-Thread",
   "collected by": "gesammelt von",
@@ -4212,8 +4093,6 @@ const DE = {
   "Runs per quest": "Runs pro Quest",
   "Runs": "Runs",
   "Best": "Bestzeit",
-  "Only the fastest run per quest and weapon": "Nur der schnellste Run pro Quest und Waffe",
-  "The 3 fastest runs (different channels) per quest and weapon": "Die 3 schnellsten Runs (verschiedene Kanäle) pro Quest und Waffe",
   "Ignore extremes": "Extremwerte ignorieren",
   "Share of runs ignored at the top and at the bottom of every weapon": "Anteil der Runs, die oben und unten bei jeder Waffe ignoriert werden",
   "Heroics": "Heroics",
@@ -4281,7 +4160,6 @@ const DE = {
   "Lowest quest rank comes first.": "Niedrigste Queststufe zuerst.",
   "NO VIDEO": "KEIN VIDEO",
   "= no public video – the run was checked and confirmed by the admin of the record list.": "= kein öffentliches Video – der Run wurde vom Admin der Rekordliste geprüft und bestätigt.",
-  "{n} runs added in the last 7 days": "{n} Runs in den letzten 7 Tagen hinzugefügt",
   "Top 3 runs of this weapon in every quest. {order} Stronger colour = higher ratio, H = Heroics.": "Top-3-Runs dieser Waffe in jeder Quest. {order} Kräftigere Farbe = höhere Ratio, H = Heroics.",
   "#4 = this weapon's rank in that quest, 🥇🥈🥉 = places 1 to 3. {order} Stronger colour = higher ratio. ΣHP = total monster HP, ΔHP = HP removed by the weapon alone.": "#4 = Platz dieser Waffe in der Quest, 🥇🥈🥉 = Plätze 1 bis 3. {order} Kräftigere Farbe = höhere Ratio. ΣHP = Gesamt-HP der Monster, ΔHP = HP, die nur die Waffe abzieht.",
   "All quests": "Alle Quests",
@@ -4315,8 +4193,6 @@ const DE = {
   "Period": "Zeitraum",
   "All weapons": "Alle Waffen",
   "Newest runs": "Neueste Runs",
-  " of the selected weapons": " der gewählten Waffen",
-  "The {n} most recently recorded runs{sel}. Rank = place of the run among all runs of that weapon in the quest, counted separately for Heroics and No Heroics (small icon on the medal). Stronger colour = higher ratio.": "Die {n} zuletzt eingetragenen Runs{sel}. Platz = Platz des Runs unter allen Runs dieser Waffe in der Quest, getrennt gezählt für Heroics und ohne Heroics (kleines Icon an der Medaille). Kräftigere Farbe = höhere Ratio.",
   "Weapons: {list}": "Waffen: {list}",
   "Show only certain weapons": "Nur bestimmte Waffen zeigen",
   "Show all weapons": "Alle Waffen zeigen",
@@ -4335,34 +4211,23 @@ const DE = {
   "Average ratio of every weapon after each title update. Click a column to see its ranking.": "Durchschnittliche Ratio jeder Waffe nach jedem Title Update. Klick auf eine Spalte zeigt ihre Rangliste.",
   "Average ratio of every weapon per open beta test (OBT). Click a column to see its ranking.": "Durchschnittliche Ratio jeder Waffe pro Open-Beta-Test (OBT). Klick auf eine Spalte zeigt ihre Rangliste.",
   "Average ratio of every weapon per game (without open betas). Click a column to see its ranking.": "Durchschnittliche Ratio jeder Waffe pro Spiel (ohne Open Betas). Klick auf eine Spalte zeigt ihre Rangliste.",
-  "Best: only the fastest run per quest and weapon counts.": "Bestzeit: Nur der schnellste Run pro Quest und Waffe zählt.",
-  "Top 3: the 3 fastest runs per quest and weapon count.": "Top 3: Die 3 schnellsten Runs pro Quest und Waffe zählen.",
-  "If only a few runs have been submitted for a weapon in a quest, their clear times have a very strong effect on the average (the weapon's ratio). To avoid this, these extreme values can be ignored: the slider removes the top and bottom {p} % of each weapon's runs.": "Wurden für eine Waffe in einer Quest nur wenige Runs eingereicht, haben ihre Clear-Zeiten einen sehr starken Einfluss auf den Durchschnitt (die Ratio der Waffe). Um das zu vermeiden, können diese Extremwerte ignoriert werden: Der Regler entfernt die obersten und untersten {p} % der Runs jeder Waffe.",
-  "Ratio = average best time of all weapons in the quest ÷ clear time; 1.00 = quest average, higher = faster.": "Ratio = durchschnittliche Bestzeit aller Waffen in der Quest ÷ Clear-Zeit; 1.00 = Quest-Durchschnitt, höher = schneller.",
   "Runs are assigned to a title update by their YouTube upload date.": "Runs werden über ihr YouTube-Upload-Datum einem Title Update zugeordnet.",
   "{n} run without upload date is not counted here (but in “By title”).": "{n} Run ohne Upload-Datum wird hier nicht gezählt (aber in „Nach Titel“).",
   "{n} runs without upload date are not counted here (but in “By title”).": "{n} Runs ohne Upload-Datum werden hier nicht gezählt (aber in „Nach Titel“).",
   "No runs yet for: {list}.": "Noch keine Runs für: {list}.",
   "Faded cells marked * are based on fewer than {n} runs.": "Blasse Zellen mit * beruhen auf weniger als {n} Runs.",
-  "⚠️ Top 3 is active: the 3 fastest runs (different channels) per quest and weapon count. These values can be very misleading – often a weapon has only one run in a quest, and if that single run is very good or very bad, the result becomes unrealistic. Use Top 3 for a rough look only, not as an exact ranking.": "⚠️ Top 3 ist aktiv: Die 3 schnellsten Runs (verschiedene Kanäle) pro Quest und Waffe zählen. Diese Werte können sehr irreführend sein – oft hat eine Waffe in einer Quest nur einen Run, und ist dieser sehr gut oder sehr schlecht, wird das Ergebnis unrealistisch. Top 3 nur für einen groben Eindruck nutzen, nicht als genaue Rangliste.",
-  "❗ Heroics is included: Heroics is a 30 % damage buff and strongly changes the natural damage output of the weapons. The skill is used only by speedrunners and is not recommended for a realistic comparison. Choose “No Heroics” for a fair view.": "❗ Heroics ist eingerechnet: Heroics ist ein Schadensbuff von 30 % und verändert den natürlichen Schaden der Waffen stark. Der Skill wird nur von Speedrunnern genutzt und ist für einen realistischen Vergleich nicht empfohlen. Wähle „Ohne Heroics“ für eine faire Ansicht.",
   "No title updates for {g} in the “Updates” tab yet.": "Noch keine Title Updates für {g} im Tab „Updates“.",
   "No open beta with runs yet.": "Noch keine Open Beta mit Runs.",
   "No game with runs yet.": "Noch kein Spiel mit Runs.",
   "rank {r}, {runs}": "Platz {r}, {runs}",
   "vs. {p}": "vs. {p}",
   "Ranking · {x}": "Rangliste · {x}",
-  " · arrows: change vs. {p}": " · Pfeile: Änderung vs. {p}",
   "No runs in {x} yet.": "Noch keine Runs in {x}.",
   "{g}, title update {u}": "{g}, Title Update {u}",
   "top 3 runs per quest and weapon": "Top-3-Runs pro Quest und Waffe",
-  "best run per quest and weapon": "bester Run pro Quest und Waffe",
   "without Heroics": "ohne Heroics",
   "Heroics runs only": "nur Heroics-Runs",
   "with and without Heroics": "mit und ohne Heroics",
-  "top and bottom {p} % ignored": "oberste und unterste {p} % ignoriert",
-  "no values ignored": "keine Werte ignoriert",
-  "Active filters: {x}.": "Aktive Filter: {x}.",
   "Maximum performance": "Maximale Leistung",
   "Realistic": "Realistisch",
   "Extreme": "Extrem",
@@ -4374,12 +4239,9 @@ const DE = {
   "<b>Extreme</b> – only the fastest Heroics run per quest and weapon": "<b>Extrem</b> – nur der schnellste Heroics-Run pro Quest und Waffe",
   "<b>Heroics only</b> – values are not comparable with Realistic / Best": "<b>Nur Heroics</b> – Werte sind nicht mit Realistisch / Bestzeit vergleichbar",
   "Extreme: only Heroics runs (+30 % damage at low HP) – a ranking of its own, not comparable with Realistic / Best.": "Extrem: nur Heroics-Runs (+30 % Schaden bei wenig HP) – eine eigene Rangliste, nicht mit Realistisch / Bestzeit vergleichbar.",
-  "Up to 3 runs per quest and weapon – recommended": "Bis zu 3 Runs pro Quest und Waffe – empfohlen",
-  "Recommended: “Realistic” + “No Heroics”.": "Empfohlen: „Realistisch“ + „Ohne Heroics“.",
   "Recommended: “Realistic”.": "Empfohlen: „Realistisch“.",
   "Heroics runs are ignored here: the Heroics damage buff (+30 %) distorts the results too much and is not realistic for normal play.": "Heroics-Runs werden hier ignoriert: Der Heroics-Schadensbuff (+30 %) verzerrt die Ergebnisse zu stark und ist für normales Spielen nicht realistisch.",
   "<b>No Heroics</b> – Heroics runs are ignored (they distort the results and are not realistic)": "<b>Ohne Heroics</b> – Heroics-Runs werden ignoriert (sie verzerren die Ergebnisse und sind nicht realistisch)",
-  "Ratio = average best time of all weapons in the quest ÷ clear time (1.00 = average, higher = faster).": "Ratio = durchschnittliche Bestzeit aller Waffen in der Quest ÷ Clear-Zeit (1.00 = Durchschnitt, höher = schneller).",
   "Ratio = average time of the same place (1st, 2nd, 3rd) of all weapons in the quest ÷ clear time, normalised so that the weapon average is 1.00 (higher = faster).": "Ratio = Durchschnittszeit desselben Platzes (1., 2., 3.) aller Waffen in der Quest ÷ Clear-Zeit, so normiert, dass der Waffendurchschnitt 1.00 ist (höher = schneller).",
   "Ignore extremes: removes the top and bottom {p} % of each weapon's values, so single outliers count less.": "Extremwerte ignorieren: entfernt die obersten und untersten {p} % der Werte jeder Waffe, damit einzelne Ausreißer weniger zählen.",
   "Accuracy = how well the ranking is backed by runs: per quest and weapon the 1st run counts 60 %, the 2nd 25 %, the 3rd 15 %. The dot after each bar shows the accuracy of that weapon (green = high, yellow = medium, red = low).": "Genauigkeit = wie gut die Rangliste durch Runs belegt ist: pro Quest und Waffe zählt der 1. Run 60 %, der 2. 25 %, der 3. 15 %. Der Punkt hinter jedem Balken zeigt die Genauigkeit dieser Waffe (grün = hoch, gelb = mittel, rot = niedrig).",
@@ -4423,10 +4285,6 @@ const DE = {
   "Quests count by how many weapons have a run there: fully covered quests count fully, quests with only a few weapons count very little.": "Quests zählen danach, wie viele Waffen dort einen Run haben: voll besetzte Quests zählen voll, Quests mit nur wenigen Waffen zählen sehr wenig.",
   "Active filters:": "Aktive Filter:",
   "<b>Realistic</b> – up to 3 runs per quest and weapon, so more runs are used": "<b>Realistisch</b> – bis zu 3 Runs pro Quest und Waffe, es fließen also mehr Runs ein",
-  "<b>Maximum performance</b> – only the fastest run per quest and weapon": "<b>Maximale Leistung</b> – nur der schnellste Run pro Quest und Waffe",
-  "<b>No Heroics</b> – runs without the Heroics damage buff": "<b>Ohne Heroics</b> – Runs ohne den Heroics-Schadensbuff",
-  "<b>Heroics only</b> – only runs with the Heroics damage buff": "<b>Nur Heroics</b> – nur Runs mit dem Heroics-Schadensbuff",
-  "<b>All runs</b> – with and without Heroics": "<b>Alle Runs</b> – mit und ohne Heroics",
   "<b>Ignore extremes {p} %</b> – outliers at the top and bottom are left out": "<b>Extremwerte ignorieren {p} %</b> – Ausreißer oben und unten werden weggelassen",
   "<b>Ignore extremes off</b> – every value counts": "<b>Extremwerte ignorieren aus</b> – jeder Wert zählt",
   "run analysed": "Run ausgewertet",
@@ -4481,18 +4339,15 @@ const DE = {
   "Runs are collected semi-automatically: an API script reads the videos from YouTube, Heroics and everything else is checked by hand.": "Runs werden halbautomatisch gesammelt: Ein API-Skript liest die Videos von YouTube, Heroics und alles andere wird von Hand geprüft.",
   "If something still doesn't add up with an existing run – wrong time, wrong quest, NPC hunters or additional players in the quest – I'm very grateful for every report!": "Wenn bei einem vorhandenen Run trotzdem etwas nicht stimmt – falsche Zeit, falsche Quest, NPC-Jäger oder weitere Spieler in der Quest – bin ich für jede Meldung sehr dankbar!",
   "Rules": "Regeln",
-  "These rules apply to every run on this site – including runs that are already listed.": "Diese Regeln gelten für jeden Run auf dieser Seite – auch für Runs, die schon eingetragen sind.",
   "Solo runs only. Your Palico is allowed – NPC hunters, Support Hunters and other players are not.": "Nur Solo-Runs. Dein Palico ist erlaubt – NPC-Jäger, Support-Jäger und andere Spieler nicht.",
   "The video must show the whole quest, from the start to the end.": "Das Video muss die ganze Quest zeigen, vom Anfang bis zum Ende.",
   "The quest clear time must be visible in the video.": "Die Abschlusszeit der Quest muss im Video zu sehen sein.",
-  "All platforms are allowed (PC, PlayStation, Xbox) and ranked together.": "Alle Plattformen sind erlaubt (PC, PlayStation, Xbox) und werden gemeinsam gewertet.",
   "Key UI elements must always be on: HP, stamina, damage numbers, sharpness, ammo pouch and weapon-related UI.": "Wichtige UI-Elemente müssen immer an sein: HP, Ausdauer, Schadenszahlen, Schärfe, Munitionsbeutel und waffenbezogene UI.",
   "Mods (PC)": "Mods (PC)",
   "Mods are common on PC and can't all be detected. Listing them is not required, but it helps a lot: please name the mods you used in the video description.": "Mods sind auf dem PC verbreitet und lassen sich nicht alle erkennen. Angeben ist keine Pflicht, hilft aber sehr: Bitte nenne die genutzten Mods in der Videobeschreibung.",
   "Allowed": "Erlaubt",
   "Cosmetic mods that don't change physics or weapon hitboxes.": "Kosmetische Mods, die weder Physik noch Waffen-Hitboxen verändern.",
   "Fixing the monster's starting position, if that position is possible in normal gameplay.": "Die Startposition des Monsters festlegen, wenn diese Position im normalen Spiel möglich ist.",
-  "Changing a monster's HP or size to values that are possible in normal gameplay.": "HP oder Größe eines Monsters auf Werte ändern, die im normalen Spiel möglich sind.",
   "Editing charms to charms that are possible in normal gameplay (check the charm tables).": "Talismane zu Talismanen bearbeiten, die im normalen Spiel möglich sind (Talisman-Tabellen prüfen).",
   "Counts as cheating": "Gilt als Cheaten",
   "Changing the physics or movement of characters that take part in the hunt.": "Physik oder Bewegung von Charakteren verändern, die an der Jagd teilnehmen.",
@@ -4500,7 +4355,6 @@ const DE = {
   "mods that use motion values from an older game version": "Mods, die Motion Values einer älteren Spielversion nutzen",
   "charms that are impossible in normal gameplay": "Talismane, die im normalen Spiel unmöglich sind",
   "monster HP outside the 5 normal HP rolls, or a monster size that is not possible in normal gameplay": "Monster-HP außerhalb der 5 normalen HP-Rolls oder eine Monstergröße, die im normalen Spiel nicht möglich ist",
-  "Runs that break these rules are removed. If you notice one, please report it.": "Runs, die gegen diese Regeln verstoßen, werden entfernt. Wenn dir einer auffällt, melde ihn bitte.",
   "Open rules": "Regeln öffnen",
   "Please read the rules before reporting a run.": "Bitte lies die Regeln, bevor du einen Run meldest.",
   "Please read the rules before submitting a run.": "Bitte lies die Regeln, bevor du einen Run einreichst.",
@@ -4509,9 +4363,7 @@ const DE = {
   "They apply to every run on this site – including runs that are already listed.": "Sie gelten für jeden Run auf dieser Seite – auch für Runs, die schon eingetragen sind.",
   "Lowest HP roll mod, or changing a monster's size to values that are possible in normal gameplay.": "Mod für den niedrigsten HP-Roll oder die Größe eines Monsters auf Werte ändern, die im normalen Spiel möglich sind.",
   "Allowed, but still removed": "Erlaubt, wird aber trotzdem entfernt",
-  "So the Weapon Strength values are not distorted:": "Damit die Werte der Waffenstärke nicht verfälscht werden:",
   "Rock spamming.": "Rock Spamming.",
-  "Very strong use of the environment against monsters with low HP.": "Sehr starker Einsatz der Umgebung gegen Monster mit wenig HP.",
   "Legal, but still removed": "Legal, wird aber trotzdem entfernt",
   "The main goal of this site is calculating Weapon Strength. A strong influence of the environment distorts these values too much, so the corresponding runs are removed.": "Hauptziel dieser Seite ist die Berechnung der Waffenstärke. Ein starker Einfluss der Umgebung verfälscht diese Werte zu sehr, daher werden die betreffenden Runs entfernt.",
   "Turf wars or very strong use of the environment against relatively weak monsters or monsters with low HP.": "Revierkämpfe oder sehr starker Einsatz der Umgebung gegen verhältnismäßig schwache Monster oder Monster mit wenig HP.",
@@ -4552,8 +4404,6 @@ const DE = {
   "Which game should be added next? Vote for it – you can vote for several games.": "Welches Spiel soll als Nächstes dazukommen? Stimm ab – du kannst für mehrere Spiele stimmen.",
   "Important: no matter how many votes a game gets, someone first has to contact me via DM and take care of that game. I would program everything for them – automatic quest detection, Heroics detection and weapon detection. The only thing they would have to do is quickly watch the found videos and approve them. As long as a game is still in this list, nobody has volunteered yet.": "Wichtig: Egal wie viele Stimmen ein Spiel bekommt – zuerst muss mich jemand per DM kontaktieren und sich um dieses Spiel kümmern. Ich würde alles für diese Person programmieren: automatische Quest-, Heroics- und Waffenerkennung. Sie müsste nur kurz die gefundenen Videos ansehen und freigeben. Solange ein Spiel noch in dieser Liste steht, hat sich noch niemand dafür gemeldet.",
   "⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).": "⚠️ Der Run muss schneller sein als der aktuelle 3. Platz dieser Waffe und Kategorie (mit / ohne Heroics).",
-  "Current 3rd place ({w}): <strong>{t}</strong> – your time must be faster.": "Aktueller 3. Platz ({w}): <strong>{t}</strong> – deine Zeit muss schneller sein.",
-  "The top 3 for {w} is not full yet – every time counts.": "Die Top 3 für {w} sind noch nicht voll – jede Zeit zählt.",
   "Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.": "Aktueller 3. Platz ({w}, {c}): <strong>{t}</strong> – deine Zeit muss schneller sein.",
   "The top 3 for {w} ({c}) is not full yet – every time counts.": "Die Top 3 für {w} ({c}) sind noch nicht voll – jede Zeit zählt.",
   "Please select a weapon.": "Bitte eine Waffe auswählen.",
@@ -4570,7 +4420,6 @@ const DE = {
   "Display": "Darstellung",
   "Column": "Spalte",
   "Tier list · {x}": "Tierliste · {x}",
-  "Tiers are set automatically by ratio (1.00 = quest average).": "Tiers werden automatisch nach Ratio festgelegt (1.00 = Quest-Durchschnitt).",
   "Tier = standard score z: how far a weapon stands out from the other weapons of the same game. So every game is measured by its own balance and stays comparable.": "Tier = Standardwert z: wie stark eine Waffe aus den anderen Waffen desselben Spiels heraussticht. So wird jedes Spiel an seiner eigenen Balance gemessen und bleibt vergleichbar.",
   "σ = spread of the ratios in this list · n = number of weapons": "σ = Streuung der Ratios in dieser Liste · n = Anzahl der Waffen",
   "The line in each bar spans the lowest to the highest ratio that still counts.": "Die Linie in jedem Balken reicht von der niedrigsten bis zur höchsten Ratio, die noch zählt.",
@@ -5568,19 +5417,44 @@ function showActiveGame() {
 
 /* small "new" mark on quest tiles: icons/UI/new.png (until it exists: a red circle with "!") */
 const newMark = () => `<span class="qnew" title="${esc(tr("New runs in the last 7 days (upload date)"))}"><img src="${UI_DIR}new.png" alt="" onerror="this.replaceWith('!')"></span>`;
+/* quests of a game with a run uploaded (YouTube date) in the last 7 days, leaderboard + archive */
+function newQuests(game) {
+  const from = isoDay(new Date(Date.now() - 7 * 864e5)), out = new Set();
+  for (const r of state.runs.concat(Array.isArray(calArchive) ? calArchive : [])) if (r.game === game && /^\d{4}-\d\d-\d\d$/.test(r.date || "") && r.date >= from) out.add(r.quest);
+  return out;
+}
+/* quest groups of a game (only MHGU: G1–G2, G3–G4, Hyper …) in the order of the quest IDs */
+function questGroups(game) {
+  if (!GAME_RULES[game]) return [];
+  return [...new Set(state.quests.filter(q => q.game === game).sort((a, b) => a.order - b.order).map(q => q.group))].filter(Boolean);
+}
+const groupButtons = (gnames, qs, newQ, cur) => gnames.map(gn => `<button type="button" data-g="${esc(gn)}" aria-pressed="${gn === cur}">${esc(tr(gn))}` +
+  `<small>${qs.filter(q => q.group === gn).length}</small>${qs.some(q => q.group === gn && newQ.has(q.quest)) ? newMark() : ""}</button>`).join("");
+/* Overview / By weapon with many quests (MHGU: ~300): the same group buttons above the table, plus "All".
+   Returns the quests to show; the chosen group is shared with "By quest". */
+function groupedQuests() {
+  const qs = questsOf(state.game), gnames = questGroups(state.game), bar = document.getElementById("qgBar");
+  if (!bar || gnames.length < 2) return qs;
+  if (!gnames.includes(state.qgroup)) state.qgroup = (qs.find(q => q.quest === state.quest) || {}).group || gnames[0];
+  const cur = state.qgAll ? "" : state.qgroup;
+  bar.hidden = false;
+  bar.setAttribute("aria-label", tr("Quest group"));
+  bar.innerHTML = groupButtons(gnames, qs, newQuests(state.game), cur) + `<button type="button" data-g="" aria-pressed="${!cur}">${esc(tr("All quests"))}<small>${qs.length}</small></button>`;
+  bar.onclick = e => { const b = e.target.closest("button"); if (!b) return; state.qgAll = !b.dataset.g; if (b.dataset.g) state.qgroup = b.dataset.g; render(); };
+  return cur ? qs.filter(q => q.group === cur) : qs;
+}
+/* name of the group shown in Overview / By weapon ("" = all quests or a game without groups) */
+const shownGroup = () => (state.view === "table" || state.view === "weapon") && !state.qgAll && questGroups(state.game).length > 1 ? state.qgroup || "" : "";
 function renderSidebar() {
   const wrap = document.getElementById("sideList");
   const sel = document.getElementById("sideSelect");
   wrap.innerHTML = ""; sel.innerHTML = "";
   if (state.view === "quest") {
-    const qs = questsOf(state.game);
-    // quests with a run uploaded (YouTube date) in the last 7 days
-    const from7 = isoDay(new Date(Date.now() - 7 * 864e5)), newQ = new Set();
-    for (const r of state.runs.concat(Array.isArray(calArchive) ? calArchive : [])) if (r.game === state.game && /^\d{4}-\d\d-\d\d$/.test(r.date || "") && r.date >= from7) newQ.add(r.quest);
+    const qs = questsOf(state.game), newQ = newQuests(state.game);
     // phones: with very many quests (MHGU: ~300) a dropdown instead of the tile grid
     // MHGU: quests grouped like the record archive (G1–G2, G3–G4, Hyper, Deviants, EX & Arena) –
     // one button per group, only the tiles of the chosen group are shown (phones too, no long dropdown)
-    const gnames = GAME_RULES[state.game] ? [...new Set(qs.map(q => q.group))].filter(Boolean) : [];
+    const gnames = questGroups(state.game);
     const grouped = gnames.length > 1;
     document.body.classList.toggle("manyq", !grouped && qs.length > 80);
     let groups = [[tr("Quests"), qs]];
@@ -5590,8 +5464,7 @@ function renderSidebar() {
       if (cur && state.qgFor !== state.quest) { state.qgroup = cur.group; state.qgFor = state.quest; }
       if (!gnames.includes(state.qgroup)) state.qgroup = cur && cur.group || gnames[0];
       const chips = document.createElement("div"); chips.className = "qgroups"; chips.setAttribute("role", "group"); chips.setAttribute("aria-label", tr("Quest group"));
-      chips.innerHTML = gnames.map(gn => { const nn = qs.some(q => q.group === gn && newQ.has(q.quest));
-        return `<button type="button" data-g="${esc(gn)}" aria-pressed="${gn === state.qgroup}">${esc(tr(gn))}<small>${qs.filter(q => q.group === gn).length}</small>${nn ? newMark() : ""}</button>`; }).join("");
+      chips.innerHTML = groupButtons(gnames, qs, newQ, state.qgroup);
       chips.onclick = e => { const b = e.target.closest("button"); if (b) { state.qgroup = b.dataset.g; renderSidebar(); } };
       wrap.append(chips);
       groups = [[tr(state.qgroup), qs.filter(q => q.group === state.qgroup)]];
@@ -5780,6 +5653,7 @@ function render() {
   rowsEl.hidden = inTable;
   tableEl.hidden = !inTable;
   document.getElementById("wsChart").hidden = state.view !== "strength";
+  document.getElementById("qgBar").hidden = true;   // shown again by groupedQuests()
   if (state.view === "hof") renderHallOfFame();
   else if (state.view === "posts") renderPostsView();
   else if (state.view === "strength") renderStrengthView();
@@ -5948,7 +5822,7 @@ function renderWeaponView() {
     ? tr("Top 3 runs of this weapon in every quest. {order} Stronger colour = higher ratio, H = Heroics.", { order })
     : tr("#4 = this weapon's rank in that quest, 🥇🥈🥉 = places 1 to 3. {order} Stronger colour = higher ratio. ΣHP = total monster HP, ΔHP = HP removed by the weapon alone.", { order })].concat(metricHints()));
 
-  const entries = questsOf(state.game).map(q => {
+  const entries = groupedQuests().map(q => {
     const board = weaponBoard(q);
     return { q, board, list: board.lists[w.k].slice(0, state.depth), rank: board.rank[w.k] };
   });
@@ -6053,7 +5927,8 @@ function renderTableView() {
   const tableEl = document.getElementById("table");
   title.innerHTML = `<h2>${tr("All quests")}</h2><p>${tr("Best run per weapon. Stronger colour = higher ratio. Hover a quest for its full name, click to open it.")}</p>`;
   setNote(metricHints());
-  const qs = questsOf(state.game);
+  const qs = groupedQuests();
+  if (shownGroup()) title.querySelector("h2").append(" · " + tr(shownGroup()));
   const groups = [["", qs]];
 
   let html = `<table class="matrix"><thead><tr><th class="qcol" scope="col">${tr("Quest")}</th>` +
@@ -6637,14 +6512,6 @@ function trimmedMeanW(items, pct) {
 const WS_PRIOR = 3;
 /* missing top-3 runs in a quest pull the weapon's quest value towards 1.00: same shares as the accuracy (60 / 25 / 15 %) */
 const WS_DAMP = { 1: 0.40, 2: 0.15, 3: 0 };
-function dampedMean(items, pct) {
-  const v = [...items].sort((a, b) => a.v - b.v), n = v.length;
-  if (!n) return null;
-  const k = Math.floor(Math.floor(n * 2 * pct / 100) / 2);
-  const keep = v.slice(k, n - k);
-  const W = keep.reduce((a, x) => a + x.w, 0), S = keep.reduce((a, x) => a + x.v * x.w, 0);
-  return (S + WS_PRIOR * 1) / (W + WS_PRIOR);
-}
 function trimmedMean(vals, pct) {
   const v = [...vals].sort((a, b) => a - b), n = v.length;
   if (!n) return null;
@@ -6772,6 +6639,7 @@ async function t3Shot(toX, btn) {
     const bg = getComputedStyle(document.body).backgroundColor;
     const pressed = id => document.querySelector(`#${id} button[aria-pressed="true"]`)?.textContent.trim() || "";
     const filters = [tr("Top 3"), pressed("metricSeg")];
+    if (shownGroup()) filters.push(tr(shownGroup()));
     const beta = heroUntracked(state.game) === "beta";
     if (!beta) filters.push(pressed("heroSeg"));
     // open betas: the category (Standard / Bombs / Heroics) with its icon + one line on what it means
@@ -7068,7 +6936,6 @@ function renderStrengthView() {
     cols = [...state.games].reverse().filter(g => /β/.test(g) === obt).map(g => ({ key: g, label: g, sub: gname(g) !== g ? gname(g).replace(/^Monster Hunter:? /, "").replace(/^モンスターハンター[：:]?\s*/, "") : "", title: gname(g), pick: x => x.r.game === g }));
   }
   const noHeroSkill = state.wsMode === "obt" || (byUpdate && heroUntracked(state.game) === "beta");   // betas have no Heroics skill
-  const heroTxt = noHeroSkill ? "" : state.wsHero === "no" ? tr(" Runs without Heroics only.") : state.wsHero === "only" ? tr(" Heroics runs only.") : "";
   title.innerHTML = byUpdate
     ? `<h2>${tr("Weapon Strength · {g}", { g: esc(gname(state.game)) })} <em class="excl">${tr("Exclusive")}</em></h2><p>${tr("Average ratio of every weapon after each title update. Click a column to see its ranking.")}</p>`
     : state.wsMode === "obt"
@@ -7277,6 +7144,12 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V235", when: "21.12.2026 21:15", items: [
+    "MHGU: the quest group buttons (G1–G2, G3–G4, Hyper …) are now in Overview and By weapon too, so there is much less scrolling – “All quests” shows everything. The chosen group is kept between these two views.",
+    "Phones, Top 3: the NEW / LATEST / NO VIDEO / PHOTO sticker has its own line and no longer covers the hunter style or the runner name.",
+    "Cleaned up: unused translations and styles removed (smaller page).",
+    "Links shared on X, Reddit or Discord now show a large preview image.",
+    "Search engines and link previews: descriptions now mention Generations Ultimate and Freedom Unite." ] },
   { v: "V234", when: "21.12.2026 20:58", items: [
     "Icons load faster: the page knows which icon files exist instead of trying several file names.",
     "Weapon Strength image: tier letters now use the exact values (before: rounded), so they always match the tier list.",
