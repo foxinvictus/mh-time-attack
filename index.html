@@ -1903,6 +1903,7 @@
     .quickbar button img { width: 24px; height: 24px; }
     .quickbar button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   }
+  .rn-ico { height: 1.35em; width: auto; vertical-align: -.3em; margin-right: .35em; filter: drop-shadow(0 0 1px rgba(0,0,0,.75)); }
 </style>
 </head>
 <body>
@@ -4848,24 +4849,24 @@ const sigmaOf = vs => Math.sqrt(vs.reduce((t, v) => t + (v - 1) ** 2, 0) / (vs.l
 /* Tier borders. Fixed z borders (1.5, 0.75, 0.25, −0.25, −0.75, −1.5) can cut right between two almost equal weapons
    (0.92 = D, 0.91 = E). So: if the two weapons next to a border are closer than NEAR (z), the border moves into a clearly
    wider gap close by – at most SHIFT, so the tiers keep their meaning and the games stay comparable. Otherwise it stays.
-   Value of a gap = its width (max. 0.6; above the best / below the last weapon: 0.3) − distance to the border
-   − 0.3 if another border already sits there. The borders with the narrowest split go first. */
+   Two borders never share a gap (and none moves outside the list), so moving a border never empties a tier.
+   Value of a gap = its width (max. 0.6) − distance to the border. The borders with the narrowest split go first. */
 function tierCuts(zs) {
   const NOM = [1.5, 0.75, 0.25, -0.25, -0.75, -1.5], NEAR = 0.2, SHIFT = 0.25;
   const s = [...zs].sort((a, b) => b - a), cuts = [...NOM];
   if (s.length < 3) return cuts;
   const gaps = Array.from({ length: s.length + 1 }, (_, i) => ({ hi: i ? s[i - 1] : Infinity, lo: i < s.length ? s[i] : -Infinity }));
-  const inner = g => isFinite(g.hi) && isFinite(g.lo), width = g => Math.min(g.hi - g.lo, inner(g) ? 0.6 : 0.3);
+  const inner = g => isFinite(g.hi) && isFinite(g.lo), width = g => Math.min(g.hi - g.lo, 0.6);
   const at = b => gaps.findIndex(g => b <= g.hi && b > g.lo);
   const taken = new Set(NOM.map(at).filter(i => width(gaps[i]) >= NEAR));
   NOM.map((b, k) => ({ b, k, i: at(b) })).filter(x => width(gaps[x.i]) < NEAR).sort((a, b) => width(gaps[a.i]) - width(gaps[b.i])).forEach(({ b, k, i }) => {
     let best = { i, v: width(gaps[i]) * 1.5, c: b };
     gaps.forEach((g, j) => {
       const near = b > g.hi ? g.hi : g.lo, d = Math.abs(b - near);       // way from the border to this gap
-      if (j === i || d >= SHIFT || (Math.abs(b) === 0.25 && Math.abs(near) < 0.12)) return;   // average weapons (z ≈ 0) stay C
-      const v = width(g) - d - (taken.has(j) ? 0.3 : 0);
+      if (j === i || !inner(g) || taken.has(j) || d >= SHIFT || (Math.abs(b) === 0.25 && Math.abs(near) < 0.12)) return;   // average weapons (z ≈ 0) stay C
+      const v = width(g) - d;
       if (v <= best.v) return;
-      const mid = inner(g) ? (g.hi + g.lo) / 2 : isFinite(g.hi) ? g.hi - 0.1 : g.lo + 0.1;
+      const mid = (g.hi + g.lo) / 2;
       best = { i: j, v, c: Math.max(b === 0.25 ? 0.12 : b - SHIFT, Math.min(b === -0.25 ? -0.12 : b + SHIFT, mid)) };
     });
     cuts[k] = best.c; taken.add(best.i);
@@ -7264,7 +7265,7 @@ function renderStrengthView() {
     : tr("<b>No Heroics</b> – Heroics runs are ignored (they distort the results and are not realistic)"));
   const wsGame = byUpdate ? state.game : sel.key, nWeap = gameWeapons(wsGame).length;   // 14, MHFU 11, MHGU 15
   if (state.wsMinW > 1) fl.push(tr("<b>Quality {n}/{t}</b> – only quests where at least {n} weapons have a run", { n: state.wsMinW, t: nWeap }));
-  if (disp !== "tier" && wsRunnersOn) fl.push(tr(GAME_RULES[wsGame] ? "<b>Runners</b> – different speedrunners with a TA run for this weapon in Jeck95's archive. Only runs of this archive count – the real number of players who uploaded time attack videos is far higher."
+  if (disp !== "tier" && wsRunnersOn) fl.push(`<img class="rn-ico" src="${UI_DIR}runners.png" alt="" onerror="this.replaceWith('👤 ')">` + tr(GAME_RULES[wsGame] ? "<b>Runners</b> – different speedrunners with a TA run for this weapon in Jeck95's archive. Only runs of this archive count – the real number of players who uploaded time attack videos is far higher."
     : "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher."));
   fl.push(extreme ? tr("<b>Ignore extremes off</b> – Extreme uses the fastest runs as they are") : state.trim ? tr("<b>Ignore extremes {p} %</b> – outliers at the top and bottom are left out", { p: state.trim }) : tr("<b>Ignore extremes off</b> – every value counts"));
   // tier list: standard score – the formula is always shown (also in the saved image)
@@ -7360,6 +7361,10 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V243", when: "21.12.2026 22:44", items: [
+    "Weapon Strength: the runner icon from the bars now also stands in front of the \"Runners\" explanation (page and saved image)." ] },
+  { v: "V242", when: "21.12.2026 22:42", items: [
+    "Weapon Strength tiers: moving a tier border can no longer empty a tier (e.g. many C and no B although there was a clear gap inside)." ] },
   { v: "V241", when: "21.12.2026 22:31", items: [
     "Weapon Strength tiers: almost equal weapons are no longer split. If a tier border falls between two weapons that are less than 0.2 z apart, it moves into the next clear gap (by 0.25 z at most); otherwise it stays where it was. The borders used are shown in the formula box." ] },
   { v: "V240", when: "21.12.2026 22:26", items: [
