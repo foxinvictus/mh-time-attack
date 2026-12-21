@@ -238,7 +238,7 @@
     #games .game-tab:not(.beta), #games .game-tab.has-logo:not(.beta) { flex: 0 0 calc((100% - 12px) / 3); padding: 8px 4px; }
     #games .game-tab:not(.beta) .glogo { height: 42px; }
     /* open betas: small text chips after "OBT" – no logos */
-    #games .game-tab.beta, #games .game-tab.beta.has-logo { flex: none; flex-direction: row; align-items: center; padding: 4px 10px; border-style: dashed; border-radius: 14px; background: none; opacity: .75; }
+    #games .game-tab.beta, #games .game-tab.beta.has-logo { flex: 0 1 auto; max-width: 100%; white-space: normal; flex-direction: row; align-items: center; padding: 4px 10px; border-style: dashed; border-radius: 14px; background: none; opacity: .75; }
     #games .game-tab.beta[aria-selected="true"] { border-style: solid; opacity: 1; }
     #games .game-tab.beta .glogo, #games .game-tab.beta .gtxt { display: none; }
     #games .game-tab.beta .gbn { display: inline; font: 600 12px/1.2 "Barlow", "Noto Sans JP", sans-serif; color: var(--paper); }
@@ -701,6 +701,7 @@
     box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
   }
   .quickbar[hidden] { display: none; }
+  .quickbar .qb-lang, .qb-lang-menu { display: none; }   /* phones only */
   .qb-brand { display: inline-flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; min-width: 0; text-decoration: none; color: var(--paper); }
   .qb-brand img { width: 40px; height: 40px; object-fit: contain; align-self: center; flex: none; }
   /* medium desktop widths: drop "collected by" in the pinned bar so everything stays on one row */
@@ -1227,7 +1228,25 @@
   /* language menu: current language + ▾ + number of languages */
   .ta-lang { position: relative; display: inline-flex; }
   .lang-btn .lang-caret { font-style: normal; font-size: 10px; margin-left: -2px; opacity: .8; }
-  .lang-btn .lang-n { font: 700 10px/1 "Barlow", sans-serif; color: var(--muted); background: var(--ink-3); border-radius: 999px; padding: 2px 5px; margin-left: 1px; }
+  .lang-btn .lang-more { display: inline-flex; align-items: center; gap: 3px; padding-left: 7px; border-left: 1px solid var(--ink-3); }
+  .lang-btn .lang-more .flag { width: 15px; height: 10px; }
+  /* language and design: gold frame, so visitors notice that both can be changed */
+  #langBtn, #styleBtn { border-color: var(--gold); color: var(--paper); background: color-mix(in srgb, var(--gold) 12%, transparent); white-space: nowrap; }
+  #langBtn span, #styleBtn span { font-weight: 700; }
+  #langBtn .lang-caret, #styleBtn .lang-caret { font-style: normal; font-size: 11px; color: var(--gold); opacity: 1; margin-left: 0; }
+  @media (max-width: 820px) {
+    /* the three button rows: same height, slightly rounded tiles, each row filled from edge to edge */
+    header .top-actions, .ta-main, .ta-tools, header .ta-grp, header .ta-grp .ta-row { width: 100%; box-sizing: border-box; }
+    header .ta-grp .ta-row { flex-wrap: nowrap; gap: 5px; }
+    header .ta-grp .ta-row > .theme-btn, .ta-lang, .ta-style { flex: 1 1 auto !important; min-width: 0; }
+    header .ta-grp .ta-row > .theme-btn.ta-icon { flex: 0 0 38px !important; padding: 0; }
+    header .ta-grp .ta-row .theme-btn { height: 32px; border-radius: 7px; justify-content: center; background: var(--ink-2); font-size: min(14px, 3.6vw); }
+    #langBtn, #styleBtn { width: 100%; padding-inline: 7px; gap: 5px; background: color-mix(in srgb, var(--gold) 10%, var(--ink-2)); }
+    #langBtn span, #styleBtn span { font: 600 min(14px, 3.6vw)/1 "Barlow", "Noto Sans JP", sans-serif; letter-spacing: 0; }
+    #langBtn .lang-more { gap: 2px; padding-left: 6px; }
+    #langBtn .lang-more .flag { width: 13px; height: 9px; }
+  }
+  @media (max-width: 349px) { #langBtn .lang-more { display: none; } }
   .lang-menu { position: absolute; z-index: 71; top: calc(100% + 6px); left: 0; min-width: 160px; padding: 6px; display: grid; gap: 3px;
     background: var(--ink-2); border: 1px solid var(--ink-3); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
   .lang-menu[hidden] { display: none; }
@@ -1890,6 +1909,13 @@
     .controls.float .wsr button b { font-size: 12px; }
     /* pinned quick bar on phones: brand (logo, title, Fox Invictus, game logo) in one thin row, then the six view icons */
     /* sizes grow with the screen width, so the row fills the bar from edge to edge */
+    .quickbar .qb-lang { display: inline-flex; flex: none; align-items: center; gap: 4px; padding: 5px 7px; border-color: var(--gold); border-radius: 999px; color: var(--paper); }
+    .quickbar .qb-lang .flag { width: 21px; height: 14px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+    .quickbar .qb-lang i { font: 700 10px/1 "Barlow", sans-serif; color: var(--gold); }
+    .qb-lang-menu:not([hidden]) { position: fixed; top: calc(var(--qb-h, 0px) + 4px); left: auto; right: 8px; }
+    .quickbar .qb-brand { flex: 1 1 0; width: auto; }
+    .quickbar .qb-qt { overflow-wrap: anywhere; }
+    html[lang="ja"] .quickbar .qb-qt:not(:has(.micons)) { word-break: keep-all; }   /* break after ： or a space, not inside a word */
     .quickbar .qb-brand { flex-wrap: nowrap; gap: calc(1.2vw * var(--qbs, 1)); padding-inline: 2px; }
     .quickbar .qb-brand img { width: calc(6.8vw * var(--qbs, 1)); height: calc(6.8vw * var(--qbs, 1)); max-width: 34px; max-height: 34px; }
     .quickbar .qb-title { font-size: min(calc(3.8vw * var(--qbs, 1)), 24px); white-space: nowrap; }
@@ -1904,6 +1930,15 @@
     .quickbar button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   }
   .rn-ico { height: 1.35em; width: auto; vertical-align: -.3em; margin-right: .35em; filter: drop-shadow(0 0 1px rgba(0,0,0,.75)); }
+  /* phones: tiles with slightly rounded corners instead of round pills (the Weapon Strength switches stay as they are) */
+  @media (max-width: 820px) {
+    .brand .intro-link, .cal-tog, .wfilter > summary, .quickbar .qb-lang, .qb-ver, .qgroups button, .posts-filter button, .posts-t .pl a, .vote-go, .sub-send, .qsubmit,
+    .news .news-ex a.news-l, #games .game-tab.beta, #games .game-tab.beta.has-logo { border-radius: 7px; }
+    body:not([data-view="strength"]) .seg { border-radius: 9px; }
+    body:not([data-view="strength"]) .seg button { border-radius: 7px; }
+    .news, .news.has-ex { border-radius: 10px; }
+    #games .game-tab.beta .gbn { white-space: nowrap; }
+  }
 </style>
 </head>
 <body>
@@ -1943,7 +1978,7 @@
       <div class="lang-menu" id="langMenu" role="menu" aria-label="Language" hidden></div>
     </span>
     <span class="ta-style">
-      <button class="theme-btn" id="styleBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="styleMenu" title="Design style"><img class="bicon" src="icons/UI/ui-design.png" alt="" onerror="this.replaceWith('🎨')"><span>UI</span></button>
+      <button class="theme-btn" id="styleBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="styleMenu" title="Design style"><img class="bicon" src="icons/UI/ui-design.png" alt="" onerror="this.replaceWith('🎨')"><span>Design style</span><i class="lang-caret" aria-hidden="true">▾</i></button>
       <div class="style-menu" id="styleMenu" role="menu" aria-label="Design style" hidden>
         <div class="sm-cap">Design style</div>
         <button class="style-opt" type="button" role="menuitemradio" data-style="flat" aria-checked="true"><span>Flat<small>Standard</small></span><span class="sm-prev"><i></i></span></button>
@@ -1985,6 +2020,7 @@
 <!-- compact copy of the view tabs, pinned to the top once the big tabs have scrolled away -->
 <nav class="quickbar" id="quickbar" aria-label="Views" hidden>
   <a class="qb-brand" href="#" onclick="window.scrollTo({ top: 0 }); return false;"><img src="icons/UI/favicon.png?v=2" alt="" onerror="this.remove()"><span class="qb-title">MH Speedrun Leaderboards</span><span class="qb-by"><span>collected by</span> Fox Invictus</span><span class="qb-ver" id="qbVer"></span></a>
+  <button class="qb-lang" id="qbLang" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="qbLangMenu"></button>
   <div class="qb-quest" id="qbQuest" hidden><span class="qb-game" id="qbGame"></span><span class="qb-qt" id="qbQText"></span></div>
   <div class="qb-views">
   <button data-view="table"><img src="icons/UI/overview.png" alt="" onerror="this.remove()"><span>Overview</span></button>
@@ -1997,6 +2033,7 @@
   </div>
 </nav>
 <!-- light / dark: big floating button, always reachable -->
+<div class="lang-menu qb-lang-menu" id="qbLangMenu" role="menu" aria-label="Language" hidden></div>
 <button class="theme-fab" id="themeBtn" type="button"></button>
 
 <main>
@@ -4790,11 +4827,12 @@ function setLang(l, rerender = true) {
   try { localStorage.setItem("mhlb-lang", LANG); } catch (e) {}
   document.documentElement.lang = LANG === "zh" ? "zh-Hant" : LANG;
   const b = document.getElementById("langBtn");
-  // the button shows the CURRENT language, ▾ and the number of languages; the menu lists all of them
-  b.innerHTML = langFlag(LANG) + `<span>${LANG_INFO[LANG].code}</span><i class="lang-caret" aria-hidden="true">▾</i><small class="lang-n">${LANGS.length}</small>`;
+  // the button shows the CURRENT language and the flags of the others; the menu lists all of them
+  b.innerHTML = langFlag(LANG) + `<span>${LANG_INFO[LANG].name}</span><small class="lang-more" aria-hidden="true">${LANGS.filter(x => x !== LANG).map(langFlag).join("")}</small><i class="lang-caret" aria-hidden="true">▾</i>`;
   b.title = `${LANGS.length} languages: ` + LANGS.map(x => LANG_INFO[x].name).join(" · ");
   b.setAttribute("aria-label", b.title);
-  document.querySelectorAll("#langMenu .lang-opt").forEach(o => o.setAttribute("aria-checked", String(o.dataset.lang === LANG)));
+  { const q = document.getElementById("qbLang"); q.innerHTML = langFlag(LANG) + `<i aria-hidden="true">▾</i>`; q.title = b.title; q.setAttribute("aria-label", b.title); }
+  document.querySelectorAll(".lang-menu .lang-opt").forEach(o => o.setAttribute("aria-checked", String(o.dataset.lang === LANG)));
   document.getElementById("tagline").innerHTML = LANG === "en" ? TAGLINE_EN : DICTS[LANG].TAGLINE;
   // introduction video: own video per language
   document.getElementById("introLink").href = LANG === "ja" ? "https://youtu.be/JpbHDOzmr_8" : "https://youtu.be/axVBnouN450";
@@ -5509,8 +5547,8 @@ function selectGame(game, wantedQuest) {
     const full = gameName(g) !== g ? gameName(g) : "";
     // logo from icons/game/ (betas: main game logo + OBT badge); until it loads, or if it is missing, the code is shown
     const nq = state.quests.filter(q => q.game === g).length, nr = state.runs.filter(r => r.game === g).length;
-    // phones: betas are small chips with a short name ("Wilds: Ascendance", "Rise: Sunbreak")
-    const shortBeta = /\u03b2/.test(g) ? gameName(g).replace(/^Monster Hunter:?\s*/i, "").replace(/\s*(Open\s+)?Beta(\s+Test)?$/i, "") : "";
+    // phones: betas are small chips with their short code ("MHWAβ"); the full name is shown below the tiles
+    const shortBeta = /\u03b2/.test(g) ? g : "";
     // who collected the runs: written into the logo itself (bottom edge), so the tile keeps its size
     const cred = GAME_CREDIT[g] ? `<span class="gcred" style="${creditStyle(g)}">${esc(tr("by {n}", { n: GAME_CREDIT[g] }))}</span>` : "";
     b.innerHTML = gameLogo(g).replace(/<\/span>$/, cred + "</span>") + (shortBeta ? `<span class="gbn">${esc(shortBeta)}</span>` : "") + `<span class="gtxt">${esc(g)}${full && g === game ? `<small>${esc(full)}</small>` : ""}</span>` +
@@ -7361,6 +7399,13 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V246", when: "22.12.2026 00:06", items: [
+    "Phones: open betas are listed with their short code (e.g. MHWAβ), so they fit in one line. More buttons and switches now have the slightly rounded tile look." ] },
+  { v: "V245", when: "22.12.2026 00:03", items: [
+    "Phones: the button rows Contribute, Settings and Info fill the whole width, all buttons have the same height and slightly rounded corners." ] },
+  { v: "V244", when: "21.12.2026 23:59", items: [
+    "Phones: the pinned bar at the top is no longer cut off on the right (a long beta name made the page wider than the screen).",
+    "Language and design are easier to find: both buttons are framed, the language button shows its full name and the flags of the other languages. On phones the pinned bar also has a flag button to change the language at any time." ] },
   { v: "V243", when: "21.12.2026 22:44", items: [
     "Weapon Strength: the runner icon from the bars now also stands in front of the \"Runners\" explanation (page and saved image)." ] },
   { v: "V242", when: "21.12.2026 22:42", items: [
@@ -8446,8 +8491,8 @@ function setUiStyle(st) {
 })();
 
 /* language: "lang=ja" in the link wins, otherwise the last choice in this browser, otherwise English */
-(function setupLangMenu() {
-  const btn = document.getElementById("langBtn"), menu = document.getElementById("langMenu");
+function setupLangMenu(btnId, menuId) {
+  const btn = document.getElementById(btnId), menu = document.getElementById(menuId);
   menu.innerHTML = LANGS.map(l => `<button class="lang-opt" type="button" role="menuitemradio" data-lang="${l}" aria-checked="false" lang="${l}">${langFlag(l)}<span>${LANG_INFO[l].name}</span></button>`).join("");
   const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); };
   btn.onclick = e => { e.stopPropagation(); const open = menu.hidden; menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
@@ -8458,7 +8503,10 @@ function setUiStyle(st) {
   };
   document.addEventListener("click", e => { if (!menu.hidden && !menu.contains(e.target)) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { close(); btn.focus(); } });
-})();
+  return close;
+}
+setupLangMenu("langBtn", "langMenu");
+window.addEventListener("scroll", setupLangMenu("qbLang", "qbLangMenu"), { passive: true });   // pinned bar (phones): closes on scrolling
 /* language: #lang= in the link > ?lang=ja/ko (Google) > last choice in this browser > browser language (first visit) > English */
 {
   let l = readHash().lang || (LANGS.includes(SEARCH_LANG) && SEARCH_LANG !== "en" ? SEARCH_LANG : "");
