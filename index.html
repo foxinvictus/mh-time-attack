@@ -329,8 +329,10 @@
   }
   .qtile:hover { border-color: var(--muted); }
   /* red "new runs" badge on quest tiles / group buttons (same style as on the game tabs) */
-  .qnew { position: absolute; top: 3px; left: 3px; z-index: 2; min-width: 17px; height: 17px; padding: 0 5px; border-radius: 9px; box-sizing: border-box;
-    background: #e5484d; color: #fff; font: 700 11px/17px "Barlow", sans-serif; text-align: center; box-shadow: 0 0 0 2px var(--ink-2); pointer-events: none; }
+  .qnew { position: absolute; top: 3px; left: 3px; z-index: 2; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
+    background: #e5484d; color: #fff; font: 800 12px/1 "Barlow", sans-serif; box-shadow: 0 0 0 2px var(--ink-2); pointer-events: none; }
+  .qnew:has(img) { background: none; box-shadow: none; width: 22px; height: 22px; border-radius: 0; }
+  .qnew img { width: 100%; height: 100%; object-fit: contain; }
   .qgroups button { position: relative; }
   .qgroups .qnew { top: -7px; left: auto; right: -6px; box-shadow: 0 0 0 2px var(--ink); }
   .qtile[aria-current="true"] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
@@ -1141,7 +1143,16 @@
     .ta-tools .theme-btn { padding-inline: 9px; }
     header .top-actions { row-gap: 6px; }
     .ta-tools .ta-cap[aria-hidden="true"] { display: none; }   /* empty caption above Support */
+    /* Contribute and Info: each in one row */
+    .ta-main .ta-row, .ta-tools .ta-grp:last-child .ta-row { flex-wrap: nowrap; gap: 5px; }
+    .ta-main, .ta-main .ta-row, .ta-tools .ta-grp:last-child, .ta-tools .ta-grp:last-child .ta-row { max-width: 100%; }
+    .ta-main .ta-row .theme-btn, .ta-tools .ta-grp:last-child .ta-row .theme-btn { flex: 0 1 auto; min-width: 0; padding-inline: 7px; gap: 4px; white-space: nowrap; font-size: min(15px, 3.6vw); }
+    .ta-main .ta-row .theme-btn .bicon { width: 16px; height: 16px; } .ta-main .ta-row .bicon-emoji { font-size: 13px; }
+    .ta-main .ta-row .theme-btn span:not(.bicon-emoji) { overflow: hidden; text-overflow: ellipsis; }
+    #aboutBtn .lbl-long { display: none; }
   }
+  #aboutBtn .lbl-short { display: none; }
+  @media (max-width: 820px) { #aboutBtn .lbl-short { display: inline; } }
   .ta-tools { margin-left: auto; }
   .ta-tools .theme-btn { height: 30px; }
   .ta-tools .ta-icon { width: 30px; padding: 0; justify-content: center; }
@@ -1863,12 +1874,7 @@
     <button class="theme-btn" id="rulesBtn" type="button" aria-haspopup="dialog"><img class="bicon" src="icons/UI/rules.png" alt="" onerror="this.replaceWith('📋')"><span>Rules</span></button>
     <button class="theme-btn" id="faqBtn" type="button" aria-haspopup="dialog"><img class="bicon" src="icons/UI/faq.png" alt="" onerror="this.replaceWith('❓')"><span>FAQ</span></button>
     <button class="theme-btn ta-icon" id="infoBtn" type="button" aria-haspopup="dialog" title="Info &amp; changelog" aria-label="Info &amp; changelog"><img class="bicon" src="icons/UI/changelog.png" alt="" onerror="this.replaceWith('📜')"></button>
-      </div>
-    </div>
-    <div class="ta-grp">
-      <span class="ta-cap" aria-hidden="true">&nbsp;</span>
-      <div class="ta-row">
-    <button class="theme-btn" id="aboutBtn" type="button" aria-haspopup="dialog"><img class="bicon" src="icons/UI/support.png" alt="" onerror="this.replaceWith('♥')"><span>Contact / Support the project</span></button>
+    <button class="theme-btn" id="aboutBtn" type="button" aria-haspopup="dialog"><img class="bicon" src="icons/UI/support.png" alt="" onerror="this.replaceWith('♥')"><span class="lbl-long">Contact / Support the project</span><span class="lbl-short">Contact</span></button>
       </div>
     </div>
     </div>
@@ -2285,6 +2291,9 @@ const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko
    (with {placeholders}) to Japanese. Missing entries simply stay English.
    ========================================================= */
 const JA = {
+  "Contact": "連絡",
+  "New runs in the last 7 days (upload date)": "過去7日間に投稿された新しい記録あり（アップロード日）",
+  "🆕 Weapon Strength heavily reworked – especially the image export. It now also shows the number of runners, including archived runs of runners who were in a top 3 at least once.": "🆕 武器の強さを大幅に改良しました。特に画像の書き出しが新しくなりました。走者数も表示され、一度でも上位3位に入った走者のアーカイブ記録も含まれます。",
   "Sharing is very welcome! Please share the <b>full image from “Save image” or “Share”</b> – it includes the calculation and all settings, so everyone can see what the values are based on. Please <b>don't post cropped screenshots</b> that only show the bars or tiers.": "シェア大歓迎です！<b>「画像を保存」または「共有」で作った画像をそのまま</b>シェアしてください。計算方法とすべての設定が含まれ、数値の根拠が誰にでも分かります。バーやティアだけを<b>切り抜いたスクリーンショットは投稿しないでください</b>。",
   "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher.": "<b>走者数</b> – この武器で記録を持つ異なる走者（チャンネル）の数。上位3位に一度でも入った走者のみを集計（ランキング＋アーカイブ）。つまりトップ走者だけで、TA動画を投稿した実際のプレイヤー数ははるかに多くなります。",
   "Show how many different speedrunners made it into a top 3 with each weapon (leaderboard + archive)": "各武器で上位3位に入ったことのある異なる走者の数を表示（ランキング＋アーカイブ）",
@@ -2730,6 +2739,9 @@ const JA = {
 };
 /* Korean: same keys as JA (English text → Korean). Quest and monster names stay English. */
 const KO = {
+  "Contact": "연락",
+  "New runs in the last 7 days (upload date)": "최근 7일 동안 올라온 새 기록 (업로드 날짜)",
+  "🆕 Weapon Strength heavily reworked – especially the image export. It now also shows the number of runners, including archived runs of runners who were in a top 3 at least once.": "🆕 무기 강도를 크게 개편했습니다 – 특히 이미지 내보내기. 이제 러너 수도 표시되며, 한 번이라도 상위 3위에 든 러너의 아카이브 기록도 포함됩니다.",
   "Sharing is very welcome! Please share the <b>full image from “Save image” or “Share”</b> – it includes the calculation and all settings, so everyone can see what the values are based on. Please <b>don't post cropped screenshots</b> that only show the bars or tiers.": "공유 대환영! <b>'이미지 저장' 또는 '공유'로 만든 전체 이미지</b>를 공유해 주세요 – 계산 방식과 모든 설정이 포함되어 수치의 근거를 누구나 알 수 있습니다. 막대나 티어만 보이는 <b>잘라낸 스크린샷은 올리지 말아 주세요</b>.",
   "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher.": "<b>러너</b> – 이 무기로 기록을 낸 서로 다른 스피드러너(채널) 수. 한 번이라도 상위 3위에 든 러너만 셉니다(랭킹 + 아카이브). 즉 최상위 러너만이며, 타임어택 영상을 올린 실제 플레이어 수는 훨씬 많습니다.",
   "Show how many different speedrunners made it into a top 3 with each weapon (leaderboard + archive)": "각 무기로 상위 3위에 든 적이 있는 서로 다른 스피드러너 수 표시 (랭킹 + 아카이브)",
@@ -3344,6 +3356,9 @@ const KO = {
 };
 /* Traditional Chinese (Taiwan / Hong Kong): same keys as JA / KO. Quest names from the "Chinesisch" column. */
 const ZH = {
+  "Contact": "聯絡",
+  "New runs in the last 7 days (upload date)": "最近7天有新紀錄（上傳日期）",
+  "🆕 Weapon Strength heavily reworked – especially the image export. It now also shows the number of runners, including archived runs of runners who were in a top 3 at least once.": "🆕 武器強度大幅改版——特別是圖片匯出。現在也會顯示跑者數，包括曾進入前3名的跑者的存檔紀錄。",
   "Sharing is very welcome! Please share the <b>full image from “Save image” or “Share”</b> – it includes the calculation and all settings, so everyone can see what the values are based on. Please <b>don't post cropped screenshots</b> that only show the bars or tiers.": "非常歡迎分享！請分享<b>以「儲存圖片」或「分享」產生的完整圖片</b>——其中包含計算方式與所有設定，讓每個人都能看到數值的依據。請<b>不要發布裁切過的截圖</b>（只有長條或等級）。",
   "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher.": "<b>跑者</b> – 以此武器留下紀錄的不同速通玩家（頻道）數。只計算曾經至少一次進入前3名的跑者（排行榜＋存檔）——也就是只有頂尖跑者，實際上傳過 TA 影片的玩家數遠高於此。",
   "Show how many different speedrunners made it into a top 3 with each weapon (leaderboard + archive)": "顯示每種武器曾進入前3名的不同速通玩家數（排行榜＋存檔）",
@@ -3958,6 +3973,9 @@ const ZH = {
 };
 /* German: same keys as JA / KO. Quest and monster names stay English. */
 const DE = {
+  "Contact": "Kontakt",
+  "New runs in the last 7 days (upload date)": "Neue Runs in den letzten 7 Tagen (Upload-Datum)",
+  "🆕 Weapon Strength heavily reworked – especially the image export. It now also shows the number of runners, including archived runs of runners who were in a top 3 at least once.": "🆕 Waffenstärke stark überarbeitet – insbesondere die Exportfunktion. Es wird jetzt auch die Anzahl der Runner angezeigt, auch die im Archiv, die sich einmal in einer Top 3 befunden haben.",
   "Sharing is very welcome! Please share the <b>full image from “Save image” or “Share”</b> – it includes the calculation and all settings, so everyone can see what the values are based on. Please <b>don't post cropped screenshots</b> that only show the bars or tiers.": "Teilen ist sehr erwünscht! Bitte teile das <b>komplette Bild über „Bild speichern“ oder „Teilen“</b> – es enthält die Berechnung und alle Einstellungen, damit jeder sieht, auf welcher Datengrundlage die Werte beruhen. Bitte <b>keine zugeschnittenen Screenshots posten</b>, die nur die Balken oder Tiers zeigen.",
   "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher.": "<b>Runner</b> – verschiedene Speedrunner (Kanäle) mit dieser Waffe hier. Gezählt werden nur Runner, die es mindestens einmal in eine Top 3 geschafft haben (Bestenliste + Archiv) – also nur absolute Spitzenrunner, die echte Zahl der Spieler, die Time-Attack-Videos hochgeladen haben, ist weit höher.",
   "Show how many different speedrunners made it into a top 3 with each weapon (leaderboard + archive)": "Zeigt, wie viele verschiedene Speedrunner es mit jeder Waffe in eine Top 3 geschafft haben (Bestenliste + Archiv)",
@@ -4674,6 +4692,7 @@ const FLAG_GB = `<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipP
    ✕ hides it for this browser. */
 const NEWS = { id: "gen5-6-balance", text: "New analysis: weapon balancing across the 5th and 6th generation – how every weapon performed", grad: true, view: "strength", until: "2027-01-31",
   pinned: true,   // no ✕ – stays until it is removed by hand
+  more: ["🆕 Weapon Strength heavily reworked – especially the image export. It now also shows the number of runners, including archived runs of runners who were in a top 3 at least once."],
   // one line per post group: label + link buttons
   links: [
     { text: "Weapon balancing (5th & 6th gen):", items: [
@@ -5505,12 +5524,17 @@ function showActiveGame() {
   wrap.querySelector(".gl").onclick = () => step(-1);
 })();
 
+/* small "new" mark on quest tiles: icons/UI/new.png (until it exists: a red circle with "!") */
+const newMark = () => `<span class="qnew" title="${esc(tr("New runs in the last 7 days (upload date)"))}"><img src="${UI_DIR}new.png" alt="" onerror="this.replaceWith('!')"></span>`;
 function renderSidebar() {
   const wrap = document.getElementById("sideList");
   const sel = document.getElementById("sideSelect");
   wrap.innerHTML = ""; sel.innerHTML = "";
   if (state.view === "quest") {
     const qs = questsOf(state.game);
+    // quests with a run uploaded (YouTube date) in the last 7 days
+    const from7 = isoDay(new Date(Date.now() - 7 * 864e5)), newQ = new Set();
+    for (const r of state.runs) if (r.game === state.game && /^\d{4}-\d\d-\d\d$/.test(r.date || "") && r.date >= from7) newQ.add(r.quest);
     // phones: with very many quests (MHGU: ~300) a dropdown instead of the tile grid
     // MHGU: quests grouped like the record archive (G1–G2, G3–G4, Hyper, Deviants, EX & Arena) –
     // one button per group, only the tiles of the chosen group are shown (phones too, no long dropdown)
@@ -5524,8 +5548,8 @@ function renderSidebar() {
       if (cur && state.qgFor !== state.quest) { state.qgroup = cur.group; state.qgFor = state.quest; }
       if (!gnames.includes(state.qgroup)) state.qgroup = cur && cur.group || gnames[0];
       const chips = document.createElement("div"); chips.className = "qgroups"; chips.setAttribute("role", "group"); chips.setAttribute("aria-label", tr("Quest group"));
-      chips.innerHTML = gnames.map(gn => { const nn = qs.filter(q => q.group === gn).reduce((t, q) => t + addedThisWeek(q.game, q.quest), 0);
-        return `<button type="button" data-g="${esc(gn)}" aria-pressed="${gn === state.qgroup}">${esc(tr(gn))}<small>${qs.filter(q => q.group === gn).length}</small>${nn ? `<span class="qnew">${nn > 99 ? "99+" : nn}</span>` : ""}</button>`; }).join("");
+      chips.innerHTML = gnames.map(gn => { const nn = qs.some(q => q.group === gn && newQ.has(q.quest));
+        return `<button type="button" data-g="${esc(gn)}" aria-pressed="${gn === state.qgroup}">${esc(tr(gn))}<small>${qs.filter(q => q.group === gn).length}</small>${nn ? newMark() : ""}</button>`; }).join("");
       chips.onclick = e => { const b = e.target.closest("button"); if (b) { state.qgroup = b.dataset.g; renderSidebar(); } };
       wrap.append(chips);
       groups = [[tr(state.qgroup), qs.filter(q => q.group === state.qgroup)]];
@@ -5537,7 +5561,7 @@ function renderSidebar() {
       const ul = document.createElement("ul"); ul.className = "qgrid";
       const og = sel;
       for (const q of list) {
-        const n = countRuns(q.game, q.quest), nNew = addedThisWeek(q.game, q.quest);
+        const n = countRuns(q.game, q.quest), isNew = newQ.has(q.quest);
         let { stars, name: title } = qparts(q);
         if (!stars && GAME_RULES[q.game]) stars = questTag(q.quest);   // MHGU: "Hyper", "G3", map "ML", "×2" …
         const b = document.createElement("button");
@@ -5546,8 +5570,8 @@ function renderSidebar() {
         b.innerHTML = monsterIcons(q, "qt") +
           `<span class="qfb">${esc(String((q.monsters || [])[0] || title).replace(/^(arch[- ]tempered|tempered)\s+/i, ""))}</span>` +
           `<span class="qst">${esc(stars)}</span><span class="qn">[${n}]</span>` +
-          // red badge like on the game tabs: runs added to this quest in the last 7 days
-          (nNew ? `<span class="qnew" title="${esc(tr("{n} runs added in the last 7 days", { n: nNew }))}">${nNew > 99 ? "99+" : nNew}</span>` : "");
+          // "new" mark: this quest has a run uploaded in the last 7 days
+          (isNew ? newMark() : "");
         b.title = `${qTitle(q)} – ${trn(n, "{n} recorded run", "{n} recorded runs")}`;
         b.setAttribute("aria-label", b.title);
         b.onclick = () => {
@@ -6309,7 +6333,6 @@ async function loadCalArchive() {
   } catch (e) { calArchive = []; }
   renderCal(); renderNewBar(); updateGameBadges();
   if (state.view === "strength" && wsRunnersOn) render();
-  if (state.view === "quest") renderSidebar();   // red badges on the quest tiles include this week's archived runs
 }
 /* runs added in the last 7 days per game – same count as "Added in the last 7 days" above Newest Runs
    (Runs "Hinzugefügt" + this week's runs already replaced in "Archiv Runs", by upload date) */
@@ -7216,8 +7239,10 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
-  { v: "V233", when: "21.12.2026 20:12", items: [
-    "By quest: red badges on the quest tiles (and the MHGU group buttons) show how many runs were added to a quest in the last 7 days – like the badges on the game tabs." ] },
+  { v: "V233", when: "21.12.2026 20:31", items: [
+    "By quest: quests with a run uploaded in the last 7 days get a small “new” mark on their tile (and the MHGU group buttons).",
+    "Phones: Contribute and Info each fit in one row (Contact button with a short label).",
+    "News: Weapon Strength rework (image export, number of runners)." ] },
   { v: "V232", when: "21.12.2026 19:16", items: [
     "Weapon Strength (bar chart): the start of every bar shows how many different speedrunners made it into a top 3 with this weapon (leaderboard + archive). Also in the saved image.",
     "Weapon Strength image (ranking): the quantity / quality box now sits between the date and the first weapon." ] },
