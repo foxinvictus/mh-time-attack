@@ -954,7 +954,8 @@
   .ws-shot.ws-portrait .ws-head .shot-logo { align-self: center; }
   .ws-shot.ws-portrait .ws-head .shot-tag { position: absolute; right: 0; bottom: 0; }
   .ws-shot.ws-portrait .ws-side { min-width: 0; }
-  .ws-shot.ws-portrait .ws-side .ws-qq { padding: 8px 10px; gap: 2px 8px; }
+  .ws-shot.ws-portrait .ws-asof-c { margin: -4px 0 8px !important; text-align: center; }
+  .ws-shot.ws-portrait .ws-qq-left { width: 380px; margin: 0 auto 16px !important; padding: 6px 10px; gap: 2px 8px; border-color: transparent !important; background: transparent !important; box-shadow: none !important; }
   .ws-shot.ws-portrait .ws-formula .f { white-space: normal; font-size: 13.5px; }
   .ws-shot.ws-portrait .ws-side .ws-filters, .ws-shot.ws-portrait .ws-side .ws-filters li { font-size: 13.5px; }
   .ws-shot.ws-portrait .ws-formula { padding: 8px 10px; }
@@ -964,9 +965,9 @@
   .ws-shot.ws-portrait .wsb .pos .uimedal { width: 30px; height: 30px; }
   .ws-shot.ws-portrait .wsb .val { font-size: 22px; }
   .ws-shot.ws-portrait .wsb .dl { display: flex; justify-content: center; }
-  .wsb .track .rn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); z-index: 2; font: 700 12px/1 "Barlow", sans-serif; color: var(--paper); white-space: nowrap; padding: 2px 4px; border-radius: 4px; background: var(--ink-2); }
-  .ws-shot .wsb .track .rn { font-size: 14px; }
-  .ws-rn-btn[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
+  .wsb .track .rn { color: #fff; text-shadow: 0 0 2px rgba(0,0,0,.55); display: inline-flex; align-items: center; gap: 3px; position: absolute; left: 5px; top: 50%; transform: translateY(-50%); z-index: 2; font: 700 12px/1 "Barlow", sans-serif; white-space: nowrap; }
+  .wsb .track .rn img { width: 15px; height: 15px; object-fit: contain; }
+  .ws-shot .wsb .track .rn { font-size: 14px; } .ws-shot .wsb .track .rn img { width: 18px; height: 18px; }
   .ws-shot .shot-tier { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 6px; color: #fff; font: 800 22px/1 "Barlow Condensed", sans-serif; }
   .ws-shot .shot-tier.dark { color: #2a1d05; }
   /* date: a light chip instead of the dark filled one */
@@ -2277,10 +2278,10 @@ const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko
    (with {placeholders}) to Japanese. Missing entries simply stay English.
    ========================================================= */
 const JA = {
+  "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher.": "<b>走者数</b> – この武器で記録を持つ異なる走者（チャンネル）の数。上位3位に一度でも入った走者のみを集計（ランキング＋アーカイブ）。つまりトップ走者だけで、TA動画を投稿した実際のプレイヤー数ははるかに多くなります。",
+  "Show how many different speedrunners made it into a top 3 with each weapon (leaderboard + archive)": "各武器で上位3位に入ったことのある異なる走者の数を表示（ランキング＋アーカイブ）",
   "Runners": "走者数",
   "Different speedrunners": "異なる走者の数",
-  "Show the number of different speedrunners per weapon (all runs ever submitted, incl. archive)": "武器ごとの走者数を表示（これまでに投稿されたすべての記録、アーカイブ含む）",
-  "<b>👤 Runners</b> – different speedrunners (channels) with a run for this weapon here. Every run ever submitted counts, including archived runs.": "<b>👤 走者数</b> – この武器で記録を持つ異なる走者（チャンネル）の数。これまでに投稿されたすべての記録（アーカイブ含む）を集計。",
   "Tier": "ティア",
   "Every open beta has its own categories: each beta has different conditions and things that aren't fully balanced, so they are judged per beta. The categories of the runs usually explain themselves.": "オープンベータごとに独自のカテゴリーがあります。ベータごとに条件や、完全にはバランスが取れていない要素が異なるため、ベータごとに判断します。たいていは記録のカテゴリーを見れば分かります。",
   "Example Ascendance Beta: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered), each with its own top 3. Bombs + Heroics counts as Heroics.": "例：アセンダンスベータ：通常（爆弾・火事場なし）、爆弾（爆弾を使用、タル爆弾1個でも該当）、火事場（お食事火事場力が発動）に分かれ、それぞれ上位3位があります。爆弾＋火事場は火事場として扱います。",
@@ -2722,10 +2723,10 @@ const JA = {
 };
 /* Korean: same keys as JA (English text → Korean). Quest and monster names stay English. */
 const KO = {
+  "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher.": "<b>러너</b> – 이 무기로 기록을 낸 서로 다른 스피드러너(채널) 수. 한 번이라도 상위 3위에 든 러너만 셉니다(랭킹 + 아카이브). 즉 최상위 러너만이며, 타임어택 영상을 올린 실제 플레이어 수는 훨씬 많습니다.",
+  "Show how many different speedrunners made it into a top 3 with each weapon (leaderboard + archive)": "각 무기로 상위 3위에 든 적이 있는 서로 다른 스피드러너 수 표시 (랭킹 + 아카이브)",
   "Runners": "러너",
   "Different speedrunners": "서로 다른 스피드러너 수",
-  "Show the number of different speedrunners per weapon (all runs ever submitted, incl. archive)": "무기별 서로 다른 스피드러너 수 표시 (지금까지 제출된 모든 기록, 아카이브 포함)",
-  "<b>👤 Runners</b> – different speedrunners (channels) with a run for this weapon here. Every run ever submitted counts, including archived runs.": "<b>👤 러너</b> – 이 무기로 기록을 낸 서로 다른 스피드러너(채널) 수. 지금까지 제출된 모든 기록(아카이브 포함)을 셉니다.",
   "Tier": "티어",
   "Every open beta has its own categories: each beta has different conditions and things that aren't fully balanced, so they are judged per beta. The categories of the runs usually explain themselves.": "오픈 베타마다 자체 카테고리가 있습니다: 베타마다 조건과 완전히 균형 잡히지 않은 요소가 다르기 때문에 베타별로 판단합니다. 대부분 기록의 카테고리를 보면 알 수 있습니다.",
   "Example Ascendance Beta: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered), each with its own top 3. Bombs + Heroics counts as Heroics.": "예: 어센던스 베타: 스탠다드(폭탄·히어로즈 없음), 폭탄(폭탄 사용, 통폭탄 하나라도 해당), 히어로즈(식사 스킬 お食事火事場力 발동)로 나뉘며 각각 상위 3이 있습니다. 폭탄 + 히어로즈는 히어로즈로 분류됩니다.",
@@ -3336,10 +3337,10 @@ const KO = {
 };
 /* Traditional Chinese (Taiwan / Hong Kong): same keys as JA / KO. Quest names from the "Chinesisch" column. */
 const ZH = {
+  "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher.": "<b>跑者</b> – 以此武器留下紀錄的不同速通玩家（頻道）數。只計算曾經至少一次進入前3名的跑者（排行榜＋存檔）——也就是只有頂尖跑者，實際上傳過 TA 影片的玩家數遠高於此。",
+  "Show how many different speedrunners made it into a top 3 with each weapon (leaderboard + archive)": "顯示每種武器曾進入前3名的不同速通玩家數（排行榜＋存檔）",
   "Runners": "跑者",
   "Different speedrunners": "不同的速通玩家",
-  "Show the number of different speedrunners per weapon (all runs ever submitted, incl. archive)": "顯示每種武器的不同速通玩家數（所有曾投稿的紀錄，含存檔）",
-  "<b>👤 Runners</b> – different speedrunners (channels) with a run for this weapon here. Every run ever submitted counts, including archived runs.": "<b>👤 跑者</b> – 以此武器留下紀錄的不同速通玩家（頻道）數。所有曾投稿的紀錄都計入，包括存檔。",
   "Tier": "等級",
   "Every open beta has its own categories: each beta has different conditions and things that aren't fully balanced, so they are judged per beta. The categories of the runs usually explain themselves.": "每個公開測試都有自己的分類：每次測試的條件以及未完全平衡的要素都不同，因此會依各測試個別判斷。通常看紀錄的分類就能明白。",
   "Example Ascendance Beta: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered), each with its own top 3. Bombs + Heroics counts as Heroics.": "例：Ascendance 測試：標準（無爆彈、無火事場）、爆彈（使用任何爆彈，即使只有一個桶爆彈）與火事場（觸發餐點技能お食事火事場力），各有自己的前3名。爆彈＋火事場算作火事場。",
@@ -3950,10 +3951,10 @@ const ZH = {
 };
 /* German: same keys as JA / KO. Quest and monster names stay English. */
 const DE = {
+  "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher.": "<b>Runner</b> – verschiedene Speedrunner (Kanäle) mit dieser Waffe hier. Gezählt werden nur Runner, die es mindestens einmal in eine Top 3 geschafft haben (Bestenliste + Archiv) – also nur absolute Spitzenrunner, die echte Zahl der Spieler, die Time-Attack-Videos hochgeladen haben, ist weit höher.",
+  "Show how many different speedrunners made it into a top 3 with each weapon (leaderboard + archive)": "Zeigt, wie viele verschiedene Speedrunner es mit jeder Waffe in eine Top 3 geschafft haben (Bestenliste + Archiv)",
   "Runners": "Runner",
   "Different speedrunners": "Verschiedene Speedrunner",
-  "Show the number of different speedrunners per weapon (all runs ever submitted, incl. archive)": "Anzahl verschiedener Speedrunner je Waffe anzeigen (alle jemals eingereichten Runs, inkl. Archiv)",
-  "<b>👤 Runners</b> – different speedrunners (channels) with a run for this weapon here. Every run ever submitted counts, including archived runs.": "<b>👤 Runner</b> – verschiedene Speedrunner (Kanäle) mit einem Run für diese Waffe hier. Jeder jemals eingereichte Run zählt, auch archivierte Runs.",
   "Tier": "Tier",
   "Every open beta has its own categories: each beta has different conditions and things that aren't fully balanced, so they are judged per beta. The categories of the runs usually explain themselves.": "Jede offene Beta hat ihre eigene Wertung: Jede Beta hat andere Voraussetzungen und Dinge, die nicht ganz ausbalanciert sind – das wird je nach Beta beurteilt. Meistens erklären sich die Kategorien der Runs von selbst.",
   "Example Ascendance Beta: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered), each with its own top 3. Bombs + Heroics counts as Heroics.": "Beispiel Ascendance-Beta: Standard (keine Bomben, kein Heroics), Bomben (jeder Einsatz von Bomben, auch eine einzelne Fassbombe) und Heroics (Essensskill お食事火事場力 ausgelöst), jeweils mit eigenen Top 3. Bomben + Heroics zählt als Heroics.",
@@ -6492,8 +6493,7 @@ let wsCache = null, wsCacheBy = {};
 const WS_FEW = 3;   // cells with fewer runs are faded
 /* optional: number of different speedrunners per weapon in a Weapon Strength column –
    every run ever submitted counts (leaderboard + archive), same Heroics / ruleset filter as the chart */
-let wsRunnersOn = false;
-try { wsRunnersOn = localStorage.getItem("mhlb-runners") === "1"; } catch (e) {}
+const wsRunnersOn = true;   // always shown in the bar chart
 function wsRunnerCounts(sel, byGame) {
   const out = {};
   for (const r of state.runs.concat(calArchiveAll)) {
@@ -6849,7 +6849,12 @@ async function tierShot(share, btn, label, kind = "Weapon tier list", logo = nul
       const head = box.querySelector(".ws-head");
       const st = head && head.querySelector(".ws-brand strong");
       if (st) st.innerHTML = "MH Speedrun<br>Leaderboards";
+      const qqBox = side.querySelector(".ws-qq");
       if (head) main.prepend(head);
+      // the quantity / quality box between the date and the first weapon (same size as before on the right)
+      if (qqBox && head) { qqBox.classList.add("ws-qq-left"); head.after(qqBox); }
+      const asof = head && head.querySelector(".ws-asof");
+      if (asof) { asof.classList.add("ws-asof-c"); head.after(asof); }   // date centred above the quantity / quality box
       box.style.width = "960px";
       clone.style.setProperty("grid-template-columns", "540px 1fr", "important");
       await new Promise(r => setTimeout(r, 50));
@@ -7107,7 +7112,7 @@ function renderStrengthView() {
   else if (!noHeroSkill) fl.push(extreme ? tr("<b>Heroics only</b> – values are not comparable with Realistic / Best")
     : tr("<b>No Heroics</b> – Heroics runs are ignored (they distort the results and are not realistic)"));
   if (state.wsMinW > 1) fl.push(tr("<b>Quality {n}/14</b> – only quests where at least {n} weapons have a run", { n: state.wsMinW }));
-  if (disp !== "tier" && wsRunnersOn) fl.push(tr("<b>👤 Runners</b> – different speedrunners (channels) with a run for this weapon here. Every run ever submitted counts, including archived runs."));
+  if (disp !== "tier" && wsRunnersOn) fl.push(tr("<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher."));
   fl.push(extreme ? tr("<b>Ignore extremes off</b> – Extreme uses the fastest runs as they are") : state.trim ? tr("<b>Ignore extremes {p} %</b> – outliers at the top and bottom are left out", { p: state.trim }) : tr("<b>Ignore extremes off</b> – every value counts"));
   // tier list: standard score – the formula is always shown (also in the saved image)
   const sd = sigmaOf(rows.map(o => o.x.v));
@@ -7129,7 +7134,6 @@ function renderStrengthView() {
     `<small class="qq-v" id="wsQQv">${qqLabel(state.wsMinW, colQ[sel.key])}</small></label>`;
   const runners = disp !== "tier" && wsRunnersOn ? wsRunnerCounts(sel, base.byGame) : null;
   if (runners && !Array.isArray(calArchive)) loadCalArchive();
-  const rnBtn = disp !== "tier" ? `<button type="button" class="shot-btn ws-rn-btn" aria-pressed="${wsRunnersOn}" title="${esc(tr("Show the number of different speedrunners per weapon (all runs ever submitted, incl. archive)"))}">👥 ${tr("Runners")}</button>` : "";
   const shotNote = `<p class="shot-note">📣 ${tr("Sharing is very welcome! Please share the full image from “Save image” or “Share” – it includes the calculation and all settings. Please don't post cropped screenshots that only show the bars or tiers.")}</p>`;
   const shotBtns = `<span class="shot-btns"><button type="button" class="shot-btn" data-shot="save">⤓ ${tr("Save image")}</button>` +
     (navigator.canShare ? `<button type="button" class="shot-btn" data-shot="share">↗ ${tr("Share")}</button>` : "") + `</span>`;
@@ -7144,20 +7148,19 @@ function renderStrengthView() {
       : stats + `<p class="status">${tr(state.wsMinW > 4 ? "No quests with at least {n} weapons yet – move the slider to the left." : "No runs in {x} yet.", { x: esc(sel.label), n: state.wsMinW })}</p>`);
   } else
   chartEl.innerHTML = colPick + (rows.length
-    ? `<h3 class="ws-tier-h">${tr("Ranking · {x}", { x: esc(sel.label) })}${byUpdate ? "" : " – " + esc(gname(sel.key))}${extreme ? `<small>${tr("arrows / <b class=\"g\">▼</b>: Best (No Heroics)")}</small>` : p ? `<small>${tr("arrows: change vs. {p}", { p: esc(p.label) })}</small>` : ""}` + rnBtn + shotBtns + `</h3>` + shotNote +
+    ? `<h3 class="ws-tier-h">${tr("Ranking · {x}", { x: esc(sel.label) })}${byUpdate ? "" : " – " + esc(gname(sel.key))}${extreme ? `<small>${tr("arrows / <b class=\"g\">▼</b>: Best (No Heroics)")}</small>` : p ? `<small>${tr("arrows: change vs. {p}", { p: esc(p.label) })}</small>` : ""}` + shotBtns + `</h3>` + shotNote +
       `<div class="ws-split ws-split-bars"><div class="ws-main">` + rows.map((o, i) => {
         const t = tint(o.k, Math.min(1, 0.3 + strength(o.x.v)));   // ranking bars: stronger colours than the table
         return `<div class="wsb"><span class="pos">${MEDALS[i + 1] ? medalImg(i + 1) : "#" + (i + 1)}</span><span class="nm">${weaponIcon(o.k, "small")}<span class="wn">${o.en}</span></span>` +
           `<span class="track"><span class="fill" style="display:block;width:${pc(o.x.v)}%;background:${t.bg}"></span>` +
-          (runners ? `<span class="rn" title="${esc(tr("Different speedrunners"))}">👤 ${runners[o.k] || 0}</span>` : "") +
+          (runners ? `<span class="rn" title="${esc(tr("Different speedrunners"))}"><img src="${UI_DIR}runners.png" alt="" onerror="this.replaceWith('👤')">${runners[o.k] || 0}</span>` : "") +
           (bestV(o.k) ? `<span class="nhtri wsg" style="left:${pc(bestV(o.k))}%" title="${esc(tr("Best without Heroics: {v}", { v: fmtRatio(bestV(o.k)) }))}"></span>` : "") +
           (top3 && o.x.hi > o.x.lo ? `<span class="rng" style="left:${pc(o.x.lo)}%;width:${(pc(o.x.hi) - pc(o.x.lo)).toFixed(1)}%" title="${esc(tr("Counted runs: ratio {a} to {b}", { a: fmtRatio(o.x.lo), b: fmtRatio(o.x.hi) }))}"></span>` : "") + `</span>` +
           `<span class="val">${fmtRatio(o.x.v)}${accDot(wAcc[sel.key][o.k], o.en)}</span><span class="dl">${arrow(delta(sel, o.k))}</span></div>`;
       }).join("") + `</div><div class="ws-side">${stats}${filterLine}</div></div>`
     : stats + `<p class="status">${tr(state.wsMinW > 4 ? "No quests with at least {n} weapons yet – move the slider to the left." : "No runs in {x} yet.", { x: esc(sel.label), n: state.wsMinW })}</p>`);
   chartEl.querySelectorAll(".ws-cols button").forEach(b => b.onclick = () => { state.wsCol = b.dataset.col; render(); });
-  const rb = chartEl.querySelector(".ws-rn-btn");
-  if (rb) rb.onclick = () => { wsRunnersOn = !wsRunnersOn; try { localStorage.setItem("mhlb-runners", wsRunnersOn ? "1" : "0"); } catch (e) {} render(); };
+
   chartEl.querySelectorAll(".shot-btn[data-shot]").forEach(b => b.onclick = () => tierShot(b.dataset.shot === "share", b,
     (byUpdate ? gname(state.game) + " · " + sel.label : gname(sel.key)) + " · " + tr({ top3: "Realistic", best: "Best", hero: "Extreme" }[state.wsRuns]),
     disp === "tier" ? "Weapon tier list" : "Weapon ranking",
@@ -7203,7 +7206,8 @@ document.fonts?.ready.then(fitRows);
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
   { v: "V232", when: "21.12.2026 19:16", items: [
-    "Weapon Strength (bar chart): new button “👥 Runners” – shows in every bar how many different speedrunners have a run with this weapon (every run ever submitted, including the archive). Also in the saved image." ] },
+    "Weapon Strength (bar chart): the start of every bar shows how many different speedrunners made it into a top 3 with this weapon (leaderboard + archive). Also in the saved image.",
+    "Weapon Strength image (ranking): the quantity / quality box now sits between the date and the first weapon." ] },
   { v: "V231", when: "21.12.2026 19:08", items: [
     "Weapon Strength image (ranking): narrower, more of a portrait format for phones – left (≈ 2/3) title, date and game logo side by side, then the bars with bigger weapon icons; right the quantity / quality box, filters and formulas. The bars stay close together.",
     "Weapon Strength image (ranking): the tier letter (S–F) on the right instead of the change arrows, with the tier formula.",
