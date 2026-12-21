@@ -2076,20 +2076,18 @@
   <details class="faq-q rg"><summary>Heroics (5th & 6th generation)</summary>
     <ul>
       <li>Since the 5th generation (World, Iceborne, Rise, Sunbreak, Wilds), Heroics and No Heroics runs are strictly separated – each has its own top 3.</li>
-      <li>A run counts as Heroics if the Heroics skill was used.</li>
-      <li>Weapon Strength uses No Heroics runs (Realistic / Best) – Heroics runs only count in Extreme.</li>
     </ul>
   </details>
   <details class="faq-q rg"><summary>Open betas (OBT)</summary>
     <ul>
-      <li>Open betas have three categories, each with its own top 3: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered). Bombs + Heroics counts as Heroics.</li>
+      <li>Every open beta has its own categories: each beta has different conditions and things that aren't fully balanced, so they are judged per beta. The categories of the runs usually explain themselves.</li>
+      <li>Example Ascendance Beta: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered), each with its own top 3. Bombs + Heroics counts as Heroics.</li>
       <li>Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.</li>
       <li>Rock spamming is still removed. If a run is in the wrong category, please report it.</li>
       <li>Offline mods that let you play the beta outside the official beta dates are allowed – as long as the gameplay itself is not changed.</li>
       <li>The reason: this site wants as much data as possible on how strong the weapons are – it's not a competition with equal conditions for everyone.</li>
     </ul>
   </details>
-  <p class="rules-lead rules-old">Runs for older games were mainly collected by others who ran their own leaderboards with their own rules – I added more runs, but their rules apply to these games.</p>
   <details class="faq-q rg"><summary>Monster Hunter Generations Ultimate</summary>
     <ul>
       <li>All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.</li>
@@ -2252,6 +2250,8 @@ const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko
    (with {placeholders}) to Japanese. Missing entries simply stay English.
    ========================================================= */
 const JA = {
+  "Every open beta has its own categories: each beta has different conditions and things that aren't fully balanced, so they are judged per beta. The categories of the runs usually explain themselves.": "オープンベータごとに独自のカテゴリーがあります。ベータごとに条件や、完全にはバランスが取れていない要素が異なるため、ベータごとに判断します。たいていは記録のカテゴリーを見れば分かります。",
+  "Example Ascendance Beta: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered), each with its own top 3. Bombs + Heroics counts as Heroics.": "例：アセンダンスベータ：通常（爆弾・火事場なし）、爆弾（爆弾を使用、タル爆弾1個でも該当）、火事場（お食事火事場力が発動）に分かれ、それぞれ上位3位があります。爆弾＋火事場は火事場として扱います。",
   "This site is about finding out how strong each weapon is when it's played to perfection – not about who the best player is.": "このサイトの目的は、各武器を極限まで使いこなしたときの強さを調べることです。誰が一番上手いかを決めることではありません。",
   "There is a medal ranking, but competition isn't the focus: the goal is to collect as many runs as possible for Weapon Strength.": "メダルランキングもありますが、競争が目的ではありません。武器の強さのために、できるだけ多くの記録を集めることが目標です。",
   "Runs for older games were mainly collected by others who ran their own leaderboards with their own rules – I added more runs, but their rules apply to these games.": "古い作品の記録は、主に独自のルールでランキングを運営していた他の方々が集めたものです。私も記録を追加していますが、これらの作品にはその方々のルールが適用されます。",
@@ -2690,6 +2690,8 @@ const JA = {
 };
 /* Korean: same keys as JA (English text → Korean). Quest and monster names stay English. */
 const KO = {
+  "Every open beta has its own categories: each beta has different conditions and things that aren't fully balanced, so they are judged per beta. The categories of the runs usually explain themselves.": "오픈 베타마다 자체 카테고리가 있습니다: 베타마다 조건과 완전히 균형 잡히지 않은 요소가 다르기 때문에 베타별로 판단합니다. 대부분 기록의 카테고리를 보면 알 수 있습니다.",
+  "Example Ascendance Beta: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered), each with its own top 3. Bombs + Heroics counts as Heroics.": "예: 어센던스 베타: 스탠다드(폭탄·히어로즈 없음), 폭탄(폭탄 사용, 통폭탄 하나라도 해당), 히어로즈(식사 스킬 お食事火事場力 발동)로 나뉘며 각각 상위 3이 있습니다. 폭탄 + 히어로즈는 히어로즈로 분류됩니다.",
   "This site is about finding out how strong each weapon is when it's played to perfection – not about who the best player is.": "이 사이트의 목적은 각 무기를 완벽하게 다뤘을 때 얼마나 강한지 알아내는 것입니다. 누가 가장 잘하는지를 가리는 것이 아닙니다.",
   "There is a medal ranking, but competition isn't the focus: the goal is to collect as many runs as possible for Weapon Strength.": "메달 랭킹도 있지만 경쟁이 중심은 아닙니다. 무기 강도를 위해 가능한 한 많은 기록을 모으는 것이 목표입니다.",
   "Runs for older games were mainly collected by others who ran their own leaderboards with their own rules – I added more runs, but their rules apply to these games.": "옛 작품의 기록은 주로 자체 규칙으로 랭킹을 운영하던 다른 분들이 모은 것입니다. 저도 기록을 추가했지만, 이 작품들에는 그분들의 규칙이 적용됩니다.",
@@ -3297,6 +3299,8 @@ const KO = {
 };
 /* Traditional Chinese (Taiwan / Hong Kong): same keys as JA / KO. Quest names from the "Chinesisch" column. */
 const ZH = {
+  "Every open beta has its own categories: each beta has different conditions and things that aren't fully balanced, so they are judged per beta. The categories of the runs usually explain themselves.": "每個公開測試都有自己的分類：每次測試的條件以及未完全平衡的要素都不同，因此會依各測試個別判斷。通常看紀錄的分類就能明白。",
+  "Example Ascendance Beta: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered), each with its own top 3. Bombs + Heroics counts as Heroics.": "例：Ascendance 測試：標準（無爆彈、無火事場）、爆彈（使用任何爆彈，即使只有一個桶爆彈）與火事場（觸發餐點技能お食事火事場力），各有自己的前3名。爆彈＋火事場算作火事場。",
   "This site is about finding out how strong each weapon is when it's played to perfection – not about who the best player is.": "本站的目的是找出每種武器在被發揮到極致時有多強——而不是決定誰是最強的玩家。",
   "There is a medal ranking, but competition isn't the focus: the goal is to collect as many runs as possible for Weapon Strength.": "雖然也有獎牌排行，但重點不在競爭：目標是為武器強度收集盡可能多的紀錄。",
   "Runs for older games were mainly collected by others who ran their own leaderboards with their own rules – I added more runs, but their rules apply to these games.": "較舊作品的紀錄主要由其他人收集，他們以自己的規則經營排行榜——我也補充了紀錄，但這些作品適用他們的規則。",
@@ -3904,6 +3908,8 @@ const ZH = {
 };
 /* German: same keys as JA / KO. Quest and monster names stay English. */
 const DE = {
+  "Every open beta has its own categories: each beta has different conditions and things that aren't fully balanced, so they are judged per beta. The categories of the runs usually explain themselves.": "Jede offene Beta hat ihre eigene Wertung: Jede Beta hat andere Voraussetzungen und Dinge, die nicht ganz ausbalanciert sind – das wird je nach Beta beurteilt. Meistens erklären sich die Kategorien der Runs von selbst.",
+  "Example Ascendance Beta: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered), each with its own top 3. Bombs + Heroics counts as Heroics.": "Beispiel Ascendance-Beta: Standard (keine Bomben, kein Heroics), Bomben (jeder Einsatz von Bomben, auch eine einzelne Fassbombe) und Heroics (Essensskill お食事火事場力 ausgelöst), jeweils mit eigenen Top 3. Bomben + Heroics zählt als Heroics.",
   "This site is about finding out how strong each weapon is when it's played to perfection – not about who the best player is.": "Diese Seite soll herausfinden, wie stark jede Waffe ist, wenn man sie perfekt spielt – nicht, wer der beste Spieler ist.",
   "There is a medal ranking, but competition isn't the focus: the goal is to collect as many runs as possible for Weapon Strength.": "Es gibt zwar ein Medaillenranking, aber um Wettkampf geht es nicht: Ziel ist, so viele Runs wie möglich für die Waffenstärke zu sammeln.",
   "Runs for older games were mainly collected by others who ran their own leaderboards with their own rules – I added more runs, but their rules apply to these games.": "Die Runs älterer Spiele wurden hauptsächlich von anderen gesammelt, die eigene Leaderboards mit eigenen Regeln geführt haben – ich habe Runs ergänzt, aber für diese Spiele gelten ihre Regeln.",
@@ -7089,6 +7095,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V230", when: "21.12.2026 18:28", items: [
+    "Rules: Heroics section shortened; Open betas: every beta has its own categories (example Ascendance Beta)." ] },
   { v: "V229", when: "21.12.2026 18:41", items: [
     "Rules: split into sections you can open – General rules, Heroics (5th & 6th generation), Open betas, MHGU and MHFU (rules of their original leaderboards).",
     "Rules + FAQ: the purpose of the site – finding out how strong the weapons are, not who is the best. Offline mods are allowed for open betas.",
