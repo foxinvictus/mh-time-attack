@@ -944,13 +944,21 @@
   .ws-shot .ws-head .ws-asof { margin: 12px 0 0; }
   .ws-shot .ws-head .ws-asof span { margin: 0; }
   .ws-shot .ws-head .shot-logo img { max-width: 360px; object-fit: contain; }
-  /* ranking image (portrait): logo centred on top, title + date centred below it */
-  .ws-shot.ws-portrait .ws-head { flex-direction: column; align-items: center; gap: 10px; margin-bottom: 18px; text-align: center; }
-  .ws-shot.ws-portrait .ws-head .shot-logo { order: -1; margin: 0; }
-  .ws-shot.ws-portrait .ws-head .shot-logo img { max-width: 440px; }
-  .ws-shot.ws-portrait .ws-hl { display: flex; flex-direction: column; align-items: center; }
-  .ws-shot.ws-portrait .ws-brand { justify-content: center; text-align: left; }
-  .ws-shot.ws-portrait .ws-main .ws-qq { margin-bottom: 16px; }
+  /* ranking image (portrait): left column = title + date, quantity / quality box with the game logo, bars */
+  .ws-shot.ws-portrait .ws-head { margin-bottom: 14px; }
+  .ws-shot.ws-portrait .ws-head .shot-head strong, .ws-shot.ws-portrait .ws-brand strong { font-size: 30px; }
+  .ws-shot.ws-portrait .ws-qqrow { display: grid; grid-template-columns: minmax(0, 1fr) 190px; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .ws-shot.ws-portrait .ws-qqrow .ws-qq { margin: 0 !important; padding: 8px 10px; gap: 2px 8px; }
+  .ws-shot.ws-portrait .ws-qqrow .shot-logo { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; margin: 0; }
+  .ws-shot.ws-portrait .ws-qqrow .shot-logo img { width: 100%; height: auto; max-height: 120px; max-width: 190px; }
+  .ws-shot.ws-portrait .ws-side { padding-top: 4px; min-width: 0; }
+  .ws-shot.ws-portrait .ws-formula .f { white-space: normal; font-size: 14px; }
+  .ws-shot.ws-portrait .ws-formula { padding: 8px 10px; }
+  .ws-shot.ws-portrait .ws-qqrow .shot-gname { display: none; margin: 0; font: 700 20px/1.1 "Barlow Condensed", sans-serif; color: var(--paper); text-align: center; }
+  .ws-shot.ws-portrait .ws-qqrow .shot-logo.nologo .shot-gname { display: block; }
+  .ws-shot.ws-portrait .ws-qqrow .shot-tag { padding: 3px 9px; border-radius: 4px; background: var(--gold); color: var(--on-gold); font: 700 16px/1 "Barlow Condensed", sans-serif; letter-spacing: .03em; white-space: nowrap; }
+  /* date: a light chip instead of the dark filled one */
+  .ws-shot .ws-asof span { background: none !important; border: 1.5px solid var(--gold); color: var(--gold) !important; font-weight: 700 !important; padding: 2px 11px !important; }
   .ws-shot .ws-asof span { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--gold); color: #1b1408; font: 800 16px/1.2 "Barlow", "Noto Sans JP", sans-serif; }
   .t3-shot .shot-filters span.shot-asof { border-color: var(--gold); background: var(--gold); color: #1b1408; font-weight: 800; }
   .t3-shot .shot-filters span.shot-asof + span { border-color: var(--ink-3); color: inherit; }
@@ -6780,16 +6788,21 @@ async function tierShot(share, btn, label, kind = "Weapon tier list", logo = nul
       box.style.width = (leftW + 24 + sideW + 52) + "px";
       await new Promise(r => setTimeout(r, 50));
     }
-    // ranking bars: more of a portrait format (phones) – logo centred on top, two halves below:
-    // left the quantity / quality box + bars, right the filters + formulas
+    // ranking bars: narrower, more of a portrait format (phones). Left (≈ 2/3): title + date at the very top,
+    // the quantity / quality box with the game logo next to it, then the bars. Right (≈ 1/3): filters + formulas over the full height.
     if (!main.classList.contains("tiers")) {
       box.classList.add("ws-portrait");
-      const qq = side.querySelector(".ws-qq");
-      if (qq) main.prepend(qq);
-      box.style.width = "1080px";
-      clone.style.setProperty("grid-template-columns", "540px 1fr", "important");
-      const hl = box.querySelector(".ws-head .shot-logo img");
-      if (hl) hl.style.height = "120px";
+      const head = box.querySelector(".ws-head"), logoEl = head && head.querySelector(".shot-logo"), qq = side.querySelector(".ws-qq");
+      const row = document.createElement("div");
+      row.className = "ws-qqrow";
+      if (qq) row.appendChild(qq);
+      if (logoEl) row.appendChild(logoEl);
+      main.prepend(row);
+      if (head) main.prepend(head);
+      box.style.width = "1020px";
+      clone.style.setProperty("grid-template-columns", "620px 1fr", "important");
+      const li = row.querySelector(".shot-logo img");
+      if (li) li.style.height = "";
       await new Promise(r => setTimeout(r, 50));
     }
     // left (tier list / bars) and right (info) column about the same height
@@ -7118,8 +7131,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
-  { v: "V231", when: "21.12.2026 18:52", items: [
-    "Weapon Strength image (ranking): more of a portrait format for phones – game logo centred on top, left half quantity / quality + bars, right half filters + formulas; the bars stay close together." ] },
+  { v: "V231", when: "21.12.2026 19:02", items: [
+    "Weapon Strength image (ranking): narrower, more of a portrait format for phones – left (≈ 2/3) title, date, quantity / quality box with the game logo next to it and the bars; right the filters + formulas over the full height. The bars stay close together.",
+    "Weapon Strength images: the date is now a light outlined chip instead of a dark one." ] },
   { v: "V230", when: "21.12.2026 18:28", items: [
     "Rules: Heroics section shortened; Open betas: every beta has its own categories (example Ascendance Beta)." ] },
   { v: "V229", when: "21.12.2026 18:41", items: [
