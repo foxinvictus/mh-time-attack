@@ -939,6 +939,11 @@
   .t3-shot .t3-logo .shot-tag { position: absolute; right: 0; bottom: 0; padding: 3px 8px; border-radius: 4px; background: var(--gold); color: var(--on-gold); font: 700 15px/1 "Barlow Condensed", sans-serif; letter-spacing: .04em; }
   /* "As of <date>": the most important pill – new runs come in all the time */
   .ws-shot .ws-asof { margin: -4px 0 12px; }
+  .ws-shot .ws-head { align-items: stretch; }
+  .ws-shot .ws-brand { display: flex; align-items: center; gap: 12px; }
+  .ws-shot .ws-head .ws-asof { margin: 12px 0 0; }
+  .ws-shot .ws-head .ws-asof span { margin: 0; }
+  .ws-shot .ws-head .shot-logo img { max-width: 360px; object-fit: contain; }
   .ws-shot .ws-asof span { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--gold); color: #1b1408; font: 800 16px/1.2 "Barlow", "Noto Sans JP", sans-serif; }
   .t3-shot .shot-filters span.shot-asof { border-color: var(--gold); background: var(--gold); color: #1b1408; font-weight: 800; }
   .t3-shot .shot-filters span.shot-asof + span { border-color: var(--ink-3); color: inherit; }
@@ -949,7 +954,7 @@
   .t3-shot .t3-quests th.t3-lab { width: 230px; }
   .t3-shot .t3-weapons th.t3-lab { width: 72px; padding: 4px 6px; }
   .t3-shot .shot-filters { margin-bottom: 10px; }
-  .t3-shot .shot-foot { margin-top: 8px; font-size: 12px; }
+  .t3-shot .shot-foot { margin-top: 10px; } .t3-shot .shot-foot .shot-url { font-size: 15px; } .t3-shot .shot-foot .shot-url img { width: 20px; height: 20px; }
   .t3-shot .t3-lab .qstar { margin-right: 6px; }
   .t3-shot .t3-lab .qlabel, .t3-shot .t3-lab .qname { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; -webkit-line-clamp: unset !important; display: inline !important; }
   .ws-shot { position: fixed; left: -12000px; top: 0; width: 1040px; padding: 22px 26px 16px; color: var(--paper); }
@@ -979,7 +984,12 @@
   .shot-head .shot-logo.nologo .shot-gname { display: block; }
   .shot-head .shot-tag { margin: 0; padding: 4px 8px; border-radius: 4px; background: var(--gold); color: var(--on-gold);
     font: 700 16px/1 "Barlow Condensed", sans-serif; letter-spacing: .03em; white-space: nowrap; }
-  .shot-foot { margin-top: 12px; text-align: right; font-size: 13px; color: var(--muted); }
+  /* foot of a saved image: data source left, site link right (a soft gold pill) */
+  .shot-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; }
+  .shot-foot .shot-src { font: 600 13px/1.3 "Barlow", "Noto Sans JP", sans-serif; color: var(--muted); }
+  .shot-foot .shot-url { display: inline-flex; align-items: center; gap: 8px; flex: none; margin-left: auto; padding: 5px 16px 5px 7px; border: 1.5px solid var(--gold); border-radius: 999px;
+    background: rgba(233, 183, 92, .12); color: var(--gold); font: 700 17px/1.2 "Barlow", sans-serif; letter-spacing: .01em; }
+  .shot-foot .shot-url img { width: 24px; height: 24px; object-fit: contain; }
   /* side column: quantity/quality box, filters and formulas next to the ranking */
   @media (min-width: 761px) {
     .ws-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(250px, 1fr); gap: 22px; align-items: start; }
@@ -1200,6 +1210,14 @@
   dialog.faq { width: min(560px, calc(100vw - 32px)); }
   .faq-list { display: grid; gap: 8px; }
   /* Rules */
+  .rules-body .faq-q.rg { margin: 8px 0; }
+  .rules-body .faq-q.rg summary { font-size: 18px; color: var(--gold); }
+  .rules-body .faq-q.rg > ul { margin-bottom: 10px; }
+  .rules-body .faq-q.rg .rules-lead { margin: 0 0 6px; }
+  .rules-aim { font-weight: 700; }
+  .rules-old { margin: 14px 2px 4px !important; color: var(--muted) !important; font-style: italic; }
+  .rules-body { padding: 4px 10px 6px !important; }
+  .shot-note { margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid var(--gold); border-radius: 6px; background: var(--ink-2); font-size: 13.5px; line-height: 1.45; color: var(--muted); }
   .rules-lead { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: var(--paper); }
   .rules-body { background: var(--ink); border: 1px solid var(--ink-3); border-radius: 8px; padding: 4px 14px 10px; }
   .rules-body h3 { margin: 12px 0 4px; font: 700 18px/1.2 "Barlow Condensed", "Noto Sans JP", sans-serif; color: var(--gold); }
@@ -1996,6 +2014,9 @@
     <button class="theme-btn about-x" id="faqClose" type="button" aria-label="Close">✕</button>
   </div>
   <div class="faq-list">
+    <details class="faq-q"><summary>What is this site for?</summary><p>This site is about finding out how strong each weapon is when it's played to perfection – not about who the best player is.</p><p>There is a medal ranking, but competition isn't the focus: the goal is to collect as many runs as possible for Weapon Strength.</p><p>The more runs there are, the more reliable Weapon Strength becomes. That's why, for example, offline mods are allowed for open betas, so runs can also be uploaded outside the official beta dates.</p></details>
+    <details class="faq-q"><summary>Can I share the Weapon Strength images?</summary><p>Yes – sharing is very welcome! Please use “Save image” or “Share”: the image then includes the calculation, all settings and the data source.</p><p>Please don't post cropped screenshots that only show the bars or tiers – without the calculation and the settings, the values are easily misunderstood.</p></details>
+    <details class="faq-q"><summary>Why do older games have their own rules?</summary><p>Runs for older games were mainly collected by others who ran their own leaderboards with their own rules – I added more runs, but their rules apply to these games.</p><p>MHFU and MHGU mostly follow TA rules. MHGU also has Non-TA and Unverified runs – you can switch between these rulesets.</p><p>For very old games there isn't always a video: sometimes only a screenshot was shared, and some MHFU runs from community challenges have no picture at all – they were checked and confirmed by the organiser.</p><p>Since the 5th generation, Heroics and No Heroics runs are strictly separated.</p></details>
     <details class="faq-q"><summary>Why are TA Wiki rule runs not listed separately?</summary><p>I've been running Monster Hunter leaderboards since 2021 and have always focused on freestyle rankings. This site won't get a separate TA Wiki section: checking every new video in detail against the full ruleset would take far too much time, and with the number of runs coming in every day it isn't technically feasible right now.</p></details>
     <details class="faq-q"><summary>Why is a well-known or popular quest missing?</summary><p>The main goal of this site is a weapon tier list that is as realistic as possible. That only works with quests that get a lot of uploads on YouTube, including long after their release.</p><p>A YouTube API script tracks every quest of each game and checks two things: how many runs have been uploaded, and how well the different weapon types are represented. Some quests have plenty of runs, but certain weapons have none at all. This often happens with Gunlance, Hammer or Lance, or with ranged weapons without Heroics, since those are mostly played with Heroics.</p><p>Without enough weapon types, no meaningful ratio can be calculated. Such quests stay in a queue until there is enough data.</p></details>
     <details class="faq-q"><summary>Why are some quests combined into one?</summary><p>If two or more quests share the same basic conditions (same map, same monster HP and same modifiers), they are merged into a single entry. More runs per quest give a more reliable DPS ratio.</p><p>One example is the Wilds Challenge Quests. The only difference to the regular quest is the HP roll: the Challenge Quest has one fixed HP value, while the regular quest has five possible rolls. Since the site always uses the middle roll for its calculations anyway, the HP in both quests matches exactly.</p></details>
@@ -2007,9 +2028,12 @@
     <h2 id="rulesTitle" class="sub-title"><img src="icons/UI/rules.png" alt="" onerror="this.remove()"><span>Rules</span></h2>
     <button class="theme-btn about-x" id="rulesClose" type="button" aria-label="Close">✕</button>
   </div>
-  <p class="rules-lead">These rules are a compilation from many well-known leaderboards – I picked the rules that appear most often.</p>
-  <p class="rules-lead">They apply to every run on this site – including runs that are already listed.</p>
+  <p class="rules-lead rules-aim">This site is about finding out how strong each weapon is when it's played to perfection – not about who the best player is.</p>
+  <p class="rules-lead">There is a medal ranking, but competition isn't the focus: the goal is to collect as many runs as possible for Weapon Strength.</p>
   <div class="rules-body">
+  <details class="faq-q rg" open><summary>General rules</summary>
+    <p class="rules-lead">These rules are a compilation from many well-known leaderboards – I picked the rules that appear most often.</p>
+    <p class="rules-lead">They apply to every run on this site – including runs that are already listed. Older games follow the rules of their original leaderboards (see below).</p>
     <h3>Run</h3>
     <ul>
       <li>Solo runs only. Your Palico is allowed – NPC hunters, Support Hunters and other players are not.</li>
@@ -2040,12 +2064,6 @@
         </ul>
       </li>
     </ul>
-    <h4>Open betas (OBT)</h4>
-    <ul>
-      <li>Open betas have three categories, each with its own top 3: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered). Bombs + Heroics counts as Heroics.</li>
-      <li>Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.</li>
-      <li>Rock spamming is still removed. If a run is in the wrong category, please report it.</li>
-    </ul>
     <h4 class="warn">Legal, but still removed</h4>
     <p class="rules-note">The main goal of this site is calculating Weapon Strength. A strong influence of the environment distorts these values too much, so the corresponding runs are removed.</p>
     <ul class="warn">
@@ -2054,6 +2072,46 @@
     </ul>
     <p class="rules-note">This is my own judgement, made as objectively as possible for each run – you are welcome to judge such runs yourselves and report them.</p>
     <p class="rules-foot">Runs that break these rules are removed. The video is put on a ban list, so the link can never be submitted again. If you notice a run like this, please report it.</p>
+  </details>
+  <details class="faq-q rg"><summary>Heroics (5th & 6th generation)</summary>
+    <ul>
+      <li>Since the 5th generation (World, Iceborne, Rise, Sunbreak, Wilds), Heroics and No Heroics runs are strictly separated – each has its own top 3.</li>
+      <li>A run counts as Heroics if the Heroics skill was used.</li>
+      <li>Weapon Strength uses No Heroics runs (Realistic / Best) – Heroics runs only count in Extreme.</li>
+    </ul>
+  </details>
+  <details class="faq-q rg"><summary>Open betas (OBT)</summary>
+    <ul>
+      <li>Open betas have three categories, each with its own top 3: Standard (no bombs, no Heroics), Bombs (any use of bombs, even a single barrel bomb) and Heroics (the meal skill お食事火事場力 triggered). Bombs + Heroics counts as Heroics.</li>
+      <li>Weapon Strength only uses the Standard category – bombs and Heroics distort it too much.</li>
+      <li>Rock spamming is still removed. If a run is in the wrong category, please report it.</li>
+      <li>Offline mods that let you play the beta outside the official beta dates are allowed – as long as the gameplay itself is not changed.</li>
+      <li>The reason: this site wants as much data as possible on how strong the weapons are – it's not a competition with equal conditions for everyone.</li>
+    </ul>
+  </details>
+  <p class="rules-lead rules-old">Runs for older games were mainly collected by others who ran their own leaderboards with their own rules – I added more runs, but their rules apply to these games.</p>
+  <details class="faq-q rg"><summary>Monster Hunter Generations Ultimate</summary>
+    <ul>
+      <li>All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.</li>
+      <li>Most runs follow the TA Wiki rules (TA): no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives or other restricted items.</li>
+      <li>Non-TA = runs outside these rules (e.g. HR gear or armorless) · Unverified = not checked yet. You can switch between TA, Non-TA, Unverified and All.</li>
+      <li>TA runs are always without Heroics. Weapon Strength uses TA runs only.</li>
+      <li>Some runs only have a screenshot (PHOTO) or their video was deleted – they are kept from the archive.</li>
+      <li>Prowler is listed as its own weapon.</li>
+    </ul>
+  </details>
+  <details class="faq-q rg"><summary>Monster Hunter Freedom Unite</summary>
+    <ul>
+      <li>Runs come mainly from the MHP2G TA records wiki (Japanese) – its rules apply. Most runs follow TA rules.</li>
+      <li>Solo runs only. No flash bombs, sonic bombs, other bombs or traps.</li>
+      <li>No Heroics (火事場).</li>
+      <li>PSP, PS Vita or iOS only – no emulators, no modded games or quests.</li>
+      <li>Manipulating the random number generator (RNG) is allowed.</li>
+      <li>Proof: a video or a screenshot of the clear screen. The wiki's admin checks every record.</li>
+      <li>Some very old runs have neither a video nor a picture: they come from community challenges (e.g. on Facebook), and the organiser checked and confirmed them.</li>
+      <li>New MHFU runs can still be submitted here – with a video and following these rules.</li>
+    </ul>
+  </details>
   </div>
 </dialog>
 <dialog class="about submit" id="issueDlg" aria-labelledby="issueTitle">
@@ -2194,6 +2252,42 @@ const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko
    (with {placeholders}) to Japanese. Missing entries simply stay English.
    ========================================================= */
 const JA = {
+  "This site is about finding out how strong each weapon is when it's played to perfection – not about who the best player is.": "このサイトの目的は、各武器を極限まで使いこなしたときの強さを調べることです。誰が一番上手いかを決めることではありません。",
+  "There is a medal ranking, but competition isn't the focus: the goal is to collect as many runs as possible for Weapon Strength.": "メダルランキングもありますが、競争が目的ではありません。武器の強さのために、できるだけ多くの記録を集めることが目標です。",
+  "Runs for older games were mainly collected by others who ran their own leaderboards with their own rules – I added more runs, but their rules apply to these games.": "古い作品の記録は、主に独自のルールでランキングを運営していた他の方々が集めたものです。私も記録を追加していますが、これらの作品にはその方々のルールが適用されます。",
+  "General rules": "共通ルール",
+  "They apply to every run on this site – including runs that are already listed. Older games follow the rules of their original leaderboards (see below).": "サイト上のすべての記録に適用されます（掲載済みの記録も含む）。古い作品は元のランキングのルールに従います（下記参照）。",
+  "Heroics (5th & 6th generation)": "火事場（第5・第6世代）",
+  "Since the 5th generation (World, Iceborne, Rise, Sunbreak, Wilds), Heroics and No Heroics runs are strictly separated – each has its own top 3.": "第5世代（ワールド、アイスボーン、ライズ、サンブレイク、ワイルズ）以降、火事場ありと火事場なしの記録は厳密に分けられ、それぞれに上位3があります。",
+  "A run counts as Heroics if the Heroics skill was used.": "火事場スキルを使用した記録は火事場ありとして扱います。",
+  "Weapon Strength uses No Heroics runs (Realistic / Best) – Heroics runs only count in Extreme.": "武器の強さは火事場なしの記録を使います（リアル／ベスト）。火事場ありの記録はエクストリームでのみ使います。",
+  "Offline mods that let you play the beta outside the official beta dates are allowed – as long as the gameplay itself is not changed.": "公式のベータ期間外にベータを遊べるオフラインMODは許可されています（ゲームプレイ自体を変えない場合に限る）。",
+  "The reason: this site wants as much data as possible on how strong the weapons are – it's not a competition with equal conditions for everyone.": "理由：このサイトは武器の強さについてできるだけ多くのデータを集めたいからです。全員が同じ条件で競う大会ではありません。",
+  "All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.": "すべての記録はJeck95さんのMHXX/GU Speedrun Archiveからのもので、そのルールが適用されます。MHXXの記録はここでは投稿・報告できません。",
+  "Most runs follow the TA Wiki rules (TA): no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives or other restricted items.": "大半の記録はTA wikiルール（TA）に従っています：捕獲・罠・閃光玉・音爆弾・大タル爆弾・投げナイフなどの制限アイテムは禁止。",
+  "Non-TA = runs outside these rules (e.g. HR gear or armorless) · Unverified = not checked yet. You can switch between TA, Non-TA, Unverified and All.": "TA外 = このルール外の記録（例：HR装備、防具なし）・未検証 = まだ確認されていない記録。TA・TA外・未検証・すべてを切り替えられます。",
+  "TA runs are always without Heroics. Weapon Strength uses TA runs only.": "TAの記録は常に火事場なしです。武器の強さはTAの記録のみを使います。",
+  "Some runs only have a screenshot (PHOTO) or their video was deleted – they are kept from the archive.": "一部の記録はスクリーンショットのみ（PHOTO）か、動画が削除されています。これらはアーカイブから残しています。",
+  "Prowler is listed as its own weapon.": "ニャンターは独立した武器として掲載しています。",
+  "Runs come mainly from the MHP2G TA records wiki (Japanese) – its rules apply. Most runs follow TA rules.": "記録は主にMHP2G TA記録まとめwikiからのもので、そのルールが適用されます。大半はTAルールの記録です。",
+  "Solo runs only. No flash bombs, sonic bombs, other bombs or traps.": "ソロの記録のみ。閃光玉・音爆弾・その他の爆弾・罠は禁止。",
+  "No Heroics (火事場).": "火事場なし。",
+  "PSP, PS Vita or iOS only – no emulators, no modded games or quests.": "PSP・PS Vita・iOSのみ。エミュレーター、改造ゲーム・改造クエストは不可。",
+  "Manipulating the random number generator (RNG) is allowed.": "乱数調整は自由です。",
+  "Proof: a video or a screenshot of the clear screen. The wiki's admin checks every record.": "証拠：動画またはクリア画面のスクリーンショット。wikiの管理人がすべての記録を確認しています。",
+  "Some very old runs have neither a video nor a picture: they come from community challenges (e.g. on Facebook), and the organiser checked and confirmed them.": "とても古い記録の中には動画も画像もないものがあります。これらはコミュニティのチャレンジ（Facebookなど）からのもので、主催者が確認・承認しています。",
+  "New MHFU runs can still be submitted here – with a video and following these rules.": "MHP2Gの新しい記録は今でもここから投稿できます（動画付きで、このルールに従うこと）。",
+  "What is this site for?": "このサイトの目的は？",
+  "The more runs there are, the more reliable Weapon Strength becomes. That's why, for example, offline mods are allowed for open betas, so runs can also be uploaded outside the official beta dates.": "記録が多いほど武器の強さの信頼性が上がります。そのため、例えばオープンベータではオフラインMODが許可されており、公式のベータ期間外でも記録を投稿できます。",
+  "Why do older games have their own rules?": "古い作品に独自のルールがあるのはなぜ？",
+  "MHFU and MHGU mostly follow TA rules. MHGU also has Non-TA and Unverified runs – you can switch between these rulesets.": "MHP2GとMHXXは主にTAルールに従っています。MHXXにはTA外と未検証の記録もあり、ルール区分を切り替えられます。",
+  "For very old games there isn't always a video: sometimes only a screenshot was shared, and some MHFU runs from community challenges have no picture at all – they were checked and confirmed by the organiser.": "とても古い作品には動画がないこともあります。スクリーンショットだけが共有された場合や、コミュニティのチャレンジによるMHP2Gの記録には画像すらないものもありますが、主催者が確認・承認しています。",
+  "Since the 5th generation, Heroics and No Heroics runs are strictly separated.": "第5世代以降、火事場ありと火事場なしの記録は厳密に分けられています。",
+  "Can I share the Weapon Strength images?": "武器の強さの画像をシェアしてもいいですか？",
+  "Yes – sharing is very welcome! Please use “Save image” or “Share”: the image then includes the calculation, all settings and the data source.": "はい、シェアは大歓迎です！「画像を保存」または「共有」を使ってください。画像には計算方法、すべての設定、データの出典が含まれます。",
+  "Please don't post cropped screenshots that only show the bars or tiers – without the calculation and the settings, the values are easily misunderstood.": "バーやティアだけを切り抜いたスクリーンショットは投稿しないでください。計算方法と設定がないと、数値が誤解されやすくなります。",
+  "Sharing is very welcome! Please share the full image from “Save image” or “Share” – it includes the calculation and all settings. Please don't post cropped screenshots that only show the bars or tiers.": "シェア大歓迎です！「画像を保存」または「共有」で作った画像をそのままシェアしてください（計算方法とすべての設定が含まれます）。バーやティアだけを切り抜いたスクリーンショットは投稿しないでください。",
+  "Runs mainly from the {s}": "記録の主な出典：{s}",
   "= uploaded on {d} (newest upload in this table)": "= {d}にアップロード（この表で最新）",
   "= newest run in this table, uploaded on {d}": "= この表の最新記録（{d}アップロード）",
   "Analysis": "分析",
@@ -2596,6 +2690,42 @@ const JA = {
 };
 /* Korean: same keys as JA (English text → Korean). Quest and monster names stay English. */
 const KO = {
+  "This site is about finding out how strong each weapon is when it's played to perfection – not about who the best player is.": "이 사이트의 목적은 각 무기를 완벽하게 다뤘을 때 얼마나 강한지 알아내는 것입니다. 누가 가장 잘하는지를 가리는 것이 아닙니다.",
+  "There is a medal ranking, but competition isn't the focus: the goal is to collect as many runs as possible for Weapon Strength.": "메달 랭킹도 있지만 경쟁이 중심은 아닙니다. 무기 강도를 위해 가능한 한 많은 기록을 모으는 것이 목표입니다.",
+  "Runs for older games were mainly collected by others who ran their own leaderboards with their own rules – I added more runs, but their rules apply to these games.": "옛 작품의 기록은 주로 자체 규칙으로 랭킹을 운영하던 다른 분들이 모은 것입니다. 저도 기록을 추가했지만, 이 작품들에는 그분들의 규칙이 적용됩니다.",
+  "General rules": "공통 규칙",
+  "They apply to every run on this site – including runs that are already listed. Older games follow the rules of their original leaderboards (see below).": "이 사이트의 모든 기록에 적용됩니다(이미 등록된 기록 포함). 옛 작품은 원래 랭킹의 규칙을 따릅니다(아래 참고).",
+  "Heroics (5th & 6th generation)": "히어로즈 (5·6세대)",
+  "Since the 5th generation (World, Iceborne, Rise, Sunbreak, Wilds), Heroics and No Heroics runs are strictly separated – each has its own top 3.": "5세대(월드, 아이스본, 라이즈, 선브레이크, 와일즈)부터 히어로즈와 노 히어로즈 기록은 엄격히 구분되며 각각 별도의 상위 3이 있습니다.",
+  "A run counts as Heroics if the Heroics skill was used.": "히어로즈 스킬을 사용한 기록은 히어로즈로 분류됩니다.",
+  "Weapon Strength uses No Heroics runs (Realistic / Best) – Heroics runs only count in Extreme.": "무기 강도는 노 히어로즈 기록을 사용합니다(현실적 / 최고). 히어로즈 기록은 익스트림에서만 사용됩니다.",
+  "Offline mods that let you play the beta outside the official beta dates are allowed – as long as the gameplay itself is not changed.": "공식 베타 기간 외에도 베타를 플레이할 수 있는 오프라인 모드는 허용됩니다 – 게임플레이 자체를 바꾸지 않는 한.",
+  "The reason: this site wants as much data as possible on how strong the weapons are – it's not a competition with equal conditions for everyone.": "이유: 이 사이트는 무기 강도에 대한 데이터를 최대한 많이 모으려는 것이며, 모두가 같은 조건에서 겨루는 대회가 아닙니다.",
+  "All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.": "모든 기록은 Jeck95의 MHXX/GU Speedrun Archive에서 가져왔으며 그의 규칙이 적용됩니다. MHGU 기록은 여기서 제출하거나 신고할 수 없습니다.",
+  "Most runs follow the TA Wiki rules (TA): no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives or other restricted items.": "대부분의 기록은 TA 위키 규칙(TA)을 따릅니다: 포획, 함정, 섬광탄·음폭탄, 대형 폭탄, 투척 나이프 등 제한 아이템 금지.",
+  "Non-TA = runs outside these rules (e.g. HR gear or armorless) · Unverified = not checked yet. You can switch between TA, Non-TA, Unverified and All.": "Non-TA = 이 규칙 밖의 기록(예: HR 장비, 무장비) · 미검증 = 아직 확인되지 않음. TA, Non-TA, 미검증, 전체를 전환할 수 있습니다.",
+  "TA runs are always without Heroics. Weapon Strength uses TA runs only.": "TA 기록은 항상 노 히어로즈입니다. 무기 강도는 TA 기록만 사용합니다.",
+  "Some runs only have a screenshot (PHOTO) or their video was deleted – they are kept from the archive.": "일부 기록은 스크린샷만 있거나(PHOTO) 영상이 삭제되었습니다 – 아카이브에서 그대로 유지합니다.",
+  "Prowler is listed as its own weapon.": "냥터는 별도의 무기로 표시됩니다.",
+  "Runs come mainly from the MHP2G TA records wiki (Japanese) – its rules apply. Most runs follow TA rules.": "기록은 주로 MHP2G TA 기록 위키(일본어)에서 가져왔으며 그 규칙이 적용됩니다. 대부분 TA 규칙을 따릅니다.",
+  "Solo runs only. No flash bombs, sonic bombs, other bombs or traps.": "솔로 기록만 인정. 섬광탄, 음폭탄, 기타 폭탄, 함정 금지.",
+  "No Heroics (火事場).": "히어로즈(火事場) 없음.",
+  "PSP, PS Vita or iOS only – no emulators, no modded games or quests.": "PSP, PS Vita, iOS만 인정 – 에뮬레이터, 개조 게임·퀘스트 불가.",
+  "Manipulating the random number generator (RNG) is allowed.": "난수 조정은 허용됩니다.",
+  "Proof: a video or a screenshot of the clear screen. The wiki's admin checks every record.": "증거: 영상 또는 클리어 화면 스크린샷. 위키 관리자가 모든 기록을 확인합니다.",
+  "Some very old runs have neither a video nor a picture: they come from community challenges (e.g. on Facebook), and the organiser checked and confirmed them.": "아주 오래된 일부 기록은 영상도 사진도 없습니다: 커뮤니티 챌린지(예: Facebook)에서 나온 것으로, 주최자가 확인하고 인정했습니다.",
+  "New MHFU runs can still be submitted here – with a video and following these rules.": "새 MHFU 기록은 여전히 여기서 제출할 수 있습니다 – 영상과 함께, 이 규칙에 따라.",
+  "What is this site for?": "이 사이트는 무엇을 위한 곳인가요?",
+  "The more runs there are, the more reliable Weapon Strength becomes. That's why, for example, offline mods are allowed for open betas, so runs can also be uploaded outside the official beta dates.": "기록이 많을수록 무기 강도는 더 신뢰할 수 있게 됩니다. 그래서 예를 들어 오픈 베타에서는 오프라인 모드가 허용되어 공식 베타 기간 외에도 기록을 올릴 수 있습니다.",
+  "Why do older games have their own rules?": "옛 작품에는 왜 별도의 규칙이 있나요?",
+  "MHFU and MHGU mostly follow TA rules. MHGU also has Non-TA and Unverified runs – you can switch between these rulesets.": "MHFU와 MHGU는 주로 TA 규칙을 따릅니다. MHGU에는 Non-TA와 미검증 기록도 있으며, 규칙을 전환할 수 있습니다.",
+  "For very old games there isn't always a video: sometimes only a screenshot was shared, and some MHFU runs from community challenges have no picture at all – they were checked and confirmed by the organiser.": "아주 오래된 작품은 영상이 없는 경우도 있습니다: 스크린샷만 공유되기도 했고, 커뮤니티 챌린지에서 나온 일부 MHFU 기록은 사진조차 없지만 주최자가 확인하고 인정했습니다.",
+  "Since the 5th generation, Heroics and No Heroics runs are strictly separated.": "5세대부터 히어로즈와 노 히어로즈 기록은 엄격히 구분됩니다.",
+  "Can I share the Weapon Strength images?": "무기 강도 이미지를 공유해도 되나요?",
+  "Yes – sharing is very welcome! Please use “Save image” or “Share”: the image then includes the calculation, all settings and the data source.": "네, 공유는 대환영입니다! '이미지 저장' 또는 '공유'를 사용해 주세요: 이미지에 계산 방식, 모든 설정, 데이터 출처가 포함됩니다.",
+  "Please don't post cropped screenshots that only show the bars or tiers – without the calculation and the settings, the values are easily misunderstood.": "막대나 티어만 보이도록 잘라낸 스크린샷은 올리지 말아 주세요 – 계산 방식과 설정이 없으면 수치가 쉽게 오해됩니다.",
+  "Sharing is very welcome! Please share the full image from “Save image” or “Share” – it includes the calculation and all settings. Please don't post cropped screenshots that only show the bars or tiers.": "공유 대환영! '이미지 저장' 또는 '공유'로 만든 전체 이미지를 공유해 주세요 – 계산 방식과 모든 설정이 포함됩니다. 막대나 티어만 잘라낸 스크린샷은 올리지 말아 주세요.",
+  "Runs mainly from the {s}": "기록 주요 출처: {s}",
   "= uploaded on {d} (newest upload in this table)": "= {d} 업로드 (이 표에서 가장 최신)",
   "= newest run in this table, uploaded on {d}": "= 이 표의 최신 기록 ({d} 업로드)",
   "Spreadsheet": "스프레드시트",
@@ -3167,6 +3297,42 @@ const KO = {
 };
 /* Traditional Chinese (Taiwan / Hong Kong): same keys as JA / KO. Quest names from the "Chinesisch" column. */
 const ZH = {
+  "This site is about finding out how strong each weapon is when it's played to perfection – not about who the best player is.": "本站的目的是找出每種武器在被發揮到極致時有多強——而不是決定誰是最強的玩家。",
+  "There is a medal ranking, but competition isn't the focus: the goal is to collect as many runs as possible for Weapon Strength.": "雖然也有獎牌排行，但重點不在競爭：目標是為武器強度收集盡可能多的紀錄。",
+  "Runs for older games were mainly collected by others who ran their own leaderboards with their own rules – I added more runs, but their rules apply to these games.": "較舊作品的紀錄主要由其他人收集，他們以自己的規則經營排行榜——我也補充了紀錄，但這些作品適用他們的規則。",
+  "General rules": "通用規則",
+  "They apply to every run on this site – including runs that are already listed. Older games follow the rules of their original leaderboards (see below).": "適用於本站所有紀錄（包括已登錄的紀錄）。較舊作品依照其原排行榜的規則（見下方）。",
+  "Heroics (5th & 6th generation)": "火事場（第5・第6世代）",
+  "Since the 5th generation (World, Iceborne, Rise, Sunbreak, Wilds), Heroics and No Heroics runs are strictly separated – each has its own top 3.": "從第5世代（World、Iceborne、Rise、Sunbreak、Wilds）開始，火事場與無火事場紀錄嚴格分開，各有自己的前3名。",
+  "A run counts as Heroics if the Heroics skill was used.": "使用了火事場技能的紀錄算作火事場。",
+  "Weapon Strength uses No Heroics runs (Realistic / Best) – Heroics runs only count in Extreme.": "武器強度使用無火事場紀錄（實戰／最佳）——火事場紀錄只計入極限。",
+  "Offline mods that let you play the beta outside the official beta dates are allowed – as long as the gameplay itself is not changed.": "允許使用能在官方測試期間以外遊玩測試版的離線模組——前提是不改變遊戲玩法本身。",
+  "The reason: this site wants as much data as possible on how strong the weapons are – it's not a competition with equal conditions for everyone.": "原因：本站希望盡可能收集武器強度的資料——這不是所有人條件相同的比賽。",
+  "All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.": "所有紀錄均來自 Jeck95 的 MHXX/GU Speedrun Archive，適用他的規則。MHGU 紀錄無法在此投稿或回報。",
+  "Most runs follow the TA Wiki rules (TA): no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives or other restricted items.": "大部分紀錄遵循 TA wiki 規則（TA）：禁止捕獲、陷阱、閃光彈、音爆彈、大桶爆彈、投擲小刀等限制道具。",
+  "Non-TA = runs outside these rules (e.g. HR gear or armorless) · Unverified = not checked yet. You can switch between TA, Non-TA, Unverified and All.": "非TA = 規則以外的紀錄（例如 HR 裝備、無防具）· 未驗證 = 尚未確認。可在 TA、非TA、未驗證與全部之間切換。",
+  "TA runs are always without Heroics. Weapon Strength uses TA runs only.": "TA 紀錄一律無火事場。武器強度只使用 TA 紀錄。",
+  "Some runs only have a screenshot (PHOTO) or their video was deleted – they are kept from the archive.": "部分紀錄只有截圖（PHOTO）或影片已被刪除——這些紀錄從存檔中保留。",
+  "Prowler is listed as its own weapon.": "貓獵人作為獨立武器列出。",
+  "Runs come mainly from the MHP2G TA records wiki (Japanese) – its rules apply. Most runs follow TA rules.": "紀錄主要來自 MHP2G TA 紀錄 wiki（日文），適用其規則。大部分紀錄遵循 TA 規則。",
+  "Solo runs only. No flash bombs, sonic bombs, other bombs or traps.": "僅限單人紀錄。禁止閃光彈、音爆彈、其他爆彈與陷阱。",
+  "No Heroics (火事場).": "不使用火事場。",
+  "PSP, PS Vita or iOS only – no emulators, no modded games or quests.": "僅限 PSP、PS Vita 或 iOS——不可使用模擬器、改造遊戲或任務。",
+  "Manipulating the random number generator (RNG) is allowed.": "允許調整亂數。",
+  "Proof: a video or a screenshot of the clear screen. The wiki's admin checks every record.": "證明：影片或通關畫面截圖。wiki 管理員會確認每一筆紀錄。",
+  "Some very old runs have neither a video nor a picture: they come from community challenges (e.g. on Facebook), and the organiser checked and confirmed them.": "部分非常舊的紀錄既無影片也無圖片：它們來自社群挑戰（例如 Facebook），由主辦者確認並認可。",
+  "New MHFU runs can still be submitted here – with a video and following these rules.": "新的 MHFU 紀錄仍可在此投稿——須附影片並遵守這些規則。",
+  "What is this site for?": "本站的目的是什麼？",
+  "The more runs there are, the more reliable Weapon Strength becomes. That's why, for example, offline mods are allowed for open betas, so runs can also be uploaded outside the official beta dates.": "紀錄越多，武器強度就越可靠。因此，例如公開測試允許使用離線模組，讓玩家在官方測試期間以外也能上傳紀錄。",
+  "Why do older games have their own rules?": "為什麼較舊的作品有自己的規則？",
+  "MHFU and MHGU mostly follow TA rules. MHGU also has Non-TA and Unverified runs – you can switch between these rulesets.": "MHFU 與 MHGU 大多遵循 TA 規則。MHGU 也有非TA與未驗證的紀錄——可以在這些規則之間切換。",
+  "For very old games there isn't always a video: sometimes only a screenshot was shared, and some MHFU runs from community challenges have no picture at all – they were checked and confirmed by the organiser.": "非常舊的作品不一定有影片：有時只分享了截圖，而部分來自社群挑戰的 MHFU 紀錄甚至沒有圖片——這些都由主辦者確認並認可。",
+  "Since the 5th generation, Heroics and No Heroics runs are strictly separated.": "從第5世代開始，火事場與無火事場紀錄嚴格分開。",
+  "Can I share the Weapon Strength images?": "可以分享武器強度的圖片嗎？",
+  "Yes – sharing is very welcome! Please use “Save image” or “Share”: the image then includes the calculation, all settings and the data source.": "可以，非常歡迎分享！請使用「儲存圖片」或「分享」：圖片會包含計算方式、所有設定與資料來源。",
+  "Please don't post cropped screenshots that only show the bars or tiers – without the calculation and the settings, the values are easily misunderstood.": "請不要發布只裁出長條或等級的截圖——沒有計算方式與設定，數值很容易被誤解。",
+  "Sharing is very welcome! Please share the full image from “Save image” or “Share” – it includes the calculation and all settings. Please don't post cropped screenshots that only show the bars or tiers.": "非常歡迎分享！請分享以「儲存圖片」或「分享」產生的完整圖片——其中包含計算方式與所有設定。請不要發布只裁出長條或等級的截圖。",
+  "Runs mainly from the {s}": "紀錄主要來自：{s}",
   "Traditional Chinese": "繁體中文",
   "Monster Hunter Freedom Unite": "魔物獵人 攜帶版 2nd G",
   "Runs originally collected by {n}": "紀錄原收集者：{n}",
@@ -3738,6 +3904,42 @@ const ZH = {
 };
 /* German: same keys as JA / KO. Quest and monster names stay English. */
 const DE = {
+  "This site is about finding out how strong each weapon is when it's played to perfection – not about who the best player is.": "Diese Seite soll herausfinden, wie stark jede Waffe ist, wenn man sie perfekt spielt – nicht, wer der beste Spieler ist.",
+  "There is a medal ranking, but competition isn't the focus: the goal is to collect as many runs as possible for Weapon Strength.": "Es gibt zwar ein Medaillenranking, aber um Wettkampf geht es nicht: Ziel ist, so viele Runs wie möglich für die Waffenstärke zu sammeln.",
+  "Runs for older games were mainly collected by others who ran their own leaderboards with their own rules – I added more runs, but their rules apply to these games.": "Die Runs älterer Spiele wurden hauptsächlich von anderen gesammelt, die eigene Leaderboards mit eigenen Regeln geführt haben – ich habe Runs ergänzt, aber für diese Spiele gelten ihre Regeln.",
+  "General rules": "Allgemeine Regeln",
+  "They apply to every run on this site – including runs that are already listed. Older games follow the rules of their original leaderboards (see below).": "Sie gelten für jeden Run auf dieser Seite – auch für bereits gelistete. Ältere Spiele folgen den Regeln ihrer ursprünglichen Leaderboards (siehe unten).",
+  "Heroics (5th & 6th generation)": "Heroics (5. & 6. Generation)",
+  "Since the 5th generation (World, Iceborne, Rise, Sunbreak, Wilds), Heroics and No Heroics runs are strictly separated – each has its own top 3.": "Seit der 5. Generation (World, Iceborne, Rise, Sunbreak, Wilds) werden Heroics- und No-Heroics-Runs strikt getrennt – jede Kategorie hat ihre eigenen Top 3.",
+  "A run counts as Heroics if the Heroics skill was used.": "Ein Run zählt als Heroics, wenn der Heroics-Skill genutzt wurde.",
+  "Weapon Strength uses No Heroics runs (Realistic / Best) – Heroics runs only count in Extreme.": "Die Waffenstärke nutzt No-Heroics-Runs (Realistisch / Bestwert) – Heroics-Runs zählen nur bei Extrem.",
+  "Offline mods that let you play the beta outside the official beta dates are allowed – as long as the gameplay itself is not changed.": "Offline-Mods, mit denen man die Beta außerhalb der offiziellen Beta-Termine spielen kann, sind erlaubt – solange das Gameplay selbst nicht verändert wird.",
+  "The reason: this site wants as much data as possible on how strong the weapons are – it's not a competition with equal conditions for everyone.": "Der Grund: Diese Seite will so viele Daten wie möglich zur Waffenstärke – es ist kein Wettkampf mit gleichen Bedingungen für alle.",
+  "All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.": "Alle Runs stammen aus Jeck95s MHXX/GU Speedrun Archive – es gelten seine Regeln. MHGU-Runs können hier nicht eingereicht oder gemeldet werden.",
+  "Most runs follow the TA Wiki rules (TA): no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives or other restricted items.": "Die meisten Runs folgen den TA-Wiki-Regeln (TA): kein Fangen, keine Fallen, keine Blend- oder Schallbomben, keine großen Fassbomben, keine Wurfmesser oder andere eingeschränkte Items.",
+  "Non-TA = runs outside these rules (e.g. HR gear or armorless) · Unverified = not checked yet. You can switch between TA, Non-TA, Unverified and All.": "Non-TA = Runs außerhalb dieser Regeln (z. B. HR-Ausrüstung oder ohne Rüstung) · Unverified = noch nicht geprüft. Du kannst zwischen TA, Non-TA, Unverified und Alle wechseln.",
+  "TA runs are always without Heroics. Weapon Strength uses TA runs only.": "TA-Runs sind immer ohne Heroics. Die Waffenstärke nutzt nur TA-Runs.",
+  "Some runs only have a screenshot (PHOTO) or their video was deleted – they are kept from the archive.": "Manche Runs haben nur einen Screenshot (PHOTO) oder ihr Video wurde gelöscht – sie bleiben aus dem Archiv erhalten.",
+  "Prowler is listed as its own weapon.": "Der Prowler wird als eigene Waffe geführt.",
+  "Runs come mainly from the MHP2G TA records wiki (Japanese) – its rules apply. Most runs follow TA rules.": "Die Runs stammen hauptsächlich aus dem MHP2G-TA-Rekord-Wiki (Japanisch) – es gelten dessen Regeln. Die meisten Runs folgen TA-Regeln.",
+  "Solo runs only. No flash bombs, sonic bombs, other bombs or traps.": "Nur Solo-Runs. Keine Blendbomben, Schallbomben, sonstigen Bomben oder Fallen.",
+  "No Heroics (火事場).": "Kein Heroics (火事場).",
+  "PSP, PS Vita or iOS only – no emulators, no modded games or quests.": "Nur PSP, PS Vita oder iOS – keine Emulatoren, keine gemoddeten Spiele oder Quests.",
+  "Manipulating the random number generator (RNG) is allowed.": "Zufallsmanipulation (RNG) ist erlaubt.",
+  "Proof: a video or a screenshot of the clear screen. The wiki's admin checks every record.": "Nachweis: ein Video oder ein Screenshot des Clear-Bildschirms. Der Admin des Wikis prüft jeden Rekord.",
+  "Some very old runs have neither a video nor a picture: they come from community challenges (e.g. on Facebook), and the organiser checked and confirmed them.": "Manche sehr alten Runs haben weder Video noch Bild: Sie stammen aus Community-Challenges (z. B. auf Facebook), und der Organisator hat sie geprüft und bestätigt.",
+  "New MHFU runs can still be submitted here – with a video and following these rules.": "Neue MHFU-Runs können hier weiterhin eingereicht werden – mit Video und nach diesen Regeln.",
+  "What is this site for?": "Wofür ist diese Seite da?",
+  "The more runs there are, the more reliable Weapon Strength becomes. That's why, for example, offline mods are allowed for open betas, so runs can also be uploaded outside the official beta dates.": "Je mehr Runs es gibt, desto zuverlässiger wird die Waffenstärke. Deshalb sind z. B. bei offenen Betas Offline-Mods erlaubt, damit auch außerhalb der offiziellen Beta-Termine Runs hochgeladen werden können.",
+  "Why do older games have their own rules?": "Warum haben ältere Spiele eigene Regeln?",
+  "MHFU and MHGU mostly follow TA rules. MHGU also has Non-TA and Unverified runs – you can switch between these rulesets.": "MHFU und MHGU folgen größtenteils TA-Regeln. MHGU hat außerdem Non-TA- und Unverified-Runs – du kannst zwischen diesen Regelsätzen wechseln.",
+  "For very old games there isn't always a video: sometimes only a screenshot was shared, and some MHFU runs from community challenges have no picture at all – they were checked and confirmed by the organiser.": "Bei sehr alten Spielen gibt es nicht immer ein Video: Manchmal wurde nur ein Screenshot geteilt, und manche MHFU-Runs aus Community-Challenges haben gar kein Bild – sie wurden vom Organisator geprüft und bestätigt.",
+  "Since the 5th generation, Heroics and No Heroics runs are strictly separated.": "Seit der 5. Generation werden Heroics- und No-Heroics-Runs strikt getrennt.",
+  "Can I share the Weapon Strength images?": "Darf ich die Bilder der Waffenstärke teilen?",
+  "Yes – sharing is very welcome! Please use “Save image” or “Share”: the image then includes the calculation, all settings and the data source.": "Ja – Teilen ist sehr erwünscht! Bitte nutze „Bild speichern“ oder „Teilen“: Dann enthält das Bild die Berechnung, alle Einstellungen und die Datenquelle.",
+  "Please don't post cropped screenshots that only show the bars or tiers – without the calculation and the settings, the values are easily misunderstood.": "Bitte keine zugeschnittenen Screenshots posten, die nur die Balken oder Tiers zeigen – ohne Berechnung und Einstellungen werden die Werte leicht missverstanden.",
+  "Sharing is very welcome! Please share the full image from “Save image” or “Share” – it includes the calculation and all settings. Please don't post cropped screenshots that only show the bars or tiers.": "Teilen ist sehr erwünscht! Bitte teile das komplette Bild über „Bild speichern“ oder „Teilen“ – es enthält die Berechnung und alle Einstellungen. Bitte keine zugeschnittenen Screenshots posten, die nur die Balken oder Tiers zeigen.",
+  "Runs mainly from the {s}": "Runs hauptsächlich aus dem {s}",
   "= uploaded on {d} (newest upload in this table)": "= hochgeladen am {d} (neuester Upload in dieser Tabelle)",
   "= newest run in this table, uploaded on {d}": "= neuester Run dieser Tabelle, hochgeladen am {d}",
   "Spreadsheet": "Tabelle",
@@ -5036,7 +5238,7 @@ function gameLogo(g) {
   const [first, ...next] = gameLogoSrcs(g);
   const obt = /\u03b2/.test(g);
   return `<span class="glogo" aria-hidden="true"><img src="${esc(first)}" data-next="${esc(next.join("|"))}" alt="" ` +
-    `onload="this.closest('.game-tab').classList.add('has-logo');updateGameScroll()" onerror="monsterIconError(this)">` +
+    `onload="this.closest('.game-tab').classList.add('has-logo');window.updateGameScroll&&updateGameScroll()" onerror="monsterIconError(this)">` +
     (obt ? `<span class="gbadge">OBT</span>` : "") + `</span>`;
 }
 /* on a missing file try the next folder, after the last one remove the image */
@@ -6316,6 +6518,8 @@ function trimmedRange(vals, pct) {
 /* runs and accuracy of one column for a given "min. weapons per quest" (quantity ↔ quality slider) */
 /* Extreme = fastest Heroics runs: nothing is trimmed there (the slider stays as it is for the other modes) */
 const wsTrim = () => state.wsRuns === "hero" ? 0 : state.trim;
+/* label under the quality slider: min. weapons per quest + number of quests that are used */
+const qqLabel = (n, nq) => tr("min. {n} weapons per quest", { n }) + " · " + trn(nq || 0, "{n} quest", "{n} quests");
 function wsStats(all, minW) {
   // quantity ↔ quality: only quests where at least minW weapons have a run
   const cover = {};
@@ -6356,7 +6560,7 @@ function wsStats(all, minW) {
   }
   const accs = Object.values(wAcc);
   const mean = accs.reduce((a, b) => a + b, 0) / accs.length;
-  return { mine, qW, wAcc, acc: nq ? 0.8 * mean + 0.2 * Math.min(...accs) : 0, fill: nq ? raw / (nq * WL.length) : 0 };
+  return { mine, qW, wAcc, nq, acc: nq ? 0.8 * mean + 0.2 * Math.min(...accs) : 0, fill: nq ? raw / (nq * WL.length) : 0 };
 }
 /* ---------- tier list as image (JPEG): tier list left, info right – same layout as the desktop view ----------
    html2canvas is loaded only when needed. */
@@ -6452,7 +6656,7 @@ async function t3Shot(toX, btn) {
     box.appendChild(clone);
     const fn = document.querySelector("#table .t3-freshnote");
     if (fn) box.appendChild(fn.cloneNode(true));   // "NEW = uploaded on …" also in the image
-    box.insertAdjacentHTML("beforeend", `<div class="shot-foot">foxinvictus.github.io/mh-time-attack</div>`);
+    box.insertAdjacentHTML("beforeend", shotFoot(state.game));
     document.body.appendChild(box);
     await Promise.all([...box.querySelectorAll("img")].map(im => im.complete ? 0 : new Promise(r => {
       im.addEventListener("load", r, { once: true }); im.addEventListener("error", () => setTimeout(r, 300), { once: true }); setTimeout(r, 4000);
@@ -6502,6 +6706,15 @@ function shotFileName(kind, subject) {
   try { ver = "v" + releaseOf(buildNo(CHANGELOG[0])).ver; } catch (e) {}
   return ["mh-" + kind, clean(state.game), clean(subject).toLowerCase(), ver, stamp].filter(Boolean).join("_") + ".jpg";
 }
+/* foot of a saved image: who collected the runs / where they come from (older games) + the site link */
+function shotFoot(g) {
+  const cred = GAME_CREDIT[g], src = GAME_SOURCE[g];
+  let txt = "";
+  if (cred && src && src.name.startsWith(cred.split(" ")[0])) txt = tr("Runs mainly from the {s}", { s: tr(src.name) });
+  else if (cred) txt = tr("Runs originally collected by {n}", { n: cred }) + (src ? " · " + tr(src.name) : "");
+  return `<div class="shot-foot">${txt ? `<span class="shot-src">📚 ${esc(txt)}</span>` : ""}` +
+    `<span class="shot-url"><img src="icons/UI/favicon.png?v=2" alt="" onerror="this.remove()">foxinvictus.github.io/mh-time-attack</span></div>`;
+}
 async function tierShot(share, btn, label, kind = "Weapon tier list", logo = null) {
   const split = document.querySelector("#wsChart .ws-split");
   if (!split) return;
@@ -6514,10 +6727,10 @@ async function tierShot(share, btn, label, kind = "Weapon tier list", logo = nul
     box = document.createElement("div");
     box.className = "ws-shot";
     box.style.background = bg;
-    box.innerHTML = `<div class="shot-head"><img src="icons/UI/favicon.png?v=2" alt="" onerror="this.remove()"><div><strong>MH Speedrun Leaderboards</strong>` +
-      `<span>${esc(tr(kind))} · ${esc(label)}</span></div>${shotLogo(logo)}</div>` +
-      // date of the image – the values change almost every day
-      `<div class="ws-asof"><span>${esc(tr("As of {d}", { d: fmtDate(new Date().toISOString().slice(0, 10)) }))}</span></div>`;
+    // title + date (the values change almost every day) left, game logo right – as tall as both together
+    box.innerHTML = `<div class="shot-head ws-head"><div class="ws-hl"><div class="ws-brand"><img src="icons/UI/favicon.png?v=2" alt="" onerror="this.remove()"><div><strong>MH Speedrun Leaderboards</strong>` +
+      `<span>${esc(tr(kind))} · ${esc(label)}</span></div></div>` +
+      `<div class="ws-asof"><span>${esc(tr("As of {d}", { d: fmtDate(new Date().toISOString().slice(0, 10)) }))}</span></div></div>${shotLogo(logo)}</div>`;
     const clone = split.cloneNode(true);
     clone.querySelectorAll("details").forEach(d => d.remove());
     // html2canvas cannot draw range inputs: replace the slider with a drawn track + knob
@@ -6531,12 +6744,14 @@ async function tierShot(share, btn, label, kind = "Weapon tier list", logo = nul
     // lazy images (e.g. lower bars that were never scrolled into view) must load now, or they stay empty in the image
     clone.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = "eager"; const src = im.getAttribute("src"); im.removeAttribute("src"); im.setAttribute("src", src); });
     box.appendChild(clone);
-    box.insertAdjacentHTML("beforeend", `<div class="shot-foot">foxinvictus.github.io/mh-time-attack</div>`);
+    box.insertAdjacentHTML("beforeend", shotFoot(logo && logo.game));
     document.body.appendChild(box);
     await Promise.all([...box.querySelectorAll("img")].map(im => im.complete ? 0 : new Promise(r => {
       im.addEventListener("load", r, { once: true }); im.addEventListener("error", () => setTimeout(r, 300), { once: true }); setTimeout(r, 4000);
     })));
     await new Promise(r => setTimeout(r, 150));   // let fallback badges (missing icons) settle
+    const hl = box.querySelector(".ws-hl"), lg = box.querySelector(".ws-head .shot-logo img");
+    if (hl && lg) lg.style.height = Math.round(hl.getBoundingClientRect().height) + "px";
     const main = clone.firstElementChild, side = clone.lastElementChild;
     // tier list only as wide as its fullest row needs – no empty gap in the middle of the image
     if (main.classList.contains("tiers")) {
@@ -6614,13 +6829,14 @@ function wsCurve(all) {
 function wsCalc(cols) {
   const items = wsBase().items.filter(x => heroOk(x.r)), trim = wsTrim();
   const cell = {};   // cell[colKey][weapon] = { v, n }
-  const colN = {}, colAcc = {}, wAcc = {}, colAll = {};
+  const colN = {}, colAcc = {}, wAcc = {}, colAll = {}, colQ = {};
   for (const c of cols) {
     const all = items.filter(c.pick);
     colAll[c.key] = all;
     const st = wsStats(all, state.wsMinW);
     const mine = st.mine, qW = st.qW;
     colN[c.key] = mine.length;
+    colQ[c.key] = st.nq;
     wAcc[c.key] = st.wAcc;
     colAcc[c.key] = st.acc;
     cell[c.key] = {};
@@ -6650,7 +6866,7 @@ function wsCalc(cols) {
     const order = WEAPONS.map(([k]) => k).filter(k => cell[c.key][k]).sort((a, b) => cell[c.key][b].v - cell[c.key][a].v);
     order.forEach((k, i) => cell[c.key][k].rank = i + 1);
   }
-  return { items, cell, colN, colAcc, wAcc, colAll };
+  return { items, cell, colN, colAcc, wAcc, colAll, colQ };
 }
 function renderStrengthView() {
   const title = document.getElementById("boardTitle");
@@ -6680,7 +6896,7 @@ function renderStrengthView() {
 
   // values (as a function: Extreme also needs the "Best" values for its arrows)
   const calc = () => wsCalc(cols);
-  const { items, cell, colN, colAcc, wAcc, colAll } = calc();
+  const { items, cell, colN, colAcc, wAcc, colAll, colQ } = calc();
   const extreme = state.wsRuns === "hero";
   // Extreme: arrows compare with "Best" (fastest No Heroics run) of the same column
   let bestCell = null;
@@ -6803,21 +7019,22 @@ function renderStrengthView() {
     `<span class="qq-side"><strong>${fmtNum(colN[sel.key])}</strong><small>${tr(colN[sel.key] === 1 ? "run" : "runs")}</small><span class="qq-l">${tr("Quantity")}</span></span>` +
     `<span class="qq-track">${wsCurve(colAll[sel.key])}<input type="range" id="wsQQ" min="4" max="14" step="1" value="${state.wsMinW}"><i class="qq-mark" title="${esc(tr("Recommended: 10"))}"><b>10</b></i></span>` +
     `<span class="qq-side ${acc.cls}" title="${accTitle}"><strong>${Math.round(colAcc[sel.key] * 100)} %</strong><small>${tr(acc.label)}</small><span class="qq-l">${tr("Quality")}</span></span>` +
-    `<small class="qq-v" id="wsQQv">${tr("min. {n} weapons per quest", { n: state.wsMinW })}</small></label>`;
+    `<small class="qq-v" id="wsQQv">${qqLabel(state.wsMinW, colQ[sel.key])}</small></label>`;
+  const shotNote = `<p class="shot-note">📣 ${tr("Sharing is very welcome! Please share the full image from “Save image” or “Share” – it includes the calculation and all settings. Please don't post cropped screenshots that only show the bars or tiers.")}</p>`;
   const shotBtns = `<span class="shot-btns"><button type="button" class="shot-btn" data-shot="save">⤓ ${tr("Save image")}</button>` +
     (navigator.canShare ? `<button type="button" class="shot-btn" data-shot="share">↗ ${tr("Share")}</button>` : "") + `</span>`;
   if (disp === "tier") {
     const tiers = TIERS.map(t => ({ ...t, list: rows.filter(o => tierOf(o.x.v, sd) === t) }));
     chartEl.innerHTML = colPick + (rows.length
       ? `<h3 class="ws-tier-h">${tr("Tier list · {x}", { x: esc(sel.label) })}${byUpdate ? "" : " – " + esc(gname(sel.key))}` +
-        shotBtns + `</h3>` +
+        shotBtns + `</h3>` + shotNote +
         `<div class="ws-split"><div class="tiers">` + tiers.map(t => `<div class="tier"><div class="tier-l${t.dark ? " dark" : ""}" style="background:${t.c}">${t.l}<small>${isFinite(t.z) ? "z ≥ " + fmtZ(t.z) : "z < " + fmtZ(TIERS[TIERS.length - 2].z)}</small></div>` +
           `<div class="tier-c">${t.list.map(o => `<span class="tchip" title="${esc(`${o.en}: ${fmtRatio(o.x.v)} · z ${fmtZ((o.x.v - 1) / sd)} (${trn(o.x.n, "{n} run", "{n} runs")})`)}">${weaponIcon(o.k, "th")}<span class="tv">${fmtRatio(o.x.v)}${accDot(wAcc[sel.key][o.k], o.en)}</span></span>`).join("")}</div></div>`).join("") + `</div>` +
         `<div class="ws-side">${stats}${filterLine}</div></div>`
       : stats + `<p class="status">${tr(state.wsMinW > 4 ? "No quests with at least {n} weapons yet – move the slider to the left." : "No runs in {x} yet.", { x: esc(sel.label), n: state.wsMinW })}</p>`);
   } else
   chartEl.innerHTML = colPick + (rows.length
-    ? `<h3 class="ws-tier-h">${tr("Ranking · {x}", { x: esc(sel.label) })}${byUpdate ? "" : " – " + esc(gname(sel.key))}${extreme ? `<small>${tr("arrows / <b class=\"g\">▼</b>: Best (No Heroics)")}</small>` : p ? `<small>${tr("arrows: change vs. {p}", { p: esc(p.label) })}</small>` : ""}` + shotBtns + `</h3>` +
+    ? `<h3 class="ws-tier-h">${tr("Ranking · {x}", { x: esc(sel.label) })}${byUpdate ? "" : " – " + esc(gname(sel.key))}${extreme ? `<small>${tr("arrows / <b class=\"g\">▼</b>: Best (No Heroics)")}</small>` : p ? `<small>${tr("arrows: change vs. {p}", { p: esc(p.label) })}</small>` : ""}` + shotBtns + `</h3>` + shotNote +
       `<div class="ws-split ws-split-bars"><div class="ws-main">` + rows.map((o, i) => {
         const t = tint(o.k, Math.min(1, 0.3 + strength(o.x.v)));   // ranking bars: stronger colours than the table
         return `<div class="wsb"><span class="pos">${MEDALS[i + 1] ? medalImg(i + 1) : "#" + (i + 1)}</span><span class="nm">${weaponIcon(o.k, "small")}<span class="wn">${o.en}</span></span>` +
@@ -6836,7 +7053,10 @@ function renderStrengthView() {
       : { game: sel.key, tag: state.wsMode === "obt" ? "OBT" : tr("All versions") }));
   const qq = document.getElementById("wsQQ");
   if (qq) {
-    qq.oninput = () => { document.getElementById("wsQQv").textContent = tr("min. {n} weapons per quest", { n: qq.value }); };
+    // live while sliding: how many quests have at least n weapons
+    const cov = {};
+    colAll[sel.key].forEach(x => (cov[x.r.quest] = cov[x.r.quest] || new Set()).add(x.r.weapon));
+    qq.oninput = () => { const n = +qq.value; document.getElementById("wsQQv").textContent = qqLabel(n, Object.values(cov).filter(s => n <= 1 || s.size >= n).length); };
     qq.onchange = () => { state.wsMinW = Number(qq.value); render(); document.getElementById("wsQQ")?.focus({ preventScroll: true }); };
   }
 }
@@ -6869,6 +7089,15 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V229", when: "21.12.2026 18:41", items: [
+    "Rules: split into sections you can open – General rules, Heroics (5th & 6th generation), Open betas, MHGU and MHFU (rules of their original leaderboards).",
+    "Rules + FAQ: the purpose of the site – finding out how strong the weapons are, not who is the best. Offline mods are allowed for open betas.",
+    "FAQ: new questions on the purpose, sharing images and the rules of older games.",
+    "Weapon Strength: a note that sharing is welcome – please share the full image from “Save image” / “Share”, not cropped screenshots.",
+    "Saved images: nicer site link at the bottom right, and for older games who collected the runs / where they come from." ] },
+  { v: "V228", when: "21.12.2026 17:57", items: [
+    "Weapon Strength image: the game logo now spans from the top of the title to the bottom of the date.",
+    "Weapon Strength: the quality slider also shows how many quests are used (in the saved image too)." ] },
   { v: "V227", when: "20.12.2026 20:41", items: [
     "Fixed: in “By quest” with Top 3, switching to MHGU or MHFU kept showing the previous game’s table (an error in the NO VIDEO / PHOTO note stopped the table from updating)." ] },
   { v: "V226", when: "20.12.2026 20:32", items: [
