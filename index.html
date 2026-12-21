@@ -1330,9 +1330,6 @@
   .mfold { margin: 6px 0; border: 1px solid var(--ink-3); border-radius: 8px; background: var(--ink-2); padding: 0 12px; }
   .mfold > summary { padding: 9px 0; cursor: pointer; font-size: 14px; line-height: 1.35; font-weight: 600; color: var(--gold); }
   .mfold[open] { padding-bottom: 10px; } .mfold .ws-hints { margin: 0; }
-  .mfold.share { margin: 0 0 10px; border-left: 3px solid var(--gold); } .mfold.share > summary { font-weight: 500; font-size: 13.5px; color: var(--paper); }
-  .mfold.share b { color: #e2625a; font-weight: 800; } :root[data-theme="light"] .mfold.share b { color: #b0302a; }
-  .mfold.share .shot-note { margin: 0; padding: 0; border: 0; background: none; }
   /* phones: the switches fill the whole line */
   @media (max-width: 820px) {
     body[data-view="strength"] .board-head .controls, body[data-view="weapon"] .board-head .controls, body[data-view="table"] .board-head .controls { width: 100%; }
@@ -2378,9 +2375,10 @@ const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko
    (with {placeholders}) to Japanese. Missing entries simply stay English.
    ========================================================= */
 const JA = {
+  "Borders are normally at ±0.25, ±0.75 and ±1.5. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "境界は通常 ±0.25、±0.75、±1.5。ほぼ同じ強さの武器（zの差が0.2未満）を分けてしまう場合は、境界を近くのはっきりした隙間に移動します（最大0.25 z）。",
+  "Want to share it? Please use <b>“Save image” or “Share”</b> – <b>no cropped screenshots</b>, otherwise the calculation and settings are missing.": "シェアするときは<b>「画像を保存」または「共有」</b>を使ってください。<b>切り抜いたスクリーンショットはご遠慮ください</b>（計算方法と設定が分からなくなります）。",
   "Tap to change": "タップで変更",
   "How is this calculated?": "計算方法",
-  "Sharing is welcome – <b>please only the full image</b>": "シェア歓迎 – <b>画像は切り抜かずそのままで</b>",
   "Sorting": "並び順",
   "Places": "順位",
   "Values": "表示",
@@ -2803,9 +2801,10 @@ const JA = {
 };
 /* Korean: same keys as JA (English text → Korean). Quest and monster names stay English. */
 const KO = {
+  "Borders are normally at ±0.25, ±0.75 and ±1.5. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "경계는 보통 ±0.25, ±0.75, ±1.5입니다. 거의 같은 무기(z 차이 0.2 미만)를 갈라놓게 되면 경계를 가까운 뚜렷한 틈으로 옮깁니다(최대 0.25 z).",
+  "Want to share it? Please use <b>“Save image” or “Share”</b> – <b>no cropped screenshots</b>, otherwise the calculation and settings are missing.": "공유하려면 <b>'이미지 저장' 또는 '공유'</b>를 사용해 주세요 – <b>잘라낸 스크린샷은 삼가 주세요</b>. 계산 방식과 설정이 빠지게 됩니다.",
   "Tap to change": "탭하여 변경",
   "How is this calculated?": "어떻게 계산하나요?",
-  "Sharing is welcome – <b>please only the full image</b>": "공유 환영 – <b>자르지 않은 전체 이미지로 부탁드려요</b>",
   "Sorting": "정렬",
   "Places": "순위",
   "Values": "표시",
@@ -3396,9 +3395,10 @@ const KO = {
 };
 /* Traditional Chinese (Taiwan / Hong Kong): same keys as JA / KO. Quest names from the "Chinesisch" column. */
 const ZH = {
+  "Borders are normally at ±0.25, ±0.75 and ±1.5. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "界線通常為 ±0.25、±0.75、±1.5。若界線會分開幾乎相同的武器（z 差距小於 0.2），則移到附近明顯的間隔（最多 0.25 z）。",
+  "Want to share it? Please use <b>“Save image” or “Share”</b> – <b>no cropped screenshots</b>, otherwise the calculation and settings are missing.": "想分享嗎？請使用<b>「儲存圖片」或「分享」</b>——<b>請勿使用裁切過的截圖</b>，否則會缺少計算方式與設定。",
   "Tap to change": "點一下即可更改",
   "How is this calculated?": "計算方式",
-  "Sharing is welcome – <b>please only the full image</b>": "歡迎分享——<b>請使用完整圖片</b>",
   "Sorting": "排序",
   "Places": "名次",
   "Values": "顯示",
@@ -3989,9 +3989,10 @@ const ZH = {
 };
 /* German: same keys as JA / KO. Quest and monster names stay English. */
 const DE = {
+  "Borders are normally at ±0.25, ±0.75 and ±1.5. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "Die Grenzen liegen normal bei ±0,25, ±0,75 und ±1,5. Würde eine Grenze fast gleich starke Waffen trennen (weniger als 0,2 z Abstand), rückt sie in die nächste deutliche Lücke (höchstens um 0,25 z).",
+  "Want to share it? Please use <b>“Save image” or “Share”</b> – <b>no cropped screenshots</b>, otherwise the calculation and settings are missing.": "Teilen? Bitte über <b>„Bild speichern“ oder „Teilen“</b> – <b>keine zugeschnittenen Screenshots</b>, sonst fehlen Berechnung und Einstellungen.",
   "Tap to change": "Antippen zum Ändern",
   "How is this calculated?": "Wie wird das berechnet?",
-  "Sharing is welcome – <b>please only the full image</b>": "Teilen erwünscht – <b>bitte nur das komplette Bild</b>",
   "Sorting": "Sortierung",
   "Places": "Plätze",
   "Values": "Werte",
@@ -4844,16 +4845,45 @@ const TIERS = [
   { l: "C", z: -0.25, c: "#17b05a" }, { l: "D", z: -0.75, c: "#0e98ff" }, { l: "E", z: -1.5, c: "#9b4cff" }, { l: "F", z: -Infinity, c: "#ff45f3" },
 ];
 const sigmaOf = vs => Math.sqrt(vs.reduce((t, v) => t + (v - 1) ** 2, 0) / (vs.length || 1)) || 1;
-const tierOf = (v, sd) => TIERS.find(t => (v - 1) / sd >= t.z);
+/* Tier borders. Fixed z borders (1.5, 0.75, 0.25, −0.25, −0.75, −1.5) can cut right between two almost equal weapons
+   (0.92 = D, 0.91 = E). So: if the two weapons next to a border are closer than NEAR (z), the border moves into a clearly
+   wider gap close by – at most SHIFT, so the tiers keep their meaning and the games stay comparable. Otherwise it stays.
+   Value of a gap = its width (max. 0.6; above the best / below the last weapon: 0.3) − distance to the border
+   − 0.3 if another border already sits there. The borders with the narrowest split go first. */
+function tierCuts(zs) {
+  const NOM = [1.5, 0.75, 0.25, -0.25, -0.75, -1.5], NEAR = 0.2, SHIFT = 0.25;
+  const s = [...zs].sort((a, b) => b - a), cuts = [...NOM];
+  if (s.length < 3) return cuts;
+  const gaps = Array.from({ length: s.length + 1 }, (_, i) => ({ hi: i ? s[i - 1] : Infinity, lo: i < s.length ? s[i] : -Infinity }));
+  const inner = g => isFinite(g.hi) && isFinite(g.lo), width = g => Math.min(g.hi - g.lo, inner(g) ? 0.6 : 0.3);
+  const at = b => gaps.findIndex(g => b <= g.hi && b > g.lo);
+  const taken = new Set(NOM.map(at).filter(i => width(gaps[i]) >= NEAR));
+  NOM.map((b, k) => ({ b, k, i: at(b) })).filter(x => width(gaps[x.i]) < NEAR).sort((a, b) => width(gaps[a.i]) - width(gaps[b.i])).forEach(({ b, k, i }) => {
+    let best = { i, v: width(gaps[i]) * 1.5, c: b };
+    gaps.forEach((g, j) => {
+      const near = b > g.hi ? g.hi : g.lo, d = Math.abs(b - near);       // way from the border to this gap
+      if (j === i || d >= SHIFT || (Math.abs(b) === 0.25 && Math.abs(near) < 0.12)) return;   // average weapons (z ≈ 0) stay C
+      const v = width(g) - d - (taken.has(j) ? 0.3 : 0);
+      if (v <= best.v) return;
+      const mid = inner(g) ? (g.hi + g.lo) / 2 : isFinite(g.hi) ? g.hi - 0.1 : g.lo + 0.1;
+      best = { i: j, v, c: Math.max(b === 0.25 ? 0.12 : b - SHIFT, Math.min(b === -0.25 ? -0.12 : b + SHIFT, mid)) };
+    });
+    cuts[k] = best.c; taken.add(best.i);
+  });
+  return cuts;
+}
+const tierOf = (v, sd, cuts) => TIERS[cuts.findIndex(c => (v - 1) / sd >= c)] || TIERS[TIERS.length - 1];
+/* "S ≥ +1.5 · A ≥ +0.75 · …" with the borders really used */
+const cutText = cuts => TIERS.map((t, i) => `${t.l} ${i < cuts.length ? "≥ " + fmtZ(cuts[i]) : "< " + fmtZ(cuts[cuts.length - 1])}`).join(" · ");
 const tierTag = t => `<span class="shot-tier${t.dark ? " dark" : ""}" style="background:${t.c}">${t.l}</span>`;
 const fmtZ = z => (z > 0 ? "+" : z < 0 ? "−" : "") + Math.abs(z).toFixed(2).replace(/0$/, "");
 /* the weighting as short formulas under the ranking */
-function wsFormula(nW = 14, sd = 0) {
+function wsFormula(nW = 14, sd = 0, cuts = null) {
   const w = `w<sub>q</sub>`;
   return `<div class="ws-formula">` +
     // bar chart: how the tier letter at the end of each bar is made (the tier list has its own box for this)
     (sd ? `<p><span class="f">${esc(tr("Tier"))}: z = (${tr("Ratio")} − 1.00) ÷ σ</span><span class="f">σ = √( Σ (${tr("Ratio")} − 1.00)² ÷ n ) = ${sd.toFixed(3)}</span></p>` +
-      `<p><span class="f">${TIERS.map(t => `${t.l} ${isFinite(t.z) ? "≥ " + fmtZ(t.z) : "< " + fmtZ(TIERS[TIERS.length - 2].z)}`).join(" · ")}</span></p>` : "") +
+      `<p><span class="f">${cutText(cuts)}</span></p><p class="leg">${tr("Borders are normally at ±0.25, ±0.75 and ±1.5. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).")}</p>` : "") +
     `<p><span class="f">${tr("Ratio")} = V ÷ Ø V<sub>${tr("all weapons")}</sub></span><span class="f">V = Σ ${w}·v<sub>q</sub> ÷ Σ ${w}</span></p>` +
     `<p><span class="f">v<sub>q</sub> = (1 − d)·Ø r<sub>k</sub> + d·V̄</span><span class="f">d = 40 % (1 run) · 15 % (2 runs) · 0 (3 runs)</span></p>` +
     `<p><span class="f">${w} = (n<sub>q</sub> ÷ ${nW})²</span><span class="f">r<sub>k</sub> = ${tr("quest average of place k")} ÷ ${tr("time")}</span></p>` +
@@ -7238,14 +7268,15 @@ function renderStrengthView() {
     : "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher."));
   fl.push(extreme ? tr("<b>Ignore extremes off</b> – Extreme uses the fastest runs as they are") : state.trim ? tr("<b>Ignore extremes {p} %</b> – outliers at the top and bottom are left out", { p: state.trim }) : tr("<b>Ignore extremes off</b> – every value counts"));
   // tier list: standard score – the formula is always shown (also in the saved image)
-  const sd = sigmaOf(rows.map(o => o.x.v));
+  const sd = sigmaOf(rows.map(o => o.x.v)), cuts = tierCuts(rows.map(o => (o.x.v - 1) / sd));
   const zFormula = `<div class="ws-formula ws-z"><p><span class="f">z = (${tr("Ratio")} − 1.00) ÷ σ</span><span class="f">σ = √( Σ (${tr("Ratio")} − 1.00)² ÷ n ) = ${sd.toFixed(3)}</span><span class="f">n = ${rows.length}</span></p>` +
-    `<p><span class="f">${TIERS.map(t => `${t.l} ${isFinite(t.z) ? "≥ " + fmtZ(t.z) : "< " + fmtZ(TIERS[TIERS.length - 2].z)}`).join(" · ")}</span></p>` +
+    `<p><span class="f">${cutText(cuts)}</span></p>` +
     `<p class="leg">${tr("Tier = standard score z: how far a weapon stands out from the other weapons of the same game. So every game is measured by its own balance and stays comparable.")}</p>` +
+    `<p class="leg">${tr("Borders are normally at ±0.25, ±0.75 and ±1.5. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).")}</p>` +
     `<p class="leg">${tr("σ = spread of the ratios in this list · n = number of weapons")}</p></div>`;
   const filterLine = `<div class="ws-filters"><p>${tr("Active filters:")}</p><ul>${fl.map(x => `<li>${x}</li>`).join("")}</ul>` +
     (top3 && disp === "bars" ? `<p>${tr("The line in each bar spans the lowest to the highest ratio that still counts.")}</p>` : "") +
-    `</div>` + (disp === "tier" ? zFormula : "") + wsFormula(nWeap, disp === "tier" ? 0 : sd);
+    `</div>` + (disp === "tier" ? zFormula : "") + wsFormula(nWeap, disp === "tier" ? 0 : sd, cuts);
   // runs used + accuracy, clearly visible under the heading
   const acc = accOf(colAcc[sel.key]);
   const accTitle = esc(tr("Accuracy = how well the ranking is backed by runs: per quest and weapon the 1st run counts 60 %, the 2nd 25 %, the 3rd 15 %. The dot after each bar shows the accuracy of that weapon (green = high, yellow = medium, red = low)."));
@@ -7258,15 +7289,15 @@ function renderStrengthView() {
   const runners = disp !== "tier" && wsRunnersOn ? wsRunnerCounts(sel, base.byGame) : null;
   if (runners && !Array.isArray(calArchive)) loadCalArchive();
   const shotFull = `<p class="shot-note">📣 ${tr("Sharing is very welcome! Please share the <b>full image from “Save image” or “Share”</b> – it includes the calculation and all settings, so everyone can see what the values are based on. Please <b>don't post cropped screenshots</b> that only show the bars or tiers.")}</p>`;
-  const shotNote = PHONE.matches ? foldHtml("wsShare", "📣 " + tr("Sharing is welcome – <b>please only the full image</b>"), shotFull.replace("📣 ", ""), "share") : shotFull;
+  const shotNote = PHONE.matches ? `<p class="shot-note">📣 ${tr("Want to share it? Please use <b>“Save image” or “Share”</b> – <b>no cropped screenshots</b>, otherwise the calculation and settings are missing.")}</p>` : shotFull;   // phones: short, but always readable without a tap
   const shotBtns = `<span class="shot-btns"><button type="button" class="shot-btn" data-shot="save">⤓ ${tr("Save image")}</button>` +
     (navigator.canShare ? `<button type="button" class="shot-btn" data-shot="share">↗ ${tr("Share")}</button>` : "") + `</span>`;
   if (disp === "tier") {
-    const tiers = TIERS.map(t => ({ ...t, list: rows.filter(o => tierOf(o.x.v, sd) === t) }));
+    const tiers = TIERS.map(t => ({ ...t, list: rows.filter(o => tierOf(o.x.v, sd, cuts) === t) }));
     chartEl.innerHTML = colPick + (rows.length
       ? `<h3 class="ws-tier-h">${tr("Tier list · {x}", { x: esc(sel.label) })}${byUpdate ? "" : " – " + esc(gname(sel.key))}` +
         shotBtns + `</h3>` + shotNote +
-        `<div class="ws-split"><div class="tiers">` + tiers.map(t => `<div class="tier"><div class="tier-l${t.dark ? " dark" : ""}" style="background:${t.c}">${t.l}<small>${isFinite(t.z) ? "z ≥ " + fmtZ(t.z) : "z < " + fmtZ(TIERS[TIERS.length - 2].z)}</small></div>` +
+        `<div class="ws-split"><div class="tiers">` + tiers.map((t, ti) => `<div class="tier"><div class="tier-l${t.dark ? " dark" : ""}" style="background:${t.c}">${t.l}<small>${ti < cuts.length ? "z ≥ " + fmtZ(cuts[ti]) : "z < " + fmtZ(cuts[cuts.length - 1])}</small></div>` +
           `<div class="tier-c">${t.list.map(o => `<span class="tchip" title="${esc(`${o.en}: ${fmtRatio(o.x.v)} · z ${fmtZ((o.x.v - 1) / sd)} (${trn(o.x.n, "{n} run", "{n} runs")})`)}">${weaponIcon(o.k, "th")}<span class="tv">${fmtRatio(o.x.v)}${accDot(wAcc[sel.key][o.k], o.en)}</span></span>`).join("")}</div></div>`).join("") + `</div>` +
         `<div class="ws-side">${stats}${filterLine}</div></div>`
       : stats + `<p class="status">${tr(state.wsMinW > 4 ? "No quests with at least {n} weapons yet – move the slider to the left." : "No runs in {x} yet.", { x: esc(sel.label), n: state.wsMinW })}</p>`);
@@ -7280,7 +7311,7 @@ function renderStrengthView() {
           (runners ? `<span class="rn" title="${esc(tr("Different speedrunners"))}"><img src="${UI_DIR}runners.png" alt="" onerror="this.replaceWith('👤')">${runners[o.k] || 0}</span>` : "") +
           (bestV(o.k) ? `<span class="nhtri wsg" style="left:${pc(bestV(o.k))}%" title="${esc(tr("Best without Heroics: {v}", { v: fmtRatio(bestV(o.k)) }))}"></span>` : "") +
           (top3 && o.x.hi > o.x.lo ? `<span class="rng" style="left:${pc(o.x.lo)}%;width:${(pc(o.x.hi) - pc(o.x.lo)).toFixed(1)}%" title="${esc(tr("Counted runs: ratio {a} to {b}", { a: fmtRatio(o.x.lo), b: fmtRatio(o.x.hi) }))}"></span>` : "") + `</span>` +
-          `<span class="val">${fmtRatio(o.x.v)}${accDot(wAcc[sel.key][o.k], o.en)}</span><span class="dl">${tierTag(tierOf(o.x.v, sd))}</span></div>`;
+          `<span class="val">${fmtRatio(o.x.v)}${accDot(wAcc[sel.key][o.k], o.en)}</span><span class="dl">${tierTag(tierOf(o.x.v, sd, cuts))}</span></div>`;
       }).join("") + `</div><div class="ws-side">${stats}${filterLine}</div></div>`
     : stats + `<p class="status">${tr(state.wsMinW > 4 ? "No quests with at least {n} weapons yet – move the slider to the left." : "No runs in {x} yet.", { x: esc(sel.label), n: state.wsMinW })}</p>`);
   chartEl.querySelectorAll(".ws-cols button").forEach(b => b.onclick = () => { state.wsCol = b.dataset.col; render(); });
@@ -7329,12 +7360,16 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V241", when: "21.12.2026 22:31", items: [
+    "Weapon Strength tiers: almost equal weapons are no longer split. If a tier border falls between two weapons that are less than 0.2 z apart, it moves into the next clear gap (by 0.25 z at most); otherwise it stays where it was. The borders used are shown in the formula box." ] },
+  { v: "V240", when: "21.12.2026 22:26", items: [
+    "Phones, Weapon Strength: the note on sharing (use “Save image” / “Share”, no cropped screenshots) is always readable, nothing to open." ] },
   { v: "V239", when: "21.12.2026 22:22", items: [
     "Weapon Strength, bar chart: the tier letter (S–F) at the end of each bar instead of the comparison arrows – like in the saved image, with the tier formula." ] },
   { v: "V238", when: "21.12.2026 22:17", items: [
     "Phones, By weapon: the same options menu as in By quest, next to the weapon." ] },
   { v: "V237", when: "21.12.2026 22:11", items: [
-    "Phones, Weapon Strength: the long explanation is folded into “How is this calculated?”, the sharing note into one line – the chart comes much earlier.",
+    "Phones, Weapon Strength: the long explanation is folded into “How is this calculated?”, the sharing note is shorter – the chart comes much earlier.",
     "Phones, By quest: hint “Tap to change” in the options menu.",
     "Phones: the switches fill the whole line." ] },
   { v: "V236", when: "21.12.2026 21:58", items: [
