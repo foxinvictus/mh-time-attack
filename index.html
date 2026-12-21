@@ -1041,8 +1041,9 @@
   .wsb .track .rn { color: #fff; text-shadow: 0 0 2px rgba(0,0,0,.55); display: inline-flex; align-items: center; gap: 3px; position: absolute; left: 5px; top: 50%; transform: translateY(-50%); z-index: 2; font: 700 12px/1 "Barlow", sans-serif; white-space: nowrap; }
   .wsb .track .rn img { width: 15px; height: 15px; object-fit: contain; }
   .ws-shot .wsb .track .rn { font-size: 14px; } .ws-shot .wsb .track .rn img { width: 18px; height: 18px; }
-  .ws-shot .shot-tier { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 6px; color: #fff; font: 800 22px/1 "Barlow Condensed", sans-serif; }
-  .ws-shot .shot-tier.dark { color: #2a1d05; }
+  .shot-tier { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 24px; border-radius: 5px; color: #fff; font: 800 18px/1 "Barlow Condensed", sans-serif; }
+  .shot-tier.dark { color: #2a1d05; }
+  .ws-shot .shot-tier { width: 32px; height: 32px; border-radius: 6px; font-size: 22px; }
   /* date: a light chip instead of the dark filled one */
   .ws-shot .ws-asof span { background: none !important; border: 1.5px solid var(--gold); color: var(--gold) !important; font-weight: 700 !important; padding: 2px 11px !important; }
   .ws-shot .ws-asof span { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--gold); color: #1b1408; font: 800 16px/1.2 "Barlow", "Noto Sans JP", sans-serif; }
@@ -1182,7 +1183,7 @@
   .acc-pill.acc-hi { color: #3fbf6a; } .acc-pill.acc-mid { color: #e2b23a; } .acc-pill.acc-lo { color: #ef6a55; }
   .wsb .fill { height: 100%; border-radius: 4px; transition: width .4s ease; }
   .wsb .val { font: 700 19px/1 "Barlow Condensed", sans-serif; text-align: right; }
-  .wsb .dl { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .wsb .dl { display: flex; justify-content: center; }
   .ws .up, .wsb .up { color: #3fbf6a; } .ws .down, .wsb .down { color: #ef6a55; }
   :root[data-theme="light"] .wsb .up { color: #2d7a3e; } :root[data-theme="light"] .wsb .down { color: #a8381c; }
   .ws td .up, .ws td .down { color: inherit; }
@@ -2706,8 +2707,7 @@ const JA = {
   "<b>Ignore extremes {p} %</b> – outliers at the top and bottom are left out": "<b>極端な値を除外 {p}%</b> – 上下の外れ値を除外",
   "<b>Ignore extremes off</b> – every value counts": "<b>除外なし</b> – すべての値を集計",
   "run analysed": "記録を分析", "runs analysed": "記録を分析", "Accuracy": "精度", "High": "高", "Medium": "中", "Low": "低",
-  "arrows: change vs. {p}": "矢印：{p}からの変化",
-  "arrows / <b class=\"g\">▼</b>: Best (No Heroics)": "矢印 / <b class=\"g\">▼</b>：最速（火事場なし）", "vs. Best (No Heroics)": "最速（火事場なし）との差",
+  "<b class=\"g\">▼</b>: Best (No Heroics)": "<b class=\"g\">▼</b>：最速（火事場なし）", "vs. Best (No Heroics)": "最速（火事場なし）との差",
   "Extreme: fastest runs, nothing is ignored": "火事場：最速記録のため除外なし",
   "<b>Ignore extremes off</b> – Extreme uses the fastest runs as they are": "<b>除外なし</b> – 火事場は最速記録をそのまま使用",
   "Submit a run": "記録を投稿", "Submit a missing run": "未掲載の記録を投稿", "Submit": "送信", "Game": "タイトル",
@@ -3229,8 +3229,7 @@ const KO = {
   "High": "높음",
   "Medium": "보통",
   "Low": "낮음",
-  "arrows: change vs. {p}": "화살표: {p} 대비 변화",
-  "arrows / <b class=\"g\">▼</b>: Best (No Heroics)": "화살표 / <b class=\"g\">▼</b>: 최속 (재난대처능력 없음)",
+  "<b class=\"g\">▼</b>: Best (No Heroics)": "<b class=\"g\">▼</b>: 최속 (재난대처능력 없음)",
   "vs. Best (No Heroics)": "최속 (재난대처능력 없음) 대비",
   "Extreme: fastest runs, nothing is ignored": "익스트림: 가장 빠른 기록, 제외 없음",
   "<b>Ignore extremes off</b> – Extreme uses the fastest runs as they are": "<b>극단값 제외 끔</b> – 익스트림은 가장 빠른 기록을 그대로 사용",
@@ -3823,8 +3822,7 @@ const ZH = {
   "High": "高",
   "Medium": "中",
   "Low": "低",
-  "arrows: change vs. {p}": "箭頭：與 {p} 相比的變化",
-  "arrows / <b class=\"g\">▼</b>: Best (No Heroics)": "箭頭 / <b class=\"g\">▼</b>：Best（無火場怪力）",
+  "<b class=\"g\">▼</b>: Best (No Heroics)": "<b class=\"g\">▼</b>：Best（無火場怪力）",
   "vs. Best (No Heroics)": "對比 Best（無火場怪力）",
   "Extreme: fastest runs, nothing is ignored": "Extreme：最快的紀錄，不忽略任何數值",
   "<b>Ignore extremes off</b> – Extreme uses the fastest runs as they are": "<b>忽略極端值：關</b>——Extreme 直接使用最快的紀錄",
@@ -4417,8 +4415,7 @@ const DE = {
   "High": "Hoch",
   "Medium": "Mittel",
   "Low": "Niedrig",
-  "arrows: change vs. {p}": "Pfeile: Änderung vs. {p}",
-  "arrows / <b class=\"g\">▼</b>: Best (No Heroics)": "Pfeile / <b class=\"g\">▼</b>: Bestzeit (ohne Heroics)",
+  "<b class=\"g\">▼</b>: Best (No Heroics)": "<b class=\"g\">▼</b>: Bestzeit (ohne Heroics)",
   "vs. Best (No Heroics)": "vs. Bestzeit (ohne Heroics)",
   "Extreme: fastest runs, nothing is ignored": "Extrem: schnellste Runs, nichts wird ignoriert",
   "<b>Ignore extremes off</b> – Extreme uses the fastest runs as they are": "<b>Extremwerte ignorieren aus</b> – Extrem nutzt die schnellsten Runs so, wie sie sind",
@@ -4848,11 +4845,15 @@ const TIERS = [
 ];
 const sigmaOf = vs => Math.sqrt(vs.reduce((t, v) => t + (v - 1) ** 2, 0) / (vs.length || 1)) || 1;
 const tierOf = (v, sd) => TIERS.find(t => (v - 1) / sd >= t.z);
+const tierTag = t => `<span class="shot-tier${t.dark ? " dark" : ""}" style="background:${t.c}">${t.l}</span>`;
 const fmtZ = z => (z > 0 ? "+" : z < 0 ? "−" : "") + Math.abs(z).toFixed(2).replace(/0$/, "");
 /* the weighting as short formulas under the ranking */
-function wsFormula(nW = 14) {
+function wsFormula(nW = 14, sd = 0) {
   const w = `w<sub>q</sub>`;
   return `<div class="ws-formula">` +
+    // bar chart: how the tier letter at the end of each bar is made (the tier list has its own box for this)
+    (sd ? `<p><span class="f">${esc(tr("Tier"))}: z = (${tr("Ratio")} − 1.00) ÷ σ</span><span class="f">σ = √( Σ (${tr("Ratio")} − 1.00)² ÷ n ) = ${sd.toFixed(3)}</span></p>` +
+      `<p><span class="f">${TIERS.map(t => `${t.l} ${isFinite(t.z) ? "≥ " + fmtZ(t.z) : "< " + fmtZ(TIERS[TIERS.length - 2].z)}`).join(" · ")}</span></p>` : "") +
     `<p><span class="f">${tr("Ratio")} = V ÷ Ø V<sub>${tr("all weapons")}</sub></span><span class="f">V = Σ ${w}·v<sub>q</sub> ÷ Σ ${w}</span></p>` +
     `<p><span class="f">v<sub>q</sub> = (1 − d)·Ø r<sub>k</sub> + d·V̄</span><span class="f">d = 40 % (1 run) · 15 % (2 runs) · 0 (3 runs)</span></p>` +
     `<p><span class="f">${w} = (n<sub>q</sub> ÷ ${nW})²</span><span class="f">r<sub>k</sub> = ${tr("quest average of place k")} ÷ ${tr("time")}</span></p>` +
@@ -6989,18 +6990,6 @@ async function tierShot(share, btn, label, kind = "Weapon tier list", logo = nul
       box.style.width = "960px";
       clone.style.setProperty("grid-template-columns", "540px 1fr", "important");
       await new Promise(r => setTimeout(r, 50));
-      // tier letter (S–F) on the right instead of the change arrows – same z rule as the tier list, formula on the right side
-      const vals = [...main.querySelectorAll(".wsb")].map(r => parseFloat(r.dataset.v)).filter(x => !isNaN(x));   // exact values, not the rounded ones
-      const sdT = sigmaOf(vals);
-      main.querySelectorAll(".wsb").forEach(r => {
-        const v = parseFloat(r.dataset.v), dl = r.querySelector(".dl");
-        if (!dl || isNaN(v)) return;
-        const t = tierOf(v, sdT);
-        dl.innerHTML = `<span class="shot-tier${t.dark ? " dark" : ""}" style="background:${t.c}">${t.l}</span>`;
-      });
-      const fBox = side.querySelector(".ws-formula");
-      if (fBox) fBox.insertAdjacentHTML("afterbegin", `<p><span class="f">${esc(tr("Tier"))}: z = (${tr("Ratio")} − 1.00) ÷ σ</span><span class="f">σ = √( Σ (${tr("Ratio")} − 1.00)² ÷ n ) = ${sdT.toFixed(3)}</span></p>` +
-        `<p><span class="f">${TIERS.map(t => `${t.l} ${isFinite(t.z) ? "≥ " + fmtZ(t.z) : "< " + fmtZ(TIERS[TIERS.length - 2].z)}`).join(" · ")}</span></p>`);
       const hl2 = head && head.querySelector(".ws-hl"), li = head && head.querySelector(".shot-logo img");
       if (hl2 && li) li.style.height = Math.min(100, Math.round(hl2.getBoundingClientRect().height * 0.75)) + "px";
       await new Promise(r => setTimeout(r, 50));
@@ -7256,7 +7245,7 @@ function renderStrengthView() {
     `<p class="leg">${tr("σ = spread of the ratios in this list · n = number of weapons")}</p></div>`;
   const filterLine = `<div class="ws-filters"><p>${tr("Active filters:")}</p><ul>${fl.map(x => `<li>${x}</li>`).join("")}</ul>` +
     (top3 && disp === "bars" ? `<p>${tr("The line in each bar spans the lowest to the highest ratio that still counts.")}</p>` : "") +
-    `</div>` + (disp === "tier" ? zFormula : "") + wsFormula(nWeap);
+    `</div>` + (disp === "tier" ? zFormula : "") + wsFormula(nWeap, disp === "tier" ? 0 : sd);
   // runs used + accuracy, clearly visible under the heading
   const acc = accOf(colAcc[sel.key]);
   const accTitle = esc(tr("Accuracy = how well the ranking is backed by runs: per quest and weapon the 1st run counts 60 %, the 2nd 25 %, the 3rd 15 %. The dot after each bar shows the accuracy of that weapon (green = high, yellow = medium, red = low)."));
@@ -7283,7 +7272,7 @@ function renderStrengthView() {
       : stats + `<p class="status">${tr(state.wsMinW > 4 ? "No quests with at least {n} weapons yet – move the slider to the left." : "No runs in {x} yet.", { x: esc(sel.label), n: state.wsMinW })}</p>`);
   } else
   chartEl.innerHTML = colPick + (rows.length
-    ? `<h3 class="ws-tier-h">${tr("Ranking · {x}", { x: esc(sel.label) })}${byUpdate ? "" : " – " + esc(gname(sel.key))}${extreme ? `<small>${tr("arrows / <b class=\"g\">▼</b>: Best (No Heroics)")}</small>` : p ? `<small>${tr("arrows: change vs. {p}", { p: esc(p.label) })}</small>` : ""}` + shotBtns + `</h3>` + shotNote +
+    ? `<h3 class="ws-tier-h">${tr("Ranking · {x}", { x: esc(sel.label) })}${byUpdate ? "" : " – " + esc(gname(sel.key))}${extreme ? `<small>${tr("<b class=\"g\">▼</b>: Best (No Heroics)")}</small>` : ""}` + shotBtns + `</h3>` + shotNote +
       `<div class="ws-split ws-split-bars"><div class="ws-main">` + rows.map((o, i) => {
         const t = tint(o.k, Math.min(1, 0.3 + strength(o.x.v)));   // ranking bars: stronger colours than the table
         return `<div class="wsb" data-v="${o.x.v}"><span class="pos">${MEDALS[i + 1] ? medalImg(i + 1) : "#" + (i + 1)}</span><span class="nm">${weaponIcon(o.k, "small")}<span class="wn">${o.en}</span></span>` +
@@ -7291,7 +7280,7 @@ function renderStrengthView() {
           (runners ? `<span class="rn" title="${esc(tr("Different speedrunners"))}"><img src="${UI_DIR}runners.png" alt="" onerror="this.replaceWith('👤')">${runners[o.k] || 0}</span>` : "") +
           (bestV(o.k) ? `<span class="nhtri wsg" style="left:${pc(bestV(o.k))}%" title="${esc(tr("Best without Heroics: {v}", { v: fmtRatio(bestV(o.k)) }))}"></span>` : "") +
           (top3 && o.x.hi > o.x.lo ? `<span class="rng" style="left:${pc(o.x.lo)}%;width:${(pc(o.x.hi) - pc(o.x.lo)).toFixed(1)}%" title="${esc(tr("Counted runs: ratio {a} to {b}", { a: fmtRatio(o.x.lo), b: fmtRatio(o.x.hi) }))}"></span>` : "") + `</span>` +
-          `<span class="val">${fmtRatio(o.x.v)}${accDot(wAcc[sel.key][o.k], o.en)}</span><span class="dl">${arrow(delta(sel, o.k))}</span></div>`;
+          `<span class="val">${fmtRatio(o.x.v)}${accDot(wAcc[sel.key][o.k], o.en)}</span><span class="dl">${tierTag(tierOf(o.x.v, sd))}</span></div>`;
       }).join("") + `</div><div class="ws-side">${stats}${filterLine}</div></div>`
     : stats + `<p class="status">${tr(state.wsMinW > 4 ? "No quests with at least {n} weapons yet – move the slider to the left." : "No runs in {x} yet.", { x: esc(sel.label), n: state.wsMinW })}</p>`);
   chartEl.querySelectorAll(".ws-cols button").forEach(b => b.onclick = () => { state.wsCol = b.dataset.col; render(); });
@@ -7340,6 +7329,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V239", when: "21.12.2026 22:22", items: [
+    "Weapon Strength, bar chart: the tier letter (S–F) at the end of each bar instead of the comparison arrows – like in the saved image, with the tier formula." ] },
   { v: "V238", when: "21.12.2026 22:17", items: [
     "Phones, By weapon: the same options menu as in By quest, next to the weapon." ] },
   { v: "V237", when: "21.12.2026 22:11", items: [
