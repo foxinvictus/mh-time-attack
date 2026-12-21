@@ -944,6 +944,13 @@
   .ws-shot .ws-head .ws-asof { margin: 12px 0 0; }
   .ws-shot .ws-head .ws-asof span { margin: 0; }
   .ws-shot .ws-head .shot-logo img { max-width: 360px; object-fit: contain; }
+  /* ranking image (portrait): logo centred on top, title + date centred below it */
+  .ws-shot.ws-portrait .ws-head { flex-direction: column; align-items: center; gap: 10px; margin-bottom: 18px; text-align: center; }
+  .ws-shot.ws-portrait .ws-head .shot-logo { order: -1; margin: 0; }
+  .ws-shot.ws-portrait .ws-head .shot-logo img { max-width: 440px; }
+  .ws-shot.ws-portrait .ws-hl { display: flex; flex-direction: column; align-items: center; }
+  .ws-shot.ws-portrait .ws-brand { justify-content: center; text-align: left; }
+  .ws-shot.ws-portrait .ws-main .ws-qq { margin-bottom: 16px; }
   .ws-shot .ws-asof span { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--gold); color: #1b1408; font: 800 16px/1.2 "Barlow", "Noto Sans JP", sans-serif; }
   .t3-shot .shot-filters span.shot-asof { border-color: var(--gold); background: var(--gold); color: #1b1408; font-weight: 800; }
   .t3-shot .shot-filters span.shot-asof + span { border-color: var(--ink-3); color: inherit; }
@@ -6757,7 +6764,7 @@ async function tierShot(share, btn, label, kind = "Weapon tier list", logo = nul
     })));
     await new Promise(r => setTimeout(r, 150));   // let fallback badges (missing icons) settle
     const hl = box.querySelector(".ws-hl"), lg = box.querySelector(".ws-head .shot-logo img");
-    if (hl && lg) lg.style.height = Math.round(hl.getBoundingClientRect().height) + "px";
+    if (hl && lg && !split.classList.contains("ws-split-bars")) lg.style.height = Math.round(hl.getBoundingClientRect().height) + "px";
     const main = clone.firstElementChild, side = clone.lastElementChild;
     // tier list only as wide as its fullest row needs – no empty gap in the middle of the image
     if (main.classList.contains("tiers")) {
@@ -6773,10 +6780,16 @@ async function tierShot(share, btn, label, kind = "Weapon tier list", logo = nul
       box.style.width = (leftW + 24 + sideW + 52) + "px";
       await new Promise(r => setTimeout(r, 50));
     }
-    // ranking bars: a wider image, so the info column (formulas) gets shorter and the bars stay close together
+    // ranking bars: more of a portrait format (phones) – logo centred on top, two halves below:
+    // left the quantity / quality box + bars, right the filters + formulas
     if (!main.classList.contains("tiers")) {
-      box.style.width = "1220px";
-      clone.style.setProperty("grid-template-columns", "600px 1fr", "important");
+      box.classList.add("ws-portrait");
+      const qq = side.querySelector(".ws-qq");
+      if (qq) main.prepend(qq);
+      box.style.width = "1080px";
+      clone.style.setProperty("grid-template-columns", "540px 1fr", "important");
+      const hl = box.querySelector(".ws-head .shot-logo img");
+      if (hl) hl.style.height = "120px";
       await new Promise(r => setTimeout(r, 50));
     }
     // left (tier list / bars) and right (info) column about the same height
@@ -7105,8 +7118,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
-  { v: "V231", when: "21.12.2026 18:40", items: [
-    "Weapon Strength image (ranking): the bars stay close together like on the page – a wider image, slightly thicker bars instead of big gaps." ] },
+  { v: "V231", when: "21.12.2026 18:52", items: [
+    "Weapon Strength image (ranking): more of a portrait format for phones – game logo centred on top, left half quantity / quality + bars, right half filters + formulas; the bars stay close together." ] },
   { v: "V230", when: "21.12.2026 18:28", items: [
     "Rules: Heroics section shortened; Open betas: every beta has its own categories (example Ascendance Beta)." ] },
   { v: "V229", when: "21.12.2026 18:41", items: [
