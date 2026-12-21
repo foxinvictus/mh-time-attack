@@ -2291,6 +2291,7 @@ const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko
    (with {placeholders}) to Japanese. Missing entries simply stay English.
    ========================================================= */
 const JA = {
+  "{n} runs uploaded in the last 7 days": "直近7日間にアップロードされた記録：{n}件",
   "Contact": "連絡",
   "New runs in the last 7 days (upload date)": "過去7日間に投稿された新しい記録あり（アップロード日）",
   "🆕 Weapon Strength heavily reworked – especially the image export. It now also shows the number of runners, including archived runs of runners who were in a top 3 at least once.": "🆕 武器の強さを大幅に改良しました。特に画像の書き出しが新しくなりました。走者数も表示され、一度でも上位3位に入った走者のアーカイブ記録も含まれます。",
@@ -2739,6 +2740,7 @@ const JA = {
 };
 /* Korean: same keys as JA (English text → Korean). Quest and monster names stay English. */
 const KO = {
+  "{n} runs uploaded in the last 7 days": "최근 7일간 업로드된 기록 {n}개",
   "Contact": "연락",
   "New runs in the last 7 days (upload date)": "최근 7일 동안 올라온 새 기록 (업로드 날짜)",
   "🆕 Weapon Strength heavily reworked – especially the image export. It now also shows the number of runners, including archived runs of runners who were in a top 3 at least once.": "🆕 무기 강도를 크게 개편했습니다 – 특히 이미지 내보내기. 이제 러너 수도 표시되며, 한 번이라도 상위 3위에 든 러너의 아카이브 기록도 포함됩니다.",
@@ -3356,6 +3358,7 @@ const KO = {
 };
 /* Traditional Chinese (Taiwan / Hong Kong): same keys as JA / KO. Quest names from the "Chinesisch" column. */
 const ZH = {
+  "{n} runs uploaded in the last 7 days": "最近 7 天上傳的紀錄 {n} 筆",
   "Contact": "聯絡",
   "New runs in the last 7 days (upload date)": "最近7天有新紀錄（上傳日期）",
   "🆕 Weapon Strength heavily reworked – especially the image export. It now also shows the number of runners, including archived runs of runners who were in a top 3 at least once.": "🆕 武器強度大幅改版——特別是圖片匯出。現在也會顯示跑者數，包括曾進入前3名的跑者的存檔紀錄。",
@@ -3973,6 +3976,7 @@ const ZH = {
 };
 /* German: same keys as JA / KO. Quest and monster names stay English. */
 const DE = {
+  "{n} runs uploaded in the last 7 days": "{n} Runs in den letzten 7 Tagen hochgeladen",
   "Contact": "Kontakt",
   "New runs in the last 7 days (upload date)": "Neue Runs in den letzten 7 Tagen (Upload-Datum)",
   "🆕 Weapon Strength heavily reworked – especially the image export. It now also shows the number of runners, including archived runs of runners who were in a top 3 at least once.": "🆕 Waffenstärke stark überarbeitet – insbesondere die Exportfunktion. Es wird jetzt auch die Anzahl der Runner angezeigt, auch die im Archiv, die sich einmal in einer Top 3 befunden haben.",
@@ -5534,7 +5538,7 @@ function renderSidebar() {
     const qs = questsOf(state.game);
     // quests with a run uploaded (YouTube date) in the last 7 days
     const from7 = isoDay(new Date(Date.now() - 7 * 864e5)), newQ = new Set();
-    for (const r of state.runs) if (r.game === state.game && /^\d{4}-\d\d-\d\d$/.test(r.date || "") && r.date >= from7) newQ.add(r.quest);
+    for (const r of state.runs.concat(Array.isArray(calArchive) ? calArchive : [])) if (r.game === state.game && /^\d{4}-\d\d-\d\d$/.test(r.date || "") && r.date >= from7) newQ.add(r.quest);
     // phones: with very many quests (MHGU: ~300) a dropdown instead of the tile grid
     // MHGU: quests grouped like the record archive (G1–G2, G3–G4, Hyper, Deviants, EX & Arena) –
     // one button per group, only the tiles of the chosen group are shown (phones too, no long dropdown)
@@ -6333,19 +6337,13 @@ async function loadCalArchive() {
   } catch (e) { calArchive = []; }
   renderCal(); renderNewBar(); updateGameBadges();
   if (state.view === "strength" && wsRunnersOn) render();
+  if (state.view === "quest") renderSidebar();
 }
-/* runs added in the last 7 days per game – same count as "Added in the last 7 days" above Newest Runs
-   (Runs "Hinzugefügt" + this week's runs already replaced in "Archiv Runs", by upload date) */
+/* new runs per game (red badge) / quest ("new" mark): only the YouTube upload date counts – a run uploaded in the
+   last 7 days. Runs added now but uploaded long ago are not new. Leaderboard + this week's runs already in the archive. */
 function addedThisWeek(game, quest) {
-  const since = Date.now() - 7 * 864e5;
-  let n = 0;
-  for (const r of state.runs) {
-    if (r.game !== game || (quest && r.quest !== quest)) continue;
-    const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/.exec(r.added || "");
-    if (m && new Date(+m[1], m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)).getTime() >= since) n++;
-  }
-  if (Array.isArray(calArchive)) { const from = isoDay(new Date(since)); n += calArchive.filter(r => r.game === game && (!quest || r.quest === quest) && r.date >= from).length; }
-  return n;
+  const from = isoDay(new Date(Date.now() - 7 * 864e5)), ok = r => r.game === game && (!quest || r.quest === quest) && /^\d{4}-\d\d-\d\d$/.test(r.date || "") && r.date >= from;
+  return state.runs.filter(ok).length + (Array.isArray(calArchive) ? calArchive.filter(ok).length : 0);
 }
 function updateGameBadges() {
   document.querySelectorAll("#games .game-tab").forEach(b => {
@@ -6354,7 +6352,7 @@ function updateGameBadges() {
     if (!n) { if (el) el.remove(); return; }
     if (!el) { el = document.createElement("span"); el.className = "gnew"; b.append(el); }
     el.textContent = n > 99 ? "99+" : n;
-    el.title = tr("{n} runs added in the last 7 days", { n });
+    el.title = tr("{n} runs uploaded in the last 7 days", { n });
   });
 }
 const CH_SPANS = [["7d", 7], ["1m", 30], ["3m", 91], ["6m", 182], ["1y", 365], ["All", 0]];
@@ -7242,7 +7240,8 @@ const CHANGELOG = [
   { v: "V233", when: "21.12.2026 20:31", items: [
     "By quest: quests with a run uploaded in the last 7 days get a small “new” mark on their tile (and the MHGU group buttons).",
     "Phones: Contribute and Info each fit in one row (Contact button with a short label).",
-    "News: Weapon Strength rework (image export, number of runners)." ] },
+    "News: Weapon Strength rework (image export, number of runners).",
+    "Red counters on the game tabs: only runs whose video was uploaded in the last 7 days count (YouTube upload date) – a run added now that was uploaded long ago is not new. Same rule as the “new” marks on the quests." ] },
   { v: "V232", when: "21.12.2026 19:16", items: [
     "Weapon Strength (bar chart): the start of every bar shows how many different speedrunners made it into a top 3 with this weapon (leaderboard + archive). Also in the saved image.",
     "Weapon Strength image (ranking): the quantity / quality box now sits between the date and the first weapon." ] },
