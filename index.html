@@ -1245,6 +1245,8 @@
   .rules-aim { font-weight: 700; }
   .rules-old { margin: 14px 2px 4px !important; color: var(--muted) !important; font-style: italic; }
   .rules-body { padding: 4px 10px 6px !important; }
+  .shot-note b { color: #e2625a; font-weight: 800; }
+  :root[data-theme="light"] .shot-note b { color: #b0302a; }
   .shot-note { margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid var(--gold); border-radius: 6px; background: var(--ink-2); font-size: 13.5px; line-height: 1.45; color: var(--muted); }
   .rules-lead { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: var(--paper); }
   .rules-body { background: var(--ink); border: 1px solid var(--ink-3); border-radius: 8px; padding: 4px 14px 10px; }
@@ -2278,6 +2280,7 @@ const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko
    (with {placeholders}) to Japanese. Missing entries simply stay English.
    ========================================================= */
 const JA = {
+  "Sharing is very welcome! Please share the <b>full image from “Save image” or “Share”</b> – it includes the calculation and all settings, so everyone can see what the values are based on. Please <b>don't post cropped screenshots</b> that only show the bars or tiers.": "シェア大歓迎です！<b>「画像を保存」または「共有」で作った画像をそのまま</b>シェアしてください。計算方法とすべての設定が含まれ、数値の根拠が誰にでも分かります。バーやティアだけを<b>切り抜いたスクリーンショットは投稿しないでください</b>。",
   "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher.": "<b>走者数</b> – この武器で記録を持つ異なる走者（チャンネル）の数。上位3位に一度でも入った走者のみを集計（ランキング＋アーカイブ）。つまりトップ走者だけで、TA動画を投稿した実際のプレイヤー数ははるかに多くなります。",
   "Show how many different speedrunners made it into a top 3 with each weapon (leaderboard + archive)": "各武器で上位3位に入ったことのある異なる走者の数を表示（ランキング＋アーカイブ）",
   "Runners": "走者数",
@@ -2319,7 +2322,6 @@ const JA = {
   "Can I share the Weapon Strength images?": "武器の強さの画像をシェアしてもいいですか？",
   "Yes – sharing is very welcome! Please use “Save image” or “Share”: the image then includes the calculation, all settings and the data source.": "はい、シェアは大歓迎です！「画像を保存」または「共有」を使ってください。画像には計算方法、すべての設定、データの出典が含まれます。",
   "Please don't post cropped screenshots that only show the bars or tiers – without the calculation and the settings, the values are easily misunderstood.": "バーやティアだけを切り抜いたスクリーンショットは投稿しないでください。計算方法と設定がないと、数値が誤解されやすくなります。",
-  "Sharing is very welcome! Please share the full image from “Save image” or “Share” – it includes the calculation and all settings. Please don't post cropped screenshots that only show the bars or tiers.": "シェア大歓迎です！「画像を保存」または「共有」で作った画像をそのままシェアしてください（計算方法とすべての設定が含まれます）。バーやティアだけを切り抜いたスクリーンショットは投稿しないでください。",
   "Runs mainly from the {s}": "記録の主な出典：{s}",
   "= uploaded on {d} (newest upload in this table)": "= {d}にアップロード（この表で最新）",
   "= newest run in this table, uploaded on {d}": "= この表の最新記録（{d}アップロード）",
@@ -2723,6 +2725,7 @@ const JA = {
 };
 /* Korean: same keys as JA (English text → Korean). Quest and monster names stay English. */
 const KO = {
+  "Sharing is very welcome! Please share the <b>full image from “Save image” or “Share”</b> – it includes the calculation and all settings, so everyone can see what the values are based on. Please <b>don't post cropped screenshots</b> that only show the bars or tiers.": "공유 대환영! <b>'이미지 저장' 또는 '공유'로 만든 전체 이미지</b>를 공유해 주세요 – 계산 방식과 모든 설정이 포함되어 수치의 근거를 누구나 알 수 있습니다. 막대나 티어만 보이는 <b>잘라낸 스크린샷은 올리지 말아 주세요</b>.",
   "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher.": "<b>러너</b> – 이 무기로 기록을 낸 서로 다른 스피드러너(채널) 수. 한 번이라도 상위 3위에 든 러너만 셉니다(랭킹 + 아카이브). 즉 최상위 러너만이며, 타임어택 영상을 올린 실제 플레이어 수는 훨씬 많습니다.",
   "Show how many different speedrunners made it into a top 3 with each weapon (leaderboard + archive)": "각 무기로 상위 3위에 든 적이 있는 서로 다른 스피드러너 수 표시 (랭킹 + 아카이브)",
   "Runners": "러너",
@@ -2764,7 +2767,6 @@ const KO = {
   "Can I share the Weapon Strength images?": "무기 강도 이미지를 공유해도 되나요?",
   "Yes – sharing is very welcome! Please use “Save image” or “Share”: the image then includes the calculation, all settings and the data source.": "네, 공유는 대환영입니다! '이미지 저장' 또는 '공유'를 사용해 주세요: 이미지에 계산 방식, 모든 설정, 데이터 출처가 포함됩니다.",
   "Please don't post cropped screenshots that only show the bars or tiers – without the calculation and the settings, the values are easily misunderstood.": "막대나 티어만 보이도록 잘라낸 스크린샷은 올리지 말아 주세요 – 계산 방식과 설정이 없으면 수치가 쉽게 오해됩니다.",
-  "Sharing is very welcome! Please share the full image from “Save image” or “Share” – it includes the calculation and all settings. Please don't post cropped screenshots that only show the bars or tiers.": "공유 대환영! '이미지 저장' 또는 '공유'로 만든 전체 이미지를 공유해 주세요 – 계산 방식과 모든 설정이 포함됩니다. 막대나 티어만 잘라낸 스크린샷은 올리지 말아 주세요.",
   "Runs mainly from the {s}": "기록 주요 출처: {s}",
   "= uploaded on {d} (newest upload in this table)": "= {d} 업로드 (이 표에서 가장 최신)",
   "= newest run in this table, uploaded on {d}": "= 이 표의 최신 기록 ({d} 업로드)",
@@ -3337,6 +3339,7 @@ const KO = {
 };
 /* Traditional Chinese (Taiwan / Hong Kong): same keys as JA / KO. Quest names from the "Chinesisch" column. */
 const ZH = {
+  "Sharing is very welcome! Please share the <b>full image from “Save image” or “Share”</b> – it includes the calculation and all settings, so everyone can see what the values are based on. Please <b>don't post cropped screenshots</b> that only show the bars or tiers.": "非常歡迎分享！請分享<b>以「儲存圖片」或「分享」產生的完整圖片</b>——其中包含計算方式與所有設定，讓每個人都能看到數值的依據。請<b>不要發布裁切過的截圖</b>（只有長條或等級）。",
   "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher.": "<b>跑者</b> – 以此武器留下紀錄的不同速通玩家（頻道）數。只計算曾經至少一次進入前3名的跑者（排行榜＋存檔）——也就是只有頂尖跑者，實際上傳過 TA 影片的玩家數遠高於此。",
   "Show how many different speedrunners made it into a top 3 with each weapon (leaderboard + archive)": "顯示每種武器曾進入前3名的不同速通玩家數（排行榜＋存檔）",
   "Runners": "跑者",
@@ -3378,7 +3381,6 @@ const ZH = {
   "Can I share the Weapon Strength images?": "可以分享武器強度的圖片嗎？",
   "Yes – sharing is very welcome! Please use “Save image” or “Share”: the image then includes the calculation, all settings and the data source.": "可以，非常歡迎分享！請使用「儲存圖片」或「分享」：圖片會包含計算方式、所有設定與資料來源。",
   "Please don't post cropped screenshots that only show the bars or tiers – without the calculation and the settings, the values are easily misunderstood.": "請不要發布只裁出長條或等級的截圖——沒有計算方式與設定，數值很容易被誤解。",
-  "Sharing is very welcome! Please share the full image from “Save image” or “Share” – it includes the calculation and all settings. Please don't post cropped screenshots that only show the bars or tiers.": "非常歡迎分享！請分享以「儲存圖片」或「分享」產生的完整圖片——其中包含計算方式與所有設定。請不要發布只裁出長條或等級的截圖。",
   "Runs mainly from the {s}": "紀錄主要來自：{s}",
   "Traditional Chinese": "繁體中文",
   "Monster Hunter Freedom Unite": "魔物獵人 攜帶版 2nd G",
@@ -3951,6 +3953,7 @@ const ZH = {
 };
 /* German: same keys as JA / KO. Quest and monster names stay English. */
 const DE = {
+  "Sharing is very welcome! Please share the <b>full image from “Save image” or “Share”</b> – it includes the calculation and all settings, so everyone can see what the values are based on. Please <b>don't post cropped screenshots</b> that only show the bars or tiers.": "Teilen ist sehr erwünscht! Bitte teile das <b>komplette Bild über „Bild speichern“ oder „Teilen“</b> – es enthält die Berechnung und alle Einstellungen, damit jeder sieht, auf welcher Datengrundlage die Werte beruhen. Bitte <b>keine zugeschnittenen Screenshots posten</b>, die nur die Balken oder Tiers zeigen.",
   "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher.": "<b>Runner</b> – verschiedene Speedrunner (Kanäle) mit dieser Waffe hier. Gezählt werden nur Runner, die es mindestens einmal in eine Top 3 geschafft haben (Bestenliste + Archiv) – also nur absolute Spitzenrunner, die echte Zahl der Spieler, die Time-Attack-Videos hochgeladen haben, ist weit höher.",
   "Show how many different speedrunners made it into a top 3 with each weapon (leaderboard + archive)": "Zeigt, wie viele verschiedene Speedrunner es mit jeder Waffe in eine Top 3 geschafft haben (Bestenliste + Archiv)",
   "Runners": "Runner",
@@ -3992,7 +3995,6 @@ const DE = {
   "Can I share the Weapon Strength images?": "Darf ich die Bilder der Waffenstärke teilen?",
   "Yes – sharing is very welcome! Please use “Save image” or “Share”: the image then includes the calculation, all settings and the data source.": "Ja – Teilen ist sehr erwünscht! Bitte nutze „Bild speichern“ oder „Teilen“: Dann enthält das Bild die Berechnung, alle Einstellungen und die Datenquelle.",
   "Please don't post cropped screenshots that only show the bars or tiers – without the calculation and the settings, the values are easily misunderstood.": "Bitte keine zugeschnittenen Screenshots posten, die nur die Balken oder Tiers zeigen – ohne Berechnung und Einstellungen werden die Werte leicht missverstanden.",
-  "Sharing is very welcome! Please share the full image from “Save image” or “Share” – it includes the calculation and all settings. Please don't post cropped screenshots that only show the bars or tiers.": "Teilen ist sehr erwünscht! Bitte teile das komplette Bild über „Bild speichern“ oder „Teilen“ – es enthält die Berechnung und alle Einstellungen. Bitte keine zugeschnittenen Screenshots posten, die nur die Balken oder Tiers zeigen.",
   "Runs mainly from the {s}": "Runs hauptsächlich aus dem {s}",
   "= uploaded on {d} (newest upload in this table)": "= hochgeladen am {d} (neuester Upload in dieser Tabelle)",
   "= newest run in this table, uploaded on {d}": "= neuester Run dieser Tabelle, hochgeladen am {d}",
@@ -7134,7 +7136,7 @@ function renderStrengthView() {
     `<small class="qq-v" id="wsQQv">${qqLabel(state.wsMinW, colQ[sel.key])}</small></label>`;
   const runners = disp !== "tier" && wsRunnersOn ? wsRunnerCounts(sel, base.byGame) : null;
   if (runners && !Array.isArray(calArchive)) loadCalArchive();
-  const shotNote = `<p class="shot-note">📣 ${tr("Sharing is very welcome! Please share the full image from “Save image” or “Share” – it includes the calculation and all settings. Please don't post cropped screenshots that only show the bars or tiers.")}</p>`;
+  const shotNote = `<p class="shot-note">📣 ${tr("Sharing is very welcome! Please share the <b>full image from “Save image” or “Share”</b> – it includes the calculation and all settings, so everyone can see what the values are based on. Please <b>don't post cropped screenshots</b> that only show the bars or tiers.")}</p>`;
   const shotBtns = `<span class="shot-btns"><button type="button" class="shot-btn" data-shot="save">⤓ ${tr("Save image")}</button>` +
     (navigator.canShare ? `<button type="button" class="shot-btn" data-shot="share">↗ ${tr("Share")}</button>` : "") + `</span>`;
   if (disp === "tier") {
