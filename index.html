@@ -141,7 +141,7 @@
   /* introduction video: small, quiet link under the tagline */
   .intro-link {
     display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; padding: 4px 12px 4px 8px;
-    border: 1px solid var(--ink-3); border-radius: 999px; background: var(--ink-2);
+    border: 1px solid var(--ink-3); border-radius: 7px; background: var(--ink-2);
     color: var(--paper); font-size: 13px; line-height: 1.2; text-decoration: none; transition: border-color .15s;
   }
   .intro-link:hover, .intro-link:focus-visible { border-color: var(--gold); }
@@ -150,12 +150,12 @@
   @media (prefers-reduced-motion: reduce) { .intro-link { transition: none; } }
   /* announcement next to the quick tour: big changes, short, for a few weeks */
   .news { display: inline-flex; align-items: center; gap: 2px; margin: 8px 0 0 6px; vertical-align: top;
-    border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); border-radius: 10px;
     background: color-mix(in srgb, var(--gold) 12%, var(--ink-2)); font-size: 13px; line-height: 1.2; }
   .news[hidden] { display: none; }
   .news { flex-wrap: wrap; }
   /* with thread links: a small card – one line per day, links as buttons */
-  .news.has-ex { border-radius: 14px; max-width: calc(100% - 12px); }
+  .news.has-ex { border-radius: 10px; max-width: calc(100% - 12px); }
   .news.has-ex #newsGo { flex: 1; min-width: 0; }
   .news.has-ex #newsGo span { white-space: normal; }
   .news .news-ex { order: 3; width: 100%; display: grid; gap: 5px; padding: 6px 10px 8px; color: var(--muted);
@@ -164,7 +164,7 @@
   .news .news-day b { color: #1b1b1b; }
   .news .news-lk { display: inline-flex; flex-wrap: wrap; gap: 6px; }
   .news .news-final { font-weight: 700; color: var(--paper); }
-  .news .news-ex a.news-l { display: inline-block; padding: 3px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
+  .news .news-ex a.news-l { display: inline-block; padding: 3px 10px; border-radius: 7px; border: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
     color: var(--paper); font-weight: 700; text-decoration: none; white-space: nowrap; }
   .news .news-ex a.news-l:hover { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 15%, transparent); }
   /* temporary: gradient text (light blue → pink), e.g. for a new open beta */
@@ -174,7 +174,7 @@
   :root[data-theme="light"] .news.grad a span { background-image: linear-gradient(90deg, #1f9bd6, #e0479f); }
   .news a { display: inline-flex; align-items: center; gap: 7px; padding: 4px 4px 4px 5px; color: var(--paper); text-decoration: none; }
   .news a:hover span { text-decoration: underline; }
-  .news b { background: var(--gold); color: #1b1b1b; border-radius: 999px; padding: 1px 7px; font-size: 11px; letter-spacing: .04em; }
+  .news b { background: var(--gold); color: #1b1b1b; border-radius: 5px; padding: 1px 7px; font-size: 11px; letter-spacing: .04em; }
   .news button { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 2px 9px 2px 4px; font-size: 14px; line-height: 1; }
   .news button:hover { color: var(--paper); }
   .news #newsMore { display: none; }
@@ -238,7 +238,7 @@
     #games .game-tab:not(.beta), #games .game-tab.has-logo:not(.beta) { flex: 0 0 calc((100% - 12px) / 3); padding: 8px 4px; }
     #games .game-tab:not(.beta) .glogo { height: 42px; }
     /* open betas: small text chips after "OBT" – no logos */
-    #games .game-tab.beta, #games .game-tab.beta.has-logo { flex: 0 1 auto; max-width: 100%; white-space: normal; flex-direction: row; align-items: center; padding: 4px 10px; border-style: dashed; border-radius: 14px; background: none; opacity: .75; }
+    #games .game-tab.beta, #games .game-tab.beta.has-logo { flex: 0 1 auto; max-width: 100%; white-space: normal; flex-direction: row; align-items: center; padding: 4px 10px; border-style: dashed; border-radius: 7px; background: none; opacity: .75; }
     #games .game-tab.beta[aria-selected="true"] { border-style: solid; opacity: 1; }
     #games .game-tab.beta .glogo, #games .game-tab.beta .gtxt { display: none; }
     #games .game-tab.beta .gbn { display: inline; font: 600 12px/1.2 "Barlow", "Noto Sans JP", sans-serif; color: var(--paper); }
@@ -294,7 +294,7 @@
   :root[data-theme="light"] .game-cred b { color: var(--cl); text-shadow: none; }
   .qclosed { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
   .qgroups { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
-  .qgroups button { font: 600 13px/1 "Barlow", sans-serif; padding: 7px 10px; border-radius: 14px; border: 1px solid var(--ink-3); background: none; color: var(--paper); cursor: pointer; }
+  .qgroups button { font: 600 13px/1 "Barlow", sans-serif; padding: 7px 10px; border-radius: 7px; border: 1px solid var(--ink-3); background: none; color: var(--paper); cursor: pointer; }
   .qgroups button[aria-pressed="true"] { background: var(--gold); color: var(--ink); border-color: var(--gold); }
   .qgroups button small { opacity: .7; font-weight: 500; margin-left: 4px; }
   .gnew { position: absolute; top: 2px; right: 2px; z-index: 2; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px;
@@ -424,11 +424,11 @@
 
   .controls { display: flex; flex-wrap: wrap; gap: 10px; }
   .seg {
-    display: inline-flex; background: var(--ink-2); border-radius: 999px; padding: 3px;
+    display: inline-flex; background: var(--ink-2); border-radius: 9px; padding: 3px;
     border: 1px solid var(--ink-3);
   }
   .seg button {
-    background: none; border: 0; cursor: pointer; border-radius: 999px;
+    background: none; border: 0; cursor: pointer; border-radius: 7px;
     padding: 6px 14px; font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap;
   }
   .seg button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
@@ -589,7 +589,7 @@
   .mtag {
     display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     font: 500 13px/1 "Barlow", sans-serif; color: var(--paper);
-    background: var(--ink-3); border-radius: 999px; padding: 4px 9px;
+    background: var(--ink-3); border-radius: 5px; padding: 4px 9px;
   }
   .mtag i { font-style: normal; font-weight: 700; font-size: 10px; color: var(--on-gold); background: var(--gold); border-radius: 3px; padding: 1px 3px; }
   .mtags.small .mtag { font-size: 11px; padding: 2px 7px; }
@@ -607,7 +607,7 @@
 
   .badge {
     font-size: 12px; font-weight: 600; color: var(--hero);
-    border: 1px solid currentColor; border-radius: 999px; padding: 0 7px; line-height: 18px;
+    border: 1px solid currentColor; border-radius: 5px; padding: 0 7px; line-height: 18px;
   }
   .row.empty .w-en { color: var(--muted); }
   .row.empty .runs { color: var(--muted); font-size: 14px; }
@@ -631,7 +631,7 @@
   header .top-actions { position: absolute; top: 22px; right: 16px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
   /* with Submit + Vote the buttons no longer fit beside the title: put them in their own row below it */
   header .top-actions { position: static; width: 100%; margin: 10px 0; justify-content: flex-start; }
-  .theme-btn { background: none; border: 1px solid var(--ink-3); border-radius: 999px; padding: 3px 12px; cursor: pointer; color: var(--muted); font-size: 13px; }
+  .theme-btn { background: none; border: 1px solid var(--ink-3); border-radius: 7px; padding: 3px 12px; cursor: pointer; color: var(--muted); font-size: 13px; }
 
   /* ---------- view switcher ---------- */
   .viewbar { max-width: 1280px; margin: 0 auto; padding: 16px 24px 0; }
@@ -715,7 +715,7 @@
   .qb-views { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; min-width: 0; }
   .quickbar button {
     display: inline-flex; align-items: center; gap: 6px; min-width: 0;
-    padding: 6px 12px; border: 1px solid var(--ink-3); border-radius: 999px;
+    padding: 6px 12px; border: 1px solid var(--ink-3); border-radius: 7px;
     background: transparent; color: var(--paper); cursor: pointer;
     font: 700 16px/1 "Barlow Condensed", sans-serif; white-space: nowrap;
   }
@@ -728,7 +728,7 @@
   .qb-quest .qb-qt { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
   .qb-quest .qb-game img { height: 34px; }
   .qb-quest .qb-game .gbadge { font-size: 11px; }
-  .qb-ver { font: 700 15px/1 "Barlow Condensed", sans-serif; color: var(--gold); padding: 2px 7px; border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); border-radius: 999px; white-space: nowrap; }
+  .qb-ver { font: 700 15px/1 "Barlow Condensed", sans-serif; color: var(--gold); padding: 2px 7px; border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); border-radius: 7px; white-space: nowrap; }
   .qb-quest .micons.qbq { --s: 30px; flex: none; }
   .qb-quest .qbq .qforms, .qb-quest .qbq .ubadge { display: none; }
   .qb-quest > span:last-child { min-width: 0; }
@@ -901,7 +901,7 @@
   body[data-view="strength"] main { grid-template-columns: 1fr; }
   body[data-view="strength"] .side { display: none; }
   body[data-view="strength"] .table-wrap { max-height: none; }
-  .trim-ctl { display: flex; align-items: center; gap: 8px; padding: 2px 12px; border: 1px solid var(--ink-3); border-radius: 999px; font-size: 13px; color: var(--muted); }
+  .trim-ctl { display: flex; align-items: center; gap: 8px; padding: 2px 12px; border: 1px solid var(--ink-3); border-radius: 7px; font-size: 13px; color: var(--muted); }
   .trim-ctl[hidden] { display: none; }
   .trim-ctl.locked { opacity: .45; cursor: not-allowed; }
   .ws-warn { color: var(--hero); font-weight: 600; white-space: pre-line; }
@@ -912,7 +912,7 @@
   .ws-warn.ext strong { color: #e2625a; }
   .ws-warn.ext .g { color: #2fa35a; }
   :root[data-theme="light"] .ws-warn.ext strong { color: #b0302a; }
-  .ws-warn.ext button { flex: none; border: 1px solid #2fa35a; background: #2fa35a; color: #fff; border-radius: 999px; padding: 5px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+  .ws-warn.ext button { flex: none; border: 1px solid #2fa35a; background: #2fa35a; color: #fff; border-radius: 7px; padding: 5px 14px; font: inherit; font-weight: 600; cursor: pointer; }
   .ws td.few { opacity: .55; }
   .ws td.few .v::after { content: "*"; }
   .trim-ctl input { width: 120px; accent-color: var(--gold); }
@@ -952,11 +952,11 @@
   .ws-disp button:hover { color: var(--paper); border-color: var(--muted); }
   .ws-disp button[aria-pressed="true"] { color: var(--paper); border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
   .controls.float .ws-disp { flex: 0 0 auto; gap: 4px; }
-  .controls.float .ws-disp button { flex-direction: row; padding: 5px 10px; border-radius: 999px; font-size: 14px; }
+  .controls.float .ws-disp button { flex-direction: row; padding: 5px 10px; border-radius: 7px; font-size: 14px; }
   .controls.float .ws-disp button svg { display: none; }
   /* column picker above bar chart / tier list */
   .ws-cols { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
-  .ws-cols button { padding: 5px 12px; border: 1px solid var(--ink-3); border-radius: 999px; background: transparent; color: var(--paper); cursor: pointer;
+  .ws-cols button { padding: 5px 12px; border: 1px solid var(--ink-3); border-radius: 7px; background: transparent; color: var(--paper); cursor: pointer;
     font: 700 15px/1.1 "Barlow Condensed", sans-serif; text-align: center; }
   .ws-cols button small { display: block; font: 400 11px/1.1 "Barlow", sans-serif; color: var(--muted); }
   .ws-cols button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
@@ -965,7 +965,7 @@
   /* desktop: tier list on the left, filters + formulas right next to it */
   /* "Exclusive" label (Weapon Strength) */
   .excl { display: inline-block; font: 700 11px/1 "Barlow", "Noto Sans JP", sans-serif; font-style: normal; letter-spacing: .08em; text-transform: uppercase;
-    padding: 4px 8px; border-radius: 999px; background: linear-gradient(90deg, #ef7b5f, #edbc60); color: #102f37; vertical-align: middle;
+    padding: 4px 8px; border-radius: 5px; background: linear-gradient(90deg, #ef7b5f, #edbc60); color: #102f37; vertical-align: middle;
     box-shadow: 0 2px 8px rgba(0,0,0,.25); white-space: nowrap; }
   h2 .excl { font-size: 12px; margin-left: 6px; position: relative; top: -3px; }
   .views button { position: relative; }
@@ -980,7 +980,7 @@
   /* tier list image: buttons + off-screen layout that always uses the desktop arrangement */
   .ws-tier-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
   .shot-btns { display: inline-flex; gap: 6px; margin-left: auto; }
-  .shot-btn { padding: 5px 12px; border: 1px solid var(--gold); border-radius: 999px; background: none; color: var(--gold); cursor: pointer;
+  .shot-btn { padding: 5px 12px; border: 1px solid var(--gold); border-radius: 7px; background: none; color: var(--gold); cursor: pointer;
     font: 700 14px/1 "Barlow Condensed", sans-serif; }
   .shot-btn:hover:not(:disabled) { background: var(--gold); color: var(--on-gold); }
   .t3-shotbar { display: flex; justify-content: flex-end; gap: 8px; margin: 0 0 8px; }
@@ -1013,7 +1013,7 @@
   .t3-shot .shot-subj .micons { --s: 46px; flex: none; }
   .t3-shot .shot-subj .wi { width: 46px; height: 46px; }
   .t3-shot .shot-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
-  .t3-shot .shot-filters span { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--ink-3); background: var(--ink-2); font: 600 14px/1.2 "Barlow", "Noto Sans JP", sans-serif; }
+  .t3-shot .shot-filters span { padding: 3px 10px; border-radius: 7px; border: 1px solid var(--ink-3); background: var(--ink-2); font: 600 14px/1.2 "Barlow", "Noto Sans JP", sans-serif; }
   .t3-shot .shot-filters span:first-child { border-color: var(--gold); color: var(--gold); }
   .t3-shot .t3-top { display: flex; align-items: stretch; gap: 14px; margin-bottom: 12px; }
   .t3-shot .t3-left { flex: 1; min-width: 0; }
@@ -1057,8 +1057,8 @@
   .ws-shot .shot-tier { width: 32px; height: 32px; border-radius: 6px; font-size: 22px; }
   /* date: a light chip instead of the dark filled one */
   .ws-shot .ws-asof span { background: none !important; border: 1.5px solid var(--gold); color: var(--gold) !important; font-weight: 700 !important; padding: 2px 11px !important; }
-  .ws-shot .ws-asof span { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--gold); color: #1b1408; font: 800 16px/1.2 "Barlow", "Noto Sans JP", sans-serif; }
-  .t3-shot .shot-filters span.shot-asof { border-color: var(--gold); background: var(--gold); color: #1b1408; font-weight: 800; }
+  .ws-shot .ws-asof span { display: inline-block; padding: 4px 12px; border-radius: 7px; background: var(--gold); color: #1b1408; font: 800 16px/1.2 "Barlow", "Noto Sans JP", sans-serif; }
+  .t3-shot .shot-filters span.shot-asof { border-color: var(--gold); background: var(--gold); color: var(--on-gold); font-weight: 800; }
   .t3-shot .shot-filters span.shot-asof + span { border-color: var(--ink-3); color: inherit; }
   .t3-shot .shot-filters span.shot-cat-chip { display: inline-flex; align-items: center; gap: 5px; border-color: var(--gold); color: var(--gold); }
   .t3-shot .shot-cat-chip img { width: 18px; height: 18px; object-fit: contain; }
@@ -1100,7 +1100,7 @@
   /* foot of a saved image: data source left, site link right (a soft gold pill) */
   .shot-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; }
   .shot-foot .shot-src { font: 600 13px/1.3 "Barlow", "Noto Sans JP", sans-serif; color: var(--muted); }
-  .shot-foot .shot-url { display: inline-flex; align-items: center; gap: 8px; flex: none; margin-left: auto; padding: 5px 16px 5px 7px; border: 1.5px solid var(--gold); border-radius: 999px;
+  .shot-foot .shot-url { display: inline-flex; align-items: center; gap: 8px; flex: none; margin-left: auto; padding: 5px 16px 5px 7px; border: 1.5px solid var(--gold); border-radius: 7px;
     background: rgba(233, 183, 92, .12); color: var(--gold); font: 700 17px/1.2 "Barlow", sans-serif; letter-spacing: .01em; }
   .shot-foot .shot-url img { width: 24px; height: 24px; object-fit: contain; }
   /* side column: quantity/quality box, filters and formulas next to the ranking */
@@ -1176,6 +1176,8 @@
     box-shadow: 0 0 6px var(--gold); }
   .qq-mark b { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font: 700 11px/1 "Barlow", sans-serif; color: var(--gold); }
   .ws-qq .qq-l { font-weight: 600; font-size: 12px; margin-top: 3px; color: var(--muted); }
+  .ws-qq .qq-rec { grid-column: 1 / -1; text-align: center; font-size: 12px; line-height: 1.4; color: var(--muted); text-wrap: balance; }
+  .ws-qq .qq-rec b { color: var(--gold); font-weight: 600; }
   .ws-qq .qq-v { grid-column: 1 / -1; text-align: center; font-size: 12px; color: var(--paper); }
   .acc-pill { font-weight: 700; }
   .ws-formula { margin-top: 12px; padding: 10px 14px; border: 1px dashed var(--ink-3); border-radius: 8px; color: var(--paper); }
@@ -1408,7 +1410,7 @@
   .vote-bar { grid-column: 1; height: 8px; background: var(--ink-2); border-radius: 4px; overflow: hidden; }
   .vote-bar i { display: block; height: 100%; background: var(--gold); border-radius: 4px; transition: width .4s ease; }
   .vote-n { grid-column: 2; grid-row: 2; font: 700 15px/1 "Barlow Condensed", sans-serif; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
-  .vote-go { grid-column: 2; grid-row: 1; padding: 5px 12px; border: 1px solid var(--gold); border-radius: 999px; background: none; color: var(--gold);
+  .vote-go { grid-column: 2; grid-row: 1; padding: 5px 12px; border: 1px solid var(--gold); border-radius: 7px; background: none; color: var(--gold);
     cursor: pointer; font: 700 14px/1 "Barlow Condensed", sans-serif; white-space: nowrap; }
   .vote-go:hover:not(:disabled) { background: var(--gold); color: var(--on-gold); }
   .vote-go:disabled { border-color: var(--ink-3); color: var(--muted); cursor: default; }
@@ -1511,7 +1513,7 @@
   .cal { margin: 2px 0 8px; min-width: 0; max-width: 100%; }
   body[data-view="newest"] .board-title { min-width: 0; }
   /* toggle: a gold pill – noticeable, but calmer than the main buttons */
-  .cal-tog { display: inline-flex; align-items: center; gap: 7px; padding: 5px 14px 5px 10px; border: 1px solid var(--gold); border-radius: 999px;
+  .cal-tog { display: inline-flex; align-items: center; gap: 7px; padding: 5px 14px 5px 10px; border: 1px solid var(--gold); border-radius: 7px;
     background: color-mix(in srgb, var(--gold) 12%, transparent); color: var(--gold); cursor: pointer; font: 700 14px/1.2 "Barlow", "Noto Sans JP", sans-serif;
     transition: background .15s ease, box-shadow .15s ease; }
   .cal-tog:hover { background: color-mix(in srgb, var(--gold) 22%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 18%, transparent); }
@@ -1585,12 +1587,12 @@
   .sub-third strong { color: var(--paper); }
   .sub-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   .sub-hint { margin: 2px 0 0; font-size: 13px; color: var(--paper); background: var(--ink); border: 1px solid var(--ink-3); border-radius: 8px; padding: 8px 10px; }
-  .sub-send { padding: 10px 16px; border: 0; border-radius: 999px; background: var(--gold); color: var(--on-gold); cursor: pointer;
+  .sub-send { padding: 10px 16px; border: 0; border-radius: 7px; background: var(--gold); color: var(--on-gold); cursor: pointer;
     font: 700 18px/1 "Barlow Condensed", sans-serif; }
   .sub-send:disabled { opacity: .55; cursor: default; }
   .sub-status { margin: 0; min-height: 1.2em; font-size: 14px; }
   .sub-status.ok { color: #3fbf6a; } .sub-status.err { color: var(--hero); }
-  .qsubmit { margin-top: 8px; padding: 4px 12px; border: 1px dashed var(--gold); border-radius: 999px; background: none; color: var(--gold);
+  .qsubmit { margin-top: 8px; padding: 4px 12px; border: 1px dashed var(--gold); border-radius: 7px; background: none; color: var(--gold);
     cursor: pointer; font: 600 13px "Barlow", sans-serif; }
   .qsubmit { display: inline-flex; align-items: center; gap: 6px; }
   .qsubmit img { width: 18px; height: 18px; object-fit: contain; }
@@ -1606,7 +1608,7 @@
   body[data-view="posts"] .side { display: none; }
   body[data-view="posts"] .table-wrap { border: 0; overflow: visible; max-height: none; }
   .posts-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
-  .posts-filter button { border: 1px solid var(--ink-3); background: var(--ink-2); color: var(--paper); border-radius: 999px; padding: 5px 12px; font: 600 14px/1.2 "Barlow", "Noto Sans JP", sans-serif; cursor: pointer; }
+  .posts-filter button { border: 1px solid var(--ink-3); background: var(--ink-2); color: var(--paper); border-radius: 7px; padding: 5px 12px; font: 600 14px/1.2 "Barlow", "Noto Sans JP", sans-serif; cursor: pointer; }
   .posts-filter button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
   .posts-t { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--ink-2); border: 1px solid var(--ink-3); border-radius: 10px; overflow: hidden; }
   .posts-t th { text-align: left; padding: 9px 12px; font: 600 14px/1 "Barlow Condensed", sans-serif; color: var(--muted); border-bottom: 1px solid var(--ink-3); }
@@ -1619,7 +1621,7 @@
   .posts-t .pv { width: 72px; padding: 4px 6px; }
   .posts-t .pv img { display: block; width: 64px; height: 36px; object-fit: cover; border-radius: 4px; }
   .posts-t .pl { white-space: nowrap; text-align: right; }
-  .posts-t .pl a { display: inline-block; margin-left: 4px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--ink-3); color: var(--paper); font-weight: 700; font-size: 13px; text-decoration: none; }
+  .posts-t .pl a { display: inline-block; margin-left: 4px; padding: 4px 10px; border-radius: 7px; border: 1px solid var(--ink-3); color: var(--paper); font-weight: 700; font-size: 13px; text-decoration: none; }
   .posts-t .pl a:hover { border-color: var(--gold); }
   @media (max-width: 640px) {
     .posts-t th:nth-child(3), .posts-t .pv { display: none; }
@@ -1641,7 +1643,7 @@
   .wfilter { margin-top: 12px; max-width: 560px; }
   .wfilter summary {
     display: inline-flex; align-items: center; gap: 8px; cursor: pointer; list-style: none;
-    padding: 7px 14px; border: 1px solid var(--ink-3); border-radius: 999px; background: var(--ink-2);
+    padding: 7px 14px; border: 1px solid var(--ink-3); border-radius: 7px; background: var(--ink-2);
     font: 600 15px/1 "Barlow Condensed", sans-serif; letter-spacing: .02em; color: var(--paper);
   }
   .wfilter summary::-webkit-details-marker { display: none; }
@@ -1919,7 +1921,7 @@
     .controls.float .wsr button b { font-size: 12px; }
     /* pinned quick bar on phones: brand (logo, title, Fox Invictus, game logo) in one thin row, then the six view icons */
     /* sizes grow with the screen width, so the row fills the bar from edge to edge */
-    .quickbar .qb-lang { display: inline-flex; flex: none; align-items: center; gap: 4px; padding: 5px 7px; border-color: var(--gold); border-radius: 999px; color: var(--paper); }
+    .quickbar .qb-lang { display: inline-flex; flex: none; align-items: center; gap: 4px; padding: 5px 7px; border-color: var(--gold); border-radius: 7px; color: var(--paper); }
     .quickbar .qb-lang .flag { width: 21px; height: 14px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
     .quickbar .qb-lang i { font: 700 10px/1 "Barlow", sans-serif; color: var(--gold); }
     .qb-lang-menu:not([hidden]) { position: fixed; top: calc(var(--qb-h, 0px) + 4px); left: auto; right: 8px; }
@@ -1940,15 +1942,7 @@
     .quickbar button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   }
   .rn-ico { height: 1.35em; width: auto; vertical-align: -.3em; margin-right: .35em; filter: drop-shadow(0 0 1px rgba(0,0,0,.75)); }
-  /* phones: tiles with slightly rounded corners instead of round pills (the Weapon Strength switches stay as they are) */
-  @media (max-width: 820px) {
-    .brand .intro-link, .cal-tog, .wfilter > summary, .quickbar .qb-lang, .qb-ver, .qgroups button, .posts-filter button, .posts-t .pl a, .vote-go, .sub-send, .qsubmit,
-    .news .news-ex a.news-l, #games .game-tab.beta, #games .game-tab.beta.has-logo { border-radius: 7px; }
-    body:not([data-view="strength"]) .seg { border-radius: 9px; }
-    body:not([data-view="strength"]) .seg button { border-radius: 7px; }
-    .news, .news.has-ex { border-radius: 10px; }
-    #games .game-tab.beta .gbn { white-space: nowrap; }
-  }
+  @media (max-width: 820px) { #games .game-tab.beta .gbn { white-space: nowrap; } }
 </style>
 </head>
 <body>
@@ -2733,6 +2727,8 @@ const JA = {
   "Save image": "画像を保存", "Post on X": "Xでポスト", "Weapon ranking": "武器ランキング", "Share": "共有", "Weapon tier list": "武器ティア表",
   "The image could not be created. Please try again.": "画像を作成できませんでした。もう一度お試しください。", "Exclusive": "ここだけ",
   "No quests with at least {n} weapons yet – move the slider to the left.": "{n}武器以上に記録があるクエストはまだありません。スライダーを左に動かしてください。", "run": "記録", "runs": "記録", "Recommended: 10": "おすすめ：10", "min. {n} weapons per quest": "1クエストにつき最低{n}武器",
+  "Recommended setting: at least 10 weapons per quest": "おすすめ設定：1クエストにつき10武器以上",
+  "Quests with runs of fewer weapons are weighted lower.": "記録のある武器が少ないクエストほど、比重が低くなります。",
   "Left: every quest counts (more runs). Right: only quests where many weapons have a run (higher accuracy). The curve is highest where many runs and a high accuracy come together.": "左：すべてのクエストを集計（記録が多い）。右：多くの武器に記録があるクエストのみ（精度が高い）。曲線は記録数と精度のバランスが最も良い位置で最も高くなります。",
   "Peak = best balance of runs and accuracy (here: {n})": "山の頂点＝記録数と精度のバランスが最良（ここでは{n}）",
   "<b>Quality {n}/{t}</b> – only quests where at least {n} weapons have a run": "<b>質 {n}/{t}</b> – {n}武器以上に記録があるクエストのみ",
@@ -3251,6 +3247,8 @@ const KO = {
   "runs": "기록",
   "Recommended: 10": "추천: 10",
   "min. {n} weapons per quest": "퀘스트당 최소 {n}개 무기",
+  "Recommended setting: at least 10 weapons per quest": "권장 설정: 퀘스트당 최소 10개 무기",
+  "Quests with runs of fewer weapons are weighted lower.": "기록이 있는 무기가 적은 퀘스트일수록 가중치가 낮아집니다.",
   "Left: every quest counts (more runs). Right: only quests where many weapons have a run (higher accuracy). The curve is highest where many runs and a high accuracy come together.": "왼쪽: 모든 퀘스트 집계 (기록 많음). 오른쪽: 많은 무기에 기록이 있는 퀘스트만 (정확도 높음). 곡선은 기록 수와 정확도가 함께 높은 곳에서 가장 높습니다.",
   "Peak = best balance of runs and accuracy (here: {n})": "정점 = 기록 수와 정확도의 최적 균형 (여기: {n})",
   "<b>Quality {n}/{t}</b> – only quests where at least {n} weapons have a run": "<b>질 {n}/{t}</b> – 무기 {n}개 이상에 기록이 있는 퀘스트만",
@@ -3845,6 +3843,8 @@ const ZH = {
   "runs": "筆紀錄",
   "Recommended: 10": "推薦：10",
   "min. {n} weapons per quest": "每個任務至少 {n} 種武器",
+  "Recommended setting: at least 10 weapons per quest": "建議設定：每個任務至少 10 種武器",
+  "Quests with runs of fewer weapons are weighted lower.": "有紀錄的武器越少的任務，權重越低。",
   "Left: every quest counts (more runs). Right: only quests where many weapons have a run (higher accuracy). The curve is highest where many runs and a high accuracy come together.": "左：所有任務都計算（紀錄較多）。右：只計算多數武器都有紀錄的任務（準確度較高）。曲線在紀錄多且準確度高的地方最高。",
   "Peak = best balance of runs and accuracy (here: {n})": "峰值 = 紀錄數與準確度的最佳平衡（此處：{n}）",
   "<b>Quality {n}/{t}</b> – only quests where at least {n} weapons have a run": "<b>品質 {n}/{t}</b>——只計算至少有 {n} 種武器有紀錄的任務",
@@ -4439,6 +4439,8 @@ const DE = {
   "runs": "Runs",
   "Recommended: 10": "Empfohlen: 10",
   "min. {n} weapons per quest": "mind. {n} Waffen pro Quest",
+  "Recommended setting: at least 10 weapons per quest": "Empfohlene Einstellung: mindestens 10 Waffen pro Quest",
+  "Quests with runs of fewer weapons are weighted lower.": "Quests mit Runs von weniger Waffen werden niedriger gewichtet.",
   "Left: every quest counts (more runs). Right: only quests where many weapons have a run (higher accuracy). The curve is highest where many runs and a high accuracy come together.": "Links: jede Quest zählt (mehr Runs). Rechts: nur Quests, in denen viele Waffen einen Run haben (höhere Genauigkeit). Die Kurve ist dort am höchsten, wo viele Runs und hohe Genauigkeit zusammenkommen.",
   "Peak = best balance of runs and accuracy (here: {n})": "Spitze = beste Balance aus Runs und Genauigkeit (hier: {n})",
   "<b>Quality {n}/{t}</b> – only quests where at least {n} weapons have a run": "<b>Qualität {n}/{t}</b> – nur Quests, in denen mindestens {n} Waffen einen Run haben",
@@ -7343,7 +7345,8 @@ function renderStrengthView() {
     `<span class="qq-side"><strong>${fmtNum(colN[sel.key])}</strong><small>${tr(colN[sel.key] === 1 ? "run" : "runs")}</small><span class="qq-l">${tr("Quantity")}</span></span>` +
     `<span class="qq-track">${wsCurve(colAll[sel.key])}<input type="range" id="wsQQ" min="4" max="14" step="1" value="${state.wsMinW}"><i class="qq-mark" title="${esc(tr("Recommended: 10"))}"><b>10</b></i></span>` +
     `<span class="qq-side ${acc.cls}" title="${accTitle}"><strong>${Math.round(colAcc[sel.key] * 100)} %</strong><small>${tr(acc.label)}</small><span class="qq-l">${tr("Quality")}</span></span>` +
-    `<small class="qq-v" id="wsQQv">${qqLabel(state.wsMinW, colQ[sel.key])}</small></label>`;
+    `<small class="qq-v" id="wsQQv">${qqLabel(state.wsMinW, colQ[sel.key])}</small>` +
+    `<small class="qq-rec"><b>${tr("Recommended setting: at least 10 weapons per quest")}</b><br>${tr("Quests with runs of fewer weapons are weighted lower.")}</small></label>`;
   const runners = disp !== "tier" && wsRunnersOn ? wsRunnerCounts(sel, base.byGame) : null;
   if (runners && !Array.isArray(calArchive)) loadCalArchive();
   const shotFull = `<p class="shot-note">📣 ${tr("Sharing is very welcome! Please share the <b>full image from “Save image” or “Share”</b> – it includes the calculation and all settings, so everyone can see what the values are based on. Please <b>don't post cropped screenshots</b> that only show the bars or tiers.")}</p>`;
@@ -7418,6 +7421,10 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V250", when: "22.12.2026 16:35", items: [
+    "Weapon Strength: the Quantity ↔ Quality slider now names the recommended setting (at least 10 weapons per quest) and explains that quests with fewer weapons are weighted lower – on the page and in the saved image." ] },
+  { v: "V249", when: "22.12.2026 16:31", items: [
+    "Buttons, switches and labels have slightly rounded corners everywhere now – on wide screens and in all saved images too." ] },
   { v: "V248", when: "22.12.2026 16:21", items: [
     "Saved Top 3 images: bigger times, runner below, upload date in two small lines at the right edge." ] },
   { v: "V247", when: "22.12.2026 16:08", items: [
