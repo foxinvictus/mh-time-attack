@@ -995,7 +995,17 @@
   .t3-shot .shot-head .shot-logo { position: relative; margin-left: 12px; }
   .t3-shot .shot-head .shot-tag { position: absolute; right: -6px; bottom: 0; padding: 2px 6px; font-size: 13px; }   /* OBT on the logo corner, so the bigger logo fits the narrow image */
   .t3-shot .top3 td { padding: 5px 30px 5px 9px; height: 44px; }
-  .t3-shot .top3 td .cell { font-size: 18px; }
+  /* two lines: big time, runner below – date small in two lines at the right edge, NEW / LATEST next to the time */
+  .t3-shot .top3 td:not(.none) { padding: 5px 40px 5px 10px; height: 50px; }
+  .t3-shot .top3 td .cell { font-size: 25px; line-height: 1; }
+  .t3-shot.t3-units .top3 td .cell { font-size: 19px; line-height: 25px; }
+  .t3-shot .top3 td .t3-ch { font-size: 14px; line-height: 1.3; margin-top: 1px; opacity: .9; }
+  .t3-shot .top3 td a.cell, .t3-shot .top3 td .cell { display: block; width: fit-content; }
+  .t3-shot .top3 td .t3-tag { display: inline-block; margin: 0 5px 0 0; vertical-align: 4px; }   /* MHGU style: in front of the runner, no third line */
+  .t3-shot .top3 td .t3-tag ~ .t3-ch { display: inline-block; max-width: calc(100% - 48px); vertical-align: top; }
+  .t3-shot .t3-date { position: absolute; right: 6px; bottom: 5px; font: 500 11px/1.1 "Barlow", sans-serif; text-align: right; opacity: .75; white-space: nowrap; }
+  .t3-shot .top3 td .t3-fresh { position: absolute; display: block; margin: 0; right: 6px; top: 6px; bottom: auto; font-size: 10px; }
+  .t3-shot .top3 td:has(.hmark) .t3-fresh { right: 26px; }
   .t3-shot .t3-ch { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .t3-shot .shot-head .shot-by { display: block; margin-top: 4px; font: 500 14px/1.2 "Barlow", sans-serif; color: var(--muted); }
   .t3-shot .shot-subj { display: flex; align-items: center; gap: 10px; margin: 2px 0 8px; font: 700 22px/1.15 "Barlow Condensed", "Noto Sans JP", sans-serif; }
@@ -2003,10 +2013,10 @@
 <div class="viewbar">
   <div class="views" role="tablist" aria-label="View" id="viewSeg">
    <div class="vcat"><span class="vcap" aria-hidden="true">Leaderboards</span><div class="vgroup">
-    <button role="tab" data-view="table" aria-selected="true"><img class="vicon" src="icons/UI/overview.png" alt="" onerror="this.remove()"><strong>Overview</strong><span>Every quest and weapon in one table</span></button>
+    <button role="tab" data-view="newest" aria-selected="true"><img class="vicon" src="icons/UI/newest-runs.png" alt="" onerror="this.remove()"><strong>Newest Runs</strong><span>The latest recorded runs</span></button>
     <button role="tab" data-view="quest" aria-selected="false"><img class="vicon" src="icons/UI/quest.png" alt="" onerror="this.remove()"><strong>By quest</strong><span>Pick a quest, compare all 14 weapons</span></button>
     <button role="tab" data-view="weapon" aria-selected="false"><img class="vicon" src="icons/UI/weapon.png" alt="" onerror="this.remove()"><strong>By weapon</strong><span>Pick a weapon, see it in every quest</span></button>
-    <button role="tab" data-view="newest" aria-selected="false"><img class="vicon" src="icons/UI/newest-runs.png" alt="" onerror="this.remove()"><strong>Newest Runs</strong><span>The latest recorded runs</span></button>
+    <button role="tab" data-view="table" aria-selected="false"><img class="vicon" src="icons/UI/overview.png" alt="" onerror="this.remove()"><strong>Overview</strong><span>Every quest and weapon in one table</span></button>
    </div></div>
    <div class="vcat"><span class="vcap" aria-hidden="true">Analysis</span><div class="vgroup">
     <button role="tab" data-view="strength" aria-selected="false"><img class="vicon" src="icons/UI/weapon-strength.png" alt="" onerror="this.remove()"><strong>Weapon Strength</strong><span>Average ratio per title update</span><em class="excl">Exclusive</em></button>
@@ -2023,10 +2033,10 @@
   <button class="qb-lang" id="qbLang" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="qbLangMenu"></button>
   <div class="qb-quest" id="qbQuest" hidden><span class="qb-game" id="qbGame"></span><span class="qb-qt" id="qbQText"></span></div>
   <div class="qb-views">
-  <button data-view="table"><img src="icons/UI/overview.png" alt="" onerror="this.remove()"><span>Overview</span></button>
+  <button data-view="newest"><img src="icons/UI/newest-runs.png" alt="" onerror="this.remove()"><span>Newest Runs</span></button>
   <button data-view="quest"><img src="icons/UI/quest.png" alt="" onerror="this.remove()"><span>By quest</span></button>
   <button data-view="weapon"><img src="icons/UI/weapon.png" alt="" onerror="this.remove()"><span>By weapon</span></button>
-  <button data-view="newest"><img src="icons/UI/newest-runs.png" alt="" onerror="this.remove()"><span>Newest Runs</span></button>
+  <button data-view="table"><img src="icons/UI/overview.png" alt="" onerror="this.remove()"><span>Overview</span></button>
   <button data-view="strength"><img src="icons/UI/weapon-strength.png" alt="" onerror="this.remove()"><span>Weapon Strength</span></button>
   <button data-view="hof"><img src="icons/UI/hall-of-fame.png" alt="" onerror="this.remove()"><span>Hall of Fame</span></button>
   <button data-view="posts"><img src="icons/UI/posts-archive.png" alt="" onerror="this.replaceWith('📰')"><span>Posts</span></button>
@@ -5198,8 +5208,8 @@ async function load() {
   }
 }
 
-/* start view without a view in the link: Overview on wide screens, Newest Runs on phones (the big table is too much there) */
-const defaultView = () => window.matchMedia("(max-width: 820px)").matches ? "newest" : "table";
+/* start view without a view in the link: Newest Runs on every device */
+const defaultView = () => "newest";
 function init() {
   const h = readHash();
   state.view = VIEWS.includes(h.view) ? h.view : defaultView();
@@ -6158,7 +6168,7 @@ function renderTop3Table(rows, firstHead, cls) {
       const main = state.metric === "dps" && u.dps ? fmtNum(u.dpsVal) + " DPS"
                  : state.metric === "ratio" && u.ratio ? u.ratio.short + "×" : r.time;
       const t = tint(row.k, strength(u.ratioVal) * (j ? 0.75 : 1));
-      return `<td style="background:${t.bg};color:${t.fg};--fg:${t.fg}">` +
+      return `<td data-date="${esc(r.date || "")}" style="background:${t.bg};color:${t.fg};--fg:${t.fg}">` +
         videoLink(r, "cell", main, row.what) +   // the whole cell opens the video (no extra YouTube icon)
         (fresh && r.date === fresh.date ? `<span class="t3-fresh ${fresh.kind}">${tr(fresh.kind === "new" ? "NEW" : "LATEST")}</span>`
           : isPhoto(r) ? `<span class="t3-fresh photo" title="${esc(tr(PHOTO_NOTE))}">${tr("PHOTO")}</span>`
@@ -6883,6 +6893,11 @@ function glossForShot(d) {
 /* By quest / By weapon with Top 3: the table as JPEG – header (site, Fox Invictus, game logo), quest or weapon,
    active filters, then the table. "Post on X": phones get the share sheet with the image; desktop downloads the image
    and opens an X post with text + link (the image is attached there by hand). */
+/* date in two short lines: "11.11." / "2026" (JA/KO/ZH: year first) */
+function dateLines(iso) {
+  const [y, m, d] = iso.split("-");
+  return LANG === "ja" || LANG === "zh" ? `${y}<br>${m}/${d}` : LANG === "ko" ? `${y}<br>${m}.${d}` : `${d}.${m}.<br>${y}`;
+}
 async function t3Shot(toX, btn) {
   const table = document.querySelector("#table table.top3");
   if (!table) return;
@@ -6912,9 +6927,9 @@ async function t3Shot(toX, btn) {
     const catChip = beta ? `<span class="shot-cat-chip"><img src="${UI_DIR}${CAT_ICON[state.cat]}" alt="" onerror="this.remove()">${esc(tr(CAT_LABEL[state.cat]))}</span>` : "";
     const other = q ? (qLoc(q) ? q.quest : LANG === "ja" ? "" : q.jp) : w ? (LANG === "en" ? w.jp : w.en) : "";
     box = document.createElement("div");
-    box.className = "t3-shot";
+    box.className = "t3-shot" + (state.metric === "time" ? "" : " t3-units");
     box.style.background = bg;
-    box.style.width = (q ? 560 : 780) + "px";   // compact: no empty space next to the table
+    box.style.width = (q ? (GAME_RULES[state.game] ? 700 : 580) : GAME_RULES[state.game] ? 900 : 800) + "px";   // compact: no empty space next to the table
     // left: title, quest, "As of <date>" + filters – right: the game logo, as tall as these three rows
     const [lg, ...lgNext] = gameLogoSrcs(state.game);
     box.innerHTML = `<div class="t3-top"><div class="t3-left"><div class="shot-head"><img src="icons/UI/favicon.png?v=2" alt="" onerror="this.remove()"><div><strong>MH Speedrun Leaderboards</strong>` +
@@ -6928,6 +6943,10 @@ async function t3Shot(toX, btn) {
     clone.querySelectorAll(".rep-flag").forEach(x => x.remove());   // open-report marks are not part of the image
     clone.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = "eager"; const src = im.getAttribute("src"); im.removeAttribute("src"); im.setAttribute("src", src); });
     box.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = "eager"; });
+    // upload date of every run, bottom right in its cell (only in the image, not on the page)
+    clone.querySelectorAll("td[data-date]").forEach(td => {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(td.dataset.date)) td.insertAdjacentHTML("beforeend", `<span class="t3-date">${dateLines(td.dataset.date)}</span>`);
+    });
     box.appendChild(clone);
     const fn = document.querySelector("#table .t3-freshnote");
     if (fn) box.appendChild(fn.cloneNode(true));   // "NEW = uploaded on …" also in the image
@@ -7399,6 +7418,11 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V248", when: "22.12.2026 16:21", items: [
+    "Saved Top 3 images: bigger times, runner below, upload date in two small lines at the right edge." ] },
+  { v: "V247", when: "22.12.2026 16:08", items: [
+    "Newest Runs is now the first tab and the start page on every device, followed by By quest, By weapon and Overview.",
+    "Saved Top 3 images show the upload date of every run at the bottom right of its cell." ] },
   { v: "V246", when: "22.12.2026 00:06", items: [
     "Phones: open betas are listed with their short code (e.g. MHWAβ), so they fit in one line. More buttons and switches now have the slightly rounded tile look." ] },
   { v: "V245", when: "22.12.2026 00:03", items: [
