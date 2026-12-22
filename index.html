@@ -2138,6 +2138,12 @@
   h1:hover .fx-wag { animation: fxwag2 .5s ease-in-out infinite; }
   @keyframes fxwag { 50% { transform: rotate(-10deg); } } @keyframes fxwag2 { 50% { transform: rotate(-10deg); } }
   @keyframes fxblink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(.1); } }
+  /* pinned bar + saved images */
+  .qb-title .fx-bar { width: 292px; margin: -3px 0 -4px; }
+  @media (max-width: 820px) { .qb-title .fx-bar { width: calc(50vw * var(--qbs, 1)); max-width: 330px; margin: -2px 0 -3px; } }
+  .shot-head strong .fx-img { display: block; max-width: none; margin: -3px 0 -2px -3px; object-fit: fill; }
+  .shot-foot .shot-fl { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .shot-foot .shot-ver { font: 500 11px/1.3 "Barlow", "Noto Sans JP", sans-serif; color: var(--muted); opacity: .8; white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .fx-wag, .fx-eyes, h1:hover .fx-wag { animation: none; } }
 </style>
 </head>
@@ -2698,6 +2704,7 @@ const JA = {
   "Fairer tier borders": "ティア境界を改善",
   "New buttons & start page": "新しいボタンと最初のページ",
   "New design: game colours & PC layout": "新デザイン：作品カラーとPC表示",
+  "Fox title": "キツネのタイトル",
   "Monster Hunter Freedom Unite": "モンスターハンターポータブル 2nd G",
   "Runs originally collected by {n}": "記録の収集：{n}",
   "by {n}": "提供：{n}",
@@ -3135,6 +3142,7 @@ const KO = {
   "Fairer tier borders": "더 공정한 티어 경계",
   "New buttons & start page": "새 버튼·시작 페이지",
   "New design: game colours & PC layout": "새 디자인: 게임별 색상·PC 화면",
+  "Fox title": "여우 타이틀",
   "Monster Hunter Freedom Unite": "몬스터 헌터 포터블 2nd G",
   "Runs originally collected by {n}": "기록 수집: {n}",
   "by {n}": "제공: {n}",
@@ -3733,6 +3741,7 @@ const ZH = {
   "Fairer tier borders": "更公平的梯隊界線",
   "New buttons & start page": "新按鈕與起始頁",
   "New design: game colours & PC layout": "全新設計：遊戲配色與電腦版面",
+  "Fox title": "狐狸標題",
   "Monster Hunter Freedom Unite": "魔物獵人 攜帶版 2nd G",
   "Runs originally collected by {n}": "紀錄原收集者：{n}",
   "by {n}": "提供：{n}",
@@ -4349,6 +4358,7 @@ const DE = {
   "Fairer tier borders": "Fairere Tier-Grenzen",
   "New buttons & start page": "Neue Knöpfe & Startseite",
   "New design: game colours & PC layout": "Neues Design: Spielfarben & PC-Ansicht",
+  "Fox title": "Fuchs-Titel",
   "Monster Hunter Freedom Unite": "Monster Hunter Freedom Unite",
   "Runs originally collected by {n}": "Runs ursprünglich gesammelt von {n}",
   "by {n}": "von {n}",
@@ -4989,6 +4999,40 @@ const NEWS = { id: "gen5-6-balance", text: "New analysis: weapon balancing acros
 /* old: { id: "mhwa-obt-cats", text: "Ascendance Open Beta – important update: runs are now split into three categories …", more: [re-sorted / report wrong category; analysis on X after one day without reports] } */
 /* old: { id: "mhwa-obt", text: "Monster Hunter Wilds: Ascendance OBT added", extra: { OBT threads day 1–3 (Reddit / X) } } */
 /* old: { id: "ws-extreme", text: "Weapon Strength reworked – new Extreme mode", view: "strength", hash: { wsRuns: "hero" } } */
+/* the drawn site title a second time: in the pinned bar (copy of the header drawing with its own ids) … */
+(function () {
+  const src = document.querySelector("h1 .fx-1"), to = document.querySelector(".quickbar .qb-title");
+  if (!src || !to) return;
+  const box = document.createElement("span");
+  box.innerHTML = src.outerHTML.replace(/fxe(?=\d)/g, "fxq");
+  const svg = box.firstElementChild;
+  svg.setAttribute("class", "fx-svg fx-bar");
+  to.setAttribute("aria-label", "MH Speedrun Leaderboards");
+  to.replaceChildren(svg);
+})();
+/* … and in saved images: as PNG, because html2canvas draws SVG blurry. n = 1 (one line) or 2 (two lines), w = width in px.
+   Without the drawing the plain text stays. */
+const fxPng = {};
+function fxTitle(n, w) {
+  return fxPng[n] ||= new Promise(ok => {
+    const src = document.querySelector("h1 .fx-" + n);
+    if (!src) return ok("");
+    const [, , vw, vh] = src.getAttribute("viewBox").split(" ").map(Number), W3 = w * 3, H3 = Math.round(W3 * vh / vw);
+    const c = src.cloneNode(true);
+    c.setAttribute("width", W3); c.setAttribute("height", H3);
+    const im = new Image();
+    im.onload = () => {
+      try {
+        const cv = document.createElement("canvas");
+        cv.width = W3; cv.height = H3;
+        cv.getContext("2d").drawImage(im, 0, 0, W3, H3);
+        ok(`<img class="fx-img" src="${cv.toDataURL("image/png")}" alt="MH Speedrun Leaderboards" style="width:${w}px;height:${Math.round(w * vh / vw)}px">`);
+      } catch (e) { ok(""); }
+    };
+    im.onerror = () => ok("");
+    im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(c));
+  }).then(h => h || (delete fxPng[n], ""));
+}
 /* phone quick bar: scale the brand row (logo, title, Fox Invictus, game logo) so it fills the bar from edge to edge */
 function fitQuickbar() {
   const el = document.querySelector(".quickbar .qb-brand");
@@ -7180,6 +7224,7 @@ async function t3Shot(toX, btn) {
   let box;
   try {
     await loadH2C();
+    const fx = await fxTitle(1, 372) || "MH Speedrun Leaderboards";
     const bg = getComputedStyle(document.body).backgroundColor;
     const pressed = id => document.querySelector(`#${id} button[aria-pressed="true"]`)?.textContent.trim() || "";
     const filters = [tr("Top 3"), pressed("metricSeg")];
@@ -7198,7 +7243,7 @@ async function t3Shot(toX, btn) {
     box.style.width = (q ? (GAME_RULES[state.game] ? 700 : 580) : GAME_RULES[state.game] ? 900 : 800) + "px";   // compact: no empty space next to the table
     // left: title, quest, "As of <date>" + filters – right: the game logo, as tall as these three rows
     const [lg, ...lgNext] = gameLogoSrcs(state.game);
-    box.innerHTML = `<div class="t3-top"><div class="t3-left"><div class="shot-head"><img src="icons/UI/favicon.png?v=2" alt="" onerror="this.remove()"><div><strong>MH Speedrun Leaderboards</strong>` +
+    box.innerHTML = `<div class="t3-top"><div class="t3-left"><div class="shot-head"><img src="icons/UI/favicon.png?v=2" alt="" onerror="this.remove()"><div><strong>${fx}</strong>` +
       `<span class="shot-by">${esc(tr("collected by"))} Fox Invictus</span></div></div>` +
       `<div class="shot-subj">${q ? monsterIcons(q, "shotq") : w ? weaponIcon(w.k, "big") : ""}<div>${esc(subjTxt)}${other ? `<small>${esc(other)}</small>` : ""}</div></div>` +
       `<div class="shot-filters"><span class="shot-asof">${esc(tr("As of {d}", { d: fmtDate(new Date().toISOString().slice(0, 10)) }))}</span>${filters.filter(Boolean).map(f => `<span>${esc(f)}</span>`).join("")}${catChip}</div></div>` +
@@ -7272,7 +7317,9 @@ function shotFoot(g) {
   let txt = "";
   if (cred && src && src.name.startsWith(cred.split(" ")[0])) txt = tr("Runs mainly from the {s}", { s: tr(src.name) });
   else if (cred) txt = tr("Runs originally collected by {n}", { n: cred }) + (src ? " · " + tr(src.name) : "");
-  return `<div class="shot-foot">${txt ? `<span class="shot-src">📚 ${esc(txt)}</span>` : ""}` +
+  let ver = "";
+  try { const b = buildNo(CHANGELOG[0]); ver = tr("Version {v}", { v: releaseOf(b).ver }) + " · " + tr("Build {n}", { n: b }); } catch (e) {}
+  return `<div class="shot-foot"><div class="shot-fl">${txt ? `<span class="shot-src">📚 ${esc(txt)}</span>` : ""}<span class="shot-ver">${esc(ver)}</span></div>` +
     `<span class="shot-url"><img src="icons/UI/favicon.png?v=2" alt="" onerror="this.remove()">foxinvictus.github.io/mh-time-attack</span></div>`;
 }
 async function tierShot(share, btn, label, kind = "Weapon tier list", logo = null) {
@@ -7283,12 +7330,13 @@ async function tierShot(share, btn, label, kind = "Weapon tier list", logo = nul
   let box;
   try {
     await loadH2C();
+    const fx = await fxTitle(1, 372) || "MH Speedrun Leaderboards", fx2 = await fxTitle(2, 290) || "MH Speedrun<br>Leaderboards";
     const bg = getComputedStyle(document.body).backgroundColor;
     box = document.createElement("div");
     box.className = "ws-shot";
     box.style.background = bg;
     // title + date (the values change almost every day) left, game logo right – as tall as both together
-    box.innerHTML = `<div class="shot-head ws-head"><div class="ws-hl"><div class="ws-brand"><img src="icons/UI/favicon.png?v=2" alt="" onerror="this.remove()"><div><strong>MH Speedrun Leaderboards</strong>` +
+    box.innerHTML = `<div class="shot-head ws-head"><div class="ws-hl"><div class="ws-brand"><img src="icons/UI/favicon.png?v=2" alt="" onerror="this.remove()"><div><strong>${fx}</strong>` +
       `<span>${esc(tr(kind))} · ${esc(label)}</span></div></div>` +
       `<div class="ws-asof"><span>${esc(tr("As of {d}", { d: fmtDate(new Date().toISOString().slice(0, 10)) }))}</span></div></div>${shotLogo(logo)}</div>`;
     const clone = split.cloneNode(true);
@@ -7337,7 +7385,7 @@ async function tierShot(share, btn, label, kind = "Weapon tier list", logo = nul
       // title (2 lines) + date left, game logo right at the same height – the quantity / quality box stays on the right side
       const head = box.querySelector(".ws-head");
       const st = head && head.querySelector(".ws-brand strong");
-      if (st) st.innerHTML = "MH Speedrun<br>Leaderboards";
+      if (st) st.innerHTML = fx2;
       const qqBox = side.querySelector(".ws-qq");
       if (head) main.prepend(head);
       // the quantity / quality box between the date and the first weapon (same size as before on the right)
@@ -7708,6 +7756,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V263", when: "22.12.2026 21:14", items: [
+    "The fox title is now also in the pinned bar and in all saved and shared images.",
+    "Saved images: website version and build number in small print at the bottom." ] },
   { v: "V262", when: "22.12.2026 21:07", items: [
     "Site title: the M is back without the nose, and the fox has the same outline width as the letters." ] },
   { v: "V261", when: "22.12.2026 21:05", items: [
@@ -8383,6 +8434,7 @@ const RELEASES = [
   { ver: "3.20", from: 241, title: "Fairer tier borders" },
   { ver: "3.21", from: 244, title: "New buttons & start page" },
   { ver: "4.0", from: 251, title: "New design: game colours & PC layout" },
+  { ver: "4.1", from: 257, title: "Fox title" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
