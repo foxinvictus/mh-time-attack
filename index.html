@@ -1974,6 +1974,84 @@
   :root:not(.shot)[data-game][data-theme="light"] .optmenu { --ol: color-mix(in srgb, var(--gold) 53%, transparent); --od: color-mix(in srgb, var(--gold) 33%, transparent); --ob: color-mix(in srgb, var(--gold) 65%, var(--ink-3)); --ov: var(--gold);
     --oh: linear-gradient(90deg, color-mix(in srgb, var(--gold) 28%, transparent), transparent); --oht: var(--gold); --osel: var(--gold); }
   :root:not(.shot)[data-game]:not([data-theme="light"]) .optmenu { --ov: var(--gold); }
+  /* ---------- wide screens: uses the full window width, compact header (phones have their own layout above) ---------- */
+  @media (min-width: 821px) {
+    header, main, footer, .viewbar, body[data-view="table"] :is(header, main, footer, .viewbar) { max-width: 1800px; }
+    header { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 0 16px; align-items: center; padding: 12px 24px 0; }
+    .brand { display: contents; }
+    header > *, .brand > * { grid-column: 1 / -1; min-width: 0; }
+    .brand h1 { grid-column: 1; grid-row: 1 / span 2; }
+    .brand .by { grid-column: 2; grid-row: 1 / span 2; }
+    .brand .news, .news.has-ex { grid-column: 3 / -1; grid-row: 1; justify-self: end; max-width: 100%; margin: 0; }
+    .news #newsMore { display: grid; place-items: center; width: 30px; height: 26px; padding: 0; font-size: 16px; color: var(--paper); }
+    .news.open #newsMore { transform: rotate(180deg); }
+    .news:not(.open) .news-ex { display: none; }
+    .brand .tagline { grid-column: 1 / 4; grid-row: 3; margin: 6px 0 0; }
+    .brand .intro-link { grid-column: 4; grid-row: 3; justify-self: end; margin: 6px 0 0; white-space: nowrap; }
+    .visits { grid-row: 4; margin: 4px 0 0; }
+    header .top-actions { grid-row: 5; width: 100%; margin: 8px 0 0; }
+    .games-wrap { grid-row: 6; margin-top: 8px; width: 100%; }
+    .game-src { grid-row: 7; }
+    .viewbar { padding-top: 10px; }
+    .views button { padding-block: 8px; }
+    main { padding-top: 14px; }
+  }
+  @media (min-width: 821px) {
+    body[data-view="newest"] .board-head { align-items: center; }
+    body[data-view="newest"] #boardTitle { flex: 1 1 520px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+    body[data-view="newest"] #boardTitle > * { margin: 0; }
+    body[data-view="newest"] #boardTitle .cal:has(.cal-tog[aria-expanded="true"]), body[data-view="newest"] .wfilter[open] { flex-basis: 100%; }
+    body[data-view="newest"] .nbar:empty { display: none; }
+  }
+  @media (min-width: 1500px) {
+    .t3-quests th.t3-lab { width: 350px; }
+    /* Weapon Strength: all switches in one line, the explanation in two columns */
+    body[data-view="strength"] .controls:not(.float) { flex-wrap: nowrap; align-items: center; }
+    body[data-view="strength"] .controls:not(.float) .ws-disp { flex: 0 0 auto; width: auto; }
+    body[data-view="strength"] #note { max-width: none; columns: 2; column-gap: 40px; }
+    body[data-view="strength"] #note li { break-inside: avoid; }
+  }
+  /* very wide: the buttons move up beside the title, visitors + quick tour share the line with the description */
+  @media (min-width: 1700px) {
+    header .top-actions { grid-column: 3 / -1; grid-row: 2; width: auto; justify-self: end; margin: 4px 0 0; flex-wrap: nowrap; gap: 14px; }
+    .top-actions :is(.ta-main, .ta-tools, .ta-row) { flex-wrap: nowrap; }
+    .top-actions .theme-btn { white-space: nowrap; }
+    #aboutBtn .lbl-long { display: none; } #aboutBtn .lbl-short { display: inline; }
+    .brand .tagline { grid-column: 1 / 4; }
+    .visits { grid-column: 3; grid-row: 3; justify-self: end; width: auto; margin: 6px 0 0; }
+    header:has(.visits:not([hidden])) .tagline { padding-right: 330px; }
+    .games-wrap { grid-row: 4; }
+    .game-src { grid-row: 5; }
+  }
+  /* wide windows, By quest / By weapon: list | times | notice + options; the outer columns stay in place while scrolling */
+  @media (min-width: 1500px) {
+    body:is([data-view="quest"], [data-view="weapon"]) main { grid-template-columns: 372px minmax(0, 1fr); gap: 24px; }
+    body[data-view="weapon"] main { grid-template-columns: 270px minmax(0, 1fr); }
+    body:is([data-view="quest"], [data-view="weapon"]) main > section { display: grid; grid-template-columns: minmax(0, 1fr) 330px; grid-template-rows: repeat(14, auto) 1fr; column-gap: 24px; align-items: start; }
+    body:is([data-view="quest"], [data-view="weapon"]) main > section > * { grid-column: 1; }
+    body:is([data-view="quest"], [data-view="weapon"]) main > section > .board-head { grid-column: 2; grid-row: 1 / 16; display: block; position: sticky; top: calc(var(--qb-h, 0px) + 14px); padding-top: 6px; }
+    body:is([data-view="quest"], [data-view="weapon"]) .side { top: calc(var(--qb-h, 0px) + 12px); max-height: calc(100vh - var(--qb-h, 0px) - 24px); overflow-y: auto; scrollbar-width: thin; }
+    body:is([data-view="quest"], [data-view="weapon"]) #controls .seg { display: none !important; }
+    body:is([data-view="quest"], [data-view="weapon"]) :is(#note, #rows, #table) { margin-top: 0; }
+    body:is([data-view="quest"], [data-view="weapon"]) #note { margin-bottom: 8px; }
+    #boardTitle .qhalf { grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0 0 12px; }
+    .qnotice { padding: 18px 16px 14px; }
+    .nhead .micons { --s: 52px; width: 52px; height: 52px; }
+    .nstar { font-size: 21px; } .nstamp { font-size: 16px; }
+    #boardTitle .qnotice h2 { font-size: 26px; margin: 10px 0 4px; }
+    .nother { font-size: 14px; }
+    .ninfo { font-size: 14px; padding-top: 10px; } .ninfo b { font-size: 18px; } .nhp small { font-size: 12px; }
+    .nl { padding: 5px 1px; }
+    .optmenu { padding: 11px 10px; }
+    .orow { --vw: 132px !important; min-height: 40px; grid-template-columns: minmax(0, 1fr) 20px var(--vw) 20px; }
+    .olab { font-size: 14.5px; } .oval { height: 29px; font-size: 14px; } .oarr { font-size: 12px; } .ohint { font-size: 12.5px !important; }
+    .oval:hover { background: color-mix(in srgb, var(--ov) 14%, var(--obg)); } .oarr:hover { color: var(--ov); }
+    .olist button { min-height: 34px; font-size: 14px; } .olist button:hover:not([aria-selected="true"]) { background: color-mix(in srgb, var(--ov) 14%, transparent); }
+    #boardTitle .qhalf.wpn h2 { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 14px; margin: 0; font-size: 30px; }
+    .qhalf.wpn h2 .wi { width: 64px; height: 64px; }
+    .qhalf + .qactions, #boardTitle .qactions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+    #boardTitle .qactions .qsubmit { flex: 1 1 auto; justify-content: center; margin: 0; }
+  }
 </style>
 </head>
 <body>
@@ -2450,7 +2528,7 @@ const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko
 const JA = {
   "Borders are normally at ±0.25, ±0.75 and ±1.5. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "境界は通常 ±0.25、±0.75、±1.5。ほぼ同じ強さの武器（zの差が0.2未満）を分けてしまう場合は、境界を近くのはっきりした隙間に移動します（最大0.25 z）。",
   "Want to share it? Please use <b>“Save image” or “Share”</b> – <b>no cropped screenshots</b>, otherwise the calculation and settings are missing.": "シェアするときは<b>「画像を保存」または「共有」</b>を使ってください。<b>切り抜いたスクリーンショットはご遠慮ください</b>（計算方法と設定が分からなくなります）。",
-  "Tap to change": "タップで変更",
+  "Tap to change": "タップで変更", "Click to change": "クリックで変更",
   "How is this calculated?": "計算方法",
   "Sorting": "並び順",
   "Places": "順位",
@@ -2878,7 +2956,7 @@ const JA = {
 const KO = {
   "Borders are normally at ±0.25, ±0.75 and ±1.5. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "경계는 보통 ±0.25, ±0.75, ±1.5입니다. 거의 같은 무기(z 차이 0.2 미만)를 갈라놓게 되면 경계를 가까운 뚜렷한 틈으로 옮깁니다(최대 0.25 z).",
   "Want to share it? Please use <b>“Save image” or “Share”</b> – <b>no cropped screenshots</b>, otherwise the calculation and settings are missing.": "공유하려면 <b>'이미지 저장' 또는 '공유'</b>를 사용해 주세요 – <b>잘라낸 스크린샷은 삼가 주세요</b>. 계산 방식과 설정이 빠지게 됩니다.",
-  "Tap to change": "탭하여 변경",
+  "Tap to change": "탭하여 변경", "Click to change": "클릭하여 변경",
   "How is this calculated?": "어떻게 계산하나요?",
   "Sorting": "정렬",
   "Places": "순위",
@@ -3474,7 +3552,7 @@ const KO = {
 const ZH = {
   "Borders are normally at ±0.25, ±0.75 and ±1.5. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "界線通常為 ±0.25、±0.75、±1.5。若界線會分開幾乎相同的武器（z 差距小於 0.2），則移到附近明顯的間隔（最多 0.25 z）。",
   "Want to share it? Please use <b>“Save image” or “Share”</b> – <b>no cropped screenshots</b>, otherwise the calculation and settings are missing.": "想分享嗎？請使用<b>「儲存圖片」或「分享」</b>——<b>請勿使用裁切過的截圖</b>，否則會缺少計算方式與設定。",
-  "Tap to change": "點一下即可更改",
+  "Tap to change": "點一下即可更改", "Click to change": "點擊即可更改",
   "How is this calculated?": "計算方式",
   "Sorting": "排序",
   "Places": "名次",
@@ -4070,7 +4148,7 @@ const ZH = {
 const DE = {
   "Borders are normally at ±0.25, ±0.75 and ±1.5. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "Die Grenzen liegen normal bei ±0,25, ±0,75 und ±1,5. Würde eine Grenze fast gleich starke Waffen trennen (weniger als 0,2 z Abstand), rückt sie in die nächste deutliche Lücke (höchstens um 0,25 z).",
   "Want to share it? Please use <b>“Save image” or “Share”</b> – <b>no cropped screenshots</b>, otherwise the calculation and settings are missing.": "Teilen? Bitte über <b>„Bild speichern“ oder „Teilen“</b> – <b>keine zugeschnittenen Screenshots</b>, sonst fehlen Berechnung und Einstellungen.",
-  "Tap to change": "Antippen zum Ändern",
+  "Tap to change": "Antippen zum Ändern", "Click to change": "Anklicken zum Ändern",
   "How is this calculated?": "Wie wird das berechnet?",
   "Sorting": "Sortierung",
   "Places": "Plätze",
@@ -4815,7 +4893,7 @@ function renderNews() {
   el.innerHTML = `<a href="#" id="newsGo"><b>${tr("NEW")}</b><span>${esc(tr(NEWS.text))}</span></a>` +
     (ex || more ? `<button type="button" id="newsMore" aria-expanded="false" aria-label="${esc(tr("Show details"))}" title="${esc(tr("Show details"))}">▾</button>` : "") + `${ex}${more}` +
     (NEWS.pinned ? "" : `<button type="button" id="newsX" title="${esc(tr("Hide"))}" aria-label="${esc(tr("Hide"))}">✕</button>`);
-  // phones: only the headline, the details open with ▾
+  // only the headline, the details open with ▾
   el.classList.remove("open");
   const nm = document.getElementById("newsMore");
   if (nm) nm.onclick = () => nm.setAttribute("aria-expanded", el.classList.toggle("open"));
@@ -6005,7 +6083,10 @@ function rowHtml({ rank, rankHtml, top, name, sub, subJp, list, q, avg, scale, d
    (#sortSeg, #depthSeg …): "◀ value ▶", a tap on the value opens the list of all choices below the line.
    Every choice just clicks the real switch, so there is only one logic. The desktop layout is unchanged. */
 const PHONE = matchMedia("(max-width: 820px)");
-PHONE.addEventListener("change", () => { if (["quest", "weapon", "strength"].includes(state.view) && state.game) render(); });
+/* wide windows: the same notice + options menu as a third column on the right (CSS: "wide windows") */
+const WIDE = matchMedia("(min-width: 1500px)");
+const sidePanel = () => PHONE.matches || WIDE.matches;
+for (const mq of [PHONE, WIDE]) mq.addEventListener("change", () => { if (["quest", "weapon", "strength"].includes(state.view) && state.game) render(); });
 /* phones: long texts folded into one line; a text the visitor opened stays open when the view is drawn again */
 const foldOpen = {};
 const foldHtml = (id, title, html, cls = "") => `<details class="mfold ${cls}" data-fold="${id}"${foldOpen[id] ? " open" : ""}><summary>${title}</summary>${html}</details>`;
@@ -6040,7 +6121,7 @@ function renderOptMenu(box) {
   const room = box.clientWidth - 58 - Math.max(...rows.map(r => cx.measureText(r.label).width));   // what is left next to the longest label
   box.style.setProperty("--vw", Math.floor(Math.max(66, Math.min(room, Math.max(78, need)))) + "px");
   const cur = r => Math.max(0, r.btns.findIndex(b => b.getAttribute("aria-pressed") === "true"));
-  box.innerHTML = `<p class="ohint">👆 ${esc(tr("Tap to change"))}</p>` + rows.map(r => {
+  box.innerHTML = `<p class="ohint">👆 ${esc(tr(WIDE.matches ? "Click to change" : "Tap to change"))}</p>` + rows.map(r => {
     const c = cur(r), open = optOpen === r.id;
     return `<div class="orow${optLast === r.id ? " olast" : ""}" data-id="${r.id}"><span class="olab">${esc(r.label)}</span>` +
       `<button type="button" class="oarr" data-d="-1" aria-label="${esc(r.label + ": " + tr("previous option"))}">◀</button>` +
@@ -6076,7 +6157,7 @@ function renderQuestView() {
   const hp = q.hp
     ? `<p class="hpline">${hpPair(q)}<span class="hpx">${tr("ΣHP = total monster HP, ΔHP = HP removed by the weapon alone")}</span></p>`
     : `<p class="hpline"><span class="hpx">${tr("ΣHP / ΔHP not entered yet")}</span></p>`;
-  const phone = PHONE.matches;
+  const phone = sidePanel();
   title.innerHTML = (phone ? questNotice(q, other) : `<h2 class="with-micons">${monsterIcons(q, "title")}<span>${esc(qn(q))}</span></h2>${sub ? `<p>${sub}</p>` : ""}${hp}`) +
     // both buttons in one flex row: centred on each other (as inline buttons they sat on the text baseline and looked shifted)
     (gameClosed(q.game) ? `<p class="qclosed">ℹ️ ${esc(tr(GAME_SOURCE[q.game].closed))}</p>` : "") +
@@ -6128,8 +6209,8 @@ function renderWeaponView() {
   const rowsEl = document.getElementById("rows");
   const wTitle = `<h2 class="with-icon">${weaponIcon(w.k, "big")}<span>${wn(w.k)}</span></h2>`;
   // phones: weapon left, the same options menu as in "By quest" right
-  title.innerHTML = PHONE.matches ? `<div class="qhalf wpn">${wTitle}<div class="optmenu" id="optMenu" role="group" aria-label="${esc(tr("Options"))}"></div></div>` : wTitle;
-  if (PHONE.matches) renderOptMenu(document.getElementById("optMenu"));
+  title.innerHTML = sidePanel() ? `<div class="qhalf wpn">${wTitle}<div class="optmenu" id="optMenu" role="group" aria-label="${esc(tr("Options"))}"></div></div>` : wTitle;
+  if (sidePanel()) renderOptMenu(document.getElementById("optMenu"));
   const order = tr({ release: "Newest quests come first.", pop: "Quests with the most recorded runs come first.", diff: "Lowest quest rank comes first." }[sortOf(state.game)]);
   setNote([state.depth === 3
     ? tr("Top 3 runs of this weapon in every quest. {order} Stronger colour = higher ratio, H = Heroics.", { order })
@@ -7459,6 +7540,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V253", when: "22.12.2026 19:42", items: [
+    "Wide screens: the page uses the whole window now. The header is much lower, so the times are visible without scrolling.",
+    "Wide screens, By quest / By weapon: three columns – list, times, and on the right the pinned quest notice with the options menu known from phones. The outer columns stay in place while scrolling." ] },
   { v: "V252", when: "22.12.2026 19:13", items: [
     "Monster Hunter: World colours: grey like the logo, with a soft green glow in the middle instead of a hard green block." ] },
   { v: "V251", when: "22.12.2026 19:08", items: [
