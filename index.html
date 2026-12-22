@@ -2005,11 +2005,6 @@
   }
   @media (min-width: 1500px) {
     .t3-quests th.t3-lab { width: 350px; }
-    /* Weapon Strength: all switches in one line, the explanation in two columns */
-    body[data-view="strength"] .controls:not(.float) { flex-wrap: nowrap; align-items: center; }
-    body[data-view="strength"] .controls:not(.float) .ws-disp { flex: 0 0 auto; width: auto; }
-    body[data-view="strength"] #note { max-width: none; columns: 2; column-gap: 40px; }
-    body[data-view="strength"] #note li { break-inside: avoid; }
   }
   /* very wide: the buttons move up beside the title, visitors + quick tour share the line with the description */
   @media (min-width: 1700px) {
@@ -2030,16 +2025,15 @@
     body > header, body > footer { width: 100%; justify-self: center; } body > header { grid-row: 1; } body > footer { grid-row: 3; }
     body > .viewbar { grid-column: 2; grid-row: 2; align-self: start; position: sticky; top: 0; width: 100%; margin: 0; padding: 16px 0 12px 24px; }
     body > main { grid-column: 3; grid-row: 2; width: 100%; max-width: none !important; margin: 0; padding: 16px 24px 8px 22px; align-content: start; }
-    .views, .views > .vcat:first-child { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .views, .views > .vcat:first-child { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(12px, 2.2vh, 22px); }
     .views > .vcat:first-child { gap: 5px; }
     .vgroup { grid-auto-flow: row; grid-auto-columns: auto; height: auto; }
-    .views button { padding: 9px 10px; border-right: 0; border-bottom: 1px solid var(--ink-3); }
+    .views button { padding: clamp(9px, 1.75vh, 19px) 10px; border-right: 0; border-bottom: 1px solid var(--ink-3); }
     .views button:last-child { border-bottom: 0; }
     .views button strong { grid-row: 1 / span 2; font-size: 20px; }
     .views button > span:not(.excl) { display: none; }
     .views .vicon { width: 28px; height: 28px; }
     .views button .excl { top: 3px; right: 4px; font-size: 8px; padding: 2px 4px; }
-    .controls.float { left: calc(max(0px, (100vw - 1800px) / 2) + 224px); right: max(12px, calc((100vw - 1800px) / 2)); border-radius: 0 0 10px 10px; }
     body:is([data-view="quest"], [data-view="weapon"]) main { grid-template-columns: clamp(212px, 15.4vw, 294px) minmax(0, 1fr); gap: 20px; }
     body[data-view="weapon"] main { grid-template-columns: clamp(200px, 12.5vw, 236px) minmax(0, 1fr); }
     body:is([data-view="quest"], [data-view="weapon"]) main > section { display: grid; grid-template-columns: clamp(270px, 16.6vw, 316px) minmax(0, 1fr); grid-template-rows: repeat(14, auto) 1fr; column-gap: 24px; align-items: start; }
@@ -2079,6 +2073,50 @@
     .qhalf.wpn h2 .wi { width: 64px; height: 64px; }
     .qhalf + .qactions, #boardTitle .qactions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
     #boardTitle .qactions .qsubmit { flex: 1 1 auto; justify-content: center; margin: 0; }
+  }
+  .t3-day, .t3-dps { display: none; }
+  #wsPanel:empty { display: none; }
+  body:not([data-view="strength"]) #wsPanel { display: none; }
+  @media (min-width: 1500px) {
+    #table .top3 td .t3-dps { display: block; position: absolute; left: 0; bottom: 0; height: 3px; background: currentColor; opacity: .5; border-radius: 0 2px 0 0; pointer-events: none; }
+    /* Overview: more room for the quest names, narrower weapon columns */
+    .matrix th.qcol, .matrix thead th.qcol { min-width: 0; width: 352px; max-width: 352px; }
+    body:is([data-view="quest"], [data-view="weapon"]) #note { font-size: 13px; }
+    .matrix td { min-width: 0; padding-inline: 4px; }
+    /* Weapon Strength: settings on the left, ranking on the right */
+    body[data-view="strength"] main { grid-template-columns: minmax(0, 1fr); }
+    body[data-view="strength"] main > section { display: grid; grid-template-columns: clamp(400px, 25.5vw, 486px) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 28px; align-items: start; }
+    body[data-view="strength"] main > section > * { grid-column: 1; min-width: 0; }
+    body[data-view="strength"] main > section > :is(#wsChart, #table) { grid-column: 2; grid-row: 1 / 8; margin-top: 0; }
+    body[data-view="strength"] .board-head { display: block; }
+    body[data-view="strength"] .board-title h2 { font-size: 25px; }
+    body[data-view="strength"] .controls { margin-top: 12px; flex-wrap: wrap; gap: 10px; }
+    body[data-view="strength"] .controls > :not([hidden]) { flex: 1 0 100%; max-width: 100%; box-sizing: border-box; }
+    body[data-view="strength"] .ws-disp button { flex: 1 1 0; }
+    body[data-view="strength"] #controls .seg:not([hidden]) { display: flex; }
+    body[data-view="strength"] #controls .seg button { flex: 1 1 auto; justify-content: center; }
+    body[data-view="strength"] .trim-ctl input { flex: 1; }
+    #wsPanel { margin-top: 12px; } #wsPanel .ws-qq { max-width: none; margin: 0; } #wsPanel .ws-cols { margin-bottom: 12px; } #wsPanel .ws-cols button { flex: 1 1 auto; padding-inline: 8px; }
+    body[data-view="strength"] #note { margin-top: 14px; max-width: none; font-size: 13px; }
+    body[data-view="strength"] #wsWarn { margin-top: 12px; }
+    #wsChart .ws-split { display: block; } #table .ws thead th.ws-lab { width: 218px; }
+    #wsChart .ws-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0 24px; margin-top: 18px; align-items: start; }
+    #wsChart .ws-side > * { margin-top: 0; }
+    #wsChart .ws-side > .ws-formula { grid-column: 2; } #wsChart .ws-side > .ws-formula + .ws-formula { margin-top: 12px; } #wsChart .ws-side > .ws-filters { grid-row: 1 / span 3; }
+    #wsChart .ws-tier-h { margin-bottom: 6px; } #wsChart .shot-note { margin: 0 0 8px; }
+    #wsChart .wsb { grid-template-columns: 34px 214px 1fr 56px 46px; gap: 10px; height: var(--wsh, 36px); padding: 0; }
+    #wsChart .wsb .track { height: min(30px, calc(var(--wsh, 36px) - 8px)); }
+    #wsChart .wsb .val { font-size: 21px; } #wsChart .wsb .nm { font-size: 16px; }
+    #wsChart .tiers { max-width: none; } #wsChart .tier { grid-template-columns: 84px 1fr; min-height: calc(var(--wsh, 70px) - 4px); }
+  }
+  /* date beside the runner: only where the cells are wide enough */
+  @media (min-width: 1700px) {
+    #table .top3 td:not(.none):has(.t3-day) { padding-right: 90px; }
+    #table .top3 td .t3-day { display: block; position: absolute; right: 26px; top: 50%; transform: translateY(-50%); font: 500 11.5px/1 "Barlow", sans-serif; opacity: .8; font-variant-numeric: tabular-nums; pointer-events: none; }
+    #table .top3 td:has(.t3-fresh) .t3-day { top: auto; bottom: 5px; transform: none; font-size: 10.5px; }
+    #table .top3 td:has(.t3-day) .t3-fresh { top: 2px; transform: none; font-size: 8.5px; line-height: 1.05; padding: 1px 4px; }
+    #table .t3-quests th.t3-lab { width: 27%; }
+    body[data-view="weapon"] main > section { grid-template-columns: 286px minmax(0, 1fr) !important; }
   }
 </style>
 </head>
@@ -2252,6 +2290,7 @@
         <p class="hero-na" id="heroNa" hidden></p>
       </div></div>
     </div>
+    <div id="wsPanel"></div>
     <div class="note ws-warn" id="wsWarn" hidden></div>
     <p class="note" id="note" hidden></p>
     <ol class="rows" id="rows"><li class="status">Loading runs…</li></ol>
@@ -2556,7 +2595,7 @@ const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko
 const JA = {
   "Borders are normally at ±0.25, ±0.75 and ±1.5. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "境界は通常 ±0.25、±0.75、±1.5。ほぼ同じ強さの武器（zの差が0.2未満）を分けてしまう場合は、境界を近くのはっきりした隙間に移動します（最大0.25 z）。",
   "Want to share it? Please use <b>“Save image” or “Share”</b> – <b>no cropped screenshots</b>, otherwise the calculation and settings are missing.": "シェアするときは<b>「画像を保存」または「共有」</b>を使ってください。<b>切り抜いたスクリーンショットはご遠慮ください</b>（計算方法と設定が分からなくなります）。",
-  "Tap to change": "タップで変更", "Click to change": "クリックで変更",
+  "Tap to change": "タップで変更", "Click to change": "クリックで変更", "Thin bar = DPS compared with the fastest run of the quest": "細いバー＝クエスト最速記録と比べたDPS", "Uploaded": "投稿日",
   "How is this calculated?": "計算方法",
   "Sorting": "並び順",
   "Places": "順位",
@@ -2984,7 +3023,7 @@ const JA = {
 const KO = {
   "Borders are normally at ±0.25, ±0.75 and ±1.5. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "경계는 보통 ±0.25, ±0.75, ±1.5입니다. 거의 같은 무기(z 차이 0.2 미만)를 갈라놓게 되면 경계를 가까운 뚜렷한 틈으로 옮깁니다(최대 0.25 z).",
   "Want to share it? Please use <b>“Save image” or “Share”</b> – <b>no cropped screenshots</b>, otherwise the calculation and settings are missing.": "공유하려면 <b>'이미지 저장' 또는 '공유'</b>를 사용해 주세요 – <b>잘라낸 스크린샷은 삼가 주세요</b>. 계산 방식과 설정이 빠지게 됩니다.",
-  "Tap to change": "탭하여 변경", "Click to change": "클릭하여 변경",
+  "Tap to change": "탭하여 변경", "Click to change": "클릭하여 변경", "Thin bar = DPS compared with the fastest run of the quest": "가는 막대 = 퀘스트 최고 기록 대비 DPS", "Uploaded": "업로드일",
   "How is this calculated?": "어떻게 계산하나요?",
   "Sorting": "정렬",
   "Places": "순위",
@@ -3580,7 +3619,7 @@ const KO = {
 const ZH = {
   "Borders are normally at ±0.25, ±0.75 and ±1.5. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "界線通常為 ±0.25、±0.75、±1.5。若界線會分開幾乎相同的武器（z 差距小於 0.2），則移到附近明顯的間隔（最多 0.25 z）。",
   "Want to share it? Please use <b>“Save image” or “Share”</b> – <b>no cropped screenshots</b>, otherwise the calculation and settings are missing.": "想分享嗎？請使用<b>「儲存圖片」或「分享」</b>——<b>請勿使用裁切過的截圖</b>，否則會缺少計算方式與設定。",
-  "Tap to change": "點一下即可更改", "Click to change": "點擊即可更改",
+  "Tap to change": "點一下即可更改", "Click to change": "點擊即可更改", "Thin bar = DPS compared with the fastest run of the quest": "細條＝與該任務最快紀錄相比的 DPS", "Uploaded": "上傳日期",
   "How is this calculated?": "計算方式",
   "Sorting": "排序",
   "Places": "名次",
@@ -4176,7 +4215,7 @@ const ZH = {
 const DE = {
   "Borders are normally at ±0.25, ±0.75 and ±1.5. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "Die Grenzen liegen normal bei ±0,25, ±0,75 und ±1,5. Würde eine Grenze fast gleich starke Waffen trennen (weniger als 0,2 z Abstand), rückt sie in die nächste deutliche Lücke (höchstens um 0,25 z).",
   "Want to share it? Please use <b>“Save image” or “Share”</b> – <b>no cropped screenshots</b>, otherwise the calculation and settings are missing.": "Teilen? Bitte über <b>„Bild speichern“ oder „Teilen“</b> – <b>keine zugeschnittenen Screenshots</b>, sonst fehlen Berechnung und Einstellungen.",
-  "Tap to change": "Antippen zum Ändern", "Click to change": "Anklicken zum Ändern",
+  "Tap to change": "Antippen zum Ändern", "Click to change": "Anklicken zum Ändern", "Thin bar = DPS compared with the fastest run of the quest": "Dünner Balken = DPS im Vergleich zum schnellsten Run der Quest", "Uploaded": "Hochgeladen",
   "How is this calculated?": "Wie wird das berechnet?",
   "Sorting": "Sortierung",
   "Places": "Plätze",
@@ -5958,7 +5997,7 @@ onSeg("quickbar",  d => {
     const slot = document.getElementById("ctlSlot"), ctl = document.getElementById("controls");
     const qbH = qb.hidden ? 0 : qb.offsetHeight;
     document.documentElement.style.setProperty("--qb-h", qbH + "px");
-    const floatIt = state.view === "strength" && (WIDE.matches || !qb.hidden) && slot.getBoundingClientRect().top < qbH;   // wide windows: no quick bar, the main menu stays visible on the left
+    const floatIt = state.view === "strength" && !WIDE.matches && !qb.hidden && slot.getBoundingClientRect().top < qbH;
     if (floatIt && !ctl.classList.contains("float")) { slot.style.height = slot.offsetHeight + "px"; ctl.classList.add("float"); }
     else if (!floatIt && ctl.classList.contains("float")) { ctl.classList.remove("float"); slot.style.height = ""; }
   };
@@ -6310,6 +6349,7 @@ function renderTop3Table(rows, firstHead, cls) {
     const lab = row.quest
       ? `<button class="qbtn" data-q="${esc(row.quest)}" title="${esc(tr("{q} – open this quest", { q: row.title }))}">${row.label}</button>`
       : `<span class="t3-w" title="${esc(row.title)}">${row.label}</span>`;
+    const best = Math.min(...(row.q ? runsOf(row.q) : row.list).map(r => r.sec));   // fastest run of the quest = full DPS bar
     const cells = [0, 1, 2].map(j => {
       const r = row.list[j];
       if (!r) return `<td class="none">–</td>`;
@@ -6317,7 +6357,9 @@ function renderTop3Table(rows, firstHead, cls) {
       const main = state.metric === "dps" && u.dps ? fmtNum(u.dpsVal) + " DPS"
                  : state.metric === "ratio" && u.ratio ? u.ratio.short + "×" : r.time;
       const t = tint(row.k, strength(u.ratioVal) * (j ? 0.75 : 1));
-      return `<td data-date="${esc(r.date || "")}" style="background:${t.bg};color:${t.fg};--fg:${t.fg}">` +
+      const day = WIDE.matches && /^\d{4}-\d{2}-\d{2}$/.test(r.date || "") ? `<span class="t3-day" title="${esc(tr("Uploaded"))}">${esc(fmtDate(r.date))}</span>` : "";
+      const bar = WIDE.matches ? `<i class="t3-dps" aria-hidden="true" style="width:${Math.min(100, best / r.sec * 100).toFixed(1)}%"></i>` : "";
+      return `<td data-date="${esc(r.date || "")}" style="background:${t.bg};color:${t.fg};--fg:${t.fg}">` + day + bar +
         videoLink(r, "cell", main, row.what) +   // the whole cell opens the video (no extra YouTube icon)
         (fresh && r.date === fresh.date ? `<span class="t3-fresh ${fresh.kind}">${tr(fresh.kind === "new" ? "NEW" : "LATEST")}</span>`
           : isPhoto(r) ? `<span class="t3-fresh photo" title="${esc(tr(PHOTO_NOTE))}">${tr("PHOTO")}</span>`
@@ -6338,6 +6380,10 @@ function renderTop3Table(rows, firstHead, cls) {
     (rows.some(row => row.list.slice(0, 3).some(r => r && isPhoto(r)))
     ? `<p class="t3-freshnote"><span class="t3-fresh photo">${tr("PHOTO")}</span> ${esc(tr(PHOTO_NOTE))}</p>` : "");
   tableEl.innerHTML = shot + `<table class="top3 ${cls}">${head}<tbody>${body}</tbody></table>` + freshNote + novidHtml;
+  if (WIDE.matches) {
+    const n = document.getElementById("note"), t = tr("Thin bar = DPS compared with the fastest run of the quest");
+    n.textContent = n.hidden ? t : n.textContent.replace(/[.。]$/, "") + " · " + t; n.hidden = false;
+  }
   tableEl.querySelectorAll("[data-t3]").forEach(b => b.onclick = () => t3Shot(b.dataset.t3 === "x", b));
   tableEl.querySelectorAll(".rep-flag").forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); openReports(b.dataset.rep); });
   tableEl.querySelectorAll(".qbtn").forEach(b => b.onclick = () => { state.view = "quest"; state.quest = b.dataset.q; state.depth = 3; render(); });
@@ -7175,6 +7221,9 @@ async function tierShot(share, btn, label, kind = "Weapon tier list", logo = nul
       `<span>${esc(tr(kind))} · ${esc(label)}</span></div></div>` +
       `<div class="ws-asof"><span>${esc(tr("As of {d}", { d: fmtDate(new Date().toISOString().slice(0, 10)) }))}</span></div></div>${shotLogo(logo)}</div>`;
     const clone = split.cloneNode(true);
+    clone.querySelectorAll(".ws-main, .tiers").forEach(e => e.removeAttribute("style"));
+    const qqBox0 = document.querySelector("#wsPanel .ws-qq");   // wide windows: the box stands in the settings, the image needs it too
+    if (qqBox0) clone.querySelector(".ws-side").prepend(qqBox0.cloneNode(true));
     clone.querySelectorAll("details").forEach(d => d.remove());
     // html2canvas cannot draw range inputs: replace the slider with a drawn track + knob
     clone.querySelectorAll('input[type="range"]').forEach(inp => {
@@ -7339,7 +7388,8 @@ function wsCalc(cols) {
 function renderStrengthView() {
   const title = document.getElementById("boardTitle");
   const tableEl = document.getElementById("table");
-  const chartEl = document.getElementById("wsChart");
+  const chartEl = document.getElementById("wsChart"), panel = document.getElementById("wsPanel");
+  panel.replaceChildren();
   const base = wsBase();
   const byUpdate = state.wsMode === "updates";
   const gname = gameName;
@@ -7538,6 +7588,16 @@ function renderStrengthView() {
     qq.oninput = () => { const n = +qq.value; document.getElementById("wsQQv").textContent = qqLabel(n, Object.values(cov).filter(s => n <= 1 || s.size >= n).length); };
     qq.onchange = () => { state.wsMinW = Number(qq.value); render(); document.getElementById("wsQQ")?.focus({ preventScroll: true }); };
   }
+  // wide windows: column picker and quantity / quality box belong to the settings on the left
+  if (WIDE.matches) panel.replaceChildren(...[".ws-cols", ".ws-qq"].map(c => chartEl.querySelector(c)).filter(Boolean));
+}
+/* wide windows, Weapon Strength: bars / tiers as high as the window allows, so every weapon is visible */
+function fitStrength() {
+  const main = document.querySelector("#wsChart .ws-main, #wsChart .tiers");
+  if (!WIDE.matches || !main || state.view !== "strength") return;
+  const tiers = main.classList.contains("tiers"), n = main.children.length;
+  const h = Math.floor((window.innerHeight - main.getBoundingClientRect().top - window.scrollY - (tiers ? 44 : 14)) / n);
+  main.style.setProperty("--wsh", (tiers ? Math.max(58, Math.min(104, h)) : Math.max(28, Math.min(52, h))) + "px");
 }
 
 /* wide windows, Top 3: row height so that all weapons fit into the window without scrolling */
@@ -7547,9 +7607,9 @@ function fitTop3() {
   const top = body.getBoundingClientRect().top + window.scrollY + box.scrollTop, n = body.rows.length;
   box.style.setProperty("--t3h", Math.max(31, Math.min(46, Math.floor((window.innerHeight - top - 12) / n))) + "px");
 }
-new ResizeObserver(() => fitTop3()).observe(document.querySelector("header"));   // logos, fonts, visitor numbers load later
+new ResizeObserver(() => { fitTop3(); fitStrength(); }).observe(document.querySelector("header"));   // logos, fonts, visitor numbers load later
 function fitRows() {
-  fitTop3();
+  fitTop3(); fitStrength();
   const el = document.getElementById("rows");
   const n = el.querySelectorAll(".row").length;
   if (!desktop.matches || !n || el.hidden) { el.classList.remove("fit", "tight"); return; }
@@ -7577,6 +7637,10 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V255", when: "22.12.2026 20:05", items: [
+    "Wide screens, Weapon Strength: all settings on the left, the ranking with every weapon on the right – visible without scrolling.",
+    "Wide screens, Top 3: upload date beside the runner and a thin bar in every cell that shows the DPS compared with the fastest run of the quest.",
+    "Wide screens: larger main menu buttons, more room for quest names in the Overview." ] },
   { v: "V254", when: "22.12.2026 19:52", items: [
     "Wide screens: the main menu is a column on the far left and always visible. By quest / By weapon: list, quest notice and options side by side, the times on the right.",
     "Wide screens: runner beside the time, rows as high as the window allows – all 14 weapons fit without scrolling." ] },
