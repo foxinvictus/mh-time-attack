@@ -2023,17 +2023,45 @@
     .games-wrap { grid-row: 4; }
     .game-src { grid-row: 5; }
   }
-  /* wide windows, By quest / By weapon: list | times | notice + options; the outer columns stay in place while scrolling */
+  /* wide windows: main menu as a column on the far left; By quest / By weapon: list | notice + options | times */
   @media (min-width: 1500px) {
-    body:is([data-view="quest"], [data-view="weapon"]) main { grid-template-columns: 372px minmax(0, 1fr); gap: 24px; }
-    body[data-view="weapon"] main { grid-template-columns: 270px minmax(0, 1fr); }
-    body:is([data-view="quest"], [data-view="weapon"]) main > section { display: grid; grid-template-columns: minmax(0, 1fr) 330px; grid-template-rows: repeat(14, auto) 1fr; column-gap: 24px; align-items: start; }
-    body:is([data-view="quest"], [data-view="weapon"]) main > section > * { grid-column: 1; }
-    body:is([data-view="quest"], [data-view="weapon"]) main > section > .board-head { grid-column: 2; grid-row: 1 / 16; display: block; position: sticky; top: calc(var(--qb-h, 0px) + 14px); padding-top: 6px; }
-    body:is([data-view="quest"], [data-view="weapon"]) .side { top: calc(var(--qb-h, 0px) + 12px); max-height: calc(100vh - var(--qb-h, 0px) - 24px); overflow-y: auto; scrollbar-width: thin; }
+    body { display: grid; grid-template-columns: max(0px, calc((100% - 1800px) / 2)) 214px minmax(0, 1fr) max(0px, calc((100% - 1800px) / 2)); align-content: start; }
+    body > * { grid-column: 1 / -1; }
+    body > header, body > footer { width: 100%; justify-self: center; } body > header { grid-row: 1; } body > footer { grid-row: 3; }
+    body > .viewbar { grid-column: 2; grid-row: 2; align-self: start; position: sticky; top: 0; width: 100%; margin: 0; padding: 16px 0 12px 24px; }
+    body > main { grid-column: 3; grid-row: 2; width: 100%; max-width: none !important; margin: 0; padding: 16px 24px 8px 22px; align-content: start; }
+    .views, .views > .vcat:first-child { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .views > .vcat:first-child { gap: 5px; }
+    .vgroup { grid-auto-flow: row; grid-auto-columns: auto; height: auto; }
+    .views button { padding: 9px 10px; border-right: 0; border-bottom: 1px solid var(--ink-3); }
+    .views button:last-child { border-bottom: 0; }
+    .views button strong { grid-row: 1 / span 2; font-size: 20px; }
+    .views button > span:not(.excl) { display: none; }
+    .views .vicon { width: 28px; height: 28px; }
+    .views button .excl { top: 3px; right: 4px; font-size: 8px; padding: 2px 4px; }
+    .controls.float { left: calc(max(0px, (100vw - 1800px) / 2) + 224px); right: max(12px, calc((100vw - 1800px) / 2)); border-radius: 0 0 10px 10px; }
+    body:is([data-view="quest"], [data-view="weapon"]) main { grid-template-columns: clamp(212px, 15.4vw, 294px) minmax(0, 1fr); gap: 20px; }
+    body[data-view="weapon"] main { grid-template-columns: clamp(200px, 12.5vw, 236px) minmax(0, 1fr); }
+    body:is([data-view="quest"], [data-view="weapon"]) main > section { display: grid; grid-template-columns: clamp(270px, 16.6vw, 316px) minmax(0, 1fr); grid-template-rows: repeat(14, auto) 1fr; column-gap: 24px; align-items: start; }
+    body:is([data-view="quest"], [data-view="weapon"]) main > section > * { grid-column: 2; }
+    body:is([data-view="quest"], [data-view="weapon"]) main > section > .board-head { grid-column: 1; grid-row: 1 / 16; display: block; position: sticky; top: 14px; padding-top: 4px; }
+    body:is([data-view="quest"], [data-view="weapon"]) .side { top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; scrollbar-width: thin; }
     body:is([data-view="quest"], [data-view="weapon"]) #controls .seg { display: none !important; }
     body:is([data-view="quest"], [data-view="weapon"]) :is(#note, #rows, #table) { margin-top: 0; }
-    body:is([data-view="quest"], [data-view="weapon"]) #note { margin-bottom: 8px; }
+    body:is([data-view="quest"], [data-view="weapon"]) #note { margin-bottom: 6px; }
+    /* Top 3: runner beside the time, one line per weapon; JS sets --t3h so all weapons fit the window */
+    #table .t3-weapons th.t3-lab { width: 78px; }
+    #table .t3-quests th.t3-lab { width: 31%; }
+    #table .top3 thead th { padding-block: 5px; }
+    #table .top3 :is(th.t3-lab, td) { height: var(--t3h, 38px); padding-block: 0; }
+    #table .top3 tbody th.t3-lab .wi { width: min(30px, calc(var(--t3h, 38px) - 6px)); height: min(30px, calc(var(--t3h, 38px) - 6px)); }
+    #table .top3 td:not(.none) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 26px; }
+    #table .top3 td:has(.t3-fresh) { padding-right: 84px; }
+    #table .top3 td .cell { display: inline-block; min-width: 46px; vertical-align: middle; }
+    #table .top3 td .t3-ch { display: inline; margin-left: 9px; font-size: 13.5px; vertical-align: middle; }
+    #table .top3 td .t3-tag { display: inline-block; margin: 0 0 0 6px; vertical-align: middle; }
+    #table .top3 td .hmark { top: 50%; transform: translateY(-50%); right: 6px; }
+    #table .top3 td .t3-fresh { top: 50%; bottom: auto; transform: translateY(-50%); right: 26px; }
     #boardTitle .qhalf { grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0 0 12px; }
     .qnotice { padding: 18px 16px 14px; }
     .nhead .micons { --s: 52px; width: 52px; height: 52px; }
@@ -5930,7 +5958,7 @@ onSeg("quickbar",  d => {
     const slot = document.getElementById("ctlSlot"), ctl = document.getElementById("controls");
     const qbH = qb.hidden ? 0 : qb.offsetHeight;
     document.documentElement.style.setProperty("--qb-h", qbH + "px");
-    const floatIt = state.view === "strength" && !qb.hidden && slot.getBoundingClientRect().top < qbH;
+    const floatIt = state.view === "strength" && (WIDE.matches || !qb.hidden) && slot.getBoundingClientRect().top < qbH;   // wide windows: no quick bar, the main menu stays visible on the left
     if (floatIt && !ctl.classList.contains("float")) { slot.style.height = slot.offsetHeight + "px"; ctl.classList.add("float"); }
     else if (!floatIt && ctl.classList.contains("float")) { ctl.classList.remove("float"); slot.style.height = ""; }
   };
@@ -7512,7 +7540,16 @@ function renderStrengthView() {
   }
 }
 
+/* wide windows, Top 3: row height so that all weapons fit into the window without scrolling */
+function fitTop3() {
+  const box = document.getElementById("table"), body = box.querySelector("table.top3 tbody");
+  if (!WIDE.matches || !body) return;
+  const top = body.getBoundingClientRect().top + window.scrollY + box.scrollTop, n = body.rows.length;
+  box.style.setProperty("--t3h", Math.max(31, Math.min(46, Math.floor((window.innerHeight - top - 12) / n))) + "px");
+}
+new ResizeObserver(() => fitTop3()).observe(document.querySelector("header"));   // logos, fonts, visitor numbers load later
 function fitRows() {
+  fitTop3();
   const el = document.getElementById("rows");
   const n = el.querySelectorAll(".row").length;
   if (!desktop.matches || !n || el.hidden) { el.classList.remove("fit", "tight"); return; }
@@ -7540,6 +7577,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V254", when: "22.12.2026 19:52", items: [
+    "Wide screens: the main menu is a column on the far left and always visible. By quest / By weapon: list, quest notice and options side by side, the times on the right.",
+    "Wide screens: runner beside the time, rows as high as the window allows – all 14 weapons fit without scrolling." ] },
   { v: "V253", when: "22.12.2026 19:42", items: [
     "Wide screens: the page uses the whole window now. The header is much lower, so the times are visible without scrolling.",
     "Wide screens, By quest / By weapon: three columns – list, times, and on the right the pinned quest notice with the options menu known from phones. The outer columns stay in place while scrolling." ] },
