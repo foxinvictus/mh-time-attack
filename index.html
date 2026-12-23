@@ -6087,7 +6087,9 @@ function syncControls() {
 const onSeg = (id, fn) => document.getElementById(id).addEventListener("click", e => {
   const b = e.target.closest("button"); if (b) { fn(b.dataset); render(); }
 });
-onSeg("viewSeg",   d => { if (d.view === "strength" && state.view !== "strength") state.wsAuto = true; state.view = d.view; window.scrollTo({ top: 0 }); });
+onSeg("viewSeg",   d => { if (d.view === "strength" && state.view !== "strength") state.wsAuto = true; state.view = d.view;
+  if (!PHONE.matches) window.scrollTo({ top: 0 });   // phones: the menu sits below the header → stay where the finger is
+});
 /* quick bar: switch view and land at the start of the content, just below the pinned bar */
 onSeg("quickbar",  d => {
   state.view = d.view;
@@ -7756,6 +7758,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V264", when: "23.12.2026 00:24", items: [
+    "Phones: tapping the main menu (By quest, By weapon …) no longer jumps to the top of the page." ] },
   { v: "V263", when: "22.12.2026 21:14", items: [
     "The fox title is now also in the pinned bar and in all saved and shared images.",
     "Saved images: website version and build number in small print at the bottom." ] },
@@ -8435,6 +8439,7 @@ const RELEASES = [
   { ver: "3.21", from: 244, title: "New buttons & start page" },
   { ver: "4.0", from: 251, title: "New design: game colours & PC layout" },
   { ver: "4.1", from: 257, title: "Fox title" },
+  { ver: "4.1.1", from: 264, title: "Fixes" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
