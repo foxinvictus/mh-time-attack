@@ -7,7 +7,7 @@ Collected by **Fox Invictus**.
 
 ## Games
 
-Monster Hunter **Wilds: Ascendance** (open beta), **Wilds**, **Rise / Sunbreak**, **World / Iceborne** – including their open betas – **Generations Ultimate** (MHXX, runs from the MHXX/GU Speedrun Archive by Jeck95 – with TA / Non-TA / Unverified rulesets, hunter styles and Prowler) and **Freedom Unite** (MHP2G, runs mainly from the Japanese MHP2G TA records wiki).
+Monster Hunter **Wilds: Ascendance** (open beta), **Wilds**, **Rise / Sunbreak**, **World / Iceborne** – including their open betas – **Generations Ultimate** (MHXX, runs from the MHXX/GU Speedrun Archive by Jeck95 – with TA / Non-TA / Unverified rulesets, hunter styles and Prowler), **Portable 3rd** (MHP3, runs from the Japanese MHP3 TA records wiki) and **Freedom Unite** (MHP2G, runs mainly from the Japanese MHP2G TA records wiki).
 
 ## Features
 
@@ -21,7 +21,7 @@ Monster Hunter **Wilds: Ascendance** (open beta), **Wilds**, **Rise / Sunbreak**
 - **Newest runs** and **Hall of Fame** – latest records and most active runners
 - **Submit a run** – send in a missing run directly on the site
 - **Report an issue** – flag a wrong time, quest, weapon or Heroics label (Monster Hunter Wilds and newer)
-- **Rules**, **vote for the next game** and **FAQ**
+- **Rules** and **FAQ**
 - **English, Japanese, Korean, Traditional Chinese & German** interface (日本語 · 한국어 · 繁體中文 · Deutsch), light and dark mode, shareable links for every view
 
 ## How runs are collected

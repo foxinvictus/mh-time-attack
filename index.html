@@ -649,7 +649,7 @@
   .vis-c small { font-size: 12px; color: var(--muted); }
   header { position: relative; }
   header .top-actions { position: absolute; top: 22px; right: 16px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
-  /* with Submit + Vote the buttons no longer fit beside the title: put them in their own row below it */
+  /* the buttons no longer fit beside the title: put them in their own row below it */
   header .top-actions { position: static; width: 100%; margin: 10px 0; justify-content: flex-start; }
   .theme-btn { background: none; border: 1px solid var(--ink-3); border-radius: 7px; padding: 3px 12px; cursor: pointer; color: var(--muted); font-size: 13px; }
 
@@ -1365,8 +1365,6 @@
   .sub-f .seg.miss { outline: 2px solid var(--hero); outline-offset: 2px; }
   .sub-small.sub-need { color: var(--gold); }
   .sub-small { font-size: 12px; color: var(--muted); }
-  /* voting */
-  .top-actions .vote-btn[hidden] { display: none; }
   /* FAQ */
   dialog.faq { width: min(560px, calc(100vw - 32px)); }
   .faq-list { display: grid; gap: 8px; }
@@ -1422,19 +1420,6 @@
   .qactions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
   .qactions .qsubmit { margin-top: 0; min-height: 30px; }
   .qactions .qi-e { width: 18px; text-align: center; font-size: 14px; line-height: 1; }
-  .vote-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
-  .vote-list li { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; padding: 8px 10px;
-    background: var(--ink); border: 1px solid var(--ink-3); border-radius: 8px; }
-  .vote-name { font: 700 17px/1.15 "Barlow Condensed", sans-serif; }
-  .vote-name small { display: block; font: 400 12px/1.3 "Noto Sans JP", sans-serif; color: var(--muted); }
-  .vote-bar { grid-column: 1; height: 8px; background: var(--ink-2); border-radius: 4px; overflow: hidden; }
-  .vote-bar i { display: block; height: 100%; background: var(--gold); border-radius: 4px; transition: width .4s ease; }
-  .vote-n { grid-column: 2; grid-row: 2; font: 700 15px/1 "Barlow Condensed", sans-serif; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
-  .vote-go { grid-column: 2; grid-row: 1; padding: 5px 12px; border: 1px solid var(--gold); border-radius: 7px; background: none; color: var(--gold);
-    cursor: pointer; font: 700 14px/1 "Barlow Condensed", sans-serif; white-space: nowrap; }
-  .vote-go:hover:not(:disabled) { background: var(--gold); color: var(--on-gold); }
-  .vote-go:disabled { border-color: var(--ink-3); color: var(--muted); cursor: default; }
-  .vote-dm { display: inline-block; margin-top: 10px; color: var(--gold); font-size: 14px; }
   .sub-stats { margin: -6px 0 12px; }
   .sub-stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
   .sub-stat { padding: 7px 4px 6px; background: var(--ink); border: 1px solid var(--ink-3); border-radius: 8px; text-align: center; }
@@ -1482,24 +1467,23 @@
   }
 
   /* glossy: bar tracks */
-  :root[data-style="glossy"] .wsb .track, :root[data-style="glossy"] .vote-bar, :root[data-style="glossy"] .nb-track {
+  :root[data-style="glossy"] .wsb .track, :root[data-style="glossy"] .nb-track {
     border-radius: 3px; border: 1px solid rgba(0,0,0,.45);
     background-image: linear-gradient(to bottom, rgba(255,255,255,.14), rgba(255,255,255,.04) 50%, rgba(0,0,0,.10) 51%, rgba(255,255,255,.08));
     box-shadow: inset 0 1px 2px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.08); }
-  :root[data-style="glossy"][data-theme="light"] .wsb .track, :root[data-style="glossy"][data-theme="light"] .vote-bar, :root[data-style="glossy"][data-theme="light"] .nb-track {
+  :root[data-style="glossy"][data-theme="light"] .wsb .track, :root[data-style="glossy"][data-theme="light"] .nb-track {
     background-color: #e3e3e3; border-color: #8f8f8f;
     background-image: linear-gradient(to bottom, #f4f4f4, #e6e6e6 50%, #d6d6d6 51%, #e9e9e9); box-shadow: inset 0 1px 2px rgba(0,0,0,.2); }
   :root[data-style="glossy"] .nb-track { height: 14px; }
-  :root[data-style="glossy"] .vote-bar { height: 10px; }
   /* glossy: bar fills – glass highlight on top of the bar colour */
-  :root[data-style="glossy"] .wsb .fill, :root[data-style="glossy"] .bar, :root[data-style="glossy"] .vote-bar i, :root[data-style="glossy"] .nb-track i { position: relative; overflow: hidden; border-radius: 2px; }
+  :root[data-style="glossy"] .wsb .fill, :root[data-style="glossy"] .bar, :root[data-style="glossy"] .nb-track i { position: relative; overflow: hidden; border-radius: 2px; }
   :root[data-style="glossy"] .bar { position: absolute; }
-  :root[data-style="glossy"] .wsb .fill::after, :root[data-style="glossy"] .bar::after, :root[data-style="glossy"] .vote-bar i::after, :root[data-style="glossy"] .nb-track i::after {
+  :root[data-style="glossy"] .wsb .fill::after, :root[data-style="glossy"] .bar::after, :root[data-style="glossy"] .nb-track i::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
     background: linear-gradient(to bottom, rgba(255,255,255,.55) 0%, rgba(255,255,255,.22) 46%, rgba(0,0,0,.10) 52%, rgba(255,255,255,.14) 100%);
     box-shadow: inset 0 0 0 1px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.55); }
   /* the moving shine that runs through the bar */
-  :root[data-style="glossy"]:not(.shot) .wsb .fill::before, :root[data-style="glossy"]:not(.shot) .bar::before, :root[data-style="glossy"]:not(.shot) .vote-bar i::before {
+  :root[data-style="glossy"]:not(.shot) .wsb .fill::before, :root[data-style="glossy"]:not(.shot) .bar::before {
     content: ""; position: absolute; top: 0; bottom: 0; left: -45%; width: 45%; pointer-events: none; z-index: 1;
     background: linear-gradient(90deg, transparent, rgba(255,255,255,.55) 50%, transparent);
     animation: gl-shine 2.8s ease-in-out infinite; }
@@ -1510,10 +1494,10 @@
   :root[data-style="glossy"].shot .wsb .fill::after, :root[data-style="glossy"].shot .wsb .fill::before { display: none; }
   :root[data-style="glossy"].shot .wsb .track, :root[data-style="glossy"].shot .wsb .fill { box-shadow: none; }
   @keyframes gl-shine { 0% { transform: translateX(0); } 70%, 100% { transform: translateX(330%); } }
-  @media (prefers-reduced-motion: reduce) { :root[data-style="glossy"] .wsb .fill::before, :root[data-style="glossy"] .bar::before, :root[data-style="glossy"] .vote-bar i::before { animation: none; display: none; } }
+  @media (prefers-reduced-motion: reduce) { :root[data-style="glossy"] .wsb .fill::before, :root[data-style="glossy"] .bar::before { animation: none; display: none; } }
 
   /* glossy: buttons (gel look, slightly squarer corners, blue glow on hover) */
-  :root[data-style="glossy"] .theme-btn, :root[data-style="glossy"] .seg, :root[data-style="glossy"] .shot-btn, :root[data-style="glossy"] .vote-go, :root[data-style="glossy"] .sub-send, :root[data-style="glossy"] .qsubmit, :root[data-style="glossy"] .wf-btn, :root[data-style="glossy"] .wf-all, :root[data-style="glossy"] .quickbar button, :root[data-style="glossy"] .issue-faq button {
+  :root[data-style="glossy"] .theme-btn, :root[data-style="glossy"] .seg, :root[data-style="glossy"] .shot-btn, :root[data-style="glossy"] .sub-send, :root[data-style="glossy"] .qsubmit, :root[data-style="glossy"] .wf-btn, :root[data-style="glossy"] .wf-all, :root[data-style="glossy"] .quickbar button, :root[data-style="glossy"] .issue-faq button {
     border-radius: 4px;
     background-image: linear-gradient(to bottom, rgba(255,255,255,.20), rgba(255,255,255,.07) 49%, rgba(0,0,0,.10) 51%, rgba(255,255,255,.05));
     box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 1px 2px rgba(0,0,0,.3); }
@@ -1524,7 +1508,7 @@
   :root[data-style="glossy"] .vgroup { border-radius: 6px; border-color: rgba(0,0,0,.45);
     background-image: linear-gradient(to bottom, rgba(255,255,255,.10), rgba(255,255,255,.03) 50%, rgba(0,0,0,.08) 51%, rgba(255,255,255,.03)); }
   :root[data-style="glossy"] .theme-btn:hover, :root[data-style="glossy"] .seg button:not([aria-pressed="true"]):hover, :root[data-style="glossy"] .views button:not([aria-selected="true"]):hover,
-  :root[data-style="glossy"] .quickbar button:not([aria-current="true"]):hover, :root[data-style="glossy"] .wf-btn:hover, :root[data-style="glossy"] .shot-btn:hover, :root[data-style="glossy"] .vote-go:hover:not(:disabled) {
+  :root[data-style="glossy"] .quickbar button:not([aria-current="true"]):hover, :root[data-style="glossy"] .wf-btn:hover, :root[data-style="glossy"] .shot-btn:hover {
     border-color: #3c9be8; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 0 7px rgba(70,170,255,.55); }
   /* glossy: the light / dark button becomes a glass orb */
   :root[data-style="glossy"] .theme-fab { border: 1px solid rgba(0,0,0,.5);
@@ -2232,7 +2216,6 @@
       <div class="ta-row">
     <button class="theme-btn submit-btn" id="submitBtn" type="button" aria-haspopup="dialog" hidden><img class="bicon" src="icons/UI/submit-run.png" alt="" onerror="this.remove()"><span>Submit a run</span></button>
     <button class="theme-btn issue-btn" id="issueBtn" type="button" aria-haspopup="dialog" hidden><span class="bicon-emoji" aria-hidden="true">⚠️</span><span>Report</span></button>
-    <button class="theme-btn vote-btn" id="voteBtn" type="button" aria-haspopup="dialog" hidden><span class="bicon-emoji" aria-hidden="true">🗳️</span><span>Vote</span></button>
       </div>
     </div>
     <div class="ta-tools">
@@ -2581,17 +2564,6 @@
   <p class="rep-lead">This run has been reported and is waiting to be checked. The mark disappears once the report has been handled.</p>
   <div id="repList"></div>
 </dialog>
-<dialog class="about submit" id="voteDlg" aria-labelledby="voteTitle">
-  <div class="about-head">
-    <h2 id="voteTitle" class="sub-title"><span>Vote for the next game</span></h2>
-    <button class="theme-btn about-x" id="voteClose" type="button" aria-label="Close">✕</button>
-  </div>
-  <p class="sub-lead">Which game should be added next? Vote for it – you can vote for several games.</p>
-  <ul class="vote-list" id="voteList"></ul>
-  <p class="sub-hint">Important: no matter how many votes a game gets, someone first has to contact me via DM and take care of that game. I would program everything for them – automatic quest detection, Heroics detection and weapon detection. The only thing they would have to do is quickly watch the found videos and approve them. As long as a game is still in this list, nobody has volunteered yet.</p>
-  <a class="vote-dm" href="https://x.com/fox_invictus" target="_blank" rel="noopener">DM on X: @fox_invictus ↗</a>
-  <p class="sub-status" id="voteStatus" aria-live="polite"></p>
-</dialog>
 <dialog class="info" id="infoDlg" aria-labelledby="infoTitle">
   <div class="info-head">
     <h2 id="infoTitle">Info &amp; changelog</h2>
@@ -2779,6 +2751,7 @@ const JA = {
   "“New” mark on weapons": "武器にも「新着」マーク",
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter Portable 3rd": "新作追加：モンスターハンターポータブル 3rd",
+  "Voting removed": "投票機能を終了",
   "TA = normal rules. Non-TA = runs with ship weapons, smoke bombs or flash bombs. All = both together.": "TA＝通常ルール。TA外＝兵器・けむり玉・閃光玉を使用した記録。全記録＝両方。",
   "MHP3 TA records wiki": "MHP3 TA記録まとめWiki",
   "Runs for this game come from the {link} (Japanese). The game was only released in Japan, so the English quest names are unofficial translations.": "このゲームの記録は{link}（日本語）を基にしています。日本国内のみの発売のため、英語のクエスト名は非公式訳です。",
@@ -3113,12 +3086,7 @@ const JA = {
   "Please enter the time as mm:ss, e.g. 03:24.": "タイムは mm:ss の形式で入力してください（例：03:24）。",
   "Format mm:ss – milliseconds are not needed.": "形式は mm:ss です。ミリ秒は不要です。",
   "Please select a weapon": "武器を選択してください",
-  "Vote for the next game": "次のタイトルに投票", "Vote next game": "次のタイトル投票", "Report": "報告", "Vote": "投票", "Voted ✓": "投票済み ✓", "{n} votes": "{n}票", "{n} vote": "{n}票",
-  "Loading votes…": "投票状況を読み込み中…", "No games to vote for right now.": "現在、投票できるタイトルはありません。",
-  "Thanks for your vote!": "投票ありがとうございます！", "DM on X: @fox_invictus ↗": "XでDM：@fox_invictus ↗",
-  "Which game should be added next? Vote for it – you can vote for several games.": "次に追加してほしいタイトルに投票してください。複数のタイトルに投票できます。",
-  "Important: no matter how many votes a game gets, someone first has to contact me via DM and take care of that game. I would program everything for them – automatic quest detection, Heroics detection and weapon detection. The only thing they would have to do is quickly watch the found videos and approve them. As long as a game is still in this list, nobody has volunteered yet.": "重要：投票数に関係なく、まずそのタイトルを担当してくれる方からDMで連絡をいただく必要があります。クエストの自動判定、火事場の自動判定、武器の自動判定など、必要なものはすべて私がプログラムします。担当の方にお願いするのは、見つかった動画を軽く確認して承認することだけです。このリストに残っているタイトルは、まだ担当者が見つかっていません。",
-  "⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).": "⚠️ 投稿できるのは、その武器・カテゴリー（火事場あり／なし）の現在の3位より速い記録だけです。",
+  "Report": "報告",          "⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).": "⚠️ 投稿できるのは、その武器・カテゴリー（火事場あり／なし）の現在の3位より速い記録だけです。",
   "Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.": "現在の3位（{w}・{c}）：<strong>{t}</strong> – これより速いタイムが必要です。",
   "The top 3 for {w} ({c}) is not full yet – every time counts.": "{w}（{c}）のトップ3はまだ埋まっていません。どのタイムでも投稿できます。", "Please select a weapon.": "武器を選択してください。",
   "Please enter a YouTube or Niconico link to the run.": "記録のYouTubeまたはニコニコ動画のリンクを入力してください。",
@@ -3240,6 +3208,7 @@ const KO = {
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter Portable 3rd": "새 게임: 몬스터 헌터 포터블 3rd",
+  "Voting removed": "투표 기능 종료",
   "TA = normal rules. Non-TA = runs with ship weapons, smoke bombs or flash bombs. All = both together.": "TA = 일반 규칙. TA 외 = 배 병기, 연막옥 또는 섬광옥을 사용한 기록. 모든 기록 = 둘 다.",
   "MHP3 TA records wiki": "MHP3 TA 기록 위키",
   "Runs for this game come from the {link} (Japanese). The game was only released in Japan, so the English quest names are unofficial translations.": "이 게임의 기록은 {link}(일본어)에서 가져왔습니다. 일본에만 출시되어 영어 퀘스트 이름은 비공식 번역입니다.",
@@ -3711,19 +3680,7 @@ const KO = {
   "Please enter the time as mm:ss, e.g. 03:24.": "타임은 mm:ss 형식으로 입력해 주세요. 예: 03:24.",
   "Format mm:ss – milliseconds are not needed.": "mm:ss 형식 – 밀리초는 필요 없습니다.",
   "Please select a weapon": "무기를 선택해 주세요",
-  "Vote for the next game": "다음 게임 투표",
-  "Vote next game": "다음 게임 투표",
   "Report": "신고",
-  "Vote": "투표",
-  "Voted ✓": "투표함 ✓",
-  "{n} votes": "{n}표",
-  "{n} vote": "{n}표",
-  "Loading votes…": "투표 불러오는 중…",
-  "No games to vote for right now.": "지금은 투표할 게임이 없습니다.",
-  "Thanks for your vote!": "투표해 주셔서 감사합니다!",
-  "DM on X: @fox_invictus ↗": "X DM: @fox_invictus ↗",
-  "Which game should be added next? Vote for it – you can vote for several games.": "다음에 어떤 게임을 추가할까요? 투표해 주세요 – 여러 게임에 투표할 수 있습니다.",
-  "Important: no matter how many votes a game gets, someone first has to contact me via DM and take care of that game. I would program everything for them – automatic quest detection, Heroics detection and weapon detection. The only thing they would have to do is quickly watch the found videos and approve them. As long as a game is still in this list, nobody has volunteered yet.": "중요: 표가 아무리 많아도, 먼저 누군가 DM으로 연락해서 그 게임을 맡아 주어야 합니다. 퀘스트 판별, 재난대처능력 판별, 무기 판별 등은 모두 제가 프로그래밍합니다. 맡아 주시는 분은 찾아낸 영상을 빠르게 보고 승인만 하면 됩니다. 이 목록에 남아 있는 게임은 아직 아무도 지원하지 않은 게임입니다.",
   "⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).": "⚠️ 기록은 이 무기·분류(재난대처능력 포함 / 미포함)의 현재 3위보다 빨라야 합니다.",
   "Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.": "현재 3위 ({w}, {c}): <strong>{t}</strong> – 이보다 빠른 타임이어야 합니다.",
   "The top 3 for {w} ({c}) is not full yet – every time counts.": "{w} ({c})의 Top 3는 아직 다 차지 않았습니다 – 어떤 타임이든 환영합니다.",
@@ -3862,6 +3819,7 @@ const ZH = {
   "“New” mark on weapons": "武器也有「新紀錄」標記",
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter Portable 3rd": "新遊戲：魔物獵人 攜帶版 3rd",
+  "Voting removed": "移除投票功能",
   "TA = normal rules. Non-TA = runs with ship weapons, smoke bombs or flash bombs. All = both together.": "TA＝一般規則。非TA＝使用船上兵器、煙霧玉或閃光玉的紀錄。所有紀錄＝兩者合併。",
   "MHP3 TA records wiki": "MHP3 TA 紀錄 Wiki",
   "Runs for this game come from the {link} (Japanese). The game was only released in Japan, so the English quest names are unofficial translations.": "此遊戲的紀錄來自{link}（日文）。本作僅在日本發售，因此英文任務名稱為非官方翻譯。",
@@ -4342,19 +4300,7 @@ const ZH = {
   "Please enter the time as mm:ss, e.g. 03:24.": "請以 mm:ss 格式輸入時間，例如 03:24。",
   "Format mm:ss – milliseconds are not needed.": "格式 mm:ss——不需要毫秒。",
   "Please select a weapon": "請選擇武器",
-  "Vote for the next game": "投票選出下一款作品",
-  "Vote next game": "投票下一款作品",
   "Report": "回報",
-  "Vote": "投票",
-  "Voted ✓": "已投票 ✓",
-  "{n} votes": "{n} 票",
-  "{n} vote": "{n} 票",
-  "Loading votes…": "載入投票中…",
-  "No games to vote for right now.": "目前沒有可投票的作品。",
-  "Thanks for your vote!": "感謝你的投票！",
-  "DM on X: @fox_invictus ↗": "在 X 私訊：@fox_invictus ↗",
-  "Which game should be added next? Vote for it – you can vote for several games.": "下一款應該加入哪款作品？投票吧——可以投給多款作品。",
-  "Important: no matter how many votes a game gets, someone first has to contact me via DM and take care of that game. I would program everything for them – automatic quest detection, Heroics detection and weapon detection. The only thing they would have to do is quickly watch the found videos and approve them. As long as a game is still in this list, nobody has volunteered yet.": "重要：無論一款作品得到多少票，都必須先有人私訊我並負責該作品。我會為他寫好一切程式——自動任務偵測、火場怪力偵測和武器偵測。他唯一要做的就是快速看過找到的影片並核准。只要一款作品還在這個列表中，就表示還沒有人自願。",
   "⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).": "⚠️ 紀錄必須比此武器與類別（有 / 無火場怪力）目前的第 3 名更快。",
   "Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.": "目前第 3 名（{w}，{c}）：<strong>{t}</strong>——你的時間必須更快。",
   "The top 3 for {w} ({c}) is not full yet – every time counts.": "{w}（{c}）的前 3 名尚未額滿——任何時間都算。",
@@ -4502,6 +4448,7 @@ const DE = {
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter Portable 3rd": "Neues Spiel: Monster Hunter Portable 3rd",
+  "Voting removed": "Abstimmung entfernt",
   "TA = normal rules. Non-TA = runs with ship weapons, smoke bombs or flash bombs. All = both together.": "TA = normale Regeln. Nicht-TA = Runs mit Schiffswaffen, Rauch- oder Blitzbomben. Alle Runs = beides zusammen.",
   "MHP3 TA records wiki": "MHP3-TA-Rekord-Wiki",
   "Runs for this game come from the {link} (Japanese). The game was only released in Japan, so the English quest names are unofficial translations.": "Die Runs für dieses Spiel stammen aus dem {link} (Japanisch). Das Spiel erschien nur in Japan, die englischen Quest-Namen sind daher inoffizielle Übersetzungen.",
@@ -4973,19 +4920,7 @@ const DE = {
   "Please enter the time as mm:ss, e.g. 03:24.": "Bitte gib die Zeit als mm:ss ein, z. B. 03:24.",
   "Format mm:ss – milliseconds are not needed.": "Format mm:ss – Millisekunden sind nicht nötig.",
   "Please select a weapon": "Bitte eine Waffe auswählen",
-  "Vote for the next game": "Für das nächste Spiel abstimmen",
-  "Vote next game": "Nächstes Spiel wählen",
   "Report": "Melden",
-  "Vote": "Abstimmen",
-  "Voted ✓": "Abgestimmt ✓",
-  "{n} votes": "{n} Stimmen",
-  "{n} vote": "{n} Stimme",
-  "Loading votes…": "Stimmen werden geladen…",
-  "No games to vote for right now.": "Gerade gibt es keine Spiele zum Abstimmen.",
-  "Thanks for your vote!": "Danke für deine Stimme!",
-  "DM on X: @fox_invictus ↗": "DM auf X: @fox_invictus ↗",
-  "Which game should be added next? Vote for it – you can vote for several games.": "Welches Spiel soll als Nächstes dazukommen? Stimm ab – du kannst für mehrere Spiele stimmen.",
-  "Important: no matter how many votes a game gets, someone first has to contact me via DM and take care of that game. I would program everything for them – automatic quest detection, Heroics detection and weapon detection. The only thing they would have to do is quickly watch the found videos and approve them. As long as a game is still in this list, nobody has volunteered yet.": "Wichtig: Egal wie viele Stimmen ein Spiel bekommt – zuerst muss mich jemand per DM kontaktieren und sich um dieses Spiel kümmern. Ich würde alles für diese Person programmieren: automatische Quest-, Heroics- und Waffenerkennung. Sie müsste nur kurz die gefundenen Videos ansehen und freigeben. Solange ein Spiel noch in dieser Liste steht, hat sich noch niemand dafür gemeldet.",
   "⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).": "⚠️ Der Run muss schneller sein als der aktuelle 3. Platz dieser Waffe und Kategorie (mit / ohne Heroics).",
   "Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.": "Aktueller 3. Platz ({w}, {c}): <strong>{t}</strong> – deine Zeit muss schneller sein.",
   "The top 3 for {w} ({c}) is not full yet – every time counts.": "Die Top 3 für {w} ({c}) sind noch nicht voll – jede Zeit zählt.",
@@ -5111,7 +5046,7 @@ const qTitle = q => qLoc(q) ? `${qn(q)}\n${q.quest}` : q.quest;
 
 /* static texts in the HTML (header, view switcher, controls, dialogs, footer): translated in place,
    the English original is kept so switching back works */
-const I18N_STATIC = "header .brand, header .top-actions, .viewbar, #quickbar,.board-head .controls, #aboutDlg, #submitDlg, #issueDlg, #faqDlg, #rulesDlg, #voteDlg, #infoDlg .info-head, #infoDlg .info-lead, footer";
+const I18N_STATIC = "header .brand, header .top-actions, .viewbar, #quickbar,.board-head .controls, #aboutDlg, #submitDlg, #issueDlg, #faqDlg, #rulesDlg, #infoDlg .info-head, #infoDlg .info-lead, footer";
 const i18nOrig = new WeakMap();
 function translateStatic() {
   document.querySelectorAll(I18N_STATIC).forEach(root => {
@@ -7990,6 +7925,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V271", when: "23.12.2026 22:42", items: [
+    "Simpler site: the voting for the next game was removed." ] },
   { v: "V270", when: "23.12.2026 22:31", items: [
     "New game: Monster Hunter Portable 3rd – 54 quests and 658 solo runs from the MHP3 TA records wiki (linked below the game tabs).",
     "MHP3rd: Heroics switcher plus TA / Non-TA / All runs; Non-TA = ship weapons, smoke bombs or flash bombs. Rules added.",
@@ -8695,6 +8632,7 @@ const RELEASES = [
   { ver: "4.3.2", from: 268, title: "“New” mark on weapons" },
   { ver: "4.3.3", from: 269, title: "Design style switch" },
   { ver: "4.4", from: 270, title: "New game: Monster Hunter Portable 3rd" },
+  { ver: "4.4.1", from: 271, title: "Voting removed" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
@@ -9024,66 +8962,6 @@ function fillIssueRuns() {
     } catch (err) { say(tr("Something went wrong. Please try again later."), "err"); }
     send.disabled = false;
   };
-})();
-
-/* ---------- vote for the next game ----------
-   Same Apps Script web app as the submissions (voting.gs): GET ?action=votes lists the games, POST {action:"vote"} adds one.
-   One vote per game per browser (remembered in localStorage). */
-/* names shown for each vote id (the id = English abbreviation, the only thing stored in the sheet) */
-const VOTE_GAMES = {
-  "MH4U Plus": { en: "MH4U Plus (fan-made)", ja: "MH4G Plus（ファンメイド）" },
-  "MH4U":      { en: "MH4U (2014)",  ja: "MH4G (2014)" },
-  "MHGU":      { en: "MHGU (2017)",  ja: "MHXX (2017)" },
-  "MHP3rd":    { en: "MHP3rd (2010)", ja: "MHP3 (2010)" },
-  "MH3U":      { en: "MH3U (2011)",  ja: "MH3G (2011)" },
-  "MHFU":      { en: "MHFU (2008)",  ja: "MHP2G (2008)" },
-  "MHG":       { en: "MHG (2005)",   ja: "MHG (2005)" },
-  "MHF-ZZ":    { en: "MHF-ZZ (2007, private servers)", ja: "MHF-ZZ（2007、プライベートサーバー）" },
-};
-(function setupVote() {
-  const dlg = document.getElementById("voteDlg"), list = document.getElementById("voteList"), st = document.getElementById("voteStatus");
-  const btn = document.getElementById("voteBtn");
-  btn.hidden = !SUBMIT_URL;
-  let games = [];
-  const mine = () => { try { return JSON.parse(localStorage.getItem("mhlb-votes") || "[]"); } catch (e) { return []; } };
-  const remember = g => { try { localStorage.setItem("mhlb-votes", JSON.stringify([...new Set(mine().concat(g))])); } catch (e) {} };
-  const draw = () => {
-    if (!games.length) { list.innerHTML = `<li>${tr("No games to vote for right now.")}</li>`; return; }
-    const max = Math.max(1, ...games.map(g => g.votes)), done = mine();
-    list.innerHTML = [...games].sort((a, b) => b.votes - a.votes).map(g => {
-      const has = done.includes(g.id);
-      const nm = VOTE_GAMES[g.id] || { en: g.id, ja: g.id };
-      return `<li><span class="vote-name">${esc(LANG === "ja" ? nm.ja : nm.en)}</span>` +
-        `<button type="button" class="vote-go" data-game="${esc(g.id)}"${has ? " disabled" : ""}>${tr(has ? "Voted ✓" : "Vote")}</button>` +
-        `<span class="vote-bar"><i style="width:${(g.votes / max * 100).toFixed(1)}%"></i></span>` +
-        `<span class="vote-n">${trn(g.votes, "{n} vote", "{n} votes")}</span></li>`;
-    }).join("");
-  };
-  const say = (msg, cls) => { st.textContent = msg; st.className = "sub-status " + (cls || ""); };
-  btn.onclick = async () => {
-    say(""); list.innerHTML = `<li>${tr("Loading votes…")}</li>`;
-    dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
-    try {
-      const out = await (await fetch(SUBMIT_URL + "?action=votes")).json();
-      games = out.games || []; draw();
-    } catch (e) { list.innerHTML = ""; say(tr("Something went wrong. Please try again later."), "err"); }
-  };
-  list.onclick = async e => {
-    const b = e.target.closest(".vote-go"); if (!b || b.disabled) return;
-    const g = b.dataset.game;
-    b.disabled = true;
-    try {
-      const out = await (await fetch(SUBMIT_URL, { method: "POST", body: JSON.stringify({ action: "vote", game: g }) })).json();
-      if (out.ok) { remember(g); games = out.games || games; draw(); say(tr("Thanks for your vote!"), "ok"); gcEvent("vote-" + g, "Vote: " + g); }
-      else { b.disabled = false; say(tr(out.code === "limit" || out.code === "busy" ? "Too many submissions right now. Please try again later." : "Something went wrong. Please try again later."), "err"); }
-    } catch (err) { b.disabled = false; say(tr("Something went wrong. Please try again later."), "err"); }
-  };
-  document.getElementById("voteClose").onclick = () => dlg.close();
-  dlg.addEventListener("click", e => {
-    if (e.target !== dlg) return;
-    const r = dlg.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
-  });
 })();
 
 (function setupFaq() {
