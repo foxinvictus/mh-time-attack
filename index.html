@@ -1263,9 +1263,9 @@
   .lang-btn .lang-more { display: inline-flex; align-items: center; gap: 3px; padding-left: 7px; border-left: 1px solid var(--ink-3); }
   .lang-btn .lang-more .flag { width: 15px; height: 10px; }
   /* language and design: gold frame, so visitors notice that both can be changed */
-  #langBtn, #styleBtn { border-color: var(--gold); color: var(--paper); background: color-mix(in srgb, var(--gold) 12%, transparent); white-space: nowrap; }
-  #langBtn span, #styleBtn span { font-weight: 700; }
-  #langBtn .lang-caret, #styleBtn .lang-caret { font-style: normal; font-size: 11px; color: var(--gold); opacity: 1; margin-left: 0; }
+  #langBtn { border-color: var(--gold); color: var(--paper); background: color-mix(in srgb, var(--gold) 12%, transparent); white-space: nowrap; }
+  #langBtn span { font-weight: 700; }
+  #langBtn .lang-caret { font-style: normal; font-size: 11px; color: var(--gold); opacity: 1; margin-left: 0; }
   @media (max-width: 820px) {
     /* the three button rows: same height, slightly rounded tiles, each row filled from edge to edge */
     header .top-actions, .ta-main, .ta-tools, header .ta-grp, header .ta-grp .ta-row { width: 100%; box-sizing: border-box; }
@@ -1273,8 +1273,8 @@
     header .ta-grp .ta-row > .theme-btn, .ta-lang, .ta-style { flex: 1 1 auto !important; min-width: 0; }
     header .ta-grp .ta-row > .theme-btn.ta-icon { flex: 0 0 38px !important; padding: 0; }
     header .ta-grp .ta-row .theme-btn { height: 32px; border-radius: 7px; justify-content: center; background: var(--ink-2); font-size: min(14px, 3.6vw); }
-    #langBtn, #styleBtn { width: 100%; padding-inline: 7px; gap: 5px; background: color-mix(in srgb, var(--gold) 10%, var(--ink-2)); }
-    #langBtn span, #styleBtn span { font: 600 min(14px, 3.6vw)/1 "Barlow", "Noto Sans JP", sans-serif; letter-spacing: 0; }
+    #langBtn { width: 100%; padding-inline: 7px; gap: 5px; background: color-mix(in srgb, var(--gold) 10%, var(--ink-2)); }
+    #langBtn span { font: 600 min(14px, 3.6vw)/1 "Barlow", "Noto Sans JP", sans-serif; letter-spacing: 0; }
     #langBtn .lang-more { gap: 2px; padding-left: 6px; }
     #langBtn .lang-more .flag { width: 13px; height: 9px; }
   }
@@ -1464,23 +1464,25 @@
      data-style="glossy" on <html>; without it everything stays flat (standard). */
   .ta-tools { position: relative; }
   .ta-style { position: static; }
-  .style-menu { position: absolute; z-index: 70; top: calc(100% + 6px); right: 0; width: min(240px, calc(100vw - 32px)); padding: 6px; display: grid; gap: 4px;
-    background: var(--ink-2); border: 1px solid var(--ink-3); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
-  .style-menu[hidden] { display: none; }
-  .style-menu .sm-cap { padding: 4px 8px 2px; font: 600 11px/1 "Barlow", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .style-opt { display: grid; grid-template-columns: 1fr 64px; align-items: center; gap: 10px; padding: 8px; border: 1px solid transparent; border-radius: 8px;
-    background: none; color: var(--paper); cursor: pointer; text-align: left; font: 600 14px/1.2 "Barlow", "Noto Sans JP", sans-serif; }
-  .style-opt small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
-  .style-opt:hover { background: var(--ink); }
-  .style-opt[aria-checked="true"] { border-color: var(--gold); }
-  .style-opt[aria-checked="true"] > span:first-child::before { content: "✓ "; color: var(--gold); }
-  .sm-prev { position: relative; height: 12px; border-radius: 3px; background: var(--ink); overflow: hidden; }
-  .sm-prev i { position: absolute; inset: 0 35% 0 0; background: #2fb34a; border-radius: 3px; }
-  .sm-prev.gl { border: 1px solid rgba(0,0,0,.35); box-shadow: inset 0 1px 2px rgba(0,0,0,.35); }
-  .sm-prev.gl i { background-image: linear-gradient(to bottom, rgba(255,255,255,.55), rgba(255,255,255,.2) 48%, rgba(0,0,0,.08) 52%, rgba(255,255,255,.15)); }
+  /* design style: switch with both looks side by side, one click changes it (the glossy half always shows the glass look) */
+  .ta-style { display: inline-flex; align-items: stretch; gap: 2px; height: 30px; box-sizing: border-box; padding: 2px 2px 2px 9px; border: 1px solid var(--gold); border-radius: var(--radius); background: color-mix(in srgb, var(--gold) 12%, transparent); }
+  .ta-style .bicon { align-self: center; margin: 0 4px 0 0; }
+  .style-opt { display: inline-flex; align-items: center; justify-content: center; min-width: 0; padding: 0 9px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); cursor: pointer;
+    font: 700 13px/1 "Barlow", "Noto Sans JP", "Noto Sans KR", sans-serif; letter-spacing: .02em; white-space: nowrap; }
+  .style-opt:hover { color: var(--paper); background-color: var(--ink-3); }
+  .style-opt[aria-checked="true"] { background-color: var(--gold); color: var(--ink); }
+  .style-opt.gl { background-image: linear-gradient(to bottom, rgba(255,255,255,.38), rgba(255,255,255,.12) 48%, rgba(0,0,0,.10) 52%, rgba(255,255,255,.08)); }
+  .style-opt:focus-visible { outline: 2px solid var(--paper); outline-offset: 1px; }
+  @media (min-width: 1500px) {   /* German labels are the longest: narrower buttons, so the row does not touch "gesammelt von" */
+    html[lang="de"] .top-actions .theme-btn:not(.ta-icon) { padding-inline: 9px; } html[lang="de"] .style-opt { padding: 0 7px; } html[lang="de"] .top-actions .ta-row { gap: 4px; }
+  }
+  @media (max-width: 820px) {
+    .ta-style { height: 32px; border-radius: 7px; padding-left: 6px; background: color-mix(in srgb, var(--gold) 10%, var(--ink-2)); }
+    .style-opt { flex: 1 1 auto; padding: 0 5px; font-size: min(13.5px, 3.5vw); letter-spacing: 0; }
+  }
 
   /* glossy: bar tracks */
-  :root[data-style="glossy"] .wsb .track, :root[data-style="glossy"] .vote-bar, :root[data-style="glossy"] .nb-track, :root[data-style="glossy"] .sm-prev.gl {
+  :root[data-style="glossy"] .wsb .track, :root[data-style="glossy"] .vote-bar, :root[data-style="glossy"] .nb-track {
     border-radius: 3px; border: 1px solid rgba(0,0,0,.45);
     background-image: linear-gradient(to bottom, rgba(255,255,255,.14), rgba(255,255,255,.04) 50%, rgba(0,0,0,.10) 51%, rgba(255,255,255,.08));
     box-shadow: inset 0 1px 2px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.08); }
@@ -2239,13 +2241,9 @@
       <button class="theme-btn lang-btn" id="langBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu"></button>
       <div class="lang-menu" id="langMenu" role="menu" aria-label="Language" hidden></div>
     </span>
-    <span class="ta-style">
-      <button class="theme-btn" id="styleBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="styleMenu" title="Design style"><img class="bicon" src="icons/UI/ui-design.png" alt="" onerror="this.replaceWith('🎨')"><span>Design style</span><i class="lang-caret" aria-hidden="true">▾</i></button>
-      <div class="style-menu" id="styleMenu" role="menu" aria-label="Design style" hidden>
-        <div class="sm-cap">Design style</div>
-        <button class="style-opt" type="button" role="menuitemradio" data-style="flat" aria-checked="true"><span>Flat<small>Standard</small></span><span class="sm-prev"><i></i></span></button>
-        <button class="style-opt" type="button" role="menuitemradio" data-style="glossy" aria-checked="false"><span>Glossy<small>Classic glass look</small></span><span class="sm-prev gl"><i></i></span></button>
-      </div>
+    <span class="ta-style" id="styleSw" role="radiogroup" aria-label="Design style" title="Design style"><img class="bicon" src="icons/UI/ui-design.png" alt="" onerror="this.replaceWith('🎨')">
+      <button class="style-opt" type="button" role="radio" data-style="flat" aria-checked="true"><span>Flat</span></button>
+      <button class="style-opt gl" type="button" role="radio" data-style="glossy" aria-checked="false"><span>Glossy</span></button>
     </span>
       </div>
     </div>
@@ -2765,6 +2763,7 @@ const JA = {
   "New PC layout for Newest Runs": "新着記録の新しいPC表示",
   "Larger weapon tiles on PC": "PC版の武器タイルを拡大",
   "“New” mark on weapons": "武器にも「新着」マーク",
+  "Design style switch": "デザイン切り替えスイッチ",
   "Most record runs in the last {n} days": "直近{n}日間で記録更新が多い武器", "Most record runs since release": "発売以降で記録更新が多い武器",
   "Monster Hunter Freedom Unite": "モンスターハンターポータブル 2nd G",
   "Runs originally collected by {n}": "記録の収集：{n}",
@@ -3208,6 +3207,7 @@ const KO = {
   "New PC layout for Newest Runs": "최신 기록의 새 PC 화면",
   "Larger weapon tiles on PC": "PC 화면의 무기 타일 확대",
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
+  "Design style switch": "디자인 스타일 전환 스위치",
   "Most record runs in the last {n} days": "최근 {n}일간 기록 경신이 많은 무기", "Most record runs since release": "출시 이후 기록 경신이 많은 무기",
   "Monster Hunter Freedom Unite": "몬스터 헌터 포터블 2nd G",
   "Runs originally collected by {n}": "기록 수집: {n}",
@@ -3812,6 +3812,7 @@ const ZH = {
   "New PC layout for Newest Runs": "最新紀錄的全新電腦版面",
   "Larger weapon tiles on PC": "電腦版武器圖塊放大",
   "“New” mark on weapons": "武器也有「新紀錄」標記",
+  "Design style switch": "設計風格切換開關",
   "Most record runs in the last {n} days": "過去 {n} 天刷新紀錄最多的武器", "Most record runs since release": "發售以來刷新紀錄最多的武器",
   "Monster Hunter Freedom Unite": "魔物獵人 攜帶版 2nd G",
   "Runs originally collected by {n}": "紀錄原收集者：{n}",
@@ -4434,6 +4435,7 @@ const DE = {
   "New PC layout for Newest Runs": "Neue PC-Ansicht für Neueste Runs",
   "Larger weapon tiles on PC": "Größere Waffenkacheln am PC",
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
+  "Design style switch": "Umschalter für den Design-Stil",
   "Most record runs in the last {n} days": "Meiste Rekord-Runs der letzten {n} Tage", "Most record runs since release": "Meiste Rekord-Runs seit Release",
   "Monster Hunter Freedom Unite": "Monster Hunter Freedom Unite",
   "Runs originally collected by {n}": "Runs ursprünglich gesammelt von {n}",
@@ -7879,6 +7881,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V269", when: "23.12.2026 11:43", items: [
+    "Design style is now a switch: Flat and Glossy side by side in the header, one click instead of a menu." ] },
   { v: "V268", when: "23.12.2026 11:34", items: [
     "Newest Runs: weapons with a run uploaded in the last 7 days get the same “new” mark in the weapon filter as the quests." ] },
   { v: "V267", when: "23.12.2026 11:24", items: [
@@ -8576,6 +8580,7 @@ const RELEASES = [
   { ver: "4.3", from: 266, title: "New PC layout for Newest Runs" },
   { ver: "4.3.1", from: 267, title: "Larger weapon tiles on PC" },
   { ver: "4.3.2", from: 268, title: "“New” mark on weapons" },
+  { ver: "4.3.3", from: 269, title: "Design style switch" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
@@ -9023,23 +9028,17 @@ function setTheme(t) {
 themeBtn.onclick = () => setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
 try { setTheme(localStorage.getItem("mhlb-theme") || "dark"); } catch (e) { setTheme("dark"); }
 
-/* UI style: "flat" (standard) or "glossy" – small menu behind the "UI" button, choice remembered in this browser */
+/* UI style: "flat" (standard) or "glossy" – switch in the header, choice remembered in this browser */
 function setUiStyle(st) {
   st = st === "glossy" ? "glossy" : "flat";
   if (st === "glossy") document.documentElement.dataset.style = "glossy"; else delete document.documentElement.dataset.style;
   document.querySelectorAll(".style-opt").forEach(b => b.setAttribute("aria-checked", String(b.dataset.style === st)));
   try { localStorage.setItem("mhlb-style", st); } catch (e) {}
 }
-(function setupStyleMenu() {
-  const btn = document.getElementById("styleBtn"), menu = document.getElementById("styleMenu");
-  const open = on => { menu.hidden = !on; btn.setAttribute("aria-expanded", String(on)); };
-  btn.onclick = e => { e.stopPropagation(); open(menu.hidden); };
-  menu.onclick = e => {
-    const o = e.target.closest(".style-opt"); if (!o) return;
-    setUiStyle(o.dataset.style); gcEvent("style-" + o.dataset.style, "UI style: " + o.dataset.style); open(false);
-  };
-  document.addEventListener("click", e => { if (!menu.hidden && !menu.contains(e.target)) open(false); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { open(false); btn.focus(); } });
+(function setupStyleSwitch() {
+  const sw = document.getElementById("styleSw");
+  sw.onclick = e => { const o = e.target.closest(".style-opt"); if (!o || o.getAttribute("aria-checked") === "true") return;
+    setUiStyle(o.dataset.style); gcEvent("style-" + o.dataset.style, "UI style: " + o.dataset.style); };
   let saved = "flat"; try { saved = localStorage.getItem("mhlb-style") || "flat"; } catch (e) {}
   setUiStyle(saved);
 })();
