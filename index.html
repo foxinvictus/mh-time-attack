@@ -392,6 +392,26 @@
     body:is([data-view="quest"], [data-view="weapon"]) #note { margin: 6px 0 8px; font-size: 12.5px; line-height: 1.4; }
   }
   .qtile:hover { border-color: var(--muted); }
+  /* computers with a mouse: games, main menu and quest tiles react to the pointer. --gh = colour of the game under the pointer */
+  .game-tab { --gh: var(--gold); }
+  .game-tab:is([data-g="MHWs"], [data-g="MHWsβ"]) { --gh: #e9b066; } .game-tab[data-g="MHWAβ"] { --gh: #c4c7fe; }
+  .game-tab:is([data-g="MHRS"], [data-g="MHRSβ"]) { --gh: #f3a07c; } .game-tab[data-g="MHR"] { --gh: #a9bdf0; }
+  .game-tab[data-g="MHWI"] { --gh: #8fd0ec; } .game-tab[data-g="MHW"] { --gh: #a8cf8f; }
+  .game-tab[data-g="MHGU"] { --gh: #c9b0f2; } .game-tab[data-g="MHFU"] { --gh: #f5c500; }
+  @media (hover: hover) and (pointer: fine) and (min-width: 821px) {
+    .game-tab { border-radius: 8px 8px 0 0; }
+    .game-tab .glogo { transition: transform .16s ease-out; transform-origin: 50% 100%; } .game-tab .glogo > img { transition: filter .16s ease-out; }
+    .game-tab:hover { background: linear-gradient(to top, color-mix(in srgb, var(--gh) 26%, transparent), transparent 85%); }
+    .game-tab:not([aria-selected="true"]):hover { border-bottom-color: var(--gh); }
+    .game-tab:hover .glogo { transform: scale(1.1); }
+    .game-tab:hover .glogo > img { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--gh) 70%, transparent)); }
+    .game-tab:hover .gstat { color: var(--paper); }
+    .game-tab:active .glogo { transform: scale(1.03); }
+    .views .vicon, .qtile { transition: transform .14s ease-out, border-color .14s, box-shadow .14s; }
+    .views button:hover .vicon { transform: scale(1.18); }
+    .qtile:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,.28); }
+  }
+  @media (prefers-reduced-motion: reduce) { .game-tab:hover .glogo, .views button:hover .vicon, .qtile:hover { transform: none; } }
   /* red "new runs" badge on quest tiles / group buttons (same style as on the game tabs) */
   .qnew { position: absolute; top: 3px; left: 3px; z-index: 2; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
     background: #e5484d; color: #fff; font: 800 12px/1 "Barlow", sans-serif; box-shadow: 0 0 0 2px var(--ink-2); pointer-events: none; }
@@ -1794,8 +1814,10 @@
     .vcat:first-child { grid-column: 1 / -1; }
     .vcat:nth-child(n+2) { grid-column: 1 / -1; }   /* Analysis and Community: one full row each */
     .vcat:first-child .vgroup { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .vcat:first-child button:nth-child(even) { border-right: 0; }
-    .vcat:first-child button:nth-child(-n+2) { border-bottom: 1px solid var(--ink-3); }
+    /* no Overview on phones (unreadable there): Newest Runs gets the full first row, By quest | By weapon below */
+    .views button[data-view="table"], .quickbar button[data-view="table"] { display: none; }
+    .vcat:first-child button:first-child { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--ink-3); }
+    .vcat:first-child button[data-view="weapon"] { border-right: 0; }
     .views .vicon { width: 26px; height: 26px; margin-right: 8px; }
     .newest td { padding: 6px 6px; }
     .ws thead th.ws-lab { width: 44px; padding: 6px 4px; font-size: 0; }
@@ -2109,6 +2131,33 @@
     #wsChart .wsb .val { font-size: 21px; } #wsChart .wsb .nm { font-size: 16px; }
     #wsChart .tiers { max-width: none; } #wsChart .tier { grid-template-columns: 84px 1fr; min-height: calc(var(--wsh, 70px) - 4px); }
   }
+  /* Newest Runs on wide windows: numbers, filters and upload activity on the left, the runs on the right */
+  @media (min-width: 1500px) {
+    body[data-view="newest"] main { grid-template-columns: minmax(0, 1fr); }
+    body[data-view="newest"] main > section { display: grid; grid-template-columns: clamp(400px, 27vw, 500px) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 28px; align-items: start; }
+    body[data-view="newest"] main > section > * { grid-column: 2; min-width: 0; }
+    body[data-view="newest"] main > section > .board-head { grid-column: 1; grid-row: 1 / 8; display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding-top: 4px; }
+    body[data-view="newest"] :is(#note, #rows, #table) { margin-top: 0; }
+    body[data-view="newest"] #boardTitle { display: contents; }
+    body[data-view="newest"] #boardTitle h2 { font-size: 30px; }
+    body[data-view="newest"] #boardTitle > :is(h2, .nbar) { order: 0; } body[data-view="newest"] #ctlSlot { order: 2; }
+    body[data-view="newest"] #boardTitle > .cal { order: 3; max-width: none; } body[data-view="newest"] #boardTitle > .wfilter { order: 1; max-width: none; position: relative; }
+    body[data-view="newest"] .nbar { max-width: none; width: 100%; }
+    body[data-view="newest"] #ctlSlot .controls { margin: 0; justify-content: flex-start; }
+    body[data-view="newest"] #controls .seg:not([hidden]) { display: flex; flex: 1 0 100%; } body[data-view="newest"] #controls .seg button { flex: 1 1 auto; justify-content: center; }
+    .cal-h { margin: 0 0 6px; font: 700 18px/1.2 "Barlow Condensed", "Noto Sans JP", sans-serif; }
+    body[data-view="newest"] .cal-panel { display: block; margin: 0; padding: 10px 12px; }
+    body[data-view="newest"] .cal-panel .cal-wd { margin-top: 10px; max-width: none; }
+    body[data-view="newest"] .ch-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 12px; }
+    body[data-view="newest"] .ch-range { display: none; }
+    body[data-view="newest"] .wfilter summary { padding: 0; border: 0; background: none; box-shadow: none; pointer-events: none; font: 700 18px/1.2 "Barlow Condensed", "Noto Sans JP", sans-serif; }
+    body[data-view="newest"] .wfilter summary::after { content: none; }
+    body[data-view="newest"] .wf-grid { grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 3px; margin-top: 6px; }
+    body[data-view="newest"] .wf-btn { padding: 5px 0 4px; font-size: 11px; opacity: .85; } body[data-view="newest"] .wf-btn:hover { border-color: var(--gold); color: var(--paper); opacity: 1; }
+    body[data-view="newest"] .wf-all { position: absolute; right: 0; top: 0; margin: 0; padding: 2px 0; } body[data-view="newest"] .wf-all:disabled { display: none; }
+    #table .newest td { padding-block: 3px; }
+  }
+  @media (min-width: 1700px) { #table .newest .wname { white-space: nowrap; } }
   /* date beside the runner: only where the cells are wide enough */
   @media (min-width: 1700px) {
     #table .top3 td:not(.none):has(.t3-day) { padding-right: 90px; }
@@ -2705,6 +2754,8 @@ const JA = {
   "New buttons & start page": "新しいボタンと最初のページ",
   "New design: game colours & PC layout": "新デザイン：作品カラーとPC表示",
   "Fox title": "キツネのタイトル",
+  "Hover effects on PC": "PCのホバー効果",
+  "New PC layout for Newest Runs": "新着記録の新しいPC表示",
   "Monster Hunter Freedom Unite": "モンスターハンターポータブル 2nd G",
   "Runs originally collected by {n}": "記録の収集：{n}",
   "by {n}": "提供：{n}",
@@ -3143,6 +3194,8 @@ const KO = {
   "New buttons & start page": "새 버튼·시작 페이지",
   "New design: game colours & PC layout": "새 디자인: 게임별 색상·PC 화면",
   "Fox title": "여우 타이틀",
+  "Hover effects on PC": "PC 호버 효과",
+  "New PC layout for Newest Runs": "최신 기록의 새 PC 화면",
   "Monster Hunter Freedom Unite": "몬스터 헌터 포터블 2nd G",
   "Runs originally collected by {n}": "기록 수집: {n}",
   "by {n}": "제공: {n}",
@@ -3742,6 +3795,8 @@ const ZH = {
   "New buttons & start page": "新按鈕與起始頁",
   "New design: game colours & PC layout": "全新設計：遊戲配色與電腦版面",
   "Fox title": "狐狸標題",
+  "Hover effects on PC": "電腦版懸停效果",
+  "New PC layout for Newest Runs": "最新紀錄的全新電腦版面",
   "Monster Hunter Freedom Unite": "魔物獵人 攜帶版 2nd G",
   "Runs originally collected by {n}": "紀錄原收集者：{n}",
   "by {n}": "提供：{n}",
@@ -4359,6 +4414,8 @@ const DE = {
   "New buttons & start page": "Neue Knöpfe & Startseite",
   "New design: game colours & PC layout": "Neues Design: Spielfarben & PC-Ansicht",
   "Fox title": "Fuchs-Titel",
+  "Hover effects on PC": "Hover-Effekte am PC",
+  "New PC layout for Newest Runs": "Neue PC-Ansicht für Neueste Runs",
   "Monster Hunter Freedom Unite": "Monster Hunter Freedom Unite",
   "Runs originally collected by {n}": "Runs ursprünglich gesammelt von {n}",
   "by {n}": "von {n}",
@@ -5416,6 +5473,7 @@ async function loadTable(name) {
 
 async function load() {
   const rowsEl = document.getElementById("rows");
+  const archive = loadCalArchive();   // at the same time as the other tabs: it counts for the start game
   try {
     const [runRows, qRows, gRows, uRows] = await Promise.all([
       loadTable("Runs"),
@@ -5492,6 +5550,8 @@ async function load() {
     // only games that have quests or runs get a tab, newest first
     state.games = [...new Set(state.quests.map(q => q.game))]
       .sort((a, b) => (gameOrder[a] ?? 999) - (gameOrder[b] ?? 999));
+    // the start game depends on this week's runs, some of them are already in the archive (wait 1.5 s at most)
+    if (!state.games.includes(readHash().game)) await Promise.race([archive, new Promise(ok => setTimeout(ok, 1500))]);
     init();
   } catch (e) {
     rowsEl.innerHTML = `<li class="status"><strong>${tr("The runs could not be loaded.")}</strong><br>
@@ -5529,7 +5589,14 @@ function init() {
   state.hofDays = HOF_PERIODS.some(x => String(x[0]) === h.hofDays) ? Number(h.hofDays) : 90;
   state.hofScope = h.hofScope === "all" ? "all" : "weapon";
   state.newestW = String(h.nw || "").split(",").filter(k => W[k]);
-  selectGame(state.games.includes(h.game) ? h.game : state.games[0], h.quest);
+  selectGame(state.games.includes(h.game) ? h.game : state.view === "newest" ? busiestGame() : state.games[0], h.quest);
+}
+/* no game in the link: Newest Runs opens the game with the most runs uploaded in the last 7 days (same number as the red badge);
+   equal numbers or no new runs at all → the first game of the "Spiele" tab */
+function busiestGame() {
+  let best = state.games[0], max = 0;
+  for (const g of state.games) { const n = addedThisWeek(g); if (n > max) { max = n; best = g; } }
+  return best;
 }
 
 /* ---------- helpers ---------- */
@@ -6145,6 +6212,7 @@ function paintGame() {
   if (GAME_COLORS.has(g)) document.documentElement.dataset.game = g; else delete document.documentElement.dataset.game;
 }
 function render() {
+  if (PHONE.matches && state.view === "table") state.view = "quest";   // Overview is for computers only (old links, turned phone)
   paintGame();
   if (state.wsAuto) state.wsMode = wsDefault();
   syncControls();
@@ -6269,7 +6337,7 @@ const PHONE = matchMedia("(max-width: 820px)");
 /* wide windows: the same notice + options menu as a third column on the right (CSS: "wide windows") */
 const WIDE = matchMedia("(min-width: 1500px)");
 const sidePanel = () => PHONE.matches || WIDE.matches;
-for (const mq of [PHONE, WIDE]) mq.addEventListener("change", () => { if (["quest", "weapon", "strength"].includes(state.view) && state.game) render(); });
+for (const mq of [PHONE, WIDE]) mq.addEventListener("change", () => { if (["table", "quest", "weapon", "strength", "newest"].includes(state.view) && state.game) render(); });
 /* phones: long texts folded into one line; a text the visitor opened stays open when the view is drawn again */
 const foldOpen = {};
 const foldHtml = (id, title, html, cls = "") => `<details class="mfold ${cls}" data-fold="${id}"${foldOpen[id] ? " open" : ""}><summary>${title}</summary>${html}</details>`;
@@ -6710,11 +6778,11 @@ function renderNewestView() {
   const sel = state.newestW;
   title.innerHTML = `<h2>${tr("Newest runs")}</h2>` +
     `<div class="nbar" id="newBar"></div><div class="cal" id="calBox"></div>` +
-    `<details class="wfilter" id="wfilter"${state.wfOpen ? " open" : ""}><summary>${sel.length ? tr("Weapons: {list}", { list: sel.map(k => esc(k)).join(", ") }) : tr("Show only certain weapons")}</summary>` +
+    `<details class="wfilter" id="wfilter"${state.wfOpen || WIDE.matches ? " open" : ""}><summary${WIDE.matches ? ' tabindex="-1"' : ""}>${sel.length ? tr("Weapons: {list}", { list: sel.map(k => esc(k)).join(", ") }) : tr("Show only certain weapons")}</summary>` +
     `<div class="wf-grid">${gameWeapons(state.game).map(([k]) => `<button type="button" class="wf-btn" data-w="${k}" aria-pressed="${sel.includes(k)}" title="${esc(wn(k))}">${weaponIcon(k, "small")}<span>${k}</span></button>`).join("")}</div>` +
     `<button type="button" class="wf-all" id="wfAll"${sel.length ? "" : " disabled"}>${tr("Show all weapons")}</button></details>`;
   const wf = document.getElementById("wfilter");
-  wf.addEventListener("toggle", () => { state.wfOpen = wf.open; });
+  if (!WIDE.matches) wf.addEventListener("toggle", () => { state.wfOpen = wf.open; });   // wide windows: always open
   wf.querySelectorAll(".wf-btn").forEach(b => b.onclick = () => {
     const k = b.dataset.w;
     state.newestW = sel.includes(k) ? sel.filter(x => x !== k) : WEAPONS.map(w => w[0]).filter(x => x === k || sel.includes(x));
@@ -6885,8 +6953,8 @@ function renderCal() {
   const box = document.getElementById("calBox");
   if (!box) return;
   const g = state.game, today = isoDay(new Date()), rel = gameRelease(g) || today;
-  const head = `<button type="button" class="cal-tog" id="calTog" aria-expanded="${calOpen}"><span class="ct-i" aria-hidden="true">📈</span>${tr("Upload activity")}<span class="ct-a" aria-hidden="true">${calOpen ? "▴" : "▾"}</span></button>`;
-  if (!calOpen) { box.innerHTML = head; document.getElementById("calTog").onclick = toggleCal; return; }
+  const head = WIDE.matches ? `<h3 class="cal-h"><span aria-hidden="true">📈</span> ${tr("Upload activity")}</h3>` : `<button type="button" class="cal-tog" id="calTog" aria-expanded="${calOpen}"><span class="ct-i" aria-hidden="true">📈</span>${tr("Upload activity")}<span class="ct-a" aria-hidden="true">${calOpen ? "▴" : "▾"}</span></button>`;
+  if (!calOpen && !WIDE.matches) { box.innerHTML = head; document.getElementById("calTog").onclick = toggleCal; return; }
   if (!calArchive) loadCalArchive();
   // uploads per day since release: site runs + archive, same Heroics filter as the list
   // same filters as the list: Heroics and "Show only certain weapons"
@@ -6904,7 +6972,9 @@ function renderCal() {
   const total = Object.values(per).reduce((a, b) => a + b, 0);
   // visible range
   if (state.chGame !== g) { state.chGame = g; state.chEnd = null; }
-  const spanKey = state.chSpan || "All";
+  // wide windows start with the last month; if (almost) nothing was uploaded then, with the shortest longer range that has runs
+  const auto = () => (CH_SPANS.slice(1, -1).find(([, d]) => { const a = addDays(today, -d); return Object.entries(per).reduce((n, [x, c]) => n + (x >= a ? c : 0), 0) >= 3; }) || ["All"])[0];
+  const spanKey = state.chSpan || (WIDE.matches ? auto() : "All");
   const spanDays = Math.min(totalDays, (CH_SPANS.find(z => z[0] === spanKey) || CH_SPANS[5])[1] || totalDays);
   const step = spanDays > 100 ? 7 : 1;
   // the running day / week is still being collected: the line ends yesterday (per day) or last Sunday (per week),
@@ -6972,7 +7042,7 @@ function renderCal() {
     `<div class="ch-leg"><span>${tr(step === 1 ? "Runs per day · up to yesterday" : "Runs per week · up to the last full week")}</span><span><i class="l-tu"></i>${tr("Title update")}</span><span><i class="l-q"></i>${tr("Quest release")}</span>` +
       `<span class="ch-info" tabindex="0" title="${esc(tr("Upload date of the video. Includes runs that have since dropped out of the top 3."))}">ⓘ</span></div></div>` +
     `<div class="cal-wd"><h4>${tr("Uploads per weekday · since release ({d})", { d: fmtDate(rel) })}</h4><div class="wd-row">${bars}</div></div></div>`;
-  document.getElementById("calTog").onclick = toggleCal;
+  if (!WIDE.matches) document.getElementById("calTog").onclick = toggleCal;
   box.querySelectorAll(".ch-zoom").forEach(b => b.onclick = () => { state.chSpan = b.dataset.span; state.chEnd = null; renderCal(); });
   // hover / touch: crosshair + tooltip
   const main = document.getElementById("chMain"), cx = document.getElementById("chX"), dot = document.getElementById("chDot"), tip = document.getElementById("chTip");
@@ -7758,6 +7828,12 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V266", when: "23.12.2026 11:17", items: [
+    "Computers: Newest Runs in two columns – weapon filter, Heroics filter and upload activity (last month) on the left, the runs on the right.",
+    "Newest Runs opens the game with the most runs uploaded in the last 7 days." ] },
+  { v: "V265", when: "23.12.2026 11:07", items: [
+    "Computers: the games light up in their own colour when you point at them; main menu icons and quest tiles react too.",
+    "The Overview is now for computers only – the table was not readable on phones. Links to it open By quest there." ] },
   { v: "V264", when: "23.12.2026 00:24", items: [
     "Phones: tapping the main menu (By quest, By weapon …) no longer jumps to the top of the page." ] },
   { v: "V263", when: "22.12.2026 21:14", items: [
@@ -8440,6 +8516,8 @@ const RELEASES = [
   { ver: "4.0", from: 251, title: "New design: game colours & PC layout" },
   { ver: "4.1", from: 257, title: "Fox title" },
   { ver: "4.1.1", from: 264, title: "Fixes" },
+  { ver: "4.2", from: 265, title: "Hover effects on PC" },
+  { ver: "4.3", from: 266, title: "New PC layout for Newest Runs" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
