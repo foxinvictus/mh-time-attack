@@ -2141,19 +2141,23 @@
     body[data-view="newest"] #boardTitle { display: contents; }
     body[data-view="newest"] #boardTitle h2 { font-size: 30px; }
     body[data-view="newest"] #boardTitle > :is(h2, .nbar) { order: 0; } body[data-view="newest"] #ctlSlot { order: 2; }
-    body[data-view="newest"] #boardTitle > .cal { order: 3; max-width: none; } body[data-view="newest"] #boardTitle > .wfilter { order: 1; max-width: none; position: relative; }
+    body[data-view="newest"] #boardTitle > .cal { order: 3; max-width: none; } body[data-view="newest"] #boardTitle > .wfilter { order: 1; max-width: none; position: relative; } body[data-view="newest"] #boardTitle > :is(.nbar, .cal, .wfilter), body[data-view="newest"] #boardTitle .wfilter[open], body[data-view="newest"] #boardTitle .cal:has(.cal-tog[aria-expanded="true"]) { flex: 0 0 auto; }
     body[data-view="newest"] .nbar { max-width: none; width: 100%; }
     body[data-view="newest"] #ctlSlot .controls { margin: 0; justify-content: flex-start; }
     body[data-view="newest"] #controls .seg:not([hidden]) { display: flex; flex: 1 0 100%; } body[data-view="newest"] #controls .seg button { flex: 1 1 auto; justify-content: center; }
-    .cal-h { margin: 0 0 6px; font: 700 18px/1.2 "Barlow Condensed", "Noto Sans JP", sans-serif; }
+    .hot { margin: 0 0 14px; } .hot h3 { margin: 0 0 8px; font: 700 18px/1.2 "Barlow Condensed", "Noto Sans JP", sans-serif; }
+    .hot-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .hot-w { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 8px; padding: 8px 10px; text-align: left; cursor: pointer; color: var(--paper); background: var(--ink-2); border: 1px solid var(--ink-3); border-radius: var(--radius); }
+    .hot-w:hover { border-color: var(--gold); } .hot-w > :first-child { grid-row: 1 / 3; }
+    .hot-n { font: 600 15px/1.1 "Barlow Condensed", "Noto Sans JP", sans-serif; align-self: end; } .hot-w b { font: 500 13px/1.1 "Barlow", sans-serif; color: var(--muted); align-self: start; }
     body[data-view="newest"] .cal-panel { display: block; margin: 0; padding: 10px 12px; }
     body[data-view="newest"] .cal-panel .cal-wd { margin-top: 10px; max-width: none; }
     body[data-view="newest"] .ch-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 12px; }
     body[data-view="newest"] .ch-range { display: none; }
     body[data-view="newest"] .wfilter summary { padding: 0; border: 0; background: none; box-shadow: none; pointer-events: none; font: 700 18px/1.2 "Barlow Condensed", "Noto Sans JP", sans-serif; }
     body[data-view="newest"] .wfilter summary::after { content: none; }
-    body[data-view="newest"] .wf-grid { grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 3px; margin-top: 6px; }
-    body[data-view="newest"] .wf-btn { padding: 5px 0 4px; font-size: 11px; opacity: .85; } body[data-view="newest"] .wf-btn:hover { border-color: var(--gold); color: var(--paper); opacity: 1; }
+    body[data-view="newest"] .wf-grid { gap: 6px; margin-top: 8px; }
+    body[data-view="newest"] .wf-btn { height: calc((clamp(400px, 27vw, 500px) - 36px) / 7); align-content: center; gap: 6px; padding: 0; font-size: 14px; opacity: .85; } body[data-view="newest"] .wf-btn > :first-child { width: 34px; height: 34px; } body[data-view="newest"] .wf-btn[aria-pressed="true"] { opacity: 1; } body[data-view="newest"] .wf-btn:hover { border-color: var(--gold); color: var(--paper); opacity: 1; }
     body[data-view="newest"] .wf-all { position: absolute; right: 0; top: 0; margin: 0; padding: 2px 0; } body[data-view="newest"] .wf-all:disabled { display: none; }
     #table .newest td { padding-block: 3px; }
   }
@@ -2756,6 +2760,8 @@ const JA = {
   "Fox title": "キツネのタイトル",
   "Hover effects on PC": "PCのホバー効果",
   "New PC layout for Newest Runs": "新着記録の新しいPC表示",
+  "Larger weapon tiles on PC": "PC版の武器タイルを拡大",
+  "Most record runs in the last {n} days": "直近{n}日間で記録更新が多い武器", "Most record runs since release": "発売以降で記録更新が多い武器",
   "Monster Hunter Freedom Unite": "モンスターハンターポータブル 2nd G",
   "Runs originally collected by {n}": "記録の収集：{n}",
   "by {n}": "提供：{n}",
@@ -3196,6 +3202,8 @@ const KO = {
   "Fox title": "여우 타이틀",
   "Hover effects on PC": "PC 호버 효과",
   "New PC layout for Newest Runs": "최신 기록의 새 PC 화면",
+  "Larger weapon tiles on PC": "PC 화면의 무기 타일 확대",
+  "Most record runs in the last {n} days": "최근 {n}일간 기록 경신이 많은 무기", "Most record runs since release": "출시 이후 기록 경신이 많은 무기",
   "Monster Hunter Freedom Unite": "몬스터 헌터 포터블 2nd G",
   "Runs originally collected by {n}": "기록 수집: {n}",
   "by {n}": "제공: {n}",
@@ -3797,6 +3805,8 @@ const ZH = {
   "Fox title": "狐狸標題",
   "Hover effects on PC": "電腦版懸停效果",
   "New PC layout for Newest Runs": "最新紀錄的全新電腦版面",
+  "Larger weapon tiles on PC": "電腦版武器圖塊放大",
+  "Most record runs in the last {n} days": "過去 {n} 天刷新紀錄最多的武器", "Most record runs since release": "發售以來刷新紀錄最多的武器",
   "Monster Hunter Freedom Unite": "魔物獵人 攜帶版 2nd G",
   "Runs originally collected by {n}": "紀錄原收集者：{n}",
   "by {n}": "提供：{n}",
@@ -4416,6 +4426,8 @@ const DE = {
   "Fox title": "Fuchs-Titel",
   "Hover effects on PC": "Hover-Effekte am PC",
   "New PC layout for Newest Runs": "Neue PC-Ansicht für Neueste Runs",
+  "Larger weapon tiles on PC": "Größere Waffenkacheln am PC",
+  "Most record runs in the last {n} days": "Meiste Rekord-Runs der letzten {n} Tage", "Most record runs since release": "Meiste Rekord-Runs seit Release",
   "Monster Hunter Freedom Unite": "Monster Hunter Freedom Unite",
   "Runs originally collected by {n}": "Runs ursprünglich gesammelt von {n}",
   "by {n}": "von {n}",
@@ -6875,7 +6887,7 @@ function renderNewBar() {
    out). The archive is loaded only when the calendar is opened. Below: share of uploads per weekday (since release). */
 let calArchive = null;          // null = not loaded, "loading", or a list of runs
 let calArchiveAll = [];         // every archived run, also without a date (runner count in Weapon Strength)
-let calOpen = false;
+let calOpen = false, calWide = false;
 try { calOpen = localStorage.getItem("mhlb-cal") === "1"; } catch (e) {}
 const CAL_WD_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], CAL_WD_JA = ["月", "火", "水", "木", "金", "土", "日"], CAL_WD_KO = ["월", "화", "수", "목", "금", "토", "일"], CAL_WD_ZH = ["一", "二", "三", "四", "五", "六", "日"], CAL_WD_DE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const CAL_MON_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -6949,12 +6961,31 @@ function chBuckets(per, from, to, step) {
   }
   return out;
 }
+/* Newest Runs on wide windows: the weapons with the most record runs lately (upload date, leaderboard + archive, same Heroics
+   filter as the list, all weapons). Last 30 days; games with fewer than 5 runs in that time use the next longer range */
+function hotWeapons() {
+  const today = isoDay(new Date()), ok = r => r.game === state.game && r.date && r.date <= today && W[r.weapon] && heroOk(r);
+  const all = state.runs.filter(ok).concat(Array.isArray(calArchive) ? calArchive.filter(ok) : []);
+  if (!all.length) return "";
+  let days = 0, list = all;
+  for (const [, d] of CH_SPANS.slice(1, -1)) { const a = addDays(today, -d), l = all.filter(r => r.date >= a); if (l.length >= 5) { days = d; list = l; break; } }
+  const n = {}, last = {};
+  list.forEach(r => { n[r.weapon] = (n[r.weapon] || 0) + 1; if (r.date > (last[r.weapon] || "")) last[r.weapon] = r.date; });
+  const top = Object.keys(n).sort((a, b) => n[b] - n[a] || last[b].localeCompare(last[a])).slice(0, 3);
+  return `<div class="hot"><h3>${days ? tr("Most record runs in the last {n} days", { n: days }) : tr("Most record runs since release")}</h3><div class="hot-row">` +
+    top.map(k => `<button type="button" class="hot-w" data-w="${k}" title="${esc(tr("Show only certain weapons") + ": " + wn(k))}">${weaponIcon(k, "small")}<span class="hot-n">${esc(wn(k))}</span><b>${trn(n[k], "{n} run", "{n} runs")}</b></button>`).join("") + `</div></div>`;
+}
 function renderCal() {
   const box = document.getElementById("calBox");
   if (!box) return;
   const g = state.game, today = isoDay(new Date()), rel = gameRelease(g) || today;
-  const head = WIDE.matches ? `<h3 class="cal-h"><span aria-hidden="true">📈</span> ${tr("Upload activity")}</h3>` : `<button type="button" class="cal-tog" id="calTog" aria-expanded="${calOpen}"><span class="ct-i" aria-hidden="true">📈</span>${tr("Upload activity")}<span class="ct-a" aria-hidden="true">${calOpen ? "▴" : "▾"}</span></button>`;
-  if (!calOpen && !WIDE.matches) { box.innerHTML = head; document.getElementById("calTog").onclick = toggleCal; return; }
+  const open = WIDE.matches ? calWide : calOpen;   // wide windows: closed at first, the most active weapons are shown instead
+  const head = (WIDE.matches ? hotWeapons() : "") + `<button type="button" class="cal-tog" id="calTog" aria-expanded="${open}"><span class="ct-i" aria-hidden="true">📈</span>${tr("Upload activity")}<span class="ct-a" aria-hidden="true">${open ? "▴" : "▾"}</span></button>`;
+  const wire = () => {
+    document.getElementById("calTog").onclick = toggleCal;
+    box.querySelectorAll(".hot-w").forEach(b => b.onclick = () => document.querySelector(`#wfilter .wf-btn[data-w="${b.dataset.w}"]`)?.click());
+  };
+  if (!open) { box.innerHTML = head; wire(); return; }
   if (!calArchive) loadCalArchive();
   // uploads per day since release: site runs + archive, same Heroics filter as the list
   // same filters as the list: Heroics and "Show only certain weapons"
@@ -7042,7 +7073,7 @@ function renderCal() {
     `<div class="ch-leg"><span>${tr(step === 1 ? "Runs per day · up to yesterday" : "Runs per week · up to the last full week")}</span><span><i class="l-tu"></i>${tr("Title update")}</span><span><i class="l-q"></i>${tr("Quest release")}</span>` +
       `<span class="ch-info" tabindex="0" title="${esc(tr("Upload date of the video. Includes runs that have since dropped out of the top 3."))}">ⓘ</span></div></div>` +
     `<div class="cal-wd"><h4>${tr("Uploads per weekday · since release ({d})", { d: fmtDate(rel) })}</h4><div class="wd-row">${bars}</div></div></div>`;
-  if (!WIDE.matches) document.getElementById("calTog").onclick = toggleCal;
+  wire();
   box.querySelectorAll(".ch-zoom").forEach(b => b.onclick = () => { state.chSpan = b.dataset.span; state.chEnd = null; renderCal(); });
   // hover / touch: crosshair + tooltip
   const main = document.getElementById("chMain"), cx = document.getElementById("chX"), dot = document.getElementById("chDot"), tip = document.getElementById("chTip");
@@ -7071,6 +7102,7 @@ function renderCal() {
   };
 }
 function toggleCal() {
+  if (WIDE.matches) { calWide = !calWide; if (calWide) gcEvent("activity-open", "Upload activity opened"); renderCal(); return; }
   calOpen = !calOpen;
   try { localStorage.setItem("mhlb-cal", calOpen ? "1" : "0"); } catch (e) {}
   if (calOpen) gcEvent("activity-open", "Upload activity opened");
@@ -7828,6 +7860,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V267", when: "23.12.2026 11:24", items: [
+    "Computers, Newest Runs: larger square weapon tiles in two rows; upload activity is closed at first.",
+    "New there: the three weapons with the most record runs in the last 30 days (click = show only this weapon)." ] },
   { v: "V266", when: "23.12.2026 11:17", items: [
     "Computers: Newest Runs in two columns – weapon filter, Heroics filter and upload activity (last month) on the left, the runs on the right.",
     "Newest Runs opens the game with the most runs uploaded in the last 7 days." ] },
@@ -8518,6 +8553,7 @@ const RELEASES = [
   { ver: "4.1.1", from: 264, title: "Fixes" },
   { ver: "4.2", from: 265, title: "Hover effects on PC" },
   { ver: "4.3", from: 266, title: "New PC layout for Newest Runs" },
+  { ver: "4.3.1", from: 267, title: "Larger weapon tiles on PC" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
