@@ -6312,9 +6312,9 @@ const GAME_SOURCE = {
     novid: "= the video was deleted or set to private – the run is kept from the record archive." },
 };
 /* who collected the runs of a game (shown under its logo) */
-const GAME_CREDIT = { MHRS: "ほっとくりん & Fox", MHR: "Mira, Team Kaixaerla & Fox", MHW: "ShinSeiKen", MHWI: "String", MHGU: "Jeck95", MH4U: "MH4G TA wiki", MH3U: "MH3G TA wiki", MHP3rd: "MHP3 TA wiki", MHFU: "MHP2G TA wiki" };
+const GAME_CREDIT = { MHRS: "blob_cozy & Fox", MHR: "Mira, Team Kaixaerla & Fox", MHW: "ShinSeiKen", MHWI: "String", MHGU: "Jeck95", MH4U: "MH4G TA wiki", MH3U: "MH3G TA wiki", MHP3rd: "MHP3 TA wiki", MHFU: "MHP2G TA wiki" };
 /* shorter name for the small line inside the logo */
-const GAME_CREDIT_SHORT = { MHRS: "ほっとくりん & Fox", MHR: "Mira, KXRLA & Fox" };
+const GAME_CREDIT_SHORT = { MHR: "Mira, KXRLA & Fox" };
 /* only written into the logo – "collected by Fox Invictus" is already in the header */
 const GAME_CREDIT_LOGO = { MHWs: "Fox Invictus" };
 /* name colour per game (matches the logo): World gold, Iceborne icy light blue, MHGU violet, MHFU green – with a soft glow */
@@ -6326,7 +6326,7 @@ const GAME_CREDIT_GLOW = { MHRS: "#a3321a", MHR: "#24418a", MH4U: "#a8650f", MH3
 const creditStyle = g => `--cc:${GAME_CREDIT_COLOR[g] || "var(--gold)"};--cl:${GAME_CREDIT_COLOR_LIGHT[g] || "var(--gold)"};--cg:${GAME_CREDIT_GLOW[g] || GAME_CREDIT_COLOR[g] || "var(--gold)"}`;
 /* socials of the collectors – shown in a line below the game tabs; Discord names are plain text (no link) */
 const GAME_CREDIT_LINKS = {
-  MHRS: [{ label: "ほっとくりん (X)", url: "https://x.com/blob_cozy" }],
+  MHRS: [{ label: "X", url: "https://x.com/blob_cozy" }],
   MHR:  [{ label: "Mira (X)", url: "https://x.com/MhriseT" }],
   MHW:  [{ label: "X", url: "https://x.com/ShinSeiKenX" }],
   MHWI: [{ label: "Discord", text: "String#8918" }],
@@ -8347,8 +8347,10 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
-  { v: "V286", when: "25.12.2026 16:58", items: [
-    "Sunbreak: the runs were collected together by ほっとくりん and Fox – named in the logo and below the game tabs. The Wilds logo now names Fox Invictus." ] },
+  { v: "V287", when: "25.12.2026 17:00", items: [
+    "Sunbreak: the collectors are now written as “blob_cozy & Fox”." ] },
+  { v: "V286", when: "25.12.2026 17:00", items: [
+    "Sunbreak: the runs were collected together by blob_cozy and Fox – named in the logo and below the game tabs. The Wilds logo now names Fox Invictus." ] },
   { v: "V285", when: "25.12.2026 16:56", items: [
     "Monster Hunter Rise: the runs were collected together by Mira, Team Kaixaerla and Fox – now named in the logo and below the game tabs, with a link to their spreadsheet." ] },
   { v: "V284", when: "25.12.2026 16:26", items: [
