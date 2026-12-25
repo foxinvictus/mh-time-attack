@@ -707,9 +707,49 @@
   .act .fill { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-dim), var(--gold)); border-radius: 3px; }
   .act .n { font: 700 18px/1 "Barlow Condensed", sans-serif; text-align: right; }
   .hof-none { color: var(--muted); padding: 16px 0; }
+  .hof.all { grid-template-columns: minmax(0, 1fr); }
+  body.hof-every #gameMeta, body.hof-every #gameSrc { display: none; }
+  .hofbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+  .hofbar button { flex: 1 1 0; min-width: 70px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 4px; padding: 7px 4px 6px; background: var(--ink-2); color: var(--paper); border: 1px solid var(--ink-3); border-radius: 8px; font: 600 14px/1.1 "Barlow Condensed", sans-serif; cursor: pointer; }
+  .hofbar button:hover { background: var(--ink-3); }
+  .hofbar button[aria-pressed="true"] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold); }
+  .hofbar .hlogo { height: 36px; max-width: 100%; object-fit: contain; }
+  .hall th.gc, .hall td.gc { width: 58px; min-width: 50px; }
+  .hall th button { background: none; border: 0; padding: 0; cursor: pointer; }
+  .hall th .hlogo { width: 48px; height: 30px; object-fit: contain; display: block; margin: 0 auto; }
+  .hall td.gc.zero { color: var(--ink-3); }
+  .hall td.gc.top { color: var(--gold); }
+  .hall .hchips { display: none; }
+  .medals .hname { all: unset; cursor: pointer; display: block; width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .medals .hname:hover { text-decoration: underline; }
+  .medals .hname:focus-visible { outline: 2px solid var(--gold); }
+  .medals .hx-row td { text-align: left; font: 400 14px/1.5 "Barlow", sans-serif; white-space: normal; padding: 6px 10px 10px; }
+  .hx { list-style: none; margin: 0; padding: 0; }
+  .hx li { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
+  .hx .hlogo { width: 52px; height: 30px; object-fit: contain; flex: none; }
+  .hx .uimedal, .hof-help .uimedal { height: 17px; width: auto; vertical-align: -3px; }
+  .hc { white-space: nowrap; }
+  .hof-help { margin: 0 0 12px; border: 1px solid var(--ink-3); border-radius: 8px; padding: 0 12px; }
+  .hof-help summary { cursor: pointer; padding: 9px 0; font-weight: 600; color: var(--gold); }
+  .hof-help .hh { padding: 0 0 12px; font-size: 15px; line-height: 1.5; max-width: 780px; }
+  .hof-help h4 { margin: 12px 0 3px; font: 700 18px/1.2 "Barlow Condensed", sans-serif; }
+  .hof-help p { margin: 0 0 6px; }
+  .hof-help .hh > ul:not(.hx) { margin: 0 0 6px; padding-left: 20px; }
+  .hof-help table { border-collapse: collapse; margin: 6px 0; }
+  .hof-help table th, .hof-help table td { border: 1px solid var(--ink-3); padding: 4px 14px; text-align: center; }
+  .hof-help table td:first-child, .hof-help table th:first-child { text-align: left; }
+  .hof-more { display: block; width: 100%; margin: 10px 0 4px; padding: 9px; background: var(--ink-3); color: var(--paper); border: 0; border-radius: 8px; font: 600 16px/1 "Barlow Condensed", sans-serif; cursor: pointer; }
   @media (max-width: 820px) {
     .hof { grid-template-columns: 1fr; }
     .medals td.m, .medals td.tot { width: 40px; }
+    .hofbar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .hofbar button { min-width: 0; }
+    .hall th.gc, .hall td.gc { display: none; }
+    .hall td.nm { white-space: normal; }
+    .hall .hname { white-space: nowrap; }
+    .hall .hchips { display: flex; flex-wrap: wrap; gap: 3px 10px; margin-top: 5px; font: 600 14px/1 "Barlow Condensed", sans-serif; color: var(--muted); }
+    .hchips > span { display: inline-flex; align-items: center; gap: 4px; }
+    .hchips .hlogo { width: 34px; height: 20px; object-fit: contain; }
     .act { grid-template-columns: 24px minmax(0, 1fr) 1fr 32px; }
   }
   .views button:hover { background: var(--ink-3); }
@@ -2289,7 +2329,7 @@
     <button role="tab" data-view="strength" aria-selected="false"><img class="vicon" src="icons/UI/weapon-strength.png" alt="" onerror="this.remove()"><strong>Weapon Strength</strong><span>Average ratio per title update</span><em class="excl">Exclusive</em></button>
    </div></div>
    <div class="vcat"><span class="vcap" aria-hidden="true">Community</span><div class="vgroup">
-    <button role="tab" data-view="hof" aria-selected="false"><img class="vicon" src="icons/UI/hall-of-fame.png" alt="" onerror="this.remove()"><strong>Hall of Fame</strong><span>Medal table and most active runners</span></button>
+    <button role="tab" data-view="hof" aria-selected="false"><img class="vicon" src="icons/UI/hall-of-fame.png" alt="" onerror="this.remove()"><strong>Hall of Fame</strong><span>The best runners of all games</span></button>
     <button role="tab" data-view="posts" aria-selected="false"><img class="vicon" src="icons/UI/posts-archive.png" alt="" onerror="this.remove()"><strong>Posts</strong><span>Analyses, threads & bar chart races</span></button>
    </div></div>
   </div>
@@ -2815,6 +2855,35 @@ const JA = {
   "“New” mark on weapons": "武器にも「新着」マーク",
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter 4 Ultimate": "新作追加：モンスターハンター4G",
+  "The best runners of all games": "全作品のトップランナー",
+  "Ranking of all games": "全作品ランキング",
+  "All games in one ranking. Every game gives up to 100 points, medals with few rivals are worth less.": "全作品をまとめたランキング。各作品は最大100点、ライバルが少ないメダルは価値が下がります。",
+  "{g}: medals with few rivals are worth less.": "{g}：ライバルが少ないメダルは価値が下がります。",
+  "Tap a name to see how the points were made.": "名前を押すと点数の内訳が表示されます。",
+  "{n} medal point": "メダルポイント{n}",
+  "{n} medal points": "メダルポイント{n}",
+  "Medal points": "メダルポイント",
+  "Score": "スコア",
+  "max. 100": "最大100",
+  "Show all {n} runners": "全{n}人を表示",
+  "How do the points work?": "ポイントの仕組み",
+  "Every quest is its own list": "クエストごとに別のリスト",
+  "Each weapon is ranked separately. Heroics runs have their own list, and in the older games TA Wiki and Freestyle do too. A runner counts once per list with the best run; equal times share a place.": "武器ごとに別々に集計します。火事場の記録は別リストで、旧作ではTA WikiとFreestyleも別です。各ランナーは1リストにつき最速の1記録だけ数え、同タイムは同順位です。",
+  "Medal points: little competition = less points": "メダルポイント：競争が少ない＝点が低い",
+  "What a medal is worth depends on how many runners are in the list. As soon as a rival is added, the value goes up by itself.": "メダルの価値はリスト内のランナー数で決まります。ライバルが加わると自動で上がります。",
+  "Runners in the list": "リスト内のランナー数",
+  "1 (no rival)": "1人（ライバルなし）",
+  "3 or more": "3人以上",
+  "Game score: every game counts the same": "作品スコア：どの作品も同じ重み",
+  "In every game you can get 0 to 100, no matter if it has 9 or 294 quests. The best runner of the game with this weapon is the benchmark: medal points ÷ benchmark × 100. Two limits keep it fair:": "クエスト数が9でも294でも、各作品で得られるのは0～100点です。基準はその作品・その武器の最上位ランナーで、メダルポイント÷基準×100で計算します。公平にするための制限が2つあります：",
+  "The benchmark is at least {n} medal points (= 3 gold medals with full competition). So a few easy medals in a small game are not enough for 100.": "基準は最低でも{n}ポイント（＝ライバルが十分いる金メダル3個分）。小さな作品で簡単なメダルを少し取るだけでは100点になりません。",
+  "The benchmark is at most twice the points of the second-best runner. So one runner with a huge lead does not push everyone else down to almost 0. Nobody gets more than 100.": "基準は最大でも2位のランナーの2倍まで。1人が大差をつけても、ほかの全員がほぼ0点になることはありません。100点を超えることもありません。",
+  "Total = all game scores added up": "合計＝全作品スコアの合計",
+  "Being good in several games pays off. The upload date and the age of a game don't matter. Open betas don't count for the total.": "複数の作品で強いほど有利です。投稿日や作品の古さは関係ありません。オープンベータは合計に含みません。",
+  "Example: {n}, place 1 right now": "例：現在1位の{n}",
+  "Number of medals × value of the medal": "メダルの数×メダルの価値",
+  "Good to know": "補足",
+  "Runs without a known channel and channels that collect runs of others keep their place and count as rivals, but are not ranked. Unverified MHGU runs don't count. Runners are recognised by their channel name: someone with different names appears more than once, two runners with the same name appear as one.": "チャンネル不明の記録や、他人の記録を集めたチャンネルは順位を保ちライバルとして数えますが、ランキングには載りません。MHGUの未確認記録は対象外です。ランナーはチャンネル名で判別するため、名前が複数ある人は別々に、同名の2人は1人として表示されます。",
   "Source: {s}": "出典：{s}",
   "not noted": "記載なし",
   "from the archive, source not noted": "アーカイブより、出典の記載なし",
@@ -3342,6 +3411,35 @@ const KO = {
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter 4 Ultimate": "새 게임: 몬스터 헌터 4G",
+  "The best runners of all games": "모든 게임의 최고 러너",
+  "Ranking of all games": "전체 게임 순위",
+  "All games in one ranking. Every game gives up to 100 points, medals with few rivals are worth less.": "모든 게임을 합친 순위입니다. 게임마다 최대 100점이며, 경쟁자가 적은 메달은 가치가 낮습니다.",
+  "{g}: medals with few rivals are worth less.": "{g}: 경쟁자가 적은 메달은 가치가 낮습니다.",
+  "Tap a name to see how the points were made.": "이름을 누르면 점수 계산을 볼 수 있습니다.",
+  "{n} medal point": "메달 포인트 {n}",
+  "{n} medal points": "메달 포인트 {n}",
+  "Medal points": "메달 포인트",
+  "Score": "점수",
+  "max. 100": "최대 100",
+  "Show all {n} runners": "러너 {n}명 모두 보기",
+  "How do the points work?": "점수는 어떻게 계산되나요?",
+  "Every quest is its own list": "퀘스트마다 별도의 목록",
+  "Each weapon is ranked separately. Heroics runs have their own list, and in the older games TA Wiki and Freestyle do too. A runner counts once per list with the best run; equal times share a place.": "무기별로 따로 집계합니다. Heroics 기록은 별도 목록이며, 이전 작품에서는 TA Wiki와 Freestyle도 따로입니다. 러너는 목록마다 가장 빠른 기록 하나만 반영되고, 같은 시간은 같은 순위입니다.",
+  "Medal points: little competition = less points": "메달 포인트: 경쟁이 적으면 점수도 적음",
+  "What a medal is worth depends on how many runners are in the list. As soon as a rival is added, the value goes up by itself.": "메달의 가치는 목록에 있는 러너 수에 따라 달라집니다. 경쟁자가 추가되면 자동으로 올라갑니다.",
+  "Runners in the list": "목록의 러너 수",
+  "1 (no rival)": "1명 (경쟁자 없음)",
+  "3 or more": "3명 이상",
+  "Game score: every game counts the same": "게임 점수: 모든 게임이 동등",
+  "In every game you can get 0 to 100, no matter if it has 9 or 294 quests. The best runner of the game with this weapon is the benchmark: medal points ÷ benchmark × 100. Two limits keep it fair:": "퀘스트가 9개든 294개든 게임마다 0~100점을 받을 수 있습니다. 기준은 그 게임에서 해당 무기의 최고 러너이며, 메달 포인트 ÷ 기준 × 100으로 계산합니다. 공정성을 위한 제한이 두 가지 있습니다:",
+  "The benchmark is at least {n} medal points (= 3 gold medals with full competition). So a few easy medals in a small game are not enough for 100.": "기준은 최소 {n}포인트입니다(= 경쟁이 충분한 금메달 3개). 작은 게임에서 쉬운 메달 몇 개로는 100점이 되지 않습니다.",
+  "The benchmark is at most twice the points of the second-best runner. So one runner with a huge lead does not push everyone else down to almost 0. Nobody gets more than 100.": "기준은 최대 2위 러너 포인트의 2배입니다. 한 명이 크게 앞서도 나머지가 거의 0점이 되지 않습니다. 100점을 넘을 수는 없습니다.",
+  "Total = all game scores added up": "합계 = 모든 게임 점수의 합",
+  "Being good in several games pays off. The upload date and the age of a game don't matter. Open betas don't count for the total.": "여러 게임에서 잘할수록 유리합니다. 업로드 날짜나 게임의 출시 시기는 상관없습니다. 오픈 베타는 합계에 포함되지 않습니다.",
+  "Example: {n}, place 1 right now": "예시: 현재 1위 {n}",
+  "Number of medals × value of the medal": "메달 수 × 메달의 가치",
+  "Good to know": "참고",
+  "Runs without a known channel and channels that collect runs of others keep their place and count as rivals, but are not ranked. Unverified MHGU runs don't count. Runners are recognised by their channel name: someone with different names appears more than once, two runners with the same name appear as one.": "채널을 알 수 없는 기록과 다른 사람의 기록을 모은 채널은 순위를 유지하고 경쟁자로 계산되지만 순위표에는 나오지 않습니다. MHGU의 미확인 기록은 제외됩니다. 러너는 채널 이름으로 구분하므로, 이름이 여러 개인 사람은 여러 번, 이름이 같은 두 사람은 한 명으로 표시됩니다.",
   "Source: {s}": "출처: {s}",
   "not noted": "표기 없음",
   "from the archive, source not noted": "아카이브, 출처 표기 없음",
@@ -4023,6 +4121,35 @@ const ZH = {
   "“New” mark on weapons": "武器也有「新紀錄」標記",
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter 4 Ultimate": "新遊戲：魔物獵人 4G",
+  "The best runners of all games": "所有作品的頂尖跑者",
+  "Ranking of all games": "所有作品排名",
+  "All games in one ranking. Every game gives up to 100 points, medals with few rivals are worth less.": "所有作品合併排名。每款作品最多 100 分，對手少的獎牌價值較低。",
+  "{g}: medals with few rivals are worth less.": "{g}：對手少的獎牌價值較低。",
+  "Tap a name to see how the points were made.": "點選名稱可查看分數的計算方式。",
+  "{n} medal point": "獎牌點數 {n}",
+  "{n} medal points": "獎牌點數 {n}",
+  "Medal points": "獎牌點數",
+  "Score": "分數",
+  "max. 100": "最多 100",
+  "Show all {n} runners": "顯示全部 {n} 位跑者",
+  "How do the points work?": "分數如何計算？",
+  "Every quest is its own list": "每個任務都是獨立的排行",
+  "Each weapon is ranked separately. Heroics runs have their own list, and in the older games TA Wiki and Freestyle do too. A runner counts once per list with the best run; equal times share a place.": "每種武器分開計算。Heroics 紀錄有獨立排行，舊作的 TA Wiki 與 Freestyle 也分開。每位跑者在每個排行只計最佳紀錄，時間相同則名次並列。",
+  "Medal points: little competition = less points": "獎牌點數：競爭少＝點數少",
+  "What a medal is worth depends on how many runners are in the list. As soon as a rival is added, the value goes up by itself.": "獎牌的價值取決於排行中的跑者人數。一旦有新對手加入，價值會自動提高。",
+  "Runners in the list": "排行中的跑者",
+  "1 (no rival)": "1（無對手）",
+  "3 or more": "3 位以上",
+  "Game score: every game counts the same": "作品分數：每款作品同等重要",
+  "In every game you can get 0 to 100, no matter if it has 9 or 294 quests. The best runner of the game with this weapon is the benchmark: medal points ÷ benchmark × 100. Two limits keep it fair:": "無論有 9 個還是 294 個任務，每款作品都是 0 到 100 分。基準是該作品中此武器的最佳跑者：獎牌點數 ÷ 基準 × 100。兩項限制確保公平：",
+  "The benchmark is at least {n} medal points (= 3 gold medals with full competition). So a few easy medals in a small game are not enough for 100.": "基準至少為 {n} 點（＝3 面競爭充足的金牌）。因此在小型作品拿幾面容易的獎牌，不足以得到 100 分。",
+  "The benchmark is at most twice the points of the second-best runner. So one runner with a huge lead does not push everyone else down to almost 0. Nobody gets more than 100.": "基準最多為第二名點數的兩倍。因此某位跑者大幅領先時，其他人不會被壓到接近 0 分。沒有人能超過 100 分。",
+  "Total = all game scores added up": "總分＝所有作品分數相加",
+  "Being good in several games pays off. The upload date and the age of a game don't matter. Open betas don't count for the total.": "在多款作品表現出色更有利。上傳日期與作品新舊都不影響。公開測試不計入總分。",
+  "Example: {n}, place 1 right now": "範例：目前第 1 名 {n}",
+  "Number of medals × value of the medal": "獎牌數 × 獎牌價值",
+  "Good to know": "補充說明",
+  "Runs without a known channel and channels that collect runs of others keep their place and count as rivals, but are not ranked. Unverified MHGU runs don't count. Runners are recognised by their channel name: someone with different names appears more than once, two runners with the same name appear as one.": "頻道不明的紀錄，以及收集他人紀錄的頻道，會保留名次並算作對手，但不列入排名。MHGU 未驗證的紀錄不計。跑者以頻道名稱辨識：使用不同名稱的人會出現多次，同名的兩位跑者會合併為一。",
   "Source: {s}": "來源：{s}",
   "not noted": "未註明",
   "from the archive, source not noted": "來自封存，未註明來源",
@@ -4722,6 +4849,35 @@ const DE = {
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter 4 Ultimate": "Neues Spiel: Monster Hunter 4 Ultimate",
+  "The best runners of all games": "Die besten Runner aller Spiele",
+  "Ranking of all games": "Rangliste aller Spiele",
+  "All games in one ranking. Every game gives up to 100 points, medals with few rivals are worth less.": "Alle Spiele in einer Rangliste. Jedes Spiel gibt bis zu 100 Punkte, Medaillen mit wenig Konkurrenz sind weniger wert.",
+  "{g}: medals with few rivals are worth less.": "{g}: Medaillen mit wenig Konkurrenz sind weniger wert.",
+  "Tap a name to see how the points were made.": "Klick auf einen Namen zeigt, wie die Punkte zustande kommen.",
+  "{n} medal point": "{n} Medaillenpunkt",
+  "{n} medal points": "{n} Medaillenpunkte",
+  "Medal points": "Medaillenpunkte",
+  "Score": "Wertung",
+  "max. 100": "max. 100",
+  "Show all {n} runners": "Alle {n} Runner zeigen",
+  "How do the points work?": "Wie funktionieren die Punkte?",
+  "Every quest is its own list": "Jede Quest ist eine eigene Liste",
+  "Each weapon is ranked separately. Heroics runs have their own list, and in the older games TA Wiki and Freestyle do too. A runner counts once per list with the best run; equal times share a place.": "Jede Waffe wird für sich gewertet. Heroics-Runs haben eine eigene Liste, bei den älteren Spielen auch TA Wiki und Freestyle. Ein Runner zählt pro Liste einmal mit seinem besten Run; gleiche Zeiten teilen sich den Platz.",
+  "Medal points: little competition = less points": "Medaillenpunkte: wenig Konkurrenz = weniger Punkte",
+  "What a medal is worth depends on how many runners are in the list. As soon as a rival is added, the value goes up by itself.": "Wie viel eine Medaille wert ist, hängt davon ab, wie viele Runner in der Liste stehen. Kommt ein Gegner dazu, steigt der Wert von selbst.",
+  "Runners in the list": "Runner in der Liste",
+  "1 (no rival)": "1 (ohne Gegner)",
+  "3 or more": "3 oder mehr",
+  "Game score: every game counts the same": "Spielwertung: Jedes Spiel zählt gleich viel",
+  "In every game you can get 0 to 100, no matter if it has 9 or 294 quests. The best runner of the game with this weapon is the benchmark: medal points ÷ benchmark × 100. Two limits keep it fair:": "In jedem Spiel gibt es 0 bis 100, egal ob es 9 oder 294 Quests hat. Der Maßstab ist der beste Runner des Spiels mit dieser Waffe: Medaillenpunkte ÷ Maßstab × 100. Zwei Grenzen halten das fair:",
+  "The benchmark is at least {n} medal points (= 3 gold medals with full competition). So a few easy medals in a small game are not enough for 100.": "Der Maßstab ist mindestens {n} Medaillenpunkte (= 3 Goldmedaillen mit voller Konkurrenz). Ein paar leichte Medaillen in einem kleinen Spiel reichen also nicht für 100.",
+  "The benchmark is at most twice the points of the second-best runner. So one runner with a huge lead does not push everyone else down to almost 0. Nobody gets more than 100.": "Der Maßstab ist höchstens doppelt so hoch wie die Punkte des Zweitbesten. Ein Runner mit riesigem Vorsprung drückt so nicht alle anderen auf fast 0. Mehr als 100 bekommt niemand.",
+  "Total = all game scores added up": "Gesamt = alle Spielwertungen zusammen",
+  "Being good in several games pays off. The upload date and the age of a game don't matter. Open betas don't count for the total.": "Wer in mehreren Spielen gut ist, wird belohnt. Upload-Datum und Alter des Spiels sind egal. Open Betas zählen nicht zur Gesamtwertung.",
+  "Example: {n}, place 1 right now": "Beispiel: {n}, aktuell Platz 1",
+  "Number of medals × value of the medal": "Anzahl der Medaillen × Wert der Medaille",
+  "Good to know": "Gut zu wissen",
+  "Runs without a known channel and channels that collect runs of others keep their place and count as rivals, but are not ranked. Unverified MHGU runs don't count. Runners are recognised by their channel name: someone with different names appears more than once, two runners with the same name appear as one.": "Runs ohne bekannten Kanal und Kanäle, die fremde Runs sammeln, behalten ihren Platz und zählen als Gegner, stehen aber nicht in der Rangliste. Unverified-Runs aus MHGU zählen nicht. Runner werden am Kanalnamen erkannt: Wer verschiedene Namen benutzt, steht mehrfach da, zwei Runner mit gleichem Namen erscheinen als einer.",
   "Source: {s}": "Quelle: {s}",
   "not noted": "nicht vermerkt",
   "from the archive, source not noted": "aus dem Archiv, Quelle nicht vermerkt",
@@ -5829,7 +5985,7 @@ function channelTag(r, cls = "ch") {
 
 /* ---------- state ---------- */
 const state = { gameNames: {}, runs: [], quests: [], games: [], updates: [], game: null, view: "table", quest: null, weapon: "GS", depth: 3, hero: "all", metric: "time", sort: "release",
-  wsMode: "updates", trim: 15, wsCol: null, wsRuns: "top3", wsDisp: "bars", wsMinW: 10, wsHero: "no", cat: "std", rule: "", wsRule: "free", style: "all", hofDays: 90, hofScope: "weapon", newestW: [], wfOpen: false };
+  wsMode: "updates", trim: 15, wsCol: null, wsRuns: "top3", wsDisp: "bars", wsMinW: 10, wsHero: "no", cat: "std", rule: "", wsRule: "free", style: "all", hofDays: 90, hofScope: "weapon", hofAll: true, hofMore: false, hofHelp: false, newestW: [], wfOpen: false };
 /* Heroics filter of the active view: Weapon Strength has its own setting (default "No Heroics"), all other views share one (default "All runs") */
 /* Weapon Strength category: "free" = TA Wiki + Freestyle (all runs without Heroics), "ta" = TA Wiki only.
    Only games before the 5th generation have a TA Wiki category, so "ta" is off for title updates of newer games and for betas */
@@ -5843,7 +5999,7 @@ const TRIM_DEFAULT = 15;
 function readHash() {
   const p = new URLSearchParams(location.hash.slice(1));
   return { game: p.get("game"), view: p.get("view"), quest: p.get("quest"), weapon: p.get("weapon"), depth: p.get("top"), hero: p.get("heroics"), cat: p.get("cat"), metric: p.get("bars"), sort: p.get("order"),
-    wsMode: p.get("compare"), trim: p.get("trim"), wsCol: p.get("col"), wsRuns: p.get("runs"), wsDisp: p.get("show"), wsMinW: p.get("minw"), wsRule: p.get("cat"), hofDays: p.get("days"), hofScope: p.get("active"), nw: p.get("w"), lang: p.get("lang"), rule: p.get("rules"), style: p.get("style") };
+    wsMode: p.get("compare"), trim: p.get("trim"), wsCol: p.get("col"), wsRuns: p.get("runs"), wsDisp: p.get("show"), wsMinW: p.get("minw"), wsRule: p.get("cat"), hofDays: p.get("days"), hofScope: p.get("active"), hofOne: p.get("ranking"), nw: p.get("w"), lang: p.get("lang"), rule: p.get("rules"), style: p.get("style") };
 }
 function writeHash() {
   const p = new URLSearchParams();
@@ -5855,6 +6011,7 @@ function writeHash() {
   if (state.view === "hof") {
     if (state.hofDays !== 90) p.set("days", state.hofDays);
     if (state.hofScope !== "weapon") p.set("active", state.hofScope);
+    if (!state.hofAll) p.set("ranking", "game");
   }
   if (state.depth !== 3) p.set("top", state.depth);   // Top 3 is the default
   // Weapon Strength always ignores Heroics runs (no URL parameter needed)
@@ -6037,6 +6194,7 @@ function init() {
   state.wsMinW = Math.min(14, Math.max(4, parseInt(h.wsMinW, 10) || 10));
   state.hofDays = HOF_PERIODS.some(x => String(x[0]) === h.hofDays) ? Number(h.hofDays) : 90;
   state.hofScope = h.hofScope === "all" ? "all" : "weapon";
+  state.hofAll = h.hofOne !== "game";
   state.newestW = String(h.nw || "").split(",").filter(k => W[k]);
   selectGame(state.games.includes(h.game) ? h.game : state.view === "newest" ? busiestGame() : state.games[0], h.quest);
 }
@@ -6440,7 +6598,7 @@ function selectGame(game, wantedQuest) {
     b.setAttribute("aria-label", b.title);
     b.setAttribute("aria-selected", g === game);
     b.dataset.g = g;
-    b.onclick = () => { if (g !== state.game) gcEvent("game-" + g, "Game: " + g); selectGame(g); };
+    b.onclick = () => { if (g !== state.game) gcEvent("game-" + g, "Game: " + g); if (state.view === "hof") { state.hofAll = false; state.hofMore = false; } selectGame(g); };
     nav.append(b);
   }
   // phones: all games at once – full games in the first row, open betas in a second row after an "OBT" label
@@ -6582,8 +6740,9 @@ function renderSidebar() {
     const g = document.createElement("div"); g.className = "side-group";
     g.innerHTML = `<h2>${tr("Weapons")}</h2>`;
     const ul = document.createElement("ul"); ul.className = "side-list weapons";
-    const gameRuns = state.runs.filter(r => r.game === state.game);
-    for (const [k, en, jp] of gameWeapons(state.game)) {
+    const every = state.view === "hof" && state.hofAll;
+    const gameRuns = state.runs.filter(r => every ? !/\u03b2/.test(r.game) : r.game === state.game);
+    for (const [k, en, jp] of every ? WEAPONS.filter(x => !EXTRA_WEAPONS.has(x[0])) : gameWeapons(state.game)) {
       const n = gameRuns.filter(r => r.weapon === k).length;
       const b = document.createElement("button");
       b.className = "side-btn"; b.dataset.key = k;
@@ -6741,6 +6900,11 @@ function render() {
   if (PHONE.matches && state.view === "table") state.view = "quest";   // Overview is for computers only (old links, turned phone)
   paintGame();
   if (state.wsAuto) state.wsMode = wsDefault();
+  // Hall of Fame of all games: all 14 weapons, no game tab is active; other views need a weapon of the selected game
+  const hofEvery = state.view === "hof" && state.hofAll;
+  if (hofEvery ? EXTRA_WEAPONS.has(state.weapon) : state.game && !gameWeapons(state.game).some(([k]) => k === state.weapon)) state.weapon = hofEvery ? "GS" : gameWeapons(state.game)[0][0];
+  document.querySelectorAll("#games .game-tab").forEach(b => b.setAttribute("aria-selected", String(!hofEvery && b.dataset.g === state.game)));
+  document.body.classList.toggle("hof-every", hofEvery);
   syncControls();
   renderSidebar();
   writeHash();
@@ -6765,12 +6929,12 @@ function render() {
   // By quest: monster icon + full quest name in the pinned bar
   // second row of the pinned bar: game logo, then the quest (By quest) or the game's name (other views)
   // Weapon Strength by title / OBT: the game of the picked column, not the one of the game tabs
-  const barGame = state.view === "strength" && state.wsShown != null ? state.wsShown : state.game;
+  const barGame = hofEvery ? "" : state.view === "strength" && state.wsShown != null ? state.wsShown : state.game;
   const qq = document.getElementById("qbQuest"), qt = document.getElementById("qbQText");
   if (qq && qt) {
     const q = state.view === "quest" && state.quests.find(x => x.game === state.game && x.quest === state.quest);
-    const key = (q ? q.game + "|" + q.quest : "g|" + barGame + "|" + state.wsMode) + "|" + LANG;
-    if (qt.dataset.k !== key) { qt.dataset.k = key; qt.innerHTML = q ? monsterIcons(q, "qbq") + `<span>${esc(qn(q))}</span>` : `<span>${esc(barGame ? gameName(barGame) : tr(state.wsMode === "obt" ? "Weapon Strength · open betas" : "Weapon Strength · all titles"))}</span>`; }
+    const key = (q ? q.game + "|" + q.quest : "g|" + barGame + "|" + state.wsMode + hofEvery) + "|" + LANG;
+    if (qt.dataset.k !== key) { qt.dataset.k = key; qt.innerHTML = q ? monsterIcons(q, "qbq") + `<span>${esc(qn(q))}</span>` : `<span>${esc(barGame ? gameName(barGame) : tr(hofEvery ? "All games" : state.wsMode === "obt" ? "Weapon Strength · open betas" : "Weapon Strength · all titles"))}</span>`; }
     qq.hidden = !state.game;
   }
   // game logo in the pinned bar (only rebuilt when the game changes)
@@ -7150,53 +7314,84 @@ function renderTableView() {
 }
 
 /* ---------- view 6: Hall of Fame ----------
-   Medal table: for the selected game and weapon, every quest awards 🥇🥈🥉 to the 3 fastest runners
-   (YouTube channel, column H). Heroics and non-Heroics runs count together. Each runner counts once
-   per quest with their best run; equal times share a place. Runs without channel take their place
-   but are not listed. Sorted by total medals, then gold, silver, bronze.
+   Ranking over all games (or one game) for the picked weapon; runners = YouTube channel (column H).
    Most active runners: number of videos uploaded in the chosen period (placings ignored). */
 const HOF_PERIODS = [[30, "30 days"], [90, "90 days"], [365, "1 year"], [0, "All time"]];
 const runnerKey = r => r.channel ? (r.channelFull || r.channel).toLowerCase() : "";
-function hofMedals(game, weapon) {
-  const table = new Map();   // key -> { name, full, m: [g, s, b], quests: [[] , [], []] }
+/* channels that collect runs of other people: they keep their place in the list, but are not ranked themselves */
+const HOF_COLLECTORS = new Set(["archive", "archiv"]);
+/* Points: every quest + category is an own list. Medal points depend on the number of runners in that list,
+   the game score (0–100) makes all games equally important, the total is the sum of all game scores (without betas). */
+const HOF_PTS = [[1], [3, 1], [5, 3, 1]];   // 1 runner, 2 runners, 3 or more
+const HOF_MIN = 15;                          // medal points needed for 100, even if the best runner has fewer (3 golds with full competition)
+const hofGames = () => state.games.filter(g => !/\u03b2/.test(g));
+const hofRound = n => Math.round(n);
+const hofCat = r => OLD_CATS[r.game] ? oldCat(r) : heroUntracked(r.game) === "beta" ? runCat(r) : r.heroics ? "hero" : "std";
+function hofGame(game, weapon) {
+  const lists = new Map(), names = new Map(questsOf(game).map(q => [q.quest, q]));
+  for (const r of state.runs) {
+    if (r.game !== game || r.weapon !== weapon || !names.has(r.quest)) continue;
+    const c = hofCat(r);
+    if (c === "unv") continue;
+    const k = r.quest + "|" + c;
+    if (!lists.has(k)) lists.set(k, []);
+    lists.get(k).push(r);
+  }
+  const table = new Map();
   let unknown = 0;
-  const quests = questsOf(game);
-  for (const q of quests) {
-    const runs = state.runs.filter(r => r.game === game && r.quest === q.quest && r.weapon === weapon).sort(bySpeed);
+  for (const runs of lists.values()) {
     // best run per runner; runs without channel stay as separate entries
     const seen = new Set(), entries = [];
-    for (const r of runs) {
+    for (const r of runs.sort(bySpeed)) {
       const k = runnerKey(r);
       if (k && seen.has(k)) continue;
       if (k) seen.add(k);
       entries.push(r);
     }
+    const n = Math.min(3, entries.length), c = hofCat(entries[0]);
     let place = 0;
     entries.forEach((r, i) => {
       place = i && r.sec === entries[i - 1].sec ? place : i + 1;
-      if (place > 3) return;
+      const pts = HOF_PTS[n - 1][place - 1];
+      if (!pts) return;
       const k = runnerKey(r);
-      if (!k) { unknown++; return; }
-      if (!table.has(k)) table.set(k, { name: r.channel, full: r.channelFull, m: [0, 0, 0], quests: [[], [], []] });
+      if (!k || HOF_COLLECTORS.has(k)) { unknown++; return; }
+      if (!table.has(k)) table.set(k, { k, name: r.channel, full: r.channelFull, m: [0, 0, 0], quests: [[], [], []], pts: 0, by: {} });
       const t = table.get(k);
-      t.m[place - 1]++; t.quests[place - 1].push(qn(q));
+      t.m[place - 1]++; t.pts += pts;
+      t.quests[place - 1].push(qn(names.get(r.quest)) + (c === "hero" ? " (Heroics)" : c === "nonta" ? " (Freestyle)" : ""));
+      t.by[place + "|" + pts] = (t.by[place + "|" + pts] || 0) + 1;
     });
   }
-  const list = [...table.values()].map(t => ({ ...t, total: t.m[0] + t.m[1] + t.m[2] }))
-    .sort((a, b) => b.total - a.total || b.m[0] - a.m[0] || b.m[1] - a.m[1] || b.m[2] - a.m[2] || a.name.localeCompare(b.name));
+  const list = [...table.values()].sort((a, b) => b.pts - a.pts || b.m[0] - a.m[0] || b.m[1] - a.m[1] || b.m[2] - a.m[2] || a.name.localeCompare(b.name));
+  // 100 = the best runner, but at least HOF_MIN and at most twice the second (one outlier must not flatten everybody else)
+  const best = list[0] ? list[0].pts : 0, second = list[1] ? list[1].pts : 0;
+  const ref = Math.max(HOF_MIN, Math.min(best, 2 * second));
   list.forEach((t, i) => {
     const p = list[i - 1];
-    t.pos = p && p.total === t.total && p.m.join() === t.m.join() ? p.pos : i + 1;
+    t.score = Math.min(100, t.pts / ref * 100);
+    t.pos = p && p.pts === t.pts && p.m.join() === t.m.join() ? p.pos : i + 1;
   });
-  return { list, unknown, quests: quests.length };
+  return { game, list, unknown, ref, best, second, lists: lists.size };
+}
+function hofTotal(weapon) {
+  const res = hofGames().map(g => hofGame(g, weapon)), all = new Map();
+  for (const x of res) for (const t of x.list) {
+    if (!all.has(t.k)) all.set(t.k, { k: t.k, name: t.name, full: t.full, games: {}, total: 0 });
+    const a = all.get(t.k);
+    a.games[x.game] = t; a.total += t.score;
+  }
+  const list = [...all.values()].sort((a, b) => hofRound(b.total) - hofRound(a.total) || Object.keys(b.games).length - Object.keys(a.games).length || b.total - a.total || a.name.localeCompare(b.name));
+  list.forEach((t, i) => { const p = list[i - 1]; t.pos = p && hofRound(p.total) === hofRound(t.total) ? p.pos : i + 1; });
+  return { res, list, unknown: res.reduce((s, x) => s + x.unknown, 0) };
 }
 function hofActive(game, weapon, days) {
   const since = days ? new Date(Date.now() - days * 864e5).toISOString().slice(0, 10) : "";
   const map = new Map();
   for (const r of state.runs) {
-    if (r.game !== game || (weapon && r.weapon !== weapon)) continue;
+    if ((game && r.game !== game) || (weapon && r.weapon !== weapon)) continue;
     const k = runnerKey(r);
-    if (!k || !/^\d{4}-\d\d-\d\d$/.test(r.date || "") || (since && r.date < since)) continue;
+    if (!k || HOF_COLLECTORS.has(k) || !/^\d{4}-\d\d-\d\d$/.test(r.date || "") || (since && r.date < since)) continue;
     if (!map.has(k)) map.set(k, { name: r.channel, full: r.channelFull, videos: new Set(), last: "" });
     const t = map.get(k);
     t.videos.add(r.video || r.quest + "|" + r.weapon + "|" + r.time);
@@ -7259,26 +7454,70 @@ function renderPostsView() {
       }).join("") + `</tbody></table>` : `<p class="posts-none">${tr("No posts yet.")}</p>`) + `</div>`;
   el.querySelectorAll(".posts-filter button").forEach(b => b.onclick = () => { state.postGame = b.dataset.g; renderPostsView(); });
 }
+const HOF_ROWS = 50;
+const hofLogo = g => { const [first, ...next] = gameLogoSrcs(g); return `<img class="hlogo" src="${esc(first)}" data-next="${esc(next.join("|"))}" alt="${esc(g)}" onerror="monsterIconError(this)">`; };
+/* "🥇 3 × 5 + 🥈 1 × 3 = 18 points → 18 ÷ 27 × 100 = 67" */
+function hofCalc(t, x) {
+  const parts = Object.entries(t.by).sort((a, b) => a[0][0] - b[0][0] || b[0].slice(2) - a[0].slice(2))
+    .map(([k, n]) => `<span class="hc">${medalImg(+k[0])} ${n} × ${k.slice(2)}</span>`).join(" + ");
+  return `${parts} = <b>${trn(t.pts, "{n} medal point", "{n} medal points")}</b> <span class="hc">→ ${t.pts} ÷ ${x.ref} × 100 = <b>${hofRound(t.pts / x.ref * 100)}</b>${t.pts > x.ref ? ` <span class="hc">(${tr("max. 100")})</span>` : ""}</span>`;
+}
+function hofHelp(tot, one) {
+  const ex = tot ? tot.list[0] : one && one.list[0];
+  const lines = !ex ? "" : tot
+    ? tot.res.filter(x => ex.games[x.game]).map(x => `<li>${hofLogo(x.game)}<span>${hofCalc(ex.games[x.game], x)}</span></li>`).join("")
+    : `<li>${hofLogo(one.game)}<span>${hofCalc(ex, one)}</span></li>`;
+  const row = (l, a) => `<tr><td>${tr(l)}</td>${[0, 1, 2].map(i => `<td>${a[i] || "–"}</td>`).join("")}</tr>`;
+  return `<details class="hof-help"${state.hofHelp ? " open" : ""}><summary>${tr("How do the points work?")}</summary><div class="hh">
+    <h4>1. ${tr("Every quest is its own list")}</h4>
+    <p>${tr("Each weapon is ranked separately. Heroics runs have their own list, and in the older games TA Wiki and Freestyle do too. A runner counts once per list with the best run; equal times share a place.")}</p>
+    <h4>2. ${tr("Medal points: little competition = less points")}</h4>
+    <p>${tr("What a medal is worth depends on how many runners are in the list. As soon as a rival is added, the value goes up by itself.")}</p>
+    <table><thead><tr><th>${tr("Runners in the list")}</th><th>${medalImg(1)}</th><th>${medalImg(2)}</th><th>${medalImg(3)}</th></tr></thead><tbody>
+      ${row("1 (no rival)", HOF_PTS[0])}${row("2", HOF_PTS[1])}${row("3 or more", HOF_PTS[2])}</tbody></table>
+    <h4>3. ${tr("Game score: every game counts the same")}</h4>
+    <p>${tr("In every game you can get 0 to 100, no matter if it has 9 or 294 quests. The best runner of the game with this weapon is the benchmark: medal points ÷ benchmark × 100. Two limits keep it fair:")}</p>
+    <ul><li>${tr("The benchmark is at least {n} medal points (= 3 gold medals with full competition). So a few easy medals in a small game are not enough for 100.", { n: HOF_MIN })}</li>
+    <li>${tr("The benchmark is at most twice the points of the second-best runner. So one runner with a huge lead does not push everyone else down to almost 0. Nobody gets more than 100.")}</li></ul>
+    <h4>4. ${tr("Total = all game scores added up")}</h4>
+    <p>${tr("Being good in several games pays off. The upload date and the age of a game don't matter. Open betas don't count for the total.")}</p>
+    ${ex ? `<h4>${tr("Example: {n}, place 1 right now", { n: `<b>${esc(ex.name)}</b>` })}</h4><p>${tr("Number of medals × value of the medal")}:</p><ul class="hx">${lines}</ul>${tot ? `<p>${tr("Total")}: <b>${hofRound(ex.total)}</b></p>` : ""}` : ""}
+    <h4>${tr("Good to know")}</h4>
+    <p>${tr("Runs without a known channel and channels that collect runs of others keep their place and count as rivals, but are not ranked. Unverified MHGU runs don't count. Runners are recognised by their channel name: someone with different names appears more than once, two runners with the same name appear as one.")}</p></div></details>`;
+}
 function renderHallOfFame() {
-  const w = W[state.weapon], game = state.game;
+  const w = W[state.weapon], all = state.hofAll, game = state.game;
   const gname = gameName(game), wname = wn(w.k);
+  const tot = all ? hofTotal(w.k) : null, one = all ? null : hofGame(game, w.k);
   document.getElementById("boardTitle").innerHTML =
     `<h2 class="with-icon">${weaponIcon(w.k, "big")}<span>${tr("Hall of Fame")} · ${esc(wname)}</span></h2>` +
-    `<p>${tr("{g}: every quest awards {m} to the 3 fastest runners with this weapon.", { g: esc(gname), m: medalImg(1) + medalImg(2) + medalImg(3) })}</p>`;
-  const med = hofMedals(game, w.k);
-  setNote([tr("Heroics and non-Heroics runs count together. Each runner counts once per quest (best run); equal times share a place. Runners are taken from the YouTube channel.") +
-    (med.unknown ? " " + trn(med.unknown, "{n} medal went to a run without a known channel and is not listed.", "{n} medals went to runs without a known channel and are not listed.") : "")]);
+    `<p>${all ? tr("All games in one ranking. Every game gives up to 100 points, medals with few rivals are worth less.") : tr("{g}: medals with few rivals are worth less.", { g: esc(gname) })}</p>`;
+  setNote([]);
 
-  const medalCell = (n, i) => `<td class="m${n ? "" : " zero"}">${n || "–"}</td>`;
+  const bar = `<div class="hofbar" role="group" aria-label="${esc(tr("Game"))}"><button type="button" data-g="" aria-pressed="${all}"><img class="hlogo" src="${UI_DIR}hall-of-fame.png" alt="" onerror="this.remove()"><span>${tr("All games")}</span></button>` +
+    hofGames().map(g => `<button type="button" data-g="${esc(g)}" aria-pressed="${!all && g === game}" title="${esc(gameName(g))}" aria-label="${esc(gameName(g))}">${hofLogo(g)}<span>${esc(g)}</span></button>`).join("") + `</div>`;
+
+  const src = all ? tot : one, list = src.list, shown = state.hofMore ? list : list.slice(0, HOF_ROWS);
+  const nameTd = t => `<td class="nm"${t.full && t.full !== t.name ? ` title="${esc(t.full)}"` : ""}><button type="button" class="hname" aria-expanded="false">${esc(t.name)}</button>`;
   const tip = t => [0, 1, 2].filter(i => t.quests[i].length).map(i => MEDALS[i + 1] + " " + t.quests[i].join(", ")).join("\n");
-  const medalsHtml = med.list.length
-    ? `<table class="medals"><thead><tr><th></th><th class="l">${tr("Runner")}</th><th><span class="medal">${medalImg(1)}</span></th><th><span class="medal">${medalImg(2)}</span></th><th><span class="medal">${medalImg(3)}</span></th><th>${tr("Total")}</th></tr></thead><tbody>` +
-      med.list.map(t => `<tr class="p${t.pos}"><td class="pos">${t.pos}</td>` +
-        `<td class="nm" title="${esc((t.full && t.full !== t.name ? t.full + "\n" : "") + tip(t))}">${esc(t.name)}</td>` +
-        t.m.map(medalCell).join("") + `<td class="tot">${t.total}</td></tr>`).join("") + `</tbody></table>`
-    : `<p class="hof-none">${tr("No medals yet for {w} in {g}.", { w: esc(wname), g: esc(gname) })}</p>`;
+  let body = "", head = "";
+  if (all) {
+    const games = hofGames().filter(g => gameWeapons(g).some(([k]) => k === w.k));
+    head = `<th></th><th class="l">${tr("Runner")}</th><th>${tr("Total")}</th>` + games.map(g => `<th class="gc"><button type="button" data-g="${esc(g)}" title="${esc(gameName(g))}">${hofLogo(g)}</button></th>`).join("");
+    body = shown.map(t => `<tr class="p${t.pos}" data-k="${esc(t.k)}"><td class="pos">${t.pos}</td>${nameTd(t)}` +
+      `<span class="hchips">${games.filter(g => t.games[g]).map(g => `<span>${hofLogo(g)}${hofRound(t.games[g].score)}</span>`).join("")}</span></td>` +
+      `<td class="tot">${hofRound(t.total)}</td>` +
+      games.map(g => { const x = t.games[g]; return x ? `<td class="gc${x.pos === 1 ? " top" : ""}" title="${esc(gameName(g) + "\n" + tip(x))}">${hofRound(x.score)}</td>` : `<td class="gc zero">–</td>`; }).join("") + `</tr>`).join("");
+  } else {
+    head = `<th></th><th class="l">${tr("Runner")}</th>${[1, 2, 3].map(i => `<th><span class="medal">${medalImg(i)}</span></th>`).join("")}<th>${tr("Medal points")}</th><th>${tr("Score")}</th>`;
+    body = shown.map(t => `<tr class="p${t.pos}" data-k="${esc(t.k)}"><td class="pos">${t.pos}</td>${nameTd(t)}</td>` +
+      t.m.map((n, i) => `<td class="m${n ? "" : " zero"}"${n ? ` title="${esc(t.quests[i].join(", "))}"` : ""}>${n || "–"}</td>`).join("") + `<td class="m">${t.pts}</td><td class="tot">${hofRound(t.score)}</td></tr>`).join("");
+  }
+  const table = list.length ? `<table class="medals${all ? " hall" : ""}"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>` +
+      (list.length > shown.length ? `<button type="button" class="hof-more" id="hofMore">${tr("Show all {n} runners", { n: fmtNum(list.length) })}</button>` : "")
+    : `<p class="hof-none">${tr("No medals yet for {w} in {g}.", { w: esc(wname), g: esc(all ? tr("All games") : gname) })}</p>`;
 
-  const act = hofActive(game, state.hofScope === "all" ? null : w.k, state.hofDays);
+  const act = hofActive(all ? null : game, state.hofScope === "all" ? null : w.k, state.hofDays);
   const max = Math.max(1, ...act.map(t => t.n));
   const period = tr((HOF_PERIODS.find(x => x[0] === state.hofDays) || HOF_PERIODS[1])[1]);
   const actHtml = act.length
@@ -7288,10 +7527,10 @@ function renderHallOfFame() {
         `<span class="n" title="${esc(trn(t.n, "{n} video", "{n} videos"))}">${t.n}</span></div>`).join("")
     : `<p class="hof-none">${state.hofDays ? tr("No uploads in the last {p}.", { p: esc(period) }) : tr("No uploads with a known date.")}</p>`;
 
-  document.getElementById("table").innerHTML = `<div class="hof">
-    <section class="hof-card"><h3>${tr("Medal table")}</h3>
-      <p class="hsub">${trn(med.quests, "{qs} · up to {n} medal of each colour per runner · most medals first", "{qs} · up to {n} medals of each colour per runner · most medals first", { qs: trn(med.quests, "{n} quest", "{n} quests") })}</p>
-      ${medalsHtml}</section>
+  document.getElementById("table").innerHTML = bar + `<div class="hof${all ? " all" : ""}">
+    <section class="hof-card"><h3>${tr(all ? "Ranking of all games" : "Medal table")}</h3>
+      <p class="hsub">${tr("Tap a name to see how the points were made.")}</p>
+      ${hofHelp(tot, one)}${table}</section>
     <section class="hof-card"><h3>${tr("Most active runners")}</h3>
       <p class="hsub">${tr("Videos uploaded {when}, placings ignored, {scope}.", { when: state.hofDays ? tr("in the last {p}", { p: esc(period) }) : tr("in total"), scope: state.hofScope === "all" ? tr("all weapons") : tr("{w} only", { w: esc(wname) }) })}</p>
       <div class="seg" role="group" aria-label="${esc(tr("Period"))}" id="hofDaysSeg">${HOF_PERIODS.map(([d, l]) =>
@@ -7300,6 +7539,22 @@ function renderHallOfFame() {
         <button data-scope="weapon" aria-pressed="${state.hofScope === "weapon"}">${esc(wname)}</button>
         <button data-scope="all" aria-pressed="${state.hofScope === "all"}">${tr("All weapons")}</button></div>
       ${actHtml}</section></div>`;
+  const box = document.getElementById("table");
+  box.querySelectorAll(".hofbar button, .hall th button").forEach(b => b.onclick = () => {
+    state.hofMore = false; state.hofAll = !b.dataset.g;
+    if (b.dataset.g && b.dataset.g !== state.game) selectGame(b.dataset.g); else render();
+  });
+  box.querySelector(".hof-help").addEventListener("toggle", e => { state.hofHelp = e.target.open; });
+  const more = document.getElementById("hofMore");
+  if (more) more.onclick = () => { state.hofMore = true; render(); };
+  box.querySelectorAll(".hname").forEach(b => b.onclick = () => {
+    const row = b.closest("tr"), open = row.nextElementSibling && row.nextElementSibling.classList.contains("hx-row");
+    b.setAttribute("aria-expanded", String(!open));
+    if (open) { row.nextElementSibling.remove(); return; }
+    const t = list.find(x => x.k === row.dataset.k);
+    const lines = all ? tot.res.filter(x => t.games[x.game]).map(x => `<li>${hofLogo(x.game)}<span>${hofCalc(t.games[x.game], x)}</span></li>`).join("") : `<li>${hofLogo(game)}<span>${hofCalc(t, one)}</span></li>`;
+    row.insertAdjacentHTML("afterend", `<tr class="hx-row"><td colspan="${row.children.length}"><ul class="hx">${lines}</ul></td></tr>`);
+  });
   document.querySelectorAll("#hofDaysSeg button").forEach(b => b.onclick = () => { state.hofDays = Number(b.dataset.days); render(); });
   document.querySelectorAll("#hofScopeSeg button").forEach(b => b.onclick = () => { state.hofScope = b.dataset.scope; render(); });
 }
@@ -8424,6 +8679,10 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V289", when: "25.12.2026 21:35", items: [
+    "Hall of Fame across all games: one ranking per weapon with the runners on the left and all games at the top. The game bar switches between all games and a single game.",
+    "New points: medals with few rivals are worth less, and every game gives up to 100 points, no matter how many quests it has. \"How do the points work?\" explains it step by step with a live example; a click on a name shows the calculation of that runner.",
+    "Heroics, TA Wiki and Freestyle now have separate medals. Channels that only collect runs of others are no longer ranked. Most active runners also works across all games." ] },
   { v: "V288", when: "25.12.2026 20:49", items: [
     "The source of a run is now shown: older games mark runs that are not from the main record list – submitted by a visitor or added later by Fox – with a small icon, explained below the table.",
     "In all games the source is also in the tooltip of the runner name, if it is noted (PC)." ] },
@@ -9191,6 +9450,7 @@ const RELEASES = [
   { ver: "4.10", from: 284, title: "New game: Monster Hunter 3 Ultimate & Freestyle in Weapon Strength" },
   { ver: "4.10.1", from: 285, title: "Credits for Rise, Sunbreak and Wilds" },
   { ver: "4.11", from: 288, title: "Source of every run" },
+  { ver: "4.12", from: 289, title: "Hall of Fame across all games" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
