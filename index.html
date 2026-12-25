@@ -6622,7 +6622,7 @@ function selectGame(game, wantedQuest) {
     b.setAttribute("aria-label", b.title);
     b.setAttribute("aria-selected", g === game);
     b.dataset.g = g;
-    b.onclick = () => { if (g !== state.game) gcEvent("game-" + g, "Game: " + g); if (state.view === "hof") { state.hofAll = false; state.hofMore = false; } selectGame(g); };
+    b.onclick = () => { if (g !== state.game) gcEvent("game-" + g, "Game: " + g); if (state.view === "hof") { state.hofAll = true; state.hofMore = false; } selectGame(g); };
     nav.append(b);
   }
   // phones: all games at once – full games in the first row, open betas in a second row after an "OBT" label
@@ -6924,10 +6924,13 @@ function render() {
   if (PHONE.matches && state.view === "table") state.view = "quest";   // Overview is for computers only (old links, turned phone)
   paintGame();
   if (state.wsAuto) state.wsMode = wsDefault();
-  // Hall of Fame of all games: all 14 weapons, no game tab is active; other views need a weapon of the selected game
+  // Hall of Fame of all games: all 14 weapons; other views need a weapon of the selected game
+  // "All games" is always the default: opening the Hall of Fame or using the game tabs goes back to it, one game only via its own bar
+  if (state.view === "hof" && state.lastView && state.lastView !== "hof") { state.hofAll = true; state.hofMore = false; }
+  state.lastView = state.view;
   const hofEvery = state.view === "hof" && state.hofAll;
   if (hofEvery ? EXTRA_WEAPONS.has(state.weapon) : state.game && !gameWeapons(state.game).some(([k]) => k === state.weapon)) state.weapon = hofEvery ? "GS" : gameWeapons(state.game)[0][0];
-  document.querySelectorAll("#games .game-tab").forEach(b => b.setAttribute("aria-selected", String(!hofEvery && b.dataset.g === state.game)));
+  document.querySelectorAll("#games .game-tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.g === state.game)));
   document.body.classList.toggle("hof-every", hofEvery);
   syncControls();
   renderSidebar();
@@ -7594,7 +7597,7 @@ function renderHallOfFame() {
   setNote([]);
 
   const bar = `<div class="hofbar" role="group" aria-label="${esc(tr("Game"))}"><button type="button" data-g="" aria-pressed="${all}"><img class="hlogo" src="${UI_DIR}hall-of-fame.png" alt="" onerror="this.remove()"><span>${tr("All games")}</span></button>` +
-    hofGames().map(g => `<button type="button" data-g="${esc(g)}" aria-pressed="${!all && g === game}" title="${esc(gameName(g))}" aria-label="${esc(gameName(g))}">${hofLogo(g)}<span>${esc(g)}</span></button>`).join("") + `</div>`;
+    [...hofGames(), ...(/\u03b2/.test(game) ? [game] : [])].map(g => `<button type="button" data-g="${esc(g)}" aria-pressed="${!all && g === game}" title="${esc(gameName(g))}" aria-label="${esc(gameName(g))}">${hofLogo(g)}<span>${esc(g)}</span></button>`).join("") + `</div>`;
 
   const src = all ? tot : one, list = src.list, shown = state.hofMore ? list : list.slice(0, HOF_ROWS);
   const nameTd = t => `<td class="nm"${t.full && t.full !== t.name ? ` title="${esc(t.full)}"` : ""}>${runnerLink(t.k, t.name)}<button type="button" class="hname" aria-expanded="false">${esc(t.name)}</button>`;
@@ -8778,6 +8781,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V292", when: "25.12.2026 21:57", items: [
+    "Hall of Fame: \"All games\" is always the default, also after switching the game at the top. A single game is only picked in the bar of the Hall of Fame." ] },
   { v: "V291", when: "25.12.2026 21:52", items: [
     "Hall of Fame: runners of the record wikis with a Niconico and a YouTube channel are counted as one runner again." ] },
   { v: "V290", when: "25.12.2026 21:46", items: [
@@ -9557,6 +9562,7 @@ const RELEASES = [
   { ver: "4.12", from: 289, title: "Hall of Fame across all games" },
   { ver: "4.13", from: 290, title: "Hall of Fame: links to the runners" },
   { ver: "4.13.1", from: 291, title: "Hall of Fame: runners with two channels" },
+  { ver: "4.13.2", from: 292, title: "Hall of Fame: All games is always the default" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
