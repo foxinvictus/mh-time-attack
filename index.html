@@ -1229,6 +1229,7 @@
     box-shadow: 0 0 0 1.5px rgba(0,0,0,.35); }
   .acc-dot.acc-hi { background: #3fbf6a; } .acc-dot.acc-mid { background: #e2b23a; } .acc-dot.acc-lo { background: #ef6a55; }
   .wsb .val { white-space: nowrap; }
+  .dg { display: inline-block; width: .47em; text-align: center; } .tv .dg { width: .5em; }
   .acc-pill.acc-hi { color: #3fbf6a; } .acc-pill.acc-mid { color: #e2b23a; } .acc-pill.acc-lo { color: #ef6a55; }
   .wsb .fill { height: 100%; border-radius: 4px; transition: width .4s ease; }
   .wsb .val { font: 700 19px/1 "Barlow Condensed", sans-serif; text-align: right; }
@@ -2329,8 +2330,8 @@
           <button data-metric="ratio" aria-pressed="false" title="Average best time of all weapons ÷ this time. 1.00 = average, higher = faster">Ratio</button>
         </div>
         <div class="seg" role="group" aria-label="Compare" id="wsModeSeg" hidden>
-          <button data-wsmode="updates" aria-pressed="true" title="Title updates of the selected game">By update</button>
-          <button data-wsmode="titles" aria-pressed="false" title="All full games side by side">By title</button>
+          <button data-wsmode="titles" aria-pressed="true" title="All full games side by side">By title</button>
+          <button data-wsmode="updates" aria-pressed="false" title="Title updates of the selected game">By update</button>
           <button data-wsmode="obt" aria-pressed="false" title="All open beta tests side by side">By OBT</button>
         </div>
         <div class="wsr-wrap" id="wsRunsSeg" hidden>
@@ -2676,7 +2677,7 @@ const W = Object.fromEntries(WEAPONS.map(([k, en, jp], i) => [k, { k, en, jp, ko
    (with {placeholders}) to Japanese. Missing entries simply stay English.
    ========================================================= */
 const JA = {
-  "Borders are normally at +1.25, +0.75, +0.25, −0.25, −1 and −2. F is only for real outliers: more than 2 σ below the middle weapon. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "境界は通常 +1.25、+0.75、+0.25、−0.25、−1、−2。Fは本当の外れ値だけ：中央の武器より2σを超えて下。ほぼ同じ強さの武器（zの差が0.2未満）を分けてしまう場合は、境界を近くのはっきりした隙間に移動します（最大0.25 z）。",
+  "Borders are normally at +1.25, +0.75, +0.25, −0.25, −1 and −2. F is only for real outliers. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "境界は通常 +1.25、+0.75、+0.25、−0.25、−1、−2。Fは本当の外れ値だけ。ほぼ同じ強さの武器（zの差が0.2未満）を分けてしまう場合は、境界を近くのはっきりした隙間に移動します（最大0.25 z）。",
   "Want to share it? Please use <b>“Save image” or “Share”</b> – <b>no cropped screenshots</b>, otherwise the calculation and settings are missing.": "シェアするときは<b>「画像を保存」または「共有」</b>を使ってください。<b>切り抜いたスクリーンショットはご遠慮ください</b>（計算方法と設定が分からなくなります）。",
   "Tap to change": "タップで変更", "Click to change": "クリックで変更", "Thin bar = DPS compared with the fastest run of the quest": "細いバー＝クエスト最速記録と比べたDPS", "Uploaded": "投稿日",
   "How is this calculated?": "計算方法",
@@ -2775,7 +2776,8 @@ const JA = {
   "F tier only for real outliers": "Fティアは本当の外れ値だけ",
   "Simpler tier and ranking images": "ティア・ランキング画像をシンプルに",
   "Balance and runner count in Weapon Strength": "武器の強さにバランスと走者数を表示",
-  "S also needs a ratio of at least 1.20, F at most 0.80 (±0.02 next to an S or F weapon)": "Sはレシオ1.20以上、Fは0.80以下も条件（S・F武器との差が0.02以内なら同じティア）",
+  "Weapon Strength starts with “By title”": "武器の強さは「タイトル別」から表示",
+  "S also needs ratio ≥ 1.20, F ≤ 0.80 (±0.02 next to an S or F weapon) · Last place: F from z ≤ −1.25 if it is at least 0.08 behind the next weapon": "Sはレシオ ≥ 1.20、Fは ≤ 0.80 も条件（S・F武器との差が0.02以内なら同じティア）・最下位：z ≤ −1.25 で次の武器より0.08以上低ければF",
   "very well balanced": "バランスがとても良い",
   "well balanced": "バランスが良い",
   "unevenly balanced": "バランスにばらつきあり",
@@ -3160,7 +3162,7 @@ const JA = {
 };
 /* Korean: same keys as JA (English text → Korean). Quest and monster names stay English. */
 const KO = {
-  "Borders are normally at +1.25, +0.75, +0.25, −0.25, −1 and −2. F is only for real outliers: more than 2 σ below the middle weapon. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "경계는 보통 +1.25, +0.75, +0.25, −0.25, −1, −2입니다. F는 진짜 이상치만: 가운데 무기보다 2σ 넘게 아래. 거의 같은 무기(z 차이 0.2 미만)를 갈라놓게 되면 경계를 가까운 뚜렷한 틈으로 옮깁니다(최대 0.25 z).",
+  "Borders are normally at +1.25, +0.75, +0.25, −0.25, −1 and −2. F is only for real outliers. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "경계는 보통 +1.25, +0.75, +0.25, −0.25, −1, −2입니다. F는 진짜 이상치만. 거의 같은 무기(z 차이 0.2 미만)를 갈라놓게 되면 경계를 가까운 뚜렷한 틈으로 옮깁니다(최대 0.25 z).",
   "Want to share it? Please use <b>“Save image” or “Share”</b> – <b>no cropped screenshots</b>, otherwise the calculation and settings are missing.": "공유하려면 <b>'이미지 저장' 또는 '공유'</b>를 사용해 주세요 – <b>잘라낸 스크린샷은 삼가 주세요</b>. 계산 방식과 설정이 빠지게 됩니다.",
   "Tap to change": "탭하여 변경", "Click to change": "클릭하여 변경", "Thin bar = DPS compared with the fastest run of the quest": "가는 막대 = 퀘스트 최고 기록 대비 DPS", "Uploaded": "업로드일",
   "How is this calculated?": "어떻게 계산하나요?",
@@ -3257,7 +3259,8 @@ const KO = {
   "F tier only for real outliers": "F 티어는 진짜 이상치만",
   "Simpler tier and ranking images": "더 간단한 티어·순위 이미지",
   "Balance and runner count in Weapon Strength": "무기 강도에 밸런스와 러너 수 표시",
-  "S also needs a ratio of at least 1.20, F at most 0.80 (±0.02 next to an S or F weapon)": "S는 비율 1.20 이상, F는 0.80 이하도 필요 (S·F 무기와 0.02 이내면 같은 티어)",
+  "Weapon Strength starts with “By title”": "무기 강도가 “타이틀별”로 시작",
+  "S also needs ratio ≥ 1.20, F ≤ 0.80 (±0.02 next to an S or F weapon) · Last place: F from z ≤ −1.25 if it is at least 0.08 behind the next weapon": "S는 비율 ≥ 1.20, F는 ≤ 0.80도 필요 (S·F 무기와 0.02 이내면 같은 티어) · 최하위: z ≤ −1.25이고 다음 무기보다 0.08 이상 낮으면 F",
   "very well balanced": "밸런스 매우 좋음",
   "well balanced": "밸런스 좋음",
   "unevenly balanced": "밸런스 고르지 않음",
@@ -3805,7 +3808,7 @@ const KO = {
 };
 /* Traditional Chinese (Taiwan / Hong Kong): same keys as JA / KO. Quest names from the "Chinesisch" column. */
 const ZH = {
-  "Borders are normally at +1.25, +0.75, +0.25, −0.25, −1 and −2. F is only for real outliers: more than 2 σ below the middle weapon. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "界線通常為 +1.25、+0.75、+0.25、−0.25、−1、−2。F 只給真正的離群值：比中間的武器低超過 2 σ。若界線會分開幾乎相同的武器（z 差距小於 0.2），則移到附近明顯的間隔（最多 0.25 z）。",
+  "Borders are normally at +1.25, +0.75, +0.25, −0.25, −1 and −2. F is only for real outliers. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "界線通常為 +1.25、+0.75、+0.25、−0.25、−1、−2。F 只給真正的離群值。若界線會分開幾乎相同的武器（z 差距小於 0.2），則移到附近明顯的間隔（最多 0.25 z）。",
   "Want to share it? Please use <b>“Save image” or “Share”</b> – <b>no cropped screenshots</b>, otherwise the calculation and settings are missing.": "想分享嗎？請使用<b>「儲存圖片」或「分享」</b>——<b>請勿使用裁切過的截圖</b>，否則會缺少計算方式與設定。",
   "Tap to change": "點一下即可更改", "Click to change": "點擊即可更改", "Thin bar = DPS compared with the fastest run of the quest": "細條＝與該任務最快紀錄相比的 DPS", "Uploaded": "上傳日期",
   "How is this calculated?": "計算方式",
@@ -3893,7 +3896,8 @@ const ZH = {
   "F tier only for real outliers": "F 級只給真正的離群值",
   "Simpler tier and ranking images": "更簡潔的等級與排行圖片",
   "Balance and runner count in Weapon Strength": "武器強度顯示平衡度與跑者人數",
-  "S also needs a ratio of at least 1.20, F at most 0.80 (±0.02 next to an S or F weapon)": "S 還需比率至少 1.20，F 至多 0.80（與 S、F 武器相差 0.02 以內則同級）",
+  "Weapon Strength starts with “By title”": "武器強度預設為「依作品」",
+  "S also needs ratio ≥ 1.20, F ≤ 0.80 (±0.02 next to an S or F weapon) · Last place: F from z ≤ −1.25 if it is at least 0.08 behind the next weapon": "S 還需比率 ≥ 1.20，F ≤ 0.80（與 S、F 武器相差 0.02 以內則同級）· 最後一名：z ≤ −1.25 且比前一把低至少 0.08 則為 F",
   "very well balanced": "平衡非常好",
   "well balanced": "平衡良好",
   "unevenly balanced": "平衡不均",
@@ -4450,7 +4454,7 @@ const ZH = {
 };
 /* German: same keys as JA / KO. Quest and monster names stay English. */
 const DE = {
-  "Borders are normally at +1.25, +0.75, +0.25, −0.25, −1 and −2. F is only for real outliers: more than 2 σ below the middle weapon. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "Die Grenzen liegen normal bei +1,25, +0,75, +0,25, −0,25, −1 und −2. F gibt es nur für echte Ausreißer: mehr als 2 σ unter der mittleren Waffe. Würde eine Grenze fast gleich starke Waffen trennen (weniger als 0,2 z Abstand), rückt sie in die nächste deutliche Lücke (höchstens um 0,25 z).",
+  "Borders are normally at +1.25, +0.75, +0.25, −0.25, −1 and −2. F is only for real outliers. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).": "Die Grenzen liegen normal bei +1,25, +0,75, +0,25, −0,25, −1 und −2. F gibt es nur für echte Ausreißer. Würde eine Grenze fast gleich starke Waffen trennen (weniger als 0,2 z Abstand), rückt sie in die nächste deutliche Lücke (höchstens um 0,25 z).",
   "Want to share it? Please use <b>“Save image” or “Share”</b> – <b>no cropped screenshots</b>, otherwise the calculation and settings are missing.": "Teilen? Bitte über <b>„Bild speichern“ oder „Teilen“</b> – <b>keine zugeschnittenen Screenshots</b>, sonst fehlen Berechnung und Einstellungen.",
   "Tap to change": "Antippen zum Ändern", "Click to change": "Anklicken zum Ändern", "Thin bar = DPS compared with the fastest run of the quest": "Dünner Balken = DPS im Vergleich zum schnellsten Run der Quest", "Uploaded": "Hochgeladen",
   "How is this calculated?": "Wie wird das berechnet?",
@@ -4547,7 +4551,8 @@ const DE = {
   "F tier only for real outliers": "F-Rang nur für echte Ausreißer",
   "Simpler tier and ranking images": "Einfachere Tier- und Ranglisten-Bilder",
   "Balance and runner count in Weapon Strength": "Balance und Runner-Zahl bei Waffenstärke",
-  "S also needs a ratio of at least 1.20, F at most 0.80 (±0.02 next to an S or F weapon)": "S braucht auch mindestens Ratio 1.20, F höchstens 0.80 (±0.02 neben einer S- oder F-Waffe)",
+  "Weapon Strength starts with “By title”": "Waffenstärke startet mit „Nach Titel“",
+  "S also needs ratio ≥ 1.20, F ≤ 0.80 (±0.02 next to an S or F weapon) · Last place: F from z ≤ −1.25 if it is at least 0.08 behind the next weapon": "S braucht auch Ratio ≥ 1.20, F ≤ 0.80 (±0.02 neben einer S- oder F-Waffe) · Letzter Platz: F ab z ≤ −1.25, wenn er mindestens 0.08 hinter der nächsten Waffe liegt",
   "very well balanced": "sehr gut balanciert",
   "well balanced": "gut balanciert",
   "unevenly balanced": "ungleich balanciert",
@@ -5431,14 +5436,20 @@ const tierOf = (v, m, sd, cuts) => TIERS[cuts.findIndex(c => (v - m) / sd >= c)]
    in a well balanced game nobody is S or F. A weapon at most 0.02 behind such an S (or F) weapon gets the same tier,
    so almost equal weapons are not split. Compared with the two decimals that are shown. */
 const S_MIN = 1.2, F_MAX = 0.8, SF_NEAR = 0.02;
+/* F also for the last weapon if it is clearly left behind: z ≤ −1.25 (as far below the middle as S is above it) and at
+   least 0.08 behind the next weapon, e.g. the Prowler in MHGU (0.58, the next one has 0.68) */
+const F_LAST_Z = -1.25, F_GAP = 0.08;
 function tiersFor(vs, m, sd, cuts) {
   const S = TIERS[0], A = TIERS[1], E = TIERS[5], F = TIERS[6], c = v => Math.round(v * 100);
-  const t = vs.map(v => tierOf(v, m, sd, cuts)), near = Math.round(SF_NEAR * 100);
+  const t = vs.map(v => tierOf(v, m, sd, cuts));
+  const asc = vs.map((v, i) => i).sort((a, b) => vs[a] - vs[b]), last = asc[0];
+  if (vs.length > 2 && c(vs[last]) <= F_MAX * 100 && (vs[last] - m) / sd <= F_LAST_Z && c(vs[asc[1]]) - c(vs[last]) >= F_GAP * 100) t[last] = F;
+  const near = Math.round(SF_NEAR * 100);
   const top = vs.filter((v, i) => t[i] === S && c(v) >= S_MIN * 100).map(c), low = vs.filter((v, i) => t[i] === F && c(v) <= F_MAX * 100).map(c);
   return t.map((x, i) => x === S && !(top.length && c(vs[i]) >= Math.min(...top) - near) ? A
     : x === F && !(low.length && c(vs[i]) <= Math.max(...low) + near) ? E : x);
 }
-const SF_RULE = "S also needs a ratio of at least 1.20, F at most 0.80 (±0.02 next to an S or F weapon)";
+const SF_RULE = "S also needs ratio ≥ 1.20, F ≤ 0.80 (±0.02 next to an S or F weapon) · Last place: F from z ≤ −1.25 if it is at least 0.08 behind the next weapon";
 /* Balance of a game: Ø ratio of the 3 strongest ÷ Ø of the 3 weakest weapons */
 const BAL = [[1.35, "very well balanced"], [1.55, "well balanced"], [1.75, "unevenly balanced"], [1.9, "poorly balanced"], [Infinity, "very poorly balanced"]];
 function balanceOf(vs) {
@@ -5458,7 +5469,7 @@ function wsFormula(nW = 14, sd = 0, cuts = null, mid = 1, balF = "") {
   return `<div class="ws-formula">` +
     // bar chart: how the tier letter at the end of each bar is made (the tier list has its own box for this)
     (sd ? `<p><span class="f">${esc(tr("Tier"))}: z = (${tr("Ratio")} − M) ÷ σ</span><span class="f">σ = √( Σ (${tr("Ratio")} − M)² ÷ n ) = ${sd.toFixed(3)}</span><span class="f">M (${tr("median")}) = ${mid.toFixed(3)}</span></p>` +
-      `<p><span class="f">${cutText(cuts)}</span></p><p><span class="f">${tr(SF_RULE)}</span></p>${balF}<p class="leg">${tr(MID_NOTE)}</p><p class="leg">${tr("Borders are normally at +1.25, +0.75, +0.25, −0.25, −1 and −2. F is only for real outliers: more than 2 σ below the middle weapon. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).")}</p>` : "") +
+      `<p><span class="f">${cutText(cuts)}</span></p><p><span class="f">${tr(SF_RULE)}</span></p>${balF}<p class="leg">${tr(MID_NOTE)}</p><p class="leg">${tr("Borders are normally at +1.25, +0.75, +0.25, −0.25, −1 and −2. F is only for real outliers. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).")}</p>` : "") +
     `<p><span class="f">${tr("Ratio")} = V ÷ Ø V<sub>${tr("all weapons")}</sub></span><span class="f">V = Σ ${w}·v<sub>q</sub> ÷ Σ ${w}</span></p>` +
     `<p><span class="f">v<sub>q</sub> = (1 − d)·Ø r<sub>k</sub> + d·V̄</span><span class="f">d = 40 % (1 run) · 15 % (2 runs) · 0 (3 runs)</span></p>` +
     `<p><span class="f">${w} = (n<sub>q</sub> ÷ ${nW})²</span><span class="f">r<sub>k</sub> = ${tr("quest average of place k")} ÷ ${tr("time")}</span></p>` +
@@ -5766,6 +5777,8 @@ function init() {
   state.wsMode = state.wsAuto ? "updates" : h.wsMode;
   state.trim = h.trim != null && !isNaN(+h.trim) ? Math.min(25, Math.max(0, Math.round(+h.trim))) : TRIM_DEFAULT;
   state.wsCol = h.wsCol || null;
+  // older links without "compare" but with a title update (col=TU4) still open "By update"
+  if (state.wsAuto && !h.wsMode && h.wsCol && !state.games.includes(h.wsCol)) { state.wsAuto = false; state.wsMode = "updates"; }
   state.wsRuns = ["best", "hero"].includes(h.wsRuns) ? h.wsRuns : "top3";
   state.wsHero = state.wsRuns === "hero" ? "only" : "no";   // Extreme = Heroics runs only, the other two = No Heroics
   state.wsDisp = ["sheet", "tier"].includes(h.wsDisp) ? h.wsDisp : "bars";
@@ -6032,6 +6045,9 @@ function hpPair(q, compact = false) {
 const RANK_TIP = "Rank you need for this quest (HR = Hunter Rank, MR = Master Rank)";
 const rankText = q => q && q.rank ? q.rank + "+" : "";
 const fmtRatio = x => x.toFixed(2);
+/* every digit in a box of the same width, so "1.01" and "0.88" are equally wide and stand exactly below each other
+   (tabular-nums is not enough: html2canvas ignores it in the saved images) */
+const fixNum = t => [...String(t)].map(ch => /\d/.test(ch) ? `<span class="dg">${ch}</span>` : ch).join("");
 
 /* explanation shown under the title for the active unit */
 /* betas: HP rolls not datamined yet → DPS shows an inverted-time bar and this notice */
@@ -6107,7 +6123,7 @@ const isPhoto = r => /^\s*photo\b/i.test(r.note || "");
 const ITEM_NOTE = "TA = normal rules. Non-TA = runs with ship weapons, smoke bombs or flash bombs. All = both together.";
 const PHOTO_NOTE = "= no video – the clear time is only proven by a photo (the link opens it).";
 function selectGame(game, wantedQuest) {
-  if (state.game && game !== state.game) state.wsAuto = true;   // not on the first load (the link decides then)
+  if (state.game && game !== state.game) { state.wsAuto = true; state.wsCol = null; }   // not on the first load (the link decides then)
   state.game = game;
   // a weapon this game doesn't have (e.g. Switch Axe in MHFU) → first weapon of the game
   if (!gameWeapons(game).some(([k]) => k === state.weapon)) state.weapon = gameWeapons(game)[0][0];
@@ -6412,8 +6428,8 @@ onSeg("wsDispSeg", d => { state.wsDisp = d.wsdisp; });
 document.getElementById("trimRange").addEventListener("input", e => { state.trim = Number(e.target.value); render(); });
 
 /* ---------- main render ---------- */
-/* Weapon Strength default comparison: OBT for beta games, By update otherwise */
-function wsDefault() { return /\u03b2/.test(state.game) ? "obt" : "updates"; }
+/* Weapon Strength default comparison: OBT for beta games, By title otherwise (starts with the selected game) */
+function wsDefault() { return /\u03b2/.test(state.game) ? "obt" : "titles"; }
 /* colours of the selected game; betas use those of their main game */
 const GAME_COLORS = new Set(["MHWs", "MHWA", "MHRS", "MHR", "MHWI", "MHW", "MHGU", "MHP3rd", "MHFU"]);
 function paintGame() {
@@ -7914,7 +7930,7 @@ function renderStrengthView() {
     chartEl.innerHTML = ""; return;
   }
   const withData = cols.filter(c => colN[c.key]);
-  const sel = cols.find(c => c.key === state.wsCol && colN[c.key]) || withData[withData.length - 1] || cols[cols.length - 1];
+  const sel = cols.find(c => c.key === state.wsCol && colN[c.key]) || (!byUpdate && withData.find(c => c.key === state.game)) || withData[withData.length - 1] || cols[cols.length - 1];
   if (!byUpdate) state.wsShown = state.wsDisp === "sheet" ? "" : sel.key;
   const prevOf = c => { const i = withData.indexOf(c); return i > 0 ? withData[i - 1] : null; };
   const delta = (c, k) => {
@@ -7987,7 +8003,7 @@ function renderStrengthView() {
     `<p><span class="f">${cutText(cuts)}</span></p><p><span class="f">${tr(SF_RULE)}</span></p>${balF}` +
     `<p class="leg">${tr("Tier = standard score z: how far a weapon stands out from the other weapons of the same game. So every game is measured by its own balance and stays comparable.")}</p>` +
     `<p class="leg">${tr(MID_NOTE)}</p>` +
-    `<p class="leg">${tr("Borders are normally at +1.25, +0.75, +0.25, −0.25, −1 and −2. F is only for real outliers: more than 2 σ below the middle weapon. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).")}</p>` +
+    `<p class="leg">${tr("Borders are normally at +1.25, +0.75, +0.25, −0.25, −1 and −2. F is only for real outliers. If a border would split almost equal weapons (less than 0.2 z apart), it moves into the next clear gap (by 0.25 z at most).")}</p>` +
     `<p class="leg">${tr("σ = spread of the ratios around M · n = number of weapons")}</p></div>`;
   const filterLine = `<div class="ws-filters"><p>${tr("Active filters:")}</p><ul>${fl.map(x => `<li>${x}</li>`).join("")}</ul>` +
     (top3 && disp === "bars" ? `<p>${tr("The line in each bar spans the lowest to the highest ratio that still counts.")}</p>` : "") +
@@ -8016,7 +8032,7 @@ function renderStrengthView() {
       ? `<h3 class="ws-tier-h">${tr("Tier list · {x}", { x: esc(sel.label) })}${byUpdate ? "" : " – " + esc(gname(sel.key))}` +
         shotBtns + `</h3>` + shotNote +
         `<div class="ws-split"><div class="tiers">` + tiers.map((t, ti) => `<div class="tier"><div class="tier-l${t.dark ? " dark" : ""}" style="background:${t.c}">${t.l}<small>${ti < cuts.length ? "z ≥ " + fmtZ(cuts[ti]) : "z < " + fmtZ(cuts[cuts.length - 1])}</small></div>` +
-          `<div class="tier-c">${t.list.map(o => `<span class="tchip" title="${esc(`${o.en}: ${fmtRatio(o.x.v)} · z ${fmtZ((o.x.v - mid) / sd)} (${trn(o.x.n, "{n} run", "{n} runs")})`)}">${weaponIcon(o.k, "th")}<span class="tv">${fmtRatio(o.x.v)}${accDot(wAcc[sel.key][o.k], o.en)}</span></span>`).join("")}</div></div>`).join("") + `</div>` +
+          `<div class="tier-c">${t.list.map(o => `<span class="tchip" title="${esc(`${o.en}: ${fmtRatio(o.x.v)} · z ${fmtZ((o.x.v - mid) / sd)} (${trn(o.x.n, "{n} run", "{n} runs")})`)}">${weaponIcon(o.k, "th")}<span class="tv">${fixNum(fmtRatio(o.x.v))}${accDot(wAcc[sel.key][o.k], o.en)}</span></span>`).join("")}</div></div>`).join("") + `</div>` +
         `<div class="ws-side">${stats}${filterLine}</div></div>`
       : stats + `<p class="status">${tr(state.wsMinW > 4 ? "No quests with at least {n} weapons yet – move the slider to the left." : "No runs in {x} yet.", { x: esc(sel.label), n: state.wsMinW })}</p>`);
   } else
@@ -8029,7 +8045,7 @@ function renderStrengthView() {
           (runners ? `<span class="rn" title="${esc(tr("Different speedrunners"))}"><img src="${UI_DIR}runners.png" alt="" onerror="this.replaceWith('👤')">${runners[o.k] || 0}</span>` : "") +
           (bestV(o.k) ? `<span class="nhtri wsg" style="left:${pc(bestV(o.k))}%" title="${esc(tr("Best without Heroics: {v}", { v: fmtRatio(bestV(o.k)) }))}"></span>` : "") +
           (top3 && o.x.hi > o.x.lo ? `<span class="rng" style="left:${pc(o.x.lo)}%;width:${(pc(o.x.hi) - pc(o.x.lo)).toFixed(1)}%" title="${esc(tr("Counted runs: ratio {a} to {b}", { a: fmtRatio(o.x.lo), b: fmtRatio(o.x.hi) }))}"></span>` : "") + `</span>` +
-          `<span class="val">${fmtRatio(o.x.v)}${accDot(wAcc[sel.key][o.k], o.en)}</span><span class="dl">${tierTag(tierBy.get(o.k))}</span></div>`;
+          `<span class="val">${fixNum(fmtRatio(o.x.v))}${accDot(wAcc[sel.key][o.k], o.en)}</span><span class="dl">${tierTag(tierBy.get(o.k))}</span></div>`;
       }).join("") + `</div><div class="ws-side">${stats}${filterLine}</div></div>`
     : stats + `<p class="status">${tr(state.wsMinW > 4 ? "No quests with at least {n} weapons yet – move the slider to the left." : "No runs in {x} yet.", { x: esc(sel.label), n: state.wsMinW })}</p>`);
   chartEl.querySelectorAll(".ws-cols button").forEach(b => b.onclick = () => { state.wsCol = b.dataset.col; render(); });
@@ -8097,6 +8113,10 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V279", when: "25.12.2026 13:26", items: [
+    "Weapon Strength opens with “By title” now, starting with the selected game – easier to compare games. “By update” is the second button.",
+    "Weapon Strength, F tier: also for the last weapon if it is clearly left behind (z ≤ −1.25 and at least 0.08 behind the next one), e.g. the Prowler in MHGU.",
+    "Weapon Strength: all digits of the ratios have the same width, so the numbers stand exactly below each other – also in the saved images." ] },
   { v: "V278", when: "25.12.2026 13:14", items: [
     "Weapon Strength: S also needs a ratio of at least 1.20 and F at most 0.80 (±0.02 next to an S or F weapon) – so a well balanced game has no S and no F. The rule is shown with the formulas, also in the saved images.",
     "Weapon Strength, next to quantity / quality: how many runners ever made it into a top 3 (incl. archive) and how well the game is balanced." ] },
@@ -8828,6 +8848,7 @@ const RELEASES = [
   { ver: "4.6.2", from: 276, title: "F tier only for real outliers" },
   { ver: "4.6.3", from: 277, title: "Simpler tier and ranking images" },
   { ver: "4.7", from: 278, title: "Balance and runner count in Weapon Strength" },
+  { ver: "4.7.1", from: 279, title: "Weapon Strength starts with “By title”" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
