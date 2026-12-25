@@ -899,6 +899,10 @@
     border: 1px solid currentColor; opacity: .8; margin-left: 4px; vertical-align: middle; white-space: nowrap; }
   .t3-tag.ph, .rtag.ph { background: #2f7a8c; color: #fff; border-color: transparent; opacity: 1; }
   .t3-tag[class*="rl-"], .rtag[class*="rl-"] { background: rgba(0,0,0,.45); color: #fff; border-color: transparent; opacity: 1; }
+  .t3-tag.src, .rtag.src, #table .top3 td .t3-tag.src { width: 17px; height: 17px; padding: 0; border: 0; opacity: 1; line-height: 0; }
+  .t3-tag.src img { width: 17px; height: 17px; object-fit: contain; display: block; }
+  .t3-freshnote .t3-tag.src { margin: 0 3px 0 0; }
+  .t3-freshnote.src .src-l { display: inline-block; margin-right: 14px; }
   .game-rules { display: block; margin-top: 4px; font-size: 12px; opacity: .85; }
   .game-rules > summary { cursor: pointer; color: var(--gold); }
   .style-seg { flex-wrap: wrap; max-width: 100%; }
@@ -2811,6 +2815,18 @@ const JA = {
   "“New” mark on weapons": "武器にも「新着」マーク",
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter 4 Ultimate": "新作追加：モンスターハンター4G",
+  "Source: {s}": "出典：{s}",
+  "not noted": "記載なし",
+  "from the archive, source not noted": "アーカイブより、出典の記載なし",
+  "submitted on this site": "このサイトで投稿",
+  "added by Fox (Run Finder)": "Foxが追加（Run Finder）",
+  "added by Fox (video link)": "Foxが追加（動画リンク）",
+  "added by Fox (by hand)": "Foxが追加（手入力）",
+  "= submitted by a visitor on this site": "＝訪問者がこのサイトで投稿した記録",
+  "= added later by Fox (video link or Run Finder)": "＝Foxが後から追加した記録（動画リンクまたはRun Finder）",
+  "= source not noted": "＝出典の記載なし",
+  "All others: {s}": "その他：{s}",
+  "Source of every run": "各記録の出典を表示",
   "Most runs for this game come from the spreadsheet {link}, updated until June 2022. New runs can be submitted here.": "このゲームの記録の多くはスプレッドシート「{link}」（2022年6月まで更新）を基にしています。新しい記録はここから投稿できます。",
   "Credits for Rise, Sunbreak and Wilds": "Rise・Sunbreak・Wildsの記録収集者を表記",
   "New game: Monster Hunter 3 Ultimate & Freestyle in Weapon Strength": "新作追加：MH3G、武器の強さにフリースタイル",
@@ -3326,6 +3342,18 @@ const KO = {
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter 4 Ultimate": "새 게임: 몬스터 헌터 4G",
+  "Source: {s}": "출처: {s}",
+  "not noted": "표기 없음",
+  "from the archive, source not noted": "아카이브, 출처 표기 없음",
+  "submitted on this site": "이 사이트에서 제출",
+  "added by Fox (Run Finder)": "Fox가 추가(Run Finder)",
+  "added by Fox (video link)": "Fox가 추가(영상 링크)",
+  "added by Fox (by hand)": "Fox가 추가(직접 입력)",
+  "= submitted by a visitor on this site": "= 방문자가 이 사이트에서 제출한 기록",
+  "= added later by Fox (video link or Run Finder)": "= Fox가 나중에 추가한 기록(영상 링크 또는 Run Finder)",
+  "= source not noted": "= 출처 표기 없음",
+  "All others: {s}": "그 외: {s}",
+  "Source of every run": "기록별 출처 표시",
   "Most runs for this game come from the spreadsheet {link}, updated until June 2022. New runs can be submitted here.": "이 게임의 기록은 대부분 스프레드시트 {link}(2022년 6월까지 갱신)에서 가져왔습니다. 새 기록은 여기에서 제출할 수 있습니다.",
   "Credits for Rise, Sunbreak and Wilds": "라이즈·선브레이크·와일즈 기록 수집자 표기",
   "New game: Monster Hunter 3 Ultimate & Freestyle in Weapon Strength": "새 게임: MH3G, 무기 강도에 프리스타일",
@@ -3995,6 +4023,18 @@ const ZH = {
   "“New” mark on weapons": "武器也有「新紀錄」標記",
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter 4 Ultimate": "新遊戲：魔物獵人 4G",
+  "Source: {s}": "來源：{s}",
+  "not noted": "未註明",
+  "from the archive, source not noted": "來自封存，未註明來源",
+  "submitted on this site": "於本站提交",
+  "added by Fox (Run Finder)": "由 Fox 新增（Run Finder）",
+  "added by Fox (video link)": "由 Fox 新增（影片連結）",
+  "added by Fox (by hand)": "由 Fox 新增（手動輸入）",
+  "= submitted by a visitor on this site": "＝訪客於本站提交的紀錄",
+  "= added later by Fox (video link or Run Finder)": "＝Fox 之後新增的紀錄（影片連結或 Run Finder）",
+  "= source not noted": "＝未註明來源",
+  "All others: {s}": "其餘：{s}",
+  "Source of every run": "標示每筆紀錄的來源",
   "Most runs for this game come from the spreadsheet {link}, updated until June 2022. New runs can be submitted here.": "本作多數紀錄來自試算表 {link}（更新至 2022 年 6 月）。新紀錄可在此提交。",
   "Credits for Rise, Sunbreak and Wilds": "新增崛起、破曉與荒野的紀錄收集者",
   "New game: Monster Hunter 3 Ultimate & Freestyle in Weapon Strength": "新遊戲：MH3G，武器強度加入自由式",
@@ -4682,6 +4722,18 @@ const DE = {
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter 4 Ultimate": "Neues Spiel: Monster Hunter 4 Ultimate",
+  "Source: {s}": "Quelle: {s}",
+  "not noted": "nicht vermerkt",
+  "from the archive, source not noted": "aus dem Archiv, Quelle nicht vermerkt",
+  "submitted on this site": "auf dieser Seite eingereicht",
+  "added by Fox (Run Finder)": "von Fox eingetragen (Run-Finder)",
+  "added by Fox (video link)": "von Fox eingetragen (Video-Link)",
+  "added by Fox (by hand)": "von Fox eingetragen (von Hand)",
+  "= submitted by a visitor on this site": "= von einem Besucher auf dieser Seite eingereicht",
+  "= added later by Fox (video link or Run Finder)": "= später von Fox eingetragen (Video-Link oder Run-Finder)",
+  "= source not noted": "= Quelle nicht vermerkt",
+  "All others: {s}": "Alle anderen: {s}",
+  "Source of every run": "Quelle bei jedem Run",
   "Most runs for this game come from the spreadsheet {link}, updated until June 2022. New runs can be submitted here.": "Die meisten Runs dieses Spiels stammen aus der Tabelle {link} (Stand: Juni 2022). Neue Runs kannst du hier einreichen.",
   "Credits for Rise, Sunbreak and Wilds": "Nennung der Mitwirkenden bei Rise, Sunbreak und Wilds",
   "New game: Monster Hunter 3 Ultimate & Freestyle in Weapon Strength": "Neues Spiel: Monster Hunter 3 Ultimate und Freestyle in der Waffenstärke",
@@ -5772,7 +5824,7 @@ function shortChannel(raw) {
 function channelTag(r, cls = "ch") {
   if (!r.channel) return "";
   const full = r.channelFull && r.channelFull !== r.channel ? ` (${r.channelFull})` : "";
-  return `<span class="${cls}" title="${esc("YouTube: " + r.channel + full)}">${esc(r.channel)}</span>`;
+  return `<span class="${cls}" title="${esc("YouTube: " + r.channel + full + srcTip(r))}">${esc(r.channel)}</span>`;
 }
 
 /* ---------- state ---------- */
@@ -6065,12 +6117,31 @@ function questTag(name) {
   const par = [...String(name).matchAll(/\(([^)]*)\)/g)].map(m => m[1] === "Double" ? "×2" : m[1]);
   return [pre, ...par].filter(Boolean).join(" ");
 }
+/* where a run entry comes from (Runs column K "Quelle"): "main" = the big collection of the game (record wiki, archive,
+   spreadsheet), "sub" = submitted on the site, "fox" = added later by Fox (video link, Run Finder, by hand), "none" = not noted */
+const SRC_ICON = { sub: "submit-run.png", fox: "favicon.png", none: "faq.png" };
+const SRC_NOTE = { sub: "= submitted by a visitor on this site", fox: "= added later by Fox (video link or Run Finder)", none: "= source not noted" };
+function srcOf(r) {
+  const q = r.source || "";
+  if (!q || /^archiv$/i.test(q)) return { k: "none", t: q ? tr("from the archive, source not noted") : tr("not noted") };
+  if (/^(atwiki|MHGU archive|Collection|Spreadsheet)/i.test(q)) return { k: "main", t: q };
+  if (/^einreichung/i.test(q)) return { k: "sub", t: tr("submitted on this site") };
+  if (/^funde/i.test(q)) return { k: "fox", t: tr("added by Fox (Run Finder)") };
+  if (/^(links|run-eingabe)/i.test(q)) return { k: "fox", t: tr("added by Fox (video link)") };
+  if (/^hand$/i.test(q)) return { k: "fox", t: tr("added by Fox (by hand)") };
+  return { k: "fox", t: q };   // own text in the sheet, e.g. another website
+}
+const srcTip = r => r.source ? " · " + tr("Source: {s}", { s: srcOf(r).t }) : "";
+const srcIcon = (k, t) => `<span class="t3-tag src" data-src="${k}" title="${esc(t)}"><img src="${UI_DIR}${SRC_ICON[k]}" alt="${esc(t)}"></span>`;
 /* small tags on a run of an older game: photo, style (MHGU: Valor …) and, in "All runs", the category (Heroics has its own badge) */
 function runTags(r, cls) {
   if (!OLD_CATS[r.game]) return "";
   let h = isPhoto(r) && cls !== "t3-tag" ? `<span class="${cls} ph" title="${esc(tr(PHOTO_NOTE))}">${esc(tr("PHOTO"))}</span>` : "";
   if (r.style) h += `<span class="${cls} sty" title="${esc(tr("Hunter style"))}">${esc(tr(r.style))}</span>`;
   const c = oldCat(r);
+  // older games: mark every run that is not from the main collection of the game (explained below the table)
+  const src = srcOf(r);
+  if (src.k !== "main") h += srcIcon(src.k, tr("Source: {s}", { s: src.t }));
   if (ruleSel() === "all" && (c === "nonta" || c === "unv")) h += `<span class="${cls} rl-${c}">${esc(tr(RULE_LABEL[c]))}</span>`;
   return h;
 }
@@ -7007,7 +7078,7 @@ function renderTop3Table(rows, firstHead, cls) {
           : isPhoto(r) ? `<span class="t3-fresh photo" title="${esc(tr(PHOTO_NOTE))}">${tr("PHOTO")}</span>`
           : !r.video ? `<span class="t3-fresh novid" title="${esc(tr(novidNote(r.game)))}">${tr("NO VIDEO")}</span>` : "") +
         runTags(r, "t3-tag") +
-        (r.channel ? `<span class="t3-ch" title="${esc("YouTube: " + (r.channelFull || r.channel))}">${esc(r.channel)}</span>` : "") +
+        (r.channel ? `<span class="t3-ch" title="${esc("YouTube: " + (r.channelFull || r.channel) + srcTip(r))}">${esc(r.channel)}</span>` : "") +
         (r.heroics ? `<span class="hmark himg" title="${esc(tr("Heroics run"))}">${heroIcon()}</span>` : "") +
         (reportsOf(r).length ? `<button type="button" class="rep-flag" data-rep="${esc(repKey(r))}" title="${esc(tr("Reported run"))}" aria-label="${esc(tr("Reported run"))}">⚠️</button>` : "") + `</td>`;
     }).join("");
@@ -7021,7 +7092,12 @@ function renderTop3Table(rows, firstHead, cls) {
     ? `<p class="t3-freshnote"><span class="t3-fresh novid">${tr("NO VIDEO")}</span> ${esc(tr(novidNote(state.game)))}</p>` : "") +
     (rows.some(row => row.list.slice(0, 3).some(r => r && isPhoto(r)))
     ? `<p class="t3-freshnote"><span class="t3-fresh photo">${tr("PHOTO")}</span> ${esc(tr(PHOTO_NOTE))}</p>` : "");
-  tableEl.innerHTML = shot + `<table class="top3 ${cls}">${head}<tbody>${body}</tbody></table>` + freshNote + novidHtml;
+  // older games: which icon means what, and where all other runs come from
+  const marks = Object.keys(SRC_ICON).filter(k => body.includes(`data-src="${k}"`));
+  const mainSrc = (GAME_SOURCE[state.game] || {}).name;
+  const srcHtml = marks.length ? `<p class="t3-freshnote src">` + marks.map(k => `<span class="src-l">${srcIcon(k, tr(SRC_NOTE[k]))} ${esc(tr(SRC_NOTE[k]))}</span>`).join(" ") +
+    (mainSrc ? ` <span class="src-l">${esc(tr("All others: {s}", { s: tr(mainSrc) }))}</span>` : "") + `</p>` : "";
+  tableEl.innerHTML = shot + `<table class="top3 ${cls}">${head}<tbody>${body}</tbody></table>` + freshNote + srcHtml + novidHtml;
   if (WIDE.matches) {
     const n = document.getElementById("note"), t = tr("Thin bar = DPS compared with the fastest run of the quest");
     n.textContent = n.hidden ? t : n.textContent.replace(/[.。]$/, "") + " · " + t; n.hidden = false;
@@ -7836,8 +7912,9 @@ async function t3Shot(toX, btn) {
       if (/^\d{4}-\d{2}-\d{2}$/.test(td.dataset.date)) td.insertAdjacentHTML("beforeend", `<span class="t3-date">${dateLines(td.dataset.date)}</span>`);
     });
     box.appendChild(clone);
-    const fn = document.querySelector("#table .t3-freshnote");
+    const fn = document.querySelector("#table .t3-freshnote:not(.src)"), sn = document.querySelector("#table .t3-freshnote.src");
     if (fn) box.appendChild(fn.cloneNode(true));   // "NEW = uploaded on …" also in the image
+    if (sn) box.appendChild(sn.cloneNode(true));   // older games: explains the source icons
     box.insertAdjacentHTML("beforeend", shotFoot(state.game));
     document.body.appendChild(box);
     await Promise.all([...box.querySelectorAll("img")].map(im => im.complete ? 0 : new Promise(r => {
@@ -8347,6 +8424,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V288", when: "25.12.2026 20:49", items: [
+    "The source of a run is now shown: older games mark runs that are not from the main record list – submitted by a visitor or added later by Fox – with a small icon, explained below the table.",
+    "In all games the source is also in the tooltip of the runner name, if it is noted (PC)." ] },
   { v: "V287", when: "25.12.2026 17:00", items: [
     "Sunbreak: the collectors are now written as “blob_cozy & Fox”." ] },
   { v: "V286", when: "25.12.2026 17:00", items: [
@@ -9110,6 +9190,7 @@ const RELEASES = [
   { ver: "4.9", from: 283, title: "TA Wiki, Freestyle and Heroics for older games" },
   { ver: "4.10", from: 284, title: "New game: Monster Hunter 3 Ultimate & Freestyle in Weapon Strength" },
   { ver: "4.10.1", from: 285, title: "Credits for Rise, Sunbreak and Wilds" },
+  { ver: "4.11", from: 288, title: "Source of every run" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
