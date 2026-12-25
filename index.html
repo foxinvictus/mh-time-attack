@@ -1847,7 +1847,7 @@
     .t3-ch { font-size: 11px; }
     /* NEW / LATEST / NO VIDEO / PHOTO sticker: own line on phones, so it never covers the style or the runner name */
     #table .top3 td .t3-fresh { position: static; display: block; width: fit-content; max-width: 100%; margin: 2px 0; font-size: 9px; }
-    #table .top3 td .t3-tag { width: fit-content; }
+    #table .top3 td .t3-tag { width: fit-content; margin-left: 0; }
     .top3 .medal { font-size: 17px; }
     .newest th { padding: 8px 6px; }
     .newest .n-date { width: auto; font-size: 13px; }
@@ -2088,6 +2088,11 @@
     #table .top3 td .t3-tag { display: inline-block; margin: 0 0 0 6px; vertical-align: middle; }
     #table .top3 td .hmark { top: 50%; transform: translateY(-50%); right: 6px; }
     #table .top3 td .t3-fresh { top: 50%; bottom: auto; transform: translateY(-50%); right: 26px; }
+    /* style / category tag and NEW, PHOTO … in one cell: the sticker moves into the corner so the runner name stays visible */
+    @media (max-width: 1699px) {
+    #table .top3 td:has(.t3-tag):has(.t3-fresh) { padding-right: 26px; }
+    #table .top3 td:has(.t3-tag) .t3-fresh { top: 1px; right: 3px; transform: none; font-size: 8.5px; line-height: 1.05; padding: 1px 4px; }
+    }
     #boardTitle .qhalf { grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0 0 12px; }
     .qnotice { padding: 18px 16px 14px; }
     .nhead .micons { --s: 52px; width: 52px; height: 52px; }
@@ -2358,10 +2363,11 @@
           <button data-cat="hero" aria-pressed="false"><img src="icons/UI/heroics.png" alt="" onerror="this.remove()">Heroics</button>
         </div>
         <div class="seg" role="group" aria-label="Ruleset" id="ruleSeg" hidden>
-          <button data-rule="ta" aria-pressed="true" title="Runs under TA Wiki rules">TA</button>
-          <button data-rule="nonta" aria-pressed="false" title="Runs that break the TA Wiki rules (e.g. restricted items, HR gear, armorless)">Non-TA</button>
+          <button data-rule="ta" aria-pressed="true" title="Runs under TA Wiki rules">TA Wiki</button>
+          <button data-rule="nonta" aria-pressed="false" title="Solo runs without Heroics, all items and weapons allowed">Freestyle</button>
+          <button data-rule="hero" aria-pressed="false" title="All runs with Heroics">Heroics</button>
           <button data-rule="unv" aria-pressed="false" title="Runs that have not been checked yet">Unverified</button>
-          <button data-rule="all" aria-pressed="false" title="All three lists together">All runs</button>
+          <button data-rule="all" aria-pressed="false" title="All lists together">All runs</button>
         </div>
         <div class="seg style-seg" role="group" aria-label="Hunter style" id="styleSeg" hidden>
           <button data-style="all" aria-pressed="true">All styles</button>
@@ -2421,9 +2427,11 @@
     <label class="sub-f"><span>Quest</span><select id="sQuest"></select></label>
     <label class="sub-f"><span>Weapon</span><select id="sWeapon"></select></label>
     <div class="sub-f" id="sHeroF"><span>Heroics</span>
-      <div class="seg need" role="group" aria-label="Heroics" id="sHero"><button type="button" data-h="no" aria-pressed="false">No Heroics</button><button type="button" data-h="std" aria-pressed="false" hidden>Standard</button><button type="button" data-h="bomb" aria-pressed="false" hidden>Bombs</button><button type="button" data-h="yes" aria-pressed="false">Heroics</button></div>
+      <div class="seg need" role="group" aria-label="Heroics" id="sHero"><button type="button" data-h="no" aria-pressed="false">No Heroics</button><button type="button" data-h="std" aria-pressed="false" hidden>Standard</button><button type="button" data-h="bomb" aria-pressed="false" hidden>Bombs</button><button type="button" data-h="ta" aria-pressed="false" hidden>TA Wiki</button><button type="button" data-h="free" aria-pressed="false" hidden>Freestyle</button><button type="button" data-h="yes" aria-pressed="false">Heroics</button></div>
       <small class="sub-small sub-need" id="sHeroHint">Please select: was Heroics active during the run?</small>
     </div>
+    <label class="sub-f" id="sStyleF" hidden><span>Hunter style (optional)</span><select id="sStyle"></select></label>
+    <p class="sub-rule" id="sOldNote" hidden>ℹ️ TA Wiki = the rules of the TA wiki were followed (see “Rules”). Freestyle = any items and weapons, without Heroics. Heroics = Heroics was active, no matter which items were used.</p>
     <p class="sub-rule" id="sBetaNote" hidden>ℹ️ Open beta: choose the category – Standard (no bombs, no Heroics), Bombs (even a single barrel bomb) or Heroics (meal skill お食事火事場力 triggered). Bombs + Heroics = Heroics.</p>
     <p class="sub-rule">⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).</p>
     <p class="sub-third" id="sThird" hidden></p>
@@ -2444,8 +2452,8 @@
   <div class="faq-list">
     <details class="faq-q"><summary>What is this site for?</summary><p>This site is about finding out how strong each weapon is when it's played to perfection – not about who the best player is.</p><p>There is a medal ranking, but competition isn't the focus: the goal is to collect as many runs as possible for Weapon Strength.</p><p>The more runs there are, the more reliable Weapon Strength becomes. That's why, for example, offline mods are allowed for open betas, so runs can also be uploaded outside the official beta dates.</p></details>
     <details class="faq-q"><summary>Can I share the Weapon Strength images?</summary><p>Yes – sharing is very welcome! Please use “Save image” or “Share”: the image then includes the calculation, all settings and the data source.</p><p>Please don't post cropped screenshots that only show the bars or tiers – without the calculation and the settings, the values are easily misunderstood.</p></details>
-    <details class="faq-q"><summary>Why do older games have their own rules?</summary><p>Runs for older games were mainly collected by others who ran their own leaderboards with their own rules – I added more runs, but their rules apply to these games.</p><p>MHFU and MHGU mostly follow TA rules. MHGU also has Non-TA and Unverified runs – you can switch between these rulesets.</p><p>MH4U follows the rules of the MH4G TA records wiki. Its list only has TA runs without Heroics; runs with Heroics or outside these rules get their own category.</p><p>MHP3rd follows the rules of the MHP3 TA records wiki: Heroics is ranked separately, and you can switch between TA and Non-TA runs.</p><p>For very old games there isn't always a video: sometimes only a screenshot was shared, and some MHFU runs from community challenges have no picture at all – they were checked and confirmed by the organiser.</p><p>Since the 5th generation, Heroics and No Heroics runs are strictly separated.</p></details>
-    <details class="faq-q"><summary>Why are TA Wiki rule runs not listed separately for the newer games?</summary><p>I've been running Monster Hunter leaderboards since 2021 and have always focused on freestyle rankings. This site won't get a separate TA Wiki section: checking every new video in detail against the full ruleset would take far too much time, and with the number of runs coming in every day it isn't technically feasible right now.</p><p>Exception: Monster Hunter Generations Ultimate. Its runs come from Jeck95's archive, where they are already sorted into TA, Non-TA and Unverified.</p></details>
+    <details class="faq-q"><summary>Why do older games have their own rules?</summary><p>Runs for older games were mainly collected by others who ran their own leaderboards with their own rules – I added more runs, but their rules apply to these games.</p><p>The older games (Generations Ultimate, 4 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.</p><p>For very old games there isn't always a video: sometimes only a screenshot was shared, and some MHFU runs from community challenges have no picture at all – they were checked and confirmed by the organiser.</p><p>Since the 5th generation, Heroics and No Heroics runs are strictly separated.</p></details>
+    <details class="faq-q"><summary>Why are TA Wiki rule runs not listed separately for the newer games?</summary><p>I've been running Monster Hunter leaderboards since 2021 and have always focused on freestyle rankings. This site won't get a separate TA Wiki section: checking every new video in detail against the full ruleset would take far too much time, and with the number of runs coming in every day it isn't technically feasible right now.</p><p>Exception: the games before the 5th generation. Most of their runs come from TA wikis and archives, so they have the categories TA Wiki, Freestyle and Heroics.</p></details>
     <details class="faq-q"><summary>Why is a well-known or popular quest missing?</summary><p>The main goal of this site is a weapon tier list that is as realistic as possible. That only works with quests that get a lot of uploads on YouTube, including long after their release.</p><p>A YouTube API script tracks every quest of each game and checks two things: how many runs have been uploaded, and how well the different weapon types are represented. Some quests have plenty of runs, but certain weapons have none at all. This often happens with Gunlance, Hammer or Lance, or with ranged weapons without Heroics, since those are mostly played with Heroics.</p><p>Without enough weapon types, no meaningful ratio can be calculated. Such quests stay in a queue until there is enough data.</p></details>
     <details class="faq-q"><summary>Why are some quests combined into one?</summary><p>If two or more quests share the same basic conditions (same map, same monster HP and same modifiers), they are merged into a single entry. More runs per quest give a more reliable DPS ratio.</p><p>One example is the Wilds Challenge Quests. The only difference to the regular quest is the HP roll: the Challenge Quest has one fixed HP value, while the regular quest has five possible rolls. Since the site always uses the middle roll for its calculations anyway, the HP in both quests matches exactly.</p></details>
     <details class="faq-q"><summary>Why does the same runner sometimes appear more than once in a weapon's top 3?</summary><p>Many other leaderboards list each runner only once, with their personal best, no matter how strong their other clear times are.</p><p>On this site, the top priority is collecting as much data as possible for the Weapon Strength tier list. That's why the top 3 is sorted purely by clear time, and one runner can hold several spots. Otherwise, many spots would stay completely empty and the reference values would be much weaker.</p><p>This matters most for weapon types with only a few speedrunners, such as Hammer or Lance. There, every additional time from the same runner adds data and makes the Weapon Strength ranking more accurate.</p><p>This is nothing unusual: in athletics, the all-time lists of the best performances show the same athlete several times – Usain Bolt holds several of the fastest 100 m times ever. And in Japanese game centers, the in-store ranking of an arcade game often shows the same regular player in several spots.</p></details>
@@ -2518,10 +2526,13 @@
   </details>
   <details class="faq-q rg"><summary>Monster Hunter Generations Ultimate</summary>
     <ul>
-      <li>All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.</li>
-      <li>Most runs follow the TA Wiki rules (TA): no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives or other restricted items.</li>
-      <li>Non-TA = runs outside these rules (e.g. HR gear or armorless) · Unverified = not checked yet. You can switch between TA, Non-TA, Unverified and All.</li>
-      <li>TA runs are always without Heroics. Weapon Strength uses TA runs only.</li>
+      <li>Most runs come from Jeck95's MHXX/GU Speedrun Archive.</li>
+      <li>TA Wiki: no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives, no other restricted items and no Heroics.</li>
+      <li>Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.</li>
+      <li>Heroics: all runs with Heroics share one list, no matter which items were used.</li>
+      <li>Unverified: runs from the archive that have not been checked yet.</li>
+      <li>Weapon Strength uses TA Wiki runs only.</li>
+      <li>New runs can be submitted and reported in all three categories.</li>
       <li>Some runs only have a screenshot (PHOTO) or their video was deleted – they are kept from the archive.</li>
       <li>Prowler is listed as its own weapon.</li>
     </ul>
@@ -2529,9 +2540,11 @@
   <details class="faq-q rg"><summary>Monster Hunter 4 Ultimate</summary>
     <ul>
       <li>The runs come from the MH4G TA records wiki (Japanese) – its rules apply. Solo runs only. The wiki stopped collecting in November 2015.</li>
-      <li>TA: no Palicoes, no traps, no flash or sonic bombs, no bombs, no relic weapons, no Heroics and no Fortify. Relic armor and smoke bombs are allowed. The monster must be slain, not captured.</li>
-      <li>Non-TA = runs with traps, bombs, flash bombs or relic weapons. You can switch between TA, Non-TA and All runs.</li>
-      <li>Heroics (火事場) runs are ranked separately. Weapon Strength uses TA runs only.</li>
+      <li>TA Wiki: no Palicoes, no traps, no flash or sonic bombs, no bombs, no relic weapons, no Heroics and no Fortify. Relic armor and smoke bombs are allowed. The monster must be slain, not captured.</li>
+      <li>Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.</li>
+      <li>Heroics: all runs with Heroics share one list, no matter which items were used.</li>
+      <li>Weapon Strength uses TA Wiki runs only.</li>
+      <li>New runs can be submitted and reported in all three categories.</li>
       <li>The quests are Guild Quests at level 140, the highest level.</li>
       <li>Most runs are proven by a photo (PHOTO) – the link opens it. The date is the day the photo was added to the wiki.</li>
     </ul>
@@ -2539,9 +2552,11 @@
   <details class="faq-q rg"><summary>Monster Hunter Portable 3rd</summary>
     <ul>
       <li>All runs come from the MHP3 TA records wiki (Japanese) – its rules apply. Solo runs only.</li>
-      <li>TA: no traps, no flash, smoke or sonic bombs, no large barrel bombs, no throwing knives, no ship weapons and no Palicoes.</li>
-      <li>Non-TA = runs with ship weapons, smoke bombs or flash bombs. You can switch between TA, Non-TA and All runs.</li>
-      <li>Heroics (火事場) runs are ranked separately. Weapon Strength uses TA runs only.</li>
+      <li>TA Wiki: no traps, no flash, smoke or sonic bombs, no large barrel bombs, no throwing knives, no ship weapons and no Palicoes.</li>
+      <li>Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.</li>
+      <li>Heroics: all runs with Heroics share one list, no matter which items were used.</li>
+      <li>Weapon Strength uses TA Wiki runs only.</li>
+      <li>New runs can be submitted and reported in all three categories.</li>
       <li>PSP, PS Vita or PS3 only – since 2023 the wiki no longer accepts emulator runs.</li>
       <li>Quests with preset equipment (training and challenge quests) are not listed.</li>
       <li>What counts is the best time on record: runs whose video was deleted are kept and marked with NO VIDEO.</li>
@@ -2551,13 +2566,15 @@
   <details class="faq-q rg"><summary>Monster Hunter Freedom Unite</summary>
     <ul>
       <li>Runs come mainly from the MHP2G TA records wiki (Japanese) – its rules apply. Most runs follow TA rules.</li>
-      <li>Solo runs only. No flash bombs, sonic bombs, other bombs or traps.</li>
-      <li>No Heroics (火事場).</li>
+      <li>TA Wiki: solo, no flash bombs, sonic bombs, other bombs, traps or Heroics.</li>
+      <li>Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.</li>
+      <li>Heroics: all runs with Heroics share one list, no matter which items were used.</li>
+      <li>Weapon Strength uses TA Wiki runs only.</li>
       <li>PSP, PS Vita or iOS only – no emulators, no modded games or quests.</li>
       <li>Manipulating the random number generator (RNG) is allowed.</li>
       <li>Proof: a video or a screenshot of the clear screen. The wiki's admin checks every record.</li>
       <li>Some very old runs have neither a video nor a picture: they come from community challenges (e.g. on Facebook), and the organiser checked and confirmed them.</li>
-      <li>New MHFU runs can still be submitted here – with a video and following these rules.</li>
+      <li>New runs can be submitted and reported in all three categories.</li>
     </ul>
   </details>
   </div>
@@ -2704,7 +2721,6 @@ const JA = {
   "previous option": "前の選択肢",
   "next option": "次の選択肢",
   "<b>Runners</b> – different speedrunners with a TA run for this weapon in Jeck95's archive. Only runs of this archive count – the real number of players who uploaded time attack videos is far higher.": "<b>走者数</b> – Jeck95さんのアーカイブでこの武器のTA記録を持つ異なる走者の数。このアーカイブの記録のみを集計しており、TA動画を投稿した実際のプレイヤー数ははるかに多くなります。",
-  "Exception: Monster Hunter Generations Ultimate. Its runs come from Jeck95's archive, where they are already sorted into TA, Non-TA and Unverified.": "例外：モンスターハンターダブルクロス。記録はJeck95さんのアーカイブからのもので、最初からTA・TA外・未検証に分類されています。",
   "Show details": "詳細を表示",
   "{n} runs uploaded in the last 7 days": "直近7日間にアップロードされた記録：{n}件",
   "Contact": "連絡",
@@ -2726,24 +2742,16 @@ const JA = {
   "Since the 5th generation (World, Iceborne, Rise, Sunbreak, Wilds), Heroics and No Heroics runs are strictly separated – each has its own top 3.": "第5世代（ワールド、アイスボーン、ライズ、サンブレイク、ワイルズ）以降、火事場ありと火事場なしの記録は厳密に分けられ、それぞれに上位3があります。",
   "Offline mods that let you play the beta outside the official beta dates are allowed – as long as the gameplay itself is not changed.": "公式のベータ期間外にベータを遊べるオフラインMODは許可されています（ゲームプレイ自体を変えない場合に限る）。",
   "The reason: this site wants as much data as possible on how strong the weapons are – it's not a competition with equal conditions for everyone.": "理由：このサイトは武器の強さについてできるだけ多くのデータを集めたいからです。全員が同じ条件で競う大会ではありません。",
-  "All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.": "すべての記録はJeck95さんのMHXX/GU Speedrun Archiveからのもので、そのルールが適用されます。MHXXの記録はここでは投稿・報告できません。",
-  "Most runs follow the TA Wiki rules (TA): no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives or other restricted items.": "大半の記録はTA wikiルール（TA）に従っています：捕獲・罠・閃光玉・音爆弾・大タル爆弾・投げナイフなどの制限アイテムは禁止。",
-  "Non-TA = runs outside these rules (e.g. HR gear or armorless) · Unverified = not checked yet. You can switch between TA, Non-TA, Unverified and All.": "TA外 = このルール外の記録（例：HR装備、防具なし）・未検証 = まだ確認されていない記録。TA・TA外・未検証・すべてを切り替えられます。",
-  "TA runs are always without Heroics. Weapon Strength uses TA runs only.": "TAの記録は常に火事場なしです。武器の強さはTAの記録のみを使います。",
   "Some runs only have a screenshot (PHOTO) or their video was deleted – they are kept from the archive.": "一部の記録はスクリーンショットのみ（PHOTO）か、動画が削除されています。これらはアーカイブから残しています。",
   "Prowler is listed as its own weapon.": "ニャンターは独立した武器として掲載しています。",
   "Runs come mainly from the MHP2G TA records wiki (Japanese) – its rules apply. Most runs follow TA rules.": "記録は主にMHP2G TA記録まとめwikiからのもので、そのルールが適用されます。大半はTAルールの記録です。",
-  "Solo runs only. No flash bombs, sonic bombs, other bombs or traps.": "ソロの記録のみ。閃光玉・音爆弾・その他の爆弾・罠は禁止。",
-  "No Heroics (火事場).": "火事場なし。",
   "PSP, PS Vita or iOS only – no emulators, no modded games or quests.": "PSP・PS Vita・iOSのみ。エミュレーター、改造ゲーム・改造クエストは不可。",
   "Manipulating the random number generator (RNG) is allowed.": "乱数調整は自由です。",
   "Proof: a video or a screenshot of the clear screen. The wiki's admin checks every record.": "証拠：動画またはクリア画面のスクリーンショット。wikiの管理人がすべての記録を確認しています。",
   "Some very old runs have neither a video nor a picture: they come from community challenges (e.g. on Facebook), and the organiser checked and confirmed them.": "とても古い記録の中には動画も画像もないものがあります。これらはコミュニティのチャレンジ（Facebookなど）からのもので、主催者が確認・承認しています。",
-  "New MHFU runs can still be submitted here – with a video and following these rules.": "MHP2Gの新しい記録は今でもここから投稿できます（動画付きで、このルールに従うこと）。",
   "What is this site for?": "このサイトの目的は？",
   "The more runs there are, the more reliable Weapon Strength becomes. That's why, for example, offline mods are allowed for open betas, so runs can also be uploaded outside the official beta dates.": "記録が多いほど武器の強さの信頼性が上がります。そのため、例えばオープンベータではオフラインMODが許可されており、公式のベータ期間外でも記録を投稿できます。",
   "Why do older games have their own rules?": "古い作品に独自のルールがあるのはなぜ？",
-  "MHFU and MHGU mostly follow TA rules. MHGU also has Non-TA and Unverified runs – you can switch between these rulesets.": "MHP2GとMHXXは主にTAルールに従っています。MHXXにはTA外と未検証の記録もあり、ルール区分を切り替えられます。",
   "For very old games there isn't always a video: sometimes only a screenshot was shared, and some MHFU runs from community challenges have no picture at all – they were checked and confirmed by the organiser.": "とても古い作品には動画がないこともあります。スクリーンショットだけが共有された場合や、コミュニティのチャレンジによるMHP2Gの記録には画像すらないものもありますが、主催者が確認・承認しています。",
   "Since the 5th generation, Heroics and No Heroics runs are strictly separated.": "第5世代以降、火事場ありと火事場なしの記録は厳密に分けられています。",
   "Can I share the Weapon Strength images?": "武器の強さの画像をシェアしてもいいですか？",
@@ -2780,15 +2788,40 @@ const JA = {
   "“New” mark on weapons": "武器にも「新着」マーク",
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter 4 Ultimate": "新作追加：モンスターハンター4G",
+  "Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.": "フリースタイル：ソロ、火事場なし。それ以外は自由（罠、すべての爆弾、オトモ、捕獲、全武器）。チート・改造は禁止。",
+  "Heroics: all runs with Heroics share one list, no matter which items were used.": "火事場：火事場の記録は、使用アイテムに関係なくすべて1つのランキングです。",
+  "Weapon Strength uses TA Wiki runs only.": "武器の強さはTA Wikiの記録のみを使用します。",
+  "New runs can be submitted and reported in all three categories.": "3つの部門すべてで新しい記録の投稿と報告ができます。",
+  "TA Wiki": "TA Wiki",
+  "Freestyle": "フリースタイル",
+  "Solo runs without Heroics, all items and weapons allowed": "火事場なしのソロ、アイテムと武器は自由",
+  "All runs with Heroics": "火事場のすべての記録",
+  "All lists together": "すべてのリストをまとめて表示",
+  "TA Wiki = rules of the TA wiki. Freestyle = all items and weapons allowed. Heroics has its own list.": "TA Wiki＝TA Wikiのルール。フリースタイル＝アイテム・武器自由。火事場は別ランキング。",
+  "No runs in this category yet.": "この部門の記録はまだありません。",
+  "<b>TA Wiki runs only</b> – Freestyle, Heroics and unverified runs are not counted": "<b>TA Wikiの記録のみ</b> – フリースタイル・火事場・未検証の記録は数えません",
+  "TA Wiki: solo, no flash bombs, sonic bombs, other bombs, traps or Heroics.": "TA Wiki：ソロ。閃光玉・音爆弾・その他の爆弾・罠・火事場は禁止。",
+  "Rules of the categories": "部門ごとのルール",
+  "TA Wiki: solo, no Palicoes, traps, flash bombs, sonic bombs, bombs, relic weapons or Heroics (relic armor is allowed). Monsters must be slain.": "TA Wiki：ソロ。オトモ・罠・閃光玉・音爆弾・爆弾・発掘武器・火事場は禁止（発掘防具は可）。討伐のみ。",
+  "TA Wiki: solo, no traps, flash bombs, smoke bombs, sonic bombs, large barrel bombs, throwing knives, ship weapons, Palicoes or Heroics.": "TA Wiki：ソロ。罠・閃光玉・けむり玉・音爆弾・大タル爆弾・投げナイフ・兵器・オトモ・火事場は禁止。",
+  "TA Wiki: no capturing, no traps, flash or sonic bombs, large barrel bombs, throwing knives, other restricted items or Heroics (small barrel bombs only to cancel animations, all Prowler support moves are allowed). Unverified = runs from the archive that have not been checked yet.": "TA Wiki：捕獲・罠・閃光玉・音爆弾・大タル爆弾・投げナイフ・その他の制限アイテム・火事場は禁止（小タル爆弾はモーションキャンセルのみ、ニャンターのサポート行動はすべて可）。未検証＝アーカイブ内のまだ確認されていない記録。",
+  "Most runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs). New runs can be submitted here.": "このゲームの記録の多くはJeck95さんの{link}（G級と闘技場クエスト、エミュレーター不可）を基にしています。新しい記録はここで投稿できます。",
+  "Most runs for this game come from the {link} (Japanese): Guild Quests at level 140, collected until November 2015. New runs can be submitted here.": "このゲームの記録の多くは{link}（日本語）を基にしています。レベル140のギルドクエスト、2015年11月までの記録です。新しい記録はここで投稿できます。",
+  "Most runs come from Jeck95's MHXX/GU Speedrun Archive.": "記録の多くはJeck95さんのMHXX/GU Speedrun Archiveのものです。",
+  "Unverified: runs from the archive that have not been checked yet.": "未検証：アーカイブ内のまだ確認されていない記録。",
+  "TA Wiki: no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives, no other restricted items and no Heroics.": "TA Wiki：捕獲・罠・閃光玉・音爆弾・大タル爆弾・投げナイフ・その他の制限アイテム・火事場は禁止。",
+  "TA Wiki: no traps, no flash, smoke or sonic bombs, no large barrel bombs, no throwing knives, no ship weapons and no Palicoes.": "TA Wiki：罠、閃光玉・けむり玉・音爆弾、大タル爆弾、投げナイフ、兵器、オトモは禁止。",
+  "The older games (Generations Ultimate, 4 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.": "旧作（MHXX・MH4G・MHP3・MHP2G）には、それぞれトップ3を持つ3つの部門があります：TA Wiki、フリースタイル、火事場。MHXXにはアーカイブの未検証の記録もあります。",
+  "Exception: the games before the 5th generation. Most of their runs come from TA wikis and archives, so they have the categories TA Wiki, Freestyle and Heroics.": "例外：第5世代より前の作品。記録の多くがTA Wikiやアーカイブのものなので、TA Wiki・フリースタイル・火事場の部門があります。",
+  "Hunter style (optional)": "狩猟スタイル（任意）",
+  "Please select": "選択してください",
+  "ℹ️ TA Wiki = the rules of the TA wiki were followed (see “Rules”). Freestyle = any items and weapons, without Heroics. Heroics = Heroics was active, no matter which items were used.": "ℹ️ TA Wiki＝TA Wikiのルールを守った記録（「ルール」参照）。フリースタイル＝アイテム・武器自由、火事場なし。火事場＝火事場が発動した記録（アイテムは問わない）。",
+  "TA Wiki: no Palicoes, no traps, no flash or sonic bombs, no bombs, no relic weapons, no Heroics and no Fortify. Relic armor and smoke bombs are allowed. The monster must be slain, not captured.": "TA Wiki：オトモ・罠・閃光玉・音爆弾・爆弾・発掘武器・火事場・不屈は禁止。発掘防具とけむり玉は可。捕獲ではなく討伐のみ。",
+  "TA Wiki, Freestyle and Heroics for older games": "旧作にTA Wiki・フリースタイル・火事場の部門",
+  "Sharper game logos": "ゲームロゴを高画質化",
   "MH4G TA records wiki": "MH4G発掘防具可TA Wiki",
   "Monster Hunter 4 Ultimate": "モンスターハンター4G",
-  "Runs for this game come from the {link} (Japanese): Guild Quests at level 140, collected until November 2015. The list is closed.": "このゲームの記録は{link}（日本語）を基にしています。レベル140のギルドクエスト、2015年11月までの記録です。募集は終了しています。",
-  "Solo only. TA = no Palicoes, traps, flash bombs, sonic bombs, bombs, Heroics or relic weapons (relic armor is allowed), monsters must be slain. Non-TA = runs outside these rules. Heroics is a separate category.": "ソロのみ。TA＝オトモ・罠・閃光玉・音爆弾・爆弾・火事場・発掘武器は禁止（発掘防具は可）、討伐のみ。TA外＝このルール以外の記録。火事場は別部門です。",
-  "TA = normal rules. Non-TA = runs with traps, bombs, flash bombs or relic weapons. All = both together.": "TA＝通常ルール。TA外＝罠・爆弾・閃光玉・発掘武器を使用した記録。全記録＝両方。",
-  "MH4U follows the rules of the MH4G TA records wiki. Its list only has TA runs without Heroics; runs with Heroics or outside these rules get their own category.": "MH4GはMH4G TA記録Wikiのルールに従います。同Wikiには火事場なしのTA記録のみが掲載されています。火事場の記録やルール外の記録は別部門になります。",
   "The runs come from the MH4G TA records wiki (Japanese) – its rules apply. Solo runs only. The wiki stopped collecting in November 2015.": "記録はMH4G TA記録Wiki（日本語）のもので、同Wikiのルールに従います。ソロのみ。Wikiは2015年11月に更新を終了しました。",
-  "TA: no Palicoes, no traps, no flash or sonic bombs, no bombs, no relic weapons, no Heroics and no Fortify. Relic armor and smoke bombs are allowed. The monster must be slain, not captured.": "TA：オトモ・罠・閃光玉・音爆弾・爆弾・発掘武器・火事場・不屈は禁止。発掘防具とけむり玉は可。捕獲ではなく討伐のみ。",
-  "Non-TA = runs with traps, bombs, flash bombs or relic weapons. You can switch between TA, Non-TA and All runs.": "TA外＝罠・爆弾・閃光玉・発掘武器を使用した記録。TA・TA外・全記録を切り替えられます。",
   "The quests are Guild Quests at level 140, the highest level.": "クエストは最高レベルのレベル140のギルドクエストです。",
   "Most runs are proven by a photo (PHOTO) – the link opens it. The date is the day the photo was added to the wiki.": "ほとんどの記録は写真で証明されています（写真）。リンクで開きます。日付はWikiに写真が追加された日です。",
   "New game: Monster Hunter Portable 3rd": "新作追加：モンスターハンターポータブル 3rd",
@@ -2820,35 +2853,24 @@ const JA = {
   "M = middle weapon (median): half of the weapons are stronger, half are weaker. The tiers are measured from there, not from the average – so one or two extremely strong weapons don't push all the others down.": "M = 中央の武器（中央値）：武器の半分はこれより強く、半分は弱い。ティアは平均ではなくここを基準に測るため、極端に強い1～2種の武器が他のすべてを押し下げることはありません。",
   "Required rank": "必要ランク",
   "Rank you need for this quest (HR = Hunter Rank, MR = Master Rank)": "このクエストに必要なランク（HR＝ハンターランク、MR＝マスターランク）",
-  "TA = normal rules. Non-TA = runs with ship weapons, smoke bombs or flash bombs. All = both together.": "TA＝通常ルール。TA外＝兵器・けむり玉・閃光玉を使用した記録。全記録＝両方。",
   "MHP3 TA records wiki": "MHP3 TA記録まとめWiki",
   "Runs for this game come from the {link} (Japanese). The game was only released in Japan, so the English quest names are unofficial translations.": "このゲームの記録は{link}（日本語）を基にしています。日本国内のみの発売のため、英語のクエスト名は非公式訳です。",
-  "Rulesets (TA / Non-TA)": "ルール区分（TA／TA外）",
-  "TA = no traps, flash bombs, smoke bombs, sonic bombs, large barrel bombs, throwing knives, ship weapons or Palicoes. Non-TA = runs with ship weapons, smoke bombs or flash bombs. Heroics is a separate category.": "TA＝罠・閃光玉・けむり玉・音爆弾・大タル爆弾・投げナイフ・兵器・オトモは禁止。TA外＝兵器・けむり玉・閃光玉を使用した記録。火事場は別部門です。",
   "= no video (any more) – the run is kept because its time is listed in the record wiki.": "＝動画なし（または削除済み）。記録Wikiにタイムが掲載されているため残しています。",
   "Monster Hunter Portable 3rd": "モンスターハンターポータブル 3rd",
   "All runs come from the MHP3 TA records wiki (Japanese) – its rules apply. Solo runs only.": "記録はすべてMHP3 TA記録まとめWikiのもので、同Wikiのルールに従います。ソロのみ。",
-  "TA: no traps, no flash, smoke or sonic bombs, no large barrel bombs, no throwing knives, no ship weapons and no Palicoes.": "TA：罠、閃光玉・けむり玉・音爆弾、大タル爆弾、投げナイフ、兵器、オトモは禁止。",
-  "Non-TA = runs with ship weapons, smoke bombs or flash bombs. You can switch between TA, Non-TA and All runs.": "TA外＝兵器・けむり玉・閃光玉を使用した記録。TA・TA外・全記録を切り替えられます。",
-  "Heroics (火事場) runs are ranked separately. Weapon Strength uses TA runs only.": "火事場の記録は別ランキングです。武器の強さはTAの記録のみを使用します。",
   "PSP, PS Vita or PS3 only – since 2023 the wiki no longer accepts emulator runs.": "PSP・PS Vita・PS3のみ。2023年以降、Wikiはエミュレーターの記録を受け付けていません。",
   "Quests with preset equipment (training and challenge quests) are not listed.": "装備が固定のクエスト（集団演習・チャレンジクエスト）は掲載していません。",
   "What counts is the best time on record: runs whose video was deleted are kept and marked with NO VIDEO.": "重視するのは当時の最速タイムです。動画が削除された記録も残し、「動画なし」と表示します。",
   "The game was only released in Japan – the English quest names are unofficial translations, the original name is shown below.": "日本国内のみの発売のため、英語のクエスト名は非公式訳です。原題はその下に表示されます。",
-  "MHP3rd follows the rules of the MHP3 TA records wiki: Heroics is ranked separately, and you can switch between TA and Non-TA runs.": "MHP3はMHP3 TA記録まとめWikiのルールに従います。火事場は別ランキングで、TAとTA外を切り替えられます。",
   "Most record runs in the last {n} days": "直近{n}日間で記録更新が多い武器", "Most record runs since release": "発売以降で記録更新が多い武器",
   "Monster Hunter Freedom Unite": "モンスターハンターポータブル 2nd G",
   "Runs originally collected by {n}": "記録の収集：{n}",
   "by {n}": "提供：{n}",
   "Quest group": "クエストグループ",
-  "Rulesets (TA / Non-TA / Unverified)": "ルール区分（TA／TA外／未検証）",
-  "Runs for this game are taken only from Jeck95's archive – they can't be submitted or reported here. New runs go to the archive.": "この作品の記録はJeck95さんのアーカイブからのみ掲載しています。ここでは投稿・報告できません。新しい記録はアーカイブへ。",
   "PHOTO": "写真",
   "= no video – the clear time is only proven by a photo (the link opens it).": "＝動画なし。クリアタイムは写真のみで証明されています（リンクで開きます）。",
   "Photo of the {what} run": "{what}の記録の写真",
-  "<b>TA runs only</b> – Non-TA and unverified runs are not counted": "<b>TAのみ</b> – TA外と未検証の記録は数えません",
   "Monster Hunter Generations Ultimate": "モンスターハンターダブルクロス",
-  "Non-TA": "TA外",
   "Unverified": "未検証",
   "All styles": "全スタイル",
   "Hunter style": "狩猟スタイル",
@@ -2866,11 +2888,7 @@ const JA = {
   "Gathering": "コレクト",
   "Beast": "ビースト",
   "Runs under TA Wiki rules": "TA wikiルールの記録",
-  "Runs that break the TA Wiki rules (e.g. restricted items, HR gear, armorless)": "TA wikiルール外の記録（禁止アイテム、HR装備、裸など）",
   "Runs that have not been checked yet": "まだ確認されていない記録",
-  "All three lists together": "3つのリストをまとめて表示",
-  "Runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs).": "この作品の記録はJeck95さんの{link}から掲載しています（G級・闘技大会クエスト、エミュレーターの記録は除く）。",
-  "TA = TA Wiki rules: no capturing, no traps, flash or sonic bombs, large barrel bombs, throwing knives or other restricted items (small barrel bombs only to cancel animations, all Prowler support moves are allowed). Non-TA = runs outside these rules (e.g. HR gear, armorless). Unverified = not checked yet.": "TA＝TA wikiルール：捕獲禁止。罠・閃光玉・音爆弾・大タル爆弾・投げナイフなどの禁止アイテムは使用不可（小タル爆弾はモーションキャンセルのみ可、ニャンターのサポート行動はすべて可）。TA外＝このルール外の記録（HR装備、裸など）。未検証＝まだ確認されていない記録。",
   "= the video was deleted or set to private – the run is kept from the record archive.": "＝動画は削除または非公開になりました。記録はアーカイブから掲載しています。",
   "Posts Archive": "投稿アーカイブ",
   "Analyses, threads & bar chart races": "分析・スレッド・バーチャートレース",
@@ -2897,7 +2915,6 @@ const JA = {
   "Ascendance Open Beta – the weapon performance analysis is out": "アセンダンス オープンベータ – 武器性能の分析を公開しました",
   "Analysis posts:": "分析の投稿：",
   "MHP2G TA records wiki": "MHP2G TA記録まとめ wiki",
-  "All runs of this game are without Heroics – the rules of its record list don't allow it.": "この作品の記録はすべて火事場なしです（記録まとめのルールで禁止されています）。",
   "Runs for this game come mainly from the {link} (Japanese). Runs without a video were checked and confirmed by its admin.": "この作品の記録は主に{link}から掲載しています。動画のない記録は、同wikiの管理者が確認済みです。",
   "New analysis: weapon balancing across the 5th and 6th generation – how every weapon performed": "新しい分析：第5・第6世代の武器バランス – 各武器の性能",
   "Weapon balancing (5th & 6th gen):": "武器バランス（第5・第6世代）：",
@@ -3202,7 +3219,6 @@ const KO = {
   "previous option": "이전 옵션",
   "next option": "다음 옵션",
   "<b>Runners</b> – different speedrunners with a TA run for this weapon in Jeck95's archive. Only runs of this archive count – the real number of players who uploaded time attack videos is far higher.": "<b>러너</b> – Jeck95의 아카이브에 이 무기의 TA 기록이 있는 서로 다른 스피드러너 수. 이 아카이브의 기록만 셉니다 – 타임어택 영상을 올린 실제 플레이어 수는 훨씬 많습니다.",
-  "Exception: Monster Hunter Generations Ultimate. Its runs come from Jeck95's archive, where they are already sorted into TA, Non-TA and Unverified.": "예외: Monster Hunter Generations Ultimate. 기록은 Jeck95의 아카이브에서 가져왔으며, 이미 TA, Non-TA, 미검증으로 분류되어 있습니다.",
   "Show details": "자세히 보기",
   "{n} runs uploaded in the last 7 days": "최근 7일간 업로드된 기록 {n}개",
   "Contact": "연락",
@@ -3224,24 +3240,16 @@ const KO = {
   "Since the 5th generation (World, Iceborne, Rise, Sunbreak, Wilds), Heroics and No Heroics runs are strictly separated – each has its own top 3.": "5세대(월드, 아이스본, 라이즈, 선브레이크, 와일즈)부터 히어로즈와 노 히어로즈 기록은 엄격히 구분되며 각각 별도의 상위 3이 있습니다.",
   "Offline mods that let you play the beta outside the official beta dates are allowed – as long as the gameplay itself is not changed.": "공식 베타 기간 외에도 베타를 플레이할 수 있는 오프라인 모드는 허용됩니다 – 게임플레이 자체를 바꾸지 않는 한.",
   "The reason: this site wants as much data as possible on how strong the weapons are – it's not a competition with equal conditions for everyone.": "이유: 이 사이트는 무기 강도에 대한 데이터를 최대한 많이 모으려는 것이며, 모두가 같은 조건에서 겨루는 대회가 아닙니다.",
-  "All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.": "모든 기록은 Jeck95의 MHXX/GU Speedrun Archive에서 가져왔으며 그의 규칙이 적용됩니다. MHGU 기록은 여기서 제출하거나 신고할 수 없습니다.",
-  "Most runs follow the TA Wiki rules (TA): no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives or other restricted items.": "대부분의 기록은 TA 위키 규칙(TA)을 따릅니다: 포획, 함정, 섬광탄·음폭탄, 대형 폭탄, 투척 나이프 등 제한 아이템 금지.",
-  "Non-TA = runs outside these rules (e.g. HR gear or armorless) · Unverified = not checked yet. You can switch between TA, Non-TA, Unverified and All.": "Non-TA = 이 규칙 밖의 기록(예: HR 장비, 무장비) · 미검증 = 아직 확인되지 않음. TA, Non-TA, 미검증, 전체를 전환할 수 있습니다.",
-  "TA runs are always without Heroics. Weapon Strength uses TA runs only.": "TA 기록은 항상 노 히어로즈입니다. 무기 강도는 TA 기록만 사용합니다.",
   "Some runs only have a screenshot (PHOTO) or their video was deleted – they are kept from the archive.": "일부 기록은 스크린샷만 있거나(PHOTO) 영상이 삭제되었습니다 – 아카이브에서 그대로 유지합니다.",
   "Prowler is listed as its own weapon.": "냥터는 별도의 무기로 표시됩니다.",
   "Runs come mainly from the MHP2G TA records wiki (Japanese) – its rules apply. Most runs follow TA rules.": "기록은 주로 MHP2G TA 기록 위키(일본어)에서 가져왔으며 그 규칙이 적용됩니다. 대부분 TA 규칙을 따릅니다.",
-  "Solo runs only. No flash bombs, sonic bombs, other bombs or traps.": "솔로 기록만 인정. 섬광탄, 음폭탄, 기타 폭탄, 함정 금지.",
-  "No Heroics (火事場).": "히어로즈(火事場) 없음.",
   "PSP, PS Vita or iOS only – no emulators, no modded games or quests.": "PSP, PS Vita, iOS만 인정 – 에뮬레이터, 개조 게임·퀘스트 불가.",
   "Manipulating the random number generator (RNG) is allowed.": "난수 조정은 허용됩니다.",
   "Proof: a video or a screenshot of the clear screen. The wiki's admin checks every record.": "증거: 영상 또는 클리어 화면 스크린샷. 위키 관리자가 모든 기록을 확인합니다.",
   "Some very old runs have neither a video nor a picture: they come from community challenges (e.g. on Facebook), and the organiser checked and confirmed them.": "아주 오래된 일부 기록은 영상도 사진도 없습니다: 커뮤니티 챌린지(예: Facebook)에서 나온 것으로, 주최자가 확인하고 인정했습니다.",
-  "New MHFU runs can still be submitted here – with a video and following these rules.": "새 MHFU 기록은 여전히 여기서 제출할 수 있습니다 – 영상과 함께, 이 규칙에 따라.",
   "What is this site for?": "이 사이트는 무엇을 위한 곳인가요?",
   "The more runs there are, the more reliable Weapon Strength becomes. That's why, for example, offline mods are allowed for open betas, so runs can also be uploaded outside the official beta dates.": "기록이 많을수록 무기 강도는 더 신뢰할 수 있게 됩니다. 그래서 예를 들어 오픈 베타에서는 오프라인 모드가 허용되어 공식 베타 기간 외에도 기록을 올릴 수 있습니다.",
   "Why do older games have their own rules?": "옛 작품에는 왜 별도의 규칙이 있나요?",
-  "MHFU and MHGU mostly follow TA rules. MHGU also has Non-TA and Unverified runs – you can switch between these rulesets.": "MHFU와 MHGU는 주로 TA 규칙을 따릅니다. MHGU에는 Non-TA와 미검증 기록도 있으며, 규칙을 전환할 수 있습니다.",
   "For very old games there isn't always a video: sometimes only a screenshot was shared, and some MHFU runs from community challenges have no picture at all – they were checked and confirmed by the organiser.": "아주 오래된 작품은 영상이 없는 경우도 있습니다: 스크린샷만 공유되기도 했고, 커뮤니티 챌린지에서 나온 일부 MHFU 기록은 사진조차 없지만 주최자가 확인하고 인정했습니다.",
   "Since the 5th generation, Heroics and No Heroics runs are strictly separated.": "5세대부터 히어로즈와 노 히어로즈 기록은 엄격히 구분됩니다.",
   "Can I share the Weapon Strength images?": "무기 강도 이미지를 공유해도 되나요?",
@@ -3276,15 +3284,40 @@ const KO = {
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter 4 Ultimate": "새 게임: 몬스터 헌터 4G",
+  "Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.": "프리스타일: 솔로, 재난대처능력 없음. 그 외에는 모두 허용 – 함정, 모든 폭탄, 동반자, 포획, 모든 무기. 치트와 모드는 금지.",
+  "Heroics: all runs with Heroics share one list, no matter which items were used.": "재난대처능력: 사용한 아이템과 상관없이 모든 재난대처능력 기록이 하나의 순위에 들어갑니다.",
+  "Weapon Strength uses TA Wiki runs only.": "무기 강도는 TA 위키 기록만 사용합니다.",
+  "New runs can be submitted and reported in all three categories.": "세 부문 모두 새 기록을 제출하고 신고할 수 있습니다.",
+  "TA Wiki": "TA 위키",
+  "Freestyle": "프리스타일",
+  "Solo runs without Heroics, all items and weapons allowed": "재난대처능력 없는 솔로 기록, 모든 아이템과 무기 허용",
+  "All runs with Heroics": "재난대처능력을 사용한 모든 기록",
+  "All lists together": "모든 목록을 함께 표시",
+  "TA Wiki = rules of the TA wiki. Freestyle = all items and weapons allowed. Heroics has its own list.": "TA 위키 = TA 위키 규칙. 프리스타일 = 모든 아이템과 무기 허용. 재난대처능력은 별도 순위입니다.",
+  "No runs in this category yet.": "이 부문에는 아직 기록이 없습니다.",
+  "<b>TA Wiki runs only</b> – Freestyle, Heroics and unverified runs are not counted": "<b>TA 위키 기록만</b> – 프리스타일, 재난대처능력, 미검증 기록은 제외",
+  "TA Wiki: solo, no flash bombs, sonic bombs, other bombs, traps or Heroics.": "TA 위키: 솔로. 섬광탄, 음폭탄, 기타 폭탄, 함정, 재난대처능력 금지.",
+  "Rules of the categories": "부문별 규칙",
+  "TA Wiki: solo, no Palicoes, traps, flash bombs, sonic bombs, bombs, relic weapons or Heroics (relic armor is allowed). Monsters must be slain.": "TA 위키: 솔로. 동반자, 함정, 섬광탄, 음폭탄, 폭탄, 발굴 무기, 재난대처능력 금지 (발굴 방어구는 허용). 토벌만 인정.",
+  "TA Wiki: solo, no traps, flash bombs, smoke bombs, sonic bombs, large barrel bombs, throwing knives, ship weapons, Palicoes or Heroics.": "TA 위키: 솔로. 함정, 섬광탄, 연막탄, 음폭탄, 대형 폭탄, 투척 나이프, 배 병기, 동반자, 재난대처능력 금지.",
+  "TA Wiki: no capturing, no traps, flash or sonic bombs, large barrel bombs, throwing knives, other restricted items or Heroics (small barrel bombs only to cancel animations, all Prowler support moves are allowed). Unverified = runs from the archive that have not been checked yet.": "TA 위키: 포획, 함정, 섬광탄, 음폭탄, 대형 폭탄, 투척 나이프, 기타 제한 아이템, 재난대처능력 금지 (소형 폭탄은 모션 캔슬용만, 냥터의 서포트 행동은 모두 허용). 미검증 = 아카이브에서 아직 확인되지 않은 기록.",
+  "Most runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs). New runs can be submitted here.": "이 게임의 기록은 대부분 Jeck95의 {link}(G급 및 투기장 퀘스트, 에뮬레이터 기록 없음)에서 가져왔습니다. 새 기록은 여기에서 제출할 수 있습니다.",
+  "Most runs for this game come from the {link} (Japanese): Guild Quests at level 140, collected until November 2015. New runs can be submitted here.": "이 게임의 기록은 대부분 {link}(일본어)에서 가져왔습니다. 레벨 140 길드 퀘스트, 2015년 11월까지의 기록입니다. 새 기록은 여기에서 제출할 수 있습니다.",
+  "Most runs come from Jeck95's MHXX/GU Speedrun Archive.": "대부분의 기록은 Jeck95의 MHXX/GU Speedrun Archive에서 가져왔습니다.",
+  "Unverified: runs from the archive that have not been checked yet.": "미검증: 아카이브에서 아직 확인되지 않은 기록.",
+  "TA Wiki: no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives, no other restricted items and no Heroics.": "TA 위키: 포획, 함정, 섬광탄, 음폭탄, 대형 폭탄, 투척 나이프, 기타 제한 아이템, 재난대처능력 금지.",
+  "TA Wiki: no traps, no flash, smoke or sonic bombs, no large barrel bombs, no throwing knives, no ship weapons and no Palicoes.": "TA 위키: 함정, 섬광탄·연막탄·음폭탄, 대형 폭탄, 투척 나이프, 배 병기, 동반자 금지.",
+  "The older games (Generations Ultimate, 4 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.": "이전 작품(MHXX, MH4G, MHP3, MHP2G)에는 각각 상위 3개를 갖는 세 부문이 있습니다: TA 위키, 프리스타일, 재난대처능력. MHXX에는 아카이브의 미검증 기록도 있습니다.",
+  "Exception: the games before the 5th generation. Most of their runs come from TA wikis and archives, so they have the categories TA Wiki, Freestyle and Heroics.": "예외: 5세대 이전 작품. 대부분의 기록이 TA 위키와 아카이브에서 왔기 때문에 TA 위키, 프리스타일, 재난대처능력 부문이 있습니다.",
+  "Hunter style (optional)": "수렵 스타일 (선택)",
+  "Please select": "선택해 주세요",
+  "ℹ️ TA Wiki = the rules of the TA wiki were followed (see “Rules”). Freestyle = any items and weapons, without Heroics. Heroics = Heroics was active, no matter which items were used.": "ℹ️ TA 위키 = TA 위키 규칙을 지킨 기록(“규칙” 참고). 프리스타일 = 아이템과 무기 자유, 재난대처능력 없음. 재난대처능력 = 사용한 아이템과 상관없이 발동한 기록.",
+  "TA Wiki: no Palicoes, no traps, no flash or sonic bombs, no bombs, no relic weapons, no Heroics and no Fortify. Relic armor and smoke bombs are allowed. The monster must be slain, not captured.": "TA 위키: 동반자, 함정, 섬광탄, 음폭탄, 폭탄, 발굴 무기, 재난대처능력, 불굴 금지. 발굴 방어구와 연막탄은 허용. 포획이 아닌 토벌만 인정.",
+  "TA Wiki, Freestyle and Heroics for older games": "이전 작품에 TA 위키·프리스타일·재난대처능력 부문",
+  "Sharper game logos": "더 선명한 게임 로고",
   "MH4G TA records wiki": "MH4G TA 기록 위키",
   "Monster Hunter 4 Ultimate": "몬스터 헌터 4G",
-  "Runs for this game come from the {link} (Japanese): Guild Quests at level 140, collected until November 2015. The list is closed.": "이 게임의 기록은 {link}(일본어)에서 가져왔습니다. 레벨 140 길드 퀘스트, 2015년 11월까지의 기록이며 접수는 종료되었습니다.",
-  "Solo only. TA = no Palicoes, traps, flash bombs, sonic bombs, bombs, Heroics or relic weapons (relic armor is allowed), monsters must be slain. Non-TA = runs outside these rules. Heroics is a separate category.": "솔로만. TA = 동반자, 함정, 섬광탄, 음폭탄, 폭탄, 재난대처능력, 발굴 무기 금지 (발굴 방어구는 허용), 토벌만 인정. TA 외 = 이 규칙을 벗어난 기록. 재난대처능력은 별도 부문입니다.",
-  "TA = normal rules. Non-TA = runs with traps, bombs, flash bombs or relic weapons. All = both together.": "TA = 일반 규칙. TA 외 = 함정, 폭탄, 섬광탄 또는 발굴 무기를 사용한 기록. 전체 = 둘 다.",
-  "MH4U follows the rules of the MH4G TA records wiki. Its list only has TA runs without Heroics; runs with Heroics or outside these rules get their own category.": "MH4G는 MH4G TA 기록 위키의 규칙을 따릅니다. 위키에는 재난대처능력 없는 TA 기록만 있으며, 재난대처능력 기록이나 규칙 외 기록은 별도 부문입니다.",
   "The runs come from the MH4G TA records wiki (Japanese) – its rules apply. Solo runs only. The wiki stopped collecting in November 2015.": "기록은 MH4G TA 기록 위키(일본어)에서 가져왔으며 그 규칙을 따릅니다. 솔로만 인정합니다. 위키는 2015년 11월에 갱신이 종료되었습니다.",
-  "TA: no Palicoes, no traps, no flash or sonic bombs, no bombs, no relic weapons, no Heroics and no Fortify. Relic armor and smoke bombs are allowed. The monster must be slain, not captured.": "TA: 동반자, 함정, 섬광탄, 음폭탄, 폭탄, 발굴 무기, 재난대처능력, 불굴 금지. 발굴 방어구와 연막탄은 허용. 포획이 아닌 토벌만 인정.",
-  "Non-TA = runs with traps, bombs, flash bombs or relic weapons. You can switch between TA, Non-TA and All runs.": "TA 외 = 함정, 폭탄, 섬광탄 또는 발굴 무기를 사용한 기록. TA, TA 외, 전체를 전환할 수 있습니다.",
   "The quests are Guild Quests at level 140, the highest level.": "퀘스트는 최고 레벨인 레벨 140 길드 퀘스트입니다.",
   "Most runs are proven by a photo (PHOTO) – the link opens it. The date is the day the photo was added to the wiki.": "대부분의 기록은 사진으로 증명됩니다(사진). 링크로 열립니다. 날짜는 위키에 사진이 추가된 날입니다.",
   "New game: Monster Hunter Portable 3rd": "새 게임: 몬스터 헌터 포터블 3rd",
@@ -3316,44 +3349,29 @@ const KO = {
   "M = middle weapon (median): half of the weapons are stronger, half are weaker. The tiers are measured from there, not from the average – so one or two extremely strong weapons don't push all the others down.": "M = 가운데 무기(중앙값): 무기의 절반은 더 강하고 절반은 더 약합니다. 티어는 평균이 아니라 여기를 기준으로 측정하므로, 극단적으로 강한 한두 무기가 나머지 전부를 끌어내리지 않습니다.",
   "Required rank": "필요 랭크",
   "Rank you need for this quest (HR = Hunter Rank, MR = Master Rank)": "이 퀘스트에 필요한 랭크 (HR = 헌터 랭크, MR = 마스터 랭크)",
-  "TA = normal rules. Non-TA = runs with ship weapons, smoke bombs or flash bombs. All = both together.": "TA = 일반 규칙. TA 외 = 배 병기, 연막옥 또는 섬광옥을 사용한 기록. 모든 기록 = 둘 다.",
   "MHP3 TA records wiki": "MHP3 TA 기록 위키",
   "Runs for this game come from the {link} (Japanese). The game was only released in Japan, so the English quest names are unofficial translations.": "이 게임의 기록은 {link}(일본어)에서 가져왔습니다. 일본에만 출시되어 영어 퀘스트 이름은 비공식 번역입니다.",
-  "Rulesets (TA / Non-TA)": "규칙 구분 (TA / TA 외)",
-  "TA = no traps, flash bombs, smoke bombs, sonic bombs, large barrel bombs, throwing knives, ship weapons or Palicoes. Non-TA = runs with ship weapons, smoke bombs or flash bombs. Heroics is a separate category.": "TA = 함정, 섬광옥, 연막옥, 음폭탄, 대형 폭탄, 투척 나이프, 배 병기, 동반자 아이루 금지. TA 외 = 배 병기, 연막옥 또는 섬광옥을 사용한 기록. 재난대처능력은 별도 부문입니다.",
   "= no video (any more) – the run is kept because its time is listed in the record wiki.": "= 영상 없음(또는 삭제됨) – 기록 위키에 시간이 실려 있어 유지합니다.",
   "Monster Hunter Portable 3rd": "몬스터 헌터 포터블 3rd",
   "All runs come from the MHP3 TA records wiki (Japanese) – its rules apply. Solo runs only.": "모든 기록은 MHP3 TA 기록 위키(일본어)에서 가져왔으며 그 규칙을 따릅니다. 솔로만.",
-  "TA: no traps, no flash, smoke or sonic bombs, no large barrel bombs, no throwing knives, no ship weapons and no Palicoes.": "TA: 함정, 섬광옥·연막옥·음폭탄, 대형 폭탄, 투척 나이프, 배 병기, 동반자 아이루 금지.",
-  "Non-TA = runs with ship weapons, smoke bombs or flash bombs. You can switch between TA, Non-TA and All runs.": "TA 외 = 배 병기, 연막옥 또는 섬광옥을 사용한 기록. TA, TA 외, 모든 기록을 전환할 수 있습니다.",
-  "Heroics (火事場) runs are ranked separately. Weapon Strength uses TA runs only.": "재난대처능력 기록은 따로 순위를 매깁니다. 무기 강도는 TA 기록만 사용합니다.",
   "PSP, PS Vita or PS3 only – since 2023 the wiki no longer accepts emulator runs.": "PSP, PS Vita, PS3만 – 2023년부터 위키는 에뮬레이터 기록을 받지 않습니다.",
   "Quests with preset equipment (training and challenge quests) are not listed.": "장비가 정해진 퀘스트(훈련 및 챌린지 퀘스트)는 싣지 않습니다.",
   "What counts is the best time on record: runs whose video was deleted are kept and marked with NO VIDEO.": "중요한 것은 기록된 최고 시간입니다. 영상이 삭제된 기록도 유지하고 ‘영상 없음’으로 표시합니다.",
   "The game was only released in Japan – the English quest names are unofficial translations, the original name is shown below.": "일본에만 출시되어 영어 퀘스트 이름은 비공식 번역이며, 원래 이름은 그 아래에 표시됩니다.",
-  "MHP3rd follows the rules of the MHP3 TA records wiki: Heroics is ranked separately, and you can switch between TA and Non-TA runs.": "MHP3는 MHP3 TA 기록 위키의 규칙을 따릅니다. 재난대처능력은 따로 순위를 매기며 TA와 TA 외 기록을 전환할 수 있습니다.",
   "Most record runs in the last {n} days": "최근 {n}일간 기록 경신이 많은 무기", "Most record runs since release": "출시 이후 기록 경신이 많은 무기",
   "Monster Hunter Freedom Unite": "몬스터 헌터 포터블 2nd G",
   "Runs originally collected by {n}": "기록 수집: {n}",
   "by {n}": "제공: {n}",
   "Quest group": "퀘스트 그룹",
-  "Rulesets (TA / Non-TA / Unverified)": "규칙 구분 (TA / TA 외 / 미검증)",
-  "Runs for this game are taken only from Jeck95's archive – they can't be submitted or reported here. New runs go to the archive.": "이 게임의 기록은 Jeck95의 아카이브에서만 가져옵니다. 여기서는 제출하거나 신고할 수 없습니다. 새 기록은 아카이브로 보내 주세요.",
   "PHOTO": "사진",
   "= no video – the clear time is only proven by a photo (the link opens it).": "= 영상 없음 – 클리어 타임은 사진으로만 증명됩니다 (링크로 열림).",
   "Photo of the {what} run": "{what} 기록 사진",
-  "<b>TA runs only</b> – Non-TA and unverified runs are not counted": "<b>TA만</b> – TA 외 및 미검증 기록은 제외",
   "Monster Hunter Generations Ultimate": "몬스터 헌터 더블 크로스",
-  "Non-TA": "TA 외",
   "Unverified": "미검증",
   "All styles": "모든 스타일",
   "Hunter style": "수렵 스타일",
   "Runs under TA Wiki rules": "TA 위키 규칙을 따른 기록",
-  "Runs that break the TA Wiki rules (e.g. restricted items, HR gear, armorless)": "TA 위키 규칙 밖의 기록 (금지 아이템, HR 장비, 맨몸 등)",
   "Runs that have not been checked yet": "아직 확인되지 않은 기록",
-  "All three lists together": "세 목록을 함께 표시",
-  "Runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs).": "이 게임의 기록은 Jeck95의 {link}에서 가져왔습니다 (G급·투기장 퀘스트, 에뮬레이터 기록 제외).",
-  "TA = TA Wiki rules: no capturing, no traps, flash or sonic bombs, large barrel bombs, throwing knives or other restricted items (small barrel bombs only to cancel animations, all Prowler support moves are allowed). Non-TA = runs outside these rules (e.g. HR gear, armorless). Unverified = not checked yet.": "TA = TA 위키 규칙: 포획 금지, 함정·섬광탄·음폭탄·대통폭탄·투척 나이프 등 금지 아이템 사용 불가 (소통폭탄은 모션 캔슬용으로만 허용, 냥터 서포트 행동은 모두 허용). TA 외 = 이 규칙 밖의 기록 (HR 장비, 맨몸 등). 미검증 = 아직 확인되지 않음.",
   "= the video was deleted or set to private – the run is kept from the record archive.": "= 영상이 삭제되었거나 비공개로 전환되었습니다. 기록은 아카이브에서 가져왔습니다.",
   "Posts Archive": "게시물 아카이브",
   "Analyses, threads & bar chart races": "분석, 스레드, 바 차트 레이스",
@@ -3380,7 +3398,6 @@ const KO = {
   "Ascendance Open Beta – the weapon performance analysis is out": "어센던스 오픈 베타 – 무기 성능 분석을 공개했습니다",
   "Analysis posts:": "분석 게시물:",
   "MHP2G TA records wiki": "MHP2G TA 기록 위키",
-  "All runs of this game are without Heroics – the rules of its record list don't allow it.": "이 게임의 기록은 모두 재난대처능력 없이 진행되었습니다 – 기록 목록의 규칙에서 허용하지 않습니다.",
   "Runs for this game come mainly from the {link} (Japanese). Runs without a video were checked and confirmed by its admin.": "이 게임의 기록은 주로 {link}(일본어)에서 가져왔습니다. 영상이 없는 기록은 해당 위키 관리자가 확인했습니다.",
   "New analysis: weapon balancing across the 5th and 6th generation – how every weapon performed": "새 분석: 5·6세대 무기 밸런스 – 각 무기의 성능",
   "Weapon balancing (5th & 6th gen):": "무기 밸런스 (5·6세대):",
@@ -3861,7 +3878,6 @@ const ZH = {
   "previous option": "上一個選項",
   "next option": "下一個選項",
   "<b>Runners</b> – different speedrunners with a TA run for this weapon in Jeck95's archive. Only runs of this archive count – the real number of players who uploaded time attack videos is far higher.": "<b>跑者</b> – 在 Jeck95 的存檔中以此武器留下 TA 紀錄的不同速通玩家數。只計算此存檔的紀錄——實際上傳過 TA 影片的玩家數遠高於此。",
-  "Exception: Monster Hunter Generations Ultimate. Its runs come from Jeck95's archive, where they are already sorted into TA, Non-TA and Unverified.": "例外：Monster Hunter Generations Ultimate。其紀錄來自 Jeck95 的存檔，原本就已分為 TA、非TA 與未驗證。",
   "Show details": "顯示詳情",
   "{n} runs uploaded in the last 7 days": "最近 7 天上傳的紀錄 {n} 筆",
   "Contact": "聯絡",
@@ -3883,24 +3899,16 @@ const ZH = {
   "Since the 5th generation (World, Iceborne, Rise, Sunbreak, Wilds), Heroics and No Heroics runs are strictly separated – each has its own top 3.": "從第5世代（World、Iceborne、Rise、Sunbreak、Wilds）開始，火事場與無火事場紀錄嚴格分開，各有自己的前3名。",
   "Offline mods that let you play the beta outside the official beta dates are allowed – as long as the gameplay itself is not changed.": "允許使用能在官方測試期間以外遊玩測試版的離線模組——前提是不改變遊戲玩法本身。",
   "The reason: this site wants as much data as possible on how strong the weapons are – it's not a competition with equal conditions for everyone.": "原因：本站希望盡可能收集武器強度的資料——這不是所有人條件相同的比賽。",
-  "All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.": "所有紀錄均來自 Jeck95 的 MHXX/GU Speedrun Archive，適用他的規則。MHGU 紀錄無法在此投稿或回報。",
-  "Most runs follow the TA Wiki rules (TA): no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives or other restricted items.": "大部分紀錄遵循 TA wiki 規則（TA）：禁止捕獲、陷阱、閃光彈、音爆彈、大桶爆彈、投擲小刀等限制道具。",
-  "Non-TA = runs outside these rules (e.g. HR gear or armorless) · Unverified = not checked yet. You can switch between TA, Non-TA, Unverified and All.": "非TA = 規則以外的紀錄（例如 HR 裝備、無防具）· 未驗證 = 尚未確認。可在 TA、非TA、未驗證與全部之間切換。",
-  "TA runs are always without Heroics. Weapon Strength uses TA runs only.": "TA 紀錄一律無火事場。武器強度只使用 TA 紀錄。",
   "Some runs only have a screenshot (PHOTO) or their video was deleted – they are kept from the archive.": "部分紀錄只有截圖（PHOTO）或影片已被刪除——這些紀錄從存檔中保留。",
   "Prowler is listed as its own weapon.": "貓獵人作為獨立武器列出。",
   "Runs come mainly from the MHP2G TA records wiki (Japanese) – its rules apply. Most runs follow TA rules.": "紀錄主要來自 MHP2G TA 紀錄 wiki（日文），適用其規則。大部分紀錄遵循 TA 規則。",
-  "Solo runs only. No flash bombs, sonic bombs, other bombs or traps.": "僅限單人紀錄。禁止閃光彈、音爆彈、其他爆彈與陷阱。",
-  "No Heroics (火事場).": "不使用火事場。",
   "PSP, PS Vita or iOS only – no emulators, no modded games or quests.": "僅限 PSP、PS Vita 或 iOS——不可使用模擬器、改造遊戲或任務。",
   "Manipulating the random number generator (RNG) is allowed.": "允許調整亂數。",
   "Proof: a video or a screenshot of the clear screen. The wiki's admin checks every record.": "證明：影片或通關畫面截圖。wiki 管理員會確認每一筆紀錄。",
   "Some very old runs have neither a video nor a picture: they come from community challenges (e.g. on Facebook), and the organiser checked and confirmed them.": "部分非常舊的紀錄既無影片也無圖片：它們來自社群挑戰（例如 Facebook），由主辦者確認並認可。",
-  "New MHFU runs can still be submitted here – with a video and following these rules.": "新的 MHFU 紀錄仍可在此投稿——須附影片並遵守這些規則。",
   "What is this site for?": "本站的目的是什麼？",
   "The more runs there are, the more reliable Weapon Strength becomes. That's why, for example, offline mods are allowed for open betas, so runs can also be uploaded outside the official beta dates.": "紀錄越多，武器強度就越可靠。因此，例如公開測試允許使用離線模組，讓玩家在官方測試期間以外也能上傳紀錄。",
   "Why do older games have their own rules?": "為什麼較舊的作品有自己的規則？",
-  "MHFU and MHGU mostly follow TA rules. MHGU also has Non-TA and Unverified runs – you can switch between these rulesets.": "MHFU 與 MHGU 大多遵循 TA 規則。MHGU 也有非TA與未驗證的紀錄——可以在這些規則之間切換。",
   "For very old games there isn't always a video: sometimes only a screenshot was shared, and some MHFU runs from community challenges have no picture at all – they were checked and confirmed by the organiser.": "非常舊的作品不一定有影片：有時只分享了截圖，而部分來自社群挑戰的 MHFU 紀錄甚至沒有圖片——這些都由主辦者確認並認可。",
   "Since the 5th generation, Heroics and No Heroics runs are strictly separated.": "從第5世代開始，火事場與無火事場紀錄嚴格分開。",
   "Can I share the Weapon Strength images?": "可以分享武器強度的圖片嗎？",
@@ -3926,15 +3934,40 @@ const ZH = {
   "“New” mark on weapons": "武器也有「新紀錄」標記",
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter 4 Ultimate": "新遊戲：魔物獵人 4G",
+  "Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.": "自由式：單人且無火場怪力，其餘皆可：陷阱、所有炸彈、隨從貓、捕獲與任何武器。禁止作弊與模組。",
+  "Heroics: all runs with Heroics share one list, no matter which items were used.": "火場怪力：所有使用火場怪力的紀錄都在同一份排名，不論使用哪些道具。",
+  "Weapon Strength uses TA Wiki runs only.": "武器強度僅使用 TA Wiki 紀錄。",
+  "New runs can be submitted and reported in all three categories.": "三個類別皆可提交新紀錄與回報問題。",
+  "TA Wiki": "TA Wiki",
+  "Freestyle": "自由式",
+  "Solo runs without Heroics, all items and weapons allowed": "無火場怪力的單人紀錄，道具與武器不限",
+  "All runs with Heroics": "所有使用火場怪力的紀錄",
+  "All lists together": "合併顯示所有列表",
+  "TA Wiki = rules of the TA wiki. Freestyle = all items and weapons allowed. Heroics has its own list.": "TA Wiki＝TA Wiki 規則。自由式＝道具與武器不限。火場怪力另有排名。",
+  "No runs in this category yet.": "此類別尚無紀錄。",
+  "<b>TA Wiki runs only</b> – Freestyle, Heroics and unverified runs are not counted": "<b>僅限 TA Wiki 紀錄</b>——不計入自由式、火場怪力與未驗證紀錄",
+  "TA Wiki: solo, no flash bombs, sonic bombs, other bombs, traps or Heroics.": "TA Wiki：單人，禁止閃光玉、音爆彈、其他炸彈、陷阱與火場怪力。",
+  "Rules of the categories": "各類別規則",
+  "TA Wiki: solo, no Palicoes, traps, flash bombs, sonic bombs, bombs, relic weapons or Heroics (relic armor is allowed). Monsters must be slain.": "TA Wiki：單人，禁止隨從貓、陷阱、閃光玉、音爆彈、炸彈、發掘武器與火場怪力（可用發掘防具）。必須討伐。",
+  "TA Wiki: solo, no traps, flash bombs, smoke bombs, sonic bombs, large barrel bombs, throwing knives, ship weapons, Palicoes or Heroics.": "TA Wiki：單人，禁止陷阱、閃光玉、煙霧玉、音爆彈、大桶爆彈、投擲小刀、船上兵器、隨從貓與火場怪力。",
+  "TA Wiki: no capturing, no traps, flash or sonic bombs, large barrel bombs, throwing knives, other restricted items or Heroics (small barrel bombs only to cancel animations, all Prowler support moves are allowed). Unverified = runs from the archive that have not been checked yet.": "TA Wiki：禁止捕獲、陷阱、閃光玉、音爆彈、大桶爆彈、投擲小刀、其他限制道具與火場怪力（小桶爆彈僅限取消動作，貓獵人的支援行動皆可）。未驗證＝封存庫中尚未確認的紀錄。",
+  "Most runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs). New runs can be submitted here.": "本作多數紀錄來自 Jeck95 的{link}（G 級與鬥技場任務，不含模擬器紀錄）。新紀錄可在此提交。",
+  "Most runs for this game come from the {link} (Japanese): Guild Quests at level 140, collected until November 2015. New runs can be submitted here.": "本作多數紀錄來自{link}（日文）：等級 140 的公會任務，收錄至 2015 年 11 月。新紀錄可在此提交。",
+  "Most runs come from Jeck95's MHXX/GU Speedrun Archive.": "多數紀錄來自 Jeck95 的 MHXX/GU Speedrun Archive。",
+  "Unverified: runs from the archive that have not been checked yet.": "未驗證：封存庫中尚未確認的紀錄。",
+  "TA Wiki: no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives, no other restricted items and no Heroics.": "TA Wiki：禁止捕獲、陷阱、閃光玉、音爆彈、大桶爆彈、投擲小刀、其他限制道具與火場怪力。",
+  "TA Wiki: no traps, no flash, smoke or sonic bombs, no large barrel bombs, no throwing knives, no ship weapons and no Palicoes.": "TA Wiki：禁止陷阱、閃光玉、煙霧玉、音爆彈、大桶爆彈、投擲小刀、船上兵器與隨從貓。",
+  "The older games (Generations Ultimate, 4 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.": "較舊作品（MHXX、MH4G、MHP3、MHP2G）分為三個類別，各有前三名：TA Wiki、自由式與火場怪力。MHXX 另有封存庫中的未驗證紀錄。",
+  "Exception: the games before the 5th generation. Most of their runs come from TA wikis and archives, so they have the categories TA Wiki, Freestyle and Heroics.": "例外：第 5 世代之前的作品。其多數紀錄來自 TA Wiki 與封存庫，因此分為 TA Wiki、自由式與火場怪力。",
+  "Hunter style (optional)": "狩獵風格（選填）",
+  "Please select": "請選擇",
+  "ℹ️ TA Wiki = the rules of the TA wiki were followed (see “Rules”). Freestyle = any items and weapons, without Heroics. Heroics = Heroics was active, no matter which items were used.": "ℹ️ TA Wiki＝遵守 TA Wiki 規則（見「規則」）。自由式＝道具與武器不限，無火場怪力。火場怪力＝有發動火場怪力，不論使用哪些道具。",
+  "TA Wiki: no Palicoes, no traps, no flash or sonic bombs, no bombs, no relic weapons, no Heroics and no Fortify. Relic armor and smoke bombs are allowed. The monster must be slain, not captured.": "TA Wiki：禁止隨從貓、陷阱、閃光玉、音爆彈、炸彈、發掘武器、火場怪力與不屈。可用發掘防具與煙霧玉。必須討伐，不可捕獲。",
+  "TA Wiki, Freestyle and Heroics for older games": "舊作新增 TA Wiki、自由式與火場怪力類別",
+  "Sharper game logos": "更清晰的遊戲標誌",
   "MH4G TA records wiki": "MH4G TA 紀錄 Wiki",
   "Monster Hunter 4 Ultimate": "魔物獵人 4G",
-  "Runs for this game come from the {link} (Japanese): Guild Quests at level 140, collected until November 2015. The list is closed.": "本作紀錄來自{link}（日文）：等級 140 的公會任務，收錄至 2015 年 11 月。該列表已停止更新。",
-  "Solo only. TA = no Palicoes, traps, flash bombs, sonic bombs, bombs, Heroics or relic weapons (relic armor is allowed), monsters must be slain. Non-TA = runs outside these rules. Heroics is a separate category.": "僅限單人。TA＝禁止隨從貓、陷阱、閃光玉、音爆彈、炸彈、火場怪力與發掘武器（可用發掘防具），且必須討伐。非TA＝不符合此規則的紀錄。火場怪力為獨立類別。",
-  "TA = normal rules. Non-TA = runs with traps, bombs, flash bombs or relic weapons. All = both together.": "TA＝一般規則。非TA＝使用陷阱、炸彈、閃光玉或發掘武器的紀錄。全部＝兩者合計。",
-  "MH4U follows the rules of the MH4G TA records wiki. Its list only has TA runs without Heroics; runs with Heroics or outside these rules get their own category.": "MH4G 遵循 MH4G TA 紀錄 Wiki 的規則。該列表只收錄無火場怪力的 TA 紀錄；使用火場怪力或不符規則的紀錄另列類別。",
   "The runs come from the MH4G TA records wiki (Japanese) – its rules apply. Solo runs only. The wiki stopped collecting in November 2015.": "紀錄來自 MH4G TA 紀錄 Wiki（日文），並適用其規則。僅限單人。該 Wiki 已於 2015 年 11 月停止收錄。",
-  "TA: no Palicoes, no traps, no flash or sonic bombs, no bombs, no relic weapons, no Heroics and no Fortify. Relic armor and smoke bombs are allowed. The monster must be slain, not captured.": "TA：禁止隨從貓、陷阱、閃光玉、音爆彈、炸彈、發掘武器、火場怪力與不屈。可用發掘防具與煙霧玉。必須討伐，不可捕獲。",
-  "Non-TA = runs with traps, bombs, flash bombs or relic weapons. You can switch between TA, Non-TA and All runs.": "非TA＝使用陷阱、炸彈、閃光玉或發掘武器的紀錄。可切換 TA、非TA 與全部。",
   "The quests are Guild Quests at level 140, the highest level.": "任務為最高等級的 140 級公會任務。",
   "Most runs are proven by a photo (PHOTO) – the link opens it. The date is the day the photo was added to the wiki.": "大多數紀錄以照片證明（照片），點連結即可開啟。日期為照片加入 Wiki 的日子。",
   "New game: Monster Hunter Portable 3rd": "新遊戲：魔物獵人 攜帶版 3rd",
@@ -3966,44 +3999,29 @@ const ZH = {
   "M = middle weapon (median): half of the weapons are stronger, half are weaker. The tiers are measured from there, not from the average – so one or two extremely strong weapons don't push all the others down.": "M = 中間的武器（中位數）：一半的武器更強，一半更弱。等級以此為基準而非平均值，因此一兩把極強的武器不會把其他武器全部往下壓。",
   "Required rank": "所需等級",
   "Rank you need for this quest (HR = Hunter Rank, MR = Master Rank)": "此任務所需的等級（HR＝獵人等級，MR＝大師等級）",
-  "TA = normal rules. Non-TA = runs with ship weapons, smoke bombs or flash bombs. All = both together.": "TA＝一般規則。非TA＝使用船上兵器、煙霧玉或閃光玉的紀錄。所有紀錄＝兩者合併。",
   "MHP3 TA records wiki": "MHP3 TA 紀錄 Wiki",
   "Runs for this game come from the {link} (Japanese). The game was only released in Japan, so the English quest names are unofficial translations.": "此遊戲的紀錄來自{link}（日文）。本作僅在日本發售，因此英文任務名稱為非官方翻譯。",
-  "Rulesets (TA / Non-TA)": "規則分類（TA／非TA）",
-  "TA = no traps, flash bombs, smoke bombs, sonic bombs, large barrel bombs, throwing knives, ship weapons or Palicoes. Non-TA = runs with ship weapons, smoke bombs or flash bombs. Heroics is a separate category.": "TA＝禁止陷阱、閃光玉、煙霧玉、音爆彈、大桶爆彈、投擲小刀、船上兵器與隨從艾路。非TA＝使用船上兵器、煙霧玉或閃光玉的紀錄。火場怪力為獨立分類。",
   "= no video (any more) – the run is kept because its time is listed in the record wiki.": "＝沒有影片（或已刪除）。因紀錄 Wiki 載有此時間而保留。",
   "Monster Hunter Portable 3rd": "魔物獵人 攜帶版 3rd",
   "All runs come from the MHP3 TA records wiki (Japanese) – its rules apply. Solo runs only.": "所有紀錄皆來自 MHP3 TA 紀錄 Wiki（日文），並適用其規則。僅限單人。",
-  "TA: no traps, no flash, smoke or sonic bombs, no large barrel bombs, no throwing knives, no ship weapons and no Palicoes.": "TA：禁止陷阱、閃光玉、煙霧玉、音爆彈、大桶爆彈、投擲小刀、船上兵器與隨從艾路。",
-  "Non-TA = runs with ship weapons, smoke bombs or flash bombs. You can switch between TA, Non-TA and All runs.": "非TA＝使用船上兵器、煙霧玉或閃光玉的紀錄。可切換 TA、非TA 與所有紀錄。",
-  "Heroics (火事場) runs are ranked separately. Weapon Strength uses TA runs only.": "火場怪力紀錄另行排名。武器強度僅使用 TA 紀錄。",
   "PSP, PS Vita or PS3 only – since 2023 the wiki no longer accepts emulator runs.": "僅限 PSP、PS Vita 或 PS3。自 2023 年起，該 Wiki 不再接受模擬器紀錄。",
   "Quests with preset equipment (training and challenge quests) are not listed.": "不收錄固定裝備的任務（訓練與挑戰任務）。",
   "What counts is the best time on record: runs whose video was deleted are kept and marked with NO VIDEO.": "重點是有紀錄的最快時間：影片已刪除的紀錄仍會保留，並標示為無影片。",
   "The game was only released in Japan – the English quest names are unofficial translations, the original name is shown below.": "本作僅在日本發售，英文任務名稱為非官方翻譯，原名顯示於下方。",
-  "MHP3rd follows the rules of the MHP3 TA records wiki: Heroics is ranked separately, and you can switch between TA and Non-TA runs.": "MHP3 遵循 MHP3 TA 紀錄 Wiki 的規則：火場怪力另行排名，並可切換 TA 與非TA 紀錄。",
   "Most record runs in the last {n} days": "過去 {n} 天刷新紀錄最多的武器", "Most record runs since release": "發售以來刷新紀錄最多的武器",
   "Monster Hunter Freedom Unite": "魔物獵人 攜帶版 2nd G",
   "Runs originally collected by {n}": "紀錄原收集者：{n}",
   "by {n}": "提供：{n}",
   "Quest group": "任務分組",
-  "Rulesets (TA / Non-TA / Unverified)": "規則分類（TA／非TA／未驗證）",
-  "Runs for this game are taken only from Jeck95's archive – they can't be submitted or reported here. New runs go to the archive.": "本作的紀錄僅取自 Jeck95 的紀錄檔案，無法在此投稿或回報。新紀錄請提交至該檔案。",
   "PHOTO": "照片",
   "= no video – the clear time is only proven by a photo (the link opens it).": "＝無影片，通關時間僅以照片證明（點連結開啟）。",
   "Photo of the {what} run": "{what} 紀錄的照片",
-  "<b>TA runs only</b> – Non-TA and unverified runs are not counted": "<b>僅限 TA</b>——不計入非TA與未驗證紀錄",
   "Monster Hunter Generations Ultimate": "魔物獵人 XX",
-  "Non-TA": "非TA",
   "Unverified": "未驗證",
   "All styles": "所有風格",
   "Hunter style": "狩獵風格",
   "Runs under TA Wiki rules": "遵守 TA wiki 規則的紀錄",
-  "Runs that break the TA Wiki rules (e.g. restricted items, HR gear, armorless)": "不符合 TA wiki 規則的紀錄（禁用道具、HR 裝備、裸裝等）",
   "Runs that have not been checked yet": "尚未確認的紀錄",
-  "All three lists together": "三個列表合併顯示",
-  "Runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs).": "本作的紀錄來自 Jeck95 的{link}（G 級與競技場任務，不含模擬器紀錄）。",
-  "TA = TA Wiki rules: no capturing, no traps, flash or sonic bombs, large barrel bombs, throwing knives or other restricted items (small barrel bombs only to cancel animations, all Prowler support moves are allowed). Non-TA = runs outside these rules (e.g. HR gear, armorless). Unverified = not checked yet.": "TA＝TA wiki 規則：禁止捕獲，不可使用陷阱、閃光彈、音爆彈、大桶爆彈、投擲小刀等禁用道具（小桶爆彈僅可用於取消動作，貓獵人的支援行動皆可使用）。非TA＝不符合此規則的紀錄（HR 裝備、裸裝等）。未驗證＝尚未確認。",
   "= the video was deleted or set to private – the run is kept from the record archive.": "＝影片已刪除或設為私人，紀錄取自紀錄檔案。",
   "= uploaded on {d} (newest upload in this table)": "= {d} 上傳（本表中最新的上傳）",
   "= newest run in this table, uploaded on {d}": "= 本表中最新的紀錄（{d} 上傳）",
@@ -4039,7 +4057,6 @@ const ZH = {
   "Ascendance Open Beta – the weapon performance analysis is out": "Ascendance 公開測試版——武器性能分析已發布",
   "Analysis posts:": "分析貼文：",
   "MHP2G TA records wiki": "MHP2G TA 紀錄 wiki",
-  "All runs of this game are without Heroics – the rules of its record list don't allow it.": "本作的所有紀錄皆未使用火場怪力——其紀錄列表的規則不允許使用。",
   "Runs for this game come mainly from the {link} (Japanese). Runs without a video were checked and confirmed by its admin.": "本作的紀錄主要來自{link}（日文）。沒有影片的紀錄已由該 wiki 管理員確認。",
   "New analysis: weapon balancing across the 5th and 6th generation – how every weapon performed": "新分析：第5與第6世代的武器平衡——每種武器的表現",
   "Weapon balancing (5th & 6th gen):": "武器平衡（第5與第6世代）：",
@@ -4520,7 +4537,6 @@ const DE = {
   "previous option": "vorherige Option",
   "next option": "nächste Option",
   "<b>Runners</b> – different speedrunners with a TA run for this weapon in Jeck95's archive. Only runs of this archive count – the real number of players who uploaded time attack videos is far higher.": "<b>Runner</b> – verschiedene Speedrunner mit einem TA-Run für diese Waffe in Jeck95s Archiv. Gezählt werden nur Runs aus diesem Archiv – die echte Zahl der Spieler, die Time-Attack-Videos hochgeladen haben, ist weit höher.",
-  "Exception: Monster Hunter Generations Ultimate. Its runs come from Jeck95's archive, where they are already sorted into TA, Non-TA and Unverified.": "Ausnahme: Monster Hunter Generations Ultimate. Die Runs stammen aus Jeck95s Archiv und sind dort schon in TA, Non-TA und Unverified sortiert.",
   "Show details": "Details anzeigen",
   "{n} runs uploaded in the last 7 days": "{n} Runs in den letzten 7 Tagen hochgeladen",
   "Contact": "Kontakt",
@@ -4542,24 +4558,16 @@ const DE = {
   "Since the 5th generation (World, Iceborne, Rise, Sunbreak, Wilds), Heroics and No Heroics runs are strictly separated – each has its own top 3.": "Seit der 5. Generation (World, Iceborne, Rise, Sunbreak, Wilds) werden Heroics- und No-Heroics-Runs strikt getrennt – jede Kategorie hat ihre eigenen Top 3.",
   "Offline mods that let you play the beta outside the official beta dates are allowed – as long as the gameplay itself is not changed.": "Offline-Mods, mit denen man die Beta außerhalb der offiziellen Beta-Termine spielen kann, sind erlaubt – solange das Gameplay selbst nicht verändert wird.",
   "The reason: this site wants as much data as possible on how strong the weapons are – it's not a competition with equal conditions for everyone.": "Der Grund: Diese Seite will so viele Daten wie möglich zur Waffenstärke – es ist kein Wettkampf mit gleichen Bedingungen für alle.",
-  "All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.": "Alle Runs stammen aus Jeck95s MHXX/GU Speedrun Archive – es gelten seine Regeln. MHGU-Runs können hier nicht eingereicht oder gemeldet werden.",
-  "Most runs follow the TA Wiki rules (TA): no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives or other restricted items.": "Die meisten Runs folgen den TA-Wiki-Regeln (TA): kein Fangen, keine Fallen, keine Blend- oder Schallbomben, keine großen Fassbomben, keine Wurfmesser oder andere eingeschränkte Items.",
-  "Non-TA = runs outside these rules (e.g. HR gear or armorless) · Unverified = not checked yet. You can switch between TA, Non-TA, Unverified and All.": "Non-TA = Runs außerhalb dieser Regeln (z. B. HR-Ausrüstung oder ohne Rüstung) · Unverified = noch nicht geprüft. Du kannst zwischen TA, Non-TA, Unverified und Alle wechseln.",
-  "TA runs are always without Heroics. Weapon Strength uses TA runs only.": "TA-Runs sind immer ohne Heroics. Die Waffenstärke nutzt nur TA-Runs.",
   "Some runs only have a screenshot (PHOTO) or their video was deleted – they are kept from the archive.": "Manche Runs haben nur einen Screenshot (PHOTO) oder ihr Video wurde gelöscht – sie bleiben aus dem Archiv erhalten.",
   "Prowler is listed as its own weapon.": "Der Prowler wird als eigene Waffe geführt.",
   "Runs come mainly from the MHP2G TA records wiki (Japanese) – its rules apply. Most runs follow TA rules.": "Die Runs stammen hauptsächlich aus dem MHP2G-TA-Rekord-Wiki (Japanisch) – es gelten dessen Regeln. Die meisten Runs folgen TA-Regeln.",
-  "Solo runs only. No flash bombs, sonic bombs, other bombs or traps.": "Nur Solo-Runs. Keine Blendbomben, Schallbomben, sonstigen Bomben oder Fallen.",
-  "No Heroics (火事場).": "Kein Heroics (火事場).",
   "PSP, PS Vita or iOS only – no emulators, no modded games or quests.": "Nur PSP, PS Vita oder iOS – keine Emulatoren, keine gemoddeten Spiele oder Quests.",
   "Manipulating the random number generator (RNG) is allowed.": "Zufallsmanipulation (RNG) ist erlaubt.",
   "Proof: a video or a screenshot of the clear screen. The wiki's admin checks every record.": "Nachweis: ein Video oder ein Screenshot des Clear-Bildschirms. Der Admin des Wikis prüft jeden Rekord.",
   "Some very old runs have neither a video nor a picture: they come from community challenges (e.g. on Facebook), and the organiser checked and confirmed them.": "Manche sehr alten Runs haben weder Video noch Bild: Sie stammen aus Community-Challenges (z. B. auf Facebook), und der Organisator hat sie geprüft und bestätigt.",
-  "New MHFU runs can still be submitted here – with a video and following these rules.": "Neue MHFU-Runs können hier weiterhin eingereicht werden – mit Video und nach diesen Regeln.",
   "What is this site for?": "Wofür ist diese Seite da?",
   "The more runs there are, the more reliable Weapon Strength becomes. That's why, for example, offline mods are allowed for open betas, so runs can also be uploaded outside the official beta dates.": "Je mehr Runs es gibt, desto zuverlässiger wird die Waffenstärke. Deshalb sind z. B. bei offenen Betas Offline-Mods erlaubt, damit auch außerhalb der offiziellen Beta-Termine Runs hochgeladen werden können.",
   "Why do older games have their own rules?": "Warum haben ältere Spiele eigene Regeln?",
-  "MHFU and MHGU mostly follow TA rules. MHGU also has Non-TA and Unverified runs – you can switch between these rulesets.": "MHFU und MHGU folgen größtenteils TA-Regeln. MHGU hat außerdem Non-TA- und Unverified-Runs – du kannst zwischen diesen Regelsätzen wechseln.",
   "For very old games there isn't always a video: sometimes only a screenshot was shared, and some MHFU runs from community challenges have no picture at all – they were checked and confirmed by the organiser.": "Bei sehr alten Spielen gibt es nicht immer ein Video: Manchmal wurde nur ein Screenshot geteilt, und manche MHFU-Runs aus Community-Challenges haben gar kein Bild – sie wurden vom Organisator geprüft und bestätigt.",
   "Since the 5th generation, Heroics and No Heroics runs are strictly separated.": "Seit der 5. Generation werden Heroics- und No-Heroics-Runs strikt getrennt.",
   "Can I share the Weapon Strength images?": "Darf ich die Bilder der Waffenstärke teilen?",
@@ -4594,15 +4602,40 @@ const DE = {
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter 4 Ultimate": "Neues Spiel: Monster Hunter 4 Ultimate",
+  "Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.": "Freestyle: solo und ohne Heroics – sonst ist alles erlaubt: Fallen, alle Bomben, Palicos, Fangen und jede Waffe. Keine Cheats und keine Mods.",
+  "Heroics: all runs with Heroics share one list, no matter which items were used.": "Heroics: Alle Runs mit Heroics stehen in einer gemeinsamen Liste, egal welche Items benutzt wurden.",
+  "Weapon Strength uses TA Wiki runs only.": "Die Waffenstärke nutzt nur TA-Wiki-Runs.",
+  "New runs can be submitted and reported in all three categories.": "Neue Runs kannst du in allen drei Kategorien einreichen und melden.",
+  "TA Wiki": "TA Wiki",
+  "Freestyle": "Freestyle",
+  "Solo runs without Heroics, all items and weapons allowed": "Solo-Runs ohne Heroics, alle Items und Waffen erlaubt",
+  "All runs with Heroics": "Alle Runs mit Heroics",
+  "All lists together": "Alle Listen zusammen",
+  "TA Wiki = rules of the TA wiki. Freestyle = all items and weapons allowed. Heroics has its own list.": "TA Wiki = Regeln vom TA-Wiki. Freestyle = alle Items und Waffen erlaubt. Heroics hat eine eigene Liste.",
+  "No runs in this category yet.": "In dieser Kategorie gibt es noch keine Runs.",
+  "<b>TA Wiki runs only</b> – Freestyle, Heroics and unverified runs are not counted": "<b>Nur TA-Wiki-Runs</b> – Freestyle, Heroics und ungeprüfte Runs zählen nicht",
+  "TA Wiki: solo, no flash bombs, sonic bombs, other bombs, traps or Heroics.": "TA Wiki: solo, keine Blitz-, Schall- oder anderen Bomben, keine Fallen und kein Heroics.",
+  "Rules of the categories": "Regeln der Kategorien",
+  "TA Wiki: solo, no Palicoes, traps, flash bombs, sonic bombs, bombs, relic weapons or Heroics (relic armor is allowed). Monsters must be slain.": "TA Wiki: solo, keine Palicos, Fallen, Blitz- und Schallbomben, Bomben, Relic-Waffen und kein Heroics (Relic-Rüstung ist erlaubt). Das Monster muss erlegt werden.",
+  "TA Wiki: solo, no traps, flash bombs, smoke bombs, sonic bombs, large barrel bombs, throwing knives, ship weapons, Palicoes or Heroics.": "TA Wiki: solo, keine Fallen, Blitz-, Rauch- und Schallbomben, großen Fassbomben, Wurfmesser, Schiffswaffen, Palicos und kein Heroics.",
+  "TA Wiki: no capturing, no traps, flash or sonic bombs, large barrel bombs, throwing knives, other restricted items or Heroics (small barrel bombs only to cancel animations, all Prowler support moves are allowed). Unverified = runs from the archive that have not been checked yet.": "TA Wiki: kein Fangen, keine Fallen, Blitz- und Schallbomben, großen Fassbomben, Wurfmesser oder andere gesperrte Items und kein Heroics (kleine Fassbomben nur zum Abbrechen von Animationen, alle Prowler-Support-Aktionen sind erlaubt). Ungeprüft = Runs aus dem Archiv, die noch nicht kontrolliert wurden.",
+  "Most runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs). New runs can be submitted here.": "Die meisten Runs dieses Spiels stammen aus dem {link} von Jeck95 (G-Rang- und Arena-Quests, keine Emulator-Runs). Neue Runs kannst du hier einreichen.",
+  "Most runs for this game come from the {link} (Japanese): Guild Quests at level 140, collected until November 2015. New runs can be submitted here.": "Die meisten Runs dieses Spiels stammen aus dem {link} (Japanisch): Gildenquests auf Stufe 140, gesammelt bis November 2015. Neue Runs kannst du hier einreichen.",
+  "Most runs come from Jeck95's MHXX/GU Speedrun Archive.": "Die meisten Runs stammen aus Jeck95s MHXX/GU Speedrun Archive.",
+  "Unverified: runs from the archive that have not been checked yet.": "Ungeprüft: Runs aus dem Archiv, die noch nicht kontrolliert wurden.",
+  "TA Wiki: no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives, no other restricted items and no Heroics.": "TA Wiki: kein Fangen, keine Fallen, keine Blitz- oder Schallbomben, keine großen Fassbomben, keine Wurfmesser, keine anderen gesperrten Items und kein Heroics.",
+  "TA Wiki: no traps, no flash, smoke or sonic bombs, no large barrel bombs, no throwing knives, no ship weapons and no Palicoes.": "TA Wiki: keine Fallen, keine Blitz-, Rauch- oder Schallbomben, keine großen Fassbomben, keine Wurfmesser, keine Schiffswaffen und keine Palicos.",
+  "The older games (Generations Ultimate, 4 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.": "Die älteren Spiele (Generations Ultimate, 4 Ultimate, Portable 3rd und Freedom Unite) haben drei Kategorien mit jeweils eigener Top 3: TA Wiki, Freestyle und Heroics. Bei Generations Ultimate gibt es außerdem ungeprüfte Runs aus dem Archiv.",
+  "Exception: the games before the 5th generation. Most of their runs come from TA wikis and archives, so they have the categories TA Wiki, Freestyle and Heroics.": "Ausnahme: die Spiele vor der 5. Generation. Ihre Runs stammen größtenteils aus TA-Wikis und Archiven, deshalb gibt es dort die Kategorien TA Wiki, Freestyle und Heroics.",
+  "Hunter style (optional)": "Jagdstil (optional)",
+  "Please select": "Bitte wählen",
+  "ℹ️ TA Wiki = the rules of the TA wiki were followed (see “Rules”). Freestyle = any items and weapons, without Heroics. Heroics = Heroics was active, no matter which items were used.": "ℹ️ TA Wiki = die Regeln vom TA-Wiki wurden eingehalten (siehe „Regeln“). Freestyle = beliebige Items und Waffen, ohne Heroics. Heroics = Heroics war aktiv, egal welche Items benutzt wurden.",
+  "TA Wiki: no Palicoes, no traps, no flash or sonic bombs, no bombs, no relic weapons, no Heroics and no Fortify. Relic armor and smoke bombs are allowed. The monster must be slain, not captured.": "TA Wiki: keine Palicos, keine Fallen, keine Blitz- oder Schallbomben, keine Bomben, keine Relic-Waffen, kein Heroics und kein Fortify. Relic-Rüstung und Rauchbomben sind erlaubt. Das Monster muss erlegt werden, nicht gefangen.",
+  "TA Wiki, Freestyle and Heroics for older games": "TA Wiki, Freestyle und Heroics für ältere Spiele",
+  "Sharper game logos": "Schärfere Spiel-Logos",
   "MH4G TA records wiki": "MH4G-TA-Rekord-Wiki",
   "Monster Hunter 4 Ultimate": "Monster Hunter 4 Ultimate",
-  "Runs for this game come from the {link} (Japanese): Guild Quests at level 140, collected until November 2015. The list is closed.": "Die Runs dieses Spiels stammen aus dem {link} (Japanisch): Gildenquests auf Stufe 140, gesammelt bis November 2015. Die Liste ist geschlossen.",
-  "Solo only. TA = no Palicoes, traps, flash bombs, sonic bombs, bombs, Heroics or relic weapons (relic armor is allowed), monsters must be slain. Non-TA = runs outside these rules. Heroics is a separate category.": "Nur Solo. TA = keine Palicos, Fallen, Blitzbomben, Schallbomben, Bomben, Heroics oder Relic-Waffen (Relic-Rüstung ist erlaubt), das Monster muss erlegt werden. Nicht-TA = Runs außerhalb dieser Regeln. Heroics ist eine eigene Kategorie.",
-  "TA = normal rules. Non-TA = runs with traps, bombs, flash bombs or relic weapons. All = both together.": "TA = normale Regeln. Nicht-TA = Runs mit Fallen, Bomben, Blitzbomben oder Relic-Waffen. Alle = beides zusammen.",
-  "MH4U follows the rules of the MH4G TA records wiki. Its list only has TA runs without Heroics; runs with Heroics or outside these rules get their own category.": "MH4U folgt den Regeln des MH4G-TA-Rekord-Wikis. Dort stehen nur TA-Runs ohne Heroics; Runs mit Heroics oder außerhalb dieser Regeln bekommen eine eigene Kategorie.",
   "The runs come from the MH4G TA records wiki (Japanese) – its rules apply. Solo runs only. The wiki stopped collecting in November 2015.": "Die Runs stammen aus dem MH4G-TA-Rekord-Wiki (Japanisch) – es gelten seine Regeln. Nur Solo-Runs. Das Wiki sammelt seit November 2015 nicht mehr.",
-  "TA: no Palicoes, no traps, no flash or sonic bombs, no bombs, no relic weapons, no Heroics and no Fortify. Relic armor and smoke bombs are allowed. The monster must be slain, not captured.": "TA: keine Palicos, keine Fallen, keine Blitz- oder Schallbomben, keine Bomben, keine Relic-Waffen, kein Heroics und kein Fortify. Relic-Rüstung und Rauchbomben sind erlaubt. Das Monster muss erlegt werden, nicht gefangen.",
-  "Non-TA = runs with traps, bombs, flash bombs or relic weapons. You can switch between TA, Non-TA and All runs.": "Nicht-TA = Runs mit Fallen, Bomben, Blitzbomben oder Relic-Waffen. Du kannst zwischen TA, Nicht-TA und allen Runs umschalten.",
   "The quests are Guild Quests at level 140, the highest level.": "Die Quests sind Gildenquests auf Stufe 140, der höchsten Stufe.",
   "Most runs are proven by a photo (PHOTO) – the link opens it. The date is the day the photo was added to the wiki.": "Die meisten Runs sind per Foto belegt (FOTO) – der Link öffnet es. Das Datum ist der Tag, an dem das Foto ins Wiki kam.",
   "New game: Monster Hunter Portable 3rd": "Neues Spiel: Monster Hunter Portable 3rd",
@@ -4634,44 +4667,29 @@ const DE = {
   "M = middle weapon (median): half of the weapons are stronger, half are weaker. The tiers are measured from there, not from the average – so one or two extremely strong weapons don't push all the others down.": "M = mittlere Waffe (Median): Die Hälfte der Waffen ist stärker, die Hälfte schwächer. Von dort aus werden die Tiers gemessen, nicht vom Durchschnitt – so drücken ein oder zwei extrem starke Waffen nicht alle anderen nach unten.",
   "Required rank": "Rang",
   "Rank you need for this quest (HR = Hunter Rank, MR = Master Rank)": "Rang, den du für diese Quest brauchst (HR = Jägerrang, MR = Meisterrang)",
-  "TA = normal rules. Non-TA = runs with ship weapons, smoke bombs or flash bombs. All = both together.": "TA = normale Regeln. Nicht-TA = Runs mit Schiffswaffen, Rauch- oder Blitzbomben. Alle Runs = beides zusammen.",
   "MHP3 TA records wiki": "MHP3-TA-Rekord-Wiki",
   "Runs for this game come from the {link} (Japanese). The game was only released in Japan, so the English quest names are unofficial translations.": "Die Runs für dieses Spiel stammen aus dem {link} (Japanisch). Das Spiel erschien nur in Japan, die englischen Quest-Namen sind daher inoffizielle Übersetzungen.",
-  "Rulesets (TA / Non-TA)": "Regelsätze (TA / Nicht-TA)",
-  "TA = no traps, flash bombs, smoke bombs, sonic bombs, large barrel bombs, throwing knives, ship weapons or Palicoes. Non-TA = runs with ship weapons, smoke bombs or flash bombs. Heroics is a separate category.": "TA = keine Fallen, Blitz-, Rauch- und Schallbomben, großen Fassbomben, Wurfmesser, Schiffswaffen oder Palicos. Nicht-TA = Runs mit Schiffswaffen, Rauch- oder Blitzbomben. Heroics ist eine eigene Kategorie.",
   "= no video (any more) – the run is kept because its time is listed in the record wiki.": "= kein Video (mehr) – der Run bleibt, weil seine Zeit im Rekord-Wiki steht.",
   "Monster Hunter Portable 3rd": "Monster Hunter Portable 3rd",
   "All runs come from the MHP3 TA records wiki (Japanese) – its rules apply. Solo runs only.": "Alle Runs stammen aus dem MHP3-TA-Rekord-Wiki (Japanisch) – es gelten seine Regeln. Nur Solo-Runs.",
-  "TA: no traps, no flash, smoke or sonic bombs, no large barrel bombs, no throwing knives, no ship weapons and no Palicoes.": "TA: keine Fallen, keine Blitz-, Rauch- oder Schallbomben, keine großen Fassbomben, keine Wurfmesser, keine Schiffswaffen und keine Palicos.",
-  "Non-TA = runs with ship weapons, smoke bombs or flash bombs. You can switch between TA, Non-TA and All runs.": "Nicht-TA = Runs mit Schiffswaffen, Rauch- oder Blitzbomben. Du kannst zwischen TA, Nicht-TA und Alle Runs umschalten.",
-  "Heroics (火事場) runs are ranked separately. Weapon Strength uses TA runs only.": "Runs mit Heroics (火事場) haben eine eigene Rangliste. Die Waffenstärke nutzt nur TA-Runs.",
   "PSP, PS Vita or PS3 only – since 2023 the wiki no longer accepts emulator runs.": "Nur PSP, PS Vita oder PS3 – seit 2023 nimmt das Wiki keine Emulator-Runs mehr an.",
   "Quests with preset equipment (training and challenge quests) are not listed.": "Quests mit vorgegebener Ausrüstung (Training und Challenge-Quests) sind nicht dabei.",
   "What counts is the best time on record: runs whose video was deleted are kept and marked with NO VIDEO.": "Es zählt die beste überlieferte Zeit: Runs mit gelöschtem Video bleiben und sind mit KEIN VIDEO markiert.",
   "The game was only released in Japan – the English quest names are unofficial translations, the original name is shown below.": "Das Spiel erschien nur in Japan – die englischen Quest-Namen sind inoffizielle Übersetzungen, der Originalname steht darunter.",
-  "MHP3rd follows the rules of the MHP3 TA records wiki: Heroics is ranked separately, and you can switch between TA and Non-TA runs.": "MHP3rd folgt den Regeln des MHP3-TA-Rekord-Wikis: Heroics hat eine eigene Rangliste, und du kannst zwischen TA- und Nicht-TA-Runs umschalten.",
   "Most record runs in the last {n} days": "Meiste Rekord-Runs der letzten {n} Tage", "Most record runs since release": "Meiste Rekord-Runs seit Release",
   "Monster Hunter Freedom Unite": "Monster Hunter Freedom Unite",
   "Runs originally collected by {n}": "Runs ursprünglich gesammelt von {n}",
   "by {n}": "von {n}",
   "Quest group": "Questgruppe",
-  "Rulesets (TA / Non-TA / Unverified)": "Regelsätze (TA / Nicht-TA / Ungeprüft)",
-  "Runs for this game are taken only from Jeck95's archive – they can't be submitted or reported here. New runs go to the archive.": "Die Runs dieses Spiels kommen nur aus Jeck95s Archiv – hier kann man sie nicht einreichen oder melden. Neue Runs gehen ans Archiv.",
   "PHOTO": "FOTO",
   "= no video – the clear time is only proven by a photo (the link opens it).": "= kein Video – die Zeit ist nur per Foto belegt (der Link öffnet es).",
   "Photo of the {what} run": "Foto des {what}-Runs",
-  "<b>TA runs only</b> – Non-TA and unverified runs are not counted": "<b>Nur TA-Runs</b> – Nicht-TA- und ungeprüfte Runs zählen nicht",
   "Monster Hunter Generations Ultimate": "Monster Hunter Generations Ultimate",
-  "Non-TA": "Nicht-TA",
   "Unverified": "Ungeprüft",
   "All styles": "Alle Stile",
   "Hunter style": "Jagdstil",
   "Runs under TA Wiki rules": "Runs nach den TA-Wiki-Regeln",
-  "Runs that break the TA Wiki rules (e.g. restricted items, HR gear, armorless)": "Runs außerhalb der TA-Wiki-Regeln (z. B. verbotene Items, HR-Ausrüstung, ohne Rüstung)",
   "Runs that have not been checked yet": "Noch nicht geprüfte Runs",
-  "All three lists together": "Alle drei Listen zusammen",
-  "Runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs).": "Die Runs dieses Spiels stammen aus dem {link} von Jeck95 (G-Rang- und Arena-Quests, keine Emulator-Runs).",
-  "TA = TA Wiki rules: no capturing, no traps, flash or sonic bombs, large barrel bombs, throwing knives or other restricted items (small barrel bombs only to cancel animations, all Prowler support moves are allowed). Non-TA = runs outside these rules (e.g. HR gear, armorless). Unverified = not checked yet.": "TA = TA-Wiki-Regeln: kein Fangen, keine Fallen, Blend- oder Schallbomben, großen Fassbomben, Wurfmesser oder andere verbotenen Items (kleine Fassbomben nur zum Abbrechen von Animationen, alle Prowler-Unterstützungsaktionen sind erlaubt). Nicht-TA = Runs außerhalb dieser Regeln (z. B. HR-Ausrüstung, ohne Rüstung). Ungeprüft = noch nicht geprüft.",
   "= the video was deleted or set to private – the run is kept from the record archive.": "= Das Video wurde gelöscht oder auf privat gestellt – der Run bleibt aus dem Rekord-Archiv erhalten.",
   "Posts Archive": "Beitragsarchiv",
   "Analyses, threads & bar chart races": "Analysen, Threads & Bar Chart Races",
@@ -4698,7 +4716,6 @@ const DE = {
   "Ascendance Open Beta – the weapon performance analysis is out": "Ascendance Open Beta – die Waffen-Performance-Analyse ist veröffentlicht",
   "Analysis posts:": "Analyse-Beiträge:",
   "MHP2G TA records wiki": "MHP2G-TA-Rekord-Wiki",
-  "All runs of this game are without Heroics – the rules of its record list don't allow it.": "Alle Runs dieses Spiels sind ohne Heroics – die Regeln der Rekordliste erlauben es nicht.",
   "Runs for this game come mainly from the {link} (Japanese). Runs without a video were checked and confirmed by its admin.": "Die Runs dieses Spiels stammen hauptsächlich aus dem {link} (Japanisch). Runs ohne Video wurden vom dortigen Admin geprüft und bestätigt.",
   "New analysis: weapon balancing across the 5th and 6th generation – how every weapon performed": "Neue Analyse: Waffen-Balancing der 5. und 6. Generation – wie jede Waffe abgeschnitten hat",
   "Weapon balancing (5th & 6th gen):": "Waffen-Balancing (5. & 6. Gen):",
@@ -5660,7 +5677,8 @@ function channelTag(r, cls = "ch") {
 const state = { gameNames: {}, runs: [], quests: [], games: [], updates: [], game: null, view: "table", quest: null, weapon: "GS", depth: 3, hero: "all", metric: "time", sort: "release",
   wsMode: "updates", trim: 15, wsCol: null, wsRuns: "top3", wsDisp: "bars", wsMinW: 10, wsHero: "no", cat: "std", rule: "ta", style: "all", hofDays: 90, hofScope: "weapon", newestW: [], wfOpen: false };
 /* Heroics filter of the active view: Weapon Strength has its own setting (default "No Heroics"), all other views share one (default "All runs") */
-const heroMode = () => state.view === "strength" ? state.wsHero : state.hero;
+const heroMode = () => state.view === "strength" ? state.wsHero
+  : OLD_CATS[state.game] ? (state.view === "hof" || ruleSel() === "all" ? "all" : ruleSel() === "hero" ? "only" : "no") : state.hero;
 const VIEWS = ["table", "quest", "weapon", "newest", "strength", "hof", "posts"];
 const TRIM_DEFAULT = 15;
 
@@ -5682,13 +5700,12 @@ function writeHash() {
   }
   if (state.depth !== 3) p.set("top", state.depth);   // Top 3 is the default
   // Weapon Strength always ignores Heroics runs (no URL parameter needed)
-  else if (state.hero !== "all") p.set("heroics", state.hero);
+  else if (state.hero !== "all" && !OLD_CATS[state.game]) p.set("heroics", state.hero);
   if (state.cat !== "std" && heroUntracked(state.game) === "beta" && !["strength", "hof"].includes(state.view)) p.set("cat", state.cat);
-  if (GAME_RULES[state.game] && !["strength", "hof"].includes(state.view)) {
-    if (state.rule !== "ta") p.set("rules", state.rule);
-    if (state.style !== "all") p.set("style", state.style);
+  if (OLD_CATS[state.game] && !["strength", "hof"].includes(state.view)) {
+    if (ruleSel() !== "ta") p.set("rules", ruleSel());
+    if (GAME_RULES[state.game] && state.style !== "all") p.set("style", state.style);
   }
-  if (ITEM_RULES[state.game] && !["strength", "hof"].includes(state.view) && itemRuleSel() !== "ta") p.set("rules", itemRuleSel());
   if (state.metric !== "time") p.set("bars", state.metric);
   if (state.sort !== "release") p.set("order", state.sort);
   if (state.view === "strength") {
@@ -5843,7 +5860,7 @@ function init() {
   state.hero = !wsLink && ["no", "only"].includes(h.hero) ? h.hero : "all";
   state.wsHero = "no";   // Weapon Strength: Heroics runs are always ignored
   state.cat = ["bomb", "hero"].includes(h.cat) ? h.cat : "std";   // open betas: Standard is the default
-  state.rule = RULES.some(x => x.k === h.rule) ? h.rule : "ta";      // MHGU: TA is the default
+  state.rule = RULES.some(x => x.k === h.rule) ? h.rule : h.hero === "only" && OLD_CATS[h.game] ? "hero" : "ta";   // older games: TA Wiki is the default
   state.style = STYLES.includes(h.style) ? h.style : "all";
   state.metric = ["dps", "ratio"].includes(h.metric) ? h.metric : "time";
   state.quest = h.quest;
@@ -5899,7 +5916,11 @@ const HERO_SINCE_DEFAULT = "2021-03-26";
 function heroUntracked(game) {
   const g = String(game || "");
   if (/β/.test(g)) return "beta";
-  if (ITEM_RULES[g]) return "";   // MHP3rd: Heroics comes from the tables of its record wiki, not from the video title
+  // older games: Heroics is its own category there (OLD_CATS) – "old" as long as a game has no Heroics run
+  if (OLD_CATS[g]) {
+    if (oldHero.runs !== state.runs) { oldHero.runs = state.runs; oldHero.set = new Set(state.runs.filter(r => r.heroics).map(r => r.game)); }
+    return oldHero.set.has(g) ? "" : "old";
+  }
   const tu = state.titleUpdates || [];
   const since = (tu.find(t => t.game === "MHR" && /^base$/i.test(t.label)) || {}).date || HERO_SINCE_DEFAULT;
   const base = tu.find(t => t.game === g && /^base$/i.test(t.label));
@@ -5910,21 +5931,22 @@ function heroUntracked(game) {
 const runCat = r => r.heroics ? "hero" : /^\s*bombs?\b/i.test(r.note || "") ? "bomb" : "std";   // note starts with "Bomb"
 const CAT_LABEL = { std: "Standard", bomb: "Bombs", hero: "Heroics" };
 const CAT_ICON = { std: "no-heroics.png", bomb: "bomb.png", hero: "heroics.png" };
-/* MHGU: three rulesets, each with its own top 3, plus "All runs"; hunter styles can be filtered.
-   Weapon Strength and Hall of Fame always use TA runs of every style. */
+/* Games before the 5th generation: categories instead of Heroics / No Heroics, each with its own top 3 –
+   TA Wiki · Freestyle (sheet: ruleset "Non-TA" or "Freestyle") · Heroics (always first, no matter which items) · Unverified (MHGU only).
+   Weapon Strength uses TA Wiki runs only. A run without ruleset counts as TA Wiki, in MHGU as Unverified. */
+const OLD_CATS = { MHGU: true, MH4U: true, MHP3rd: true, MHFU: true };
+const oldHero = { runs: null, set: new Set() };
+const oldCat = r => r.heroics ? "hero" : r.rule === "nonta" ? "nonta" : r.game === "MHGU" && r.rule !== "ta" ? "unv" : "ta";
+const ruleSel = () => state.rule === "unv" && state.game !== "MHGU" ? "ta" : state.rule;
+/* MHGU also has hunter styles (filter) and quest groups */
 const GAME_RULES = { MHGU: true };
-/* MHP3rd, MH4U (Non-TA there = traps, bombs, flash bombs or relic weapons): Heroics switcher like the newer games plus TA / Non-TA (runs with ship weapons, smoke or flash bombs) / All.
-   No "Unverified" and no styles; a run without ruleset counts as TA. Weapon Strength and Hall of Fame use TA runs only. */
-const ITEM_RULES = { MH4U: true, MHP3rd: true };
-const itemRule = r => r.rule === "nonta" ? "nonta" : "ta";
-const itemRuleSel = () => state.rule === "unv" ? "ta" : state.rule;
-const RULES = [{ k: "ta", label: "TA" }, { k: "nonta", label: "Non-TA" }, { k: "unv", label: "Unverified" }, { k: "all", label: "All runs" }];
+const RULES = [{ k: "ta", label: "TA Wiki" }, { k: "nonta", label: "Freestyle" }, { k: "hero", label: "Heroics" }, { k: "unv", label: "Unverified" }, { k: "all", label: "All runs" }];
 const STYLES = ["Guild", "Striker", "Aerial", "Adept", "Valor", "Alchemy"];
 function ruleKey(v) {
   const t = String(v || "").trim().toLowerCase().replace(/[\s_-]+/g, "");
-  return t === "ta" ? "ta" : t === "nonta" ? "nonta" : t.startsWith("unverif") ? "unv" : "";
+  return t === "ta" ? "ta" : t === "nonta" || t === "freestyle" ? "nonta" : t.startsWith("unverif") ? "unv" : "";
 }
-const RULE_LABEL = { ta: "TA", nonta: "Non-TA", unv: "Unverified" };
+const RULE_LABEL = { ta: "TA Wiki", nonta: "Freestyle", hero: "Heroics", unv: "Unverified" };
 /* MHGU quest tile label: rank prefix + map / Double / DLC from the quest name, e.g. "Hyper Nerscylla (Double) (DLC)" → "Hyper ×2 DLC",
    "Basarios (Marshlands)" → "Marshlands" (cut with … on the tile, the full name is in the tooltip) */
 function questTag(name) {
@@ -5932,27 +5954,23 @@ function questTag(name) {
   const par = [...String(name).matchAll(/\(([^)]*)\)/g)].map(m => m[1] === "Double" ? "×2" : m[1]);
   return [pre, ...par].filter(Boolean).join(" ");
 }
-/* small tags on a MHGU run: style (Valor …) and, in "All runs", the ruleset if it is not TA */
+/* small tags on a run of an older game: photo, style (MHGU: Valor …) and, in "All runs", the category (Heroics has its own badge) */
 function runTags(r, cls) {
-  if (ITEM_RULES[r.game]) return (isPhoto(r) && cls !== "t3-tag" ? `<span class="${cls} ph" title="${esc(tr(PHOTO_NOTE))}">${esc(tr("PHOTO"))}</span>` : "") +
-    (itemRuleSel() === "all" && itemRule(r) === "nonta" ? `<span class="${cls} rl-nonta" title="${esc(tr(itemNote(r.game)))}">${esc(tr("Non-TA"))}</span>` : "");
-  if (!GAME_RULES[r.game]) return "";
+  if (!OLD_CATS[r.game]) return "";
   let h = isPhoto(r) && cls !== "t3-tag" ? `<span class="${cls} ph" title="${esc(tr(PHOTO_NOTE))}">${esc(tr("PHOTO"))}</span>` : "";
   if (r.style) h += `<span class="${cls} sty" title="${esc(tr("Hunter style"))}">${esc(tr(r.style))}</span>`;
-  const rk = r.rule || "unv";
-  if (state.rule === "all" && rk !== "ta") h += `<span class="${cls} rl-${rk}">${esc(tr(RULE_LABEL[rk]))}</span>`;
+  const c = oldCat(r);
+  if (ruleSel() === "all" && (c === "nonta" || c === "unv")) h += `<span class="${cls} rl-${c}">${esc(tr(RULE_LABEL[c]))}</span>`;
   return h;
 }
 function heroOk(r) {
-  if (GAME_RULES[r.game]) {
-    if (state.view === "strength" || state.view === "hof") return r.rule === "ta";
-    return (state.rule === "all" || (r.rule || "unv") === state.rule) && (state.style === "all" || r.style === state.style);
-  }
-  if (ITEM_RULES[r.game]) {
-    const want = state.view === "strength" || state.view === "hof" ? "ta" : itemRuleSel();
-    if (want !== "all" && itemRule(r) !== want) return false;
-  }
   const h = heroMode();
+  if (OLD_CATS[r.game]) {
+    const c = oldCat(r);
+    if (state.view === "strength") return c === (h === "only" ? "hero" : "ta");
+    if (state.view === "hof") return c === "ta" || c === "hero";
+    return (ruleSel() === "all" || c === ruleSel()) && (!GAME_RULES[r.game] || state.style === "all" || r.style === state.style);
+  }
   if (heroUntracked(r.game) === "beta")
     return runCat(r) === (state.view === "strength" || state.view === "hof" ? "std" : state.cat);
   return h === "all" || (h === "only" ? r.heroics : !r.heroics);
@@ -6025,17 +6043,14 @@ function monsterSrcs(game, m) {
   srcs.push(MONSTER_DIR + monsterSlug(m));
   return knownFirst([...new Set(srcs)]);
 }
-/* Game logos: icons/game/120px-<TAG>-Logo.png.webp (TAG = game code in capitals, without β),
-   also .png / .webp and without the 120px- prefix. Open betas (β) use the main game's logo plus an OBT badge. */
+/* Game logos: icons/game/<TAG>-Logo.webp, about 800 px wide (TAG = game code without β, MHP3rd = MHP3), also .png / .png.webp
+   and the old names with 120px- in front. Open betas (β) use the main game's logo plus an OBT badge. */
 const GAME_DIR = "icons/game/";
 function gameLogoSrcs(g) {
   const base = String(g || "").replace(/\u03b2/g, "");
   const srcs = [];
   for (const t of base === "MHP3rd" ? ["MHP3"] : [...new Set([base.toUpperCase(), base])]) {
-    const f = GAME_DIR + "120px-" + t + "-Logo.png";
-    srcs.push(f + ".webp", f, f.replace(/\.png$/, ".webp"));
-    const full = f.replace("/120px-", "/");
-    srcs.push(full + ".webp", full, full.replace(/\.png$/, ".webp"));
+    for (const pre of ["", "120px-"]) { const f = GAME_DIR + pre + t + "-Logo"; srcs.push(f + ".webp", f + ".png", f + ".png.webp"); }
   }
   return knownFirst([...new Set(srcs)]);
 }
@@ -6050,7 +6065,7 @@ function gameLogo(g) {
 /* list of the icon files that exist in icons/ (made from the GitHub folder) – so the page loads the right file at once
    instead of trying many names. An icon that isn't listed yet is still found by trying the names, as before. */
 const ICON_FILES = new Set(Object.entries({
-  "game": "120px-MHFU-Logo.png.webp|120px-MHGU-Logo.png.webp|120px-MHP3-Logo.png.webp|120px-MHR-Logo.png.webp|120px-MHRS-Logo.png.webp|120px-MHW-Logo.png.webp|120px-MHWA-Logo.png.webp|120px-MHWI-Logo.png.webp|120px-MHWs-Logo.png.webp|MH4U-Logo.png",
+  "game": "MH4U-Logo.webp|MHFU-Logo.webp|MHGU-Logo.webp|MHP3-Logo.webp|MHR-Logo.webp|MHRS-Logo.webp|MHW-Logo.webp|MHWA-Logo.webp|MHWI-Logo.webp|MHWs-Logo.webp",
   "monsters/MHFU": "120px-MHFU-Black_Diablos_Icon.png|120px-MHFU-Black_Gravios_Icon.png|120px-MHFU-Emerald_Congalala_Icon.png|120px-MHFU-Furious_Rajang_Icon.png|120px-MHFU-Gold_Rathian_Icon.png|120px-MHFU-Kirin_Icon.png.webp|120px-MHFU-Kushala_Daora_Icon.png.webp|120px-MHFU-Nargacuga_Icon.png.webp|120px-MHFU-Pink-Rathian_Icon.png|120px-MHFU-Pink_Rathian_Icon.png|120px-MHFU-Rajang_Icon.png.webp|120px-MHFU-Rathalos_Icon.png.webp|120px-MHFU-Teostra_Icon.png.webp|120px-MHFU-Tigrex_Icon.png.webp|120px-MHFU-Ukanlos_Icon.png|120px-MHFU-Yian_Garuga_Icon.png.webp",
   "monsters/MHGU": "120px-MHGU-Agnaktor_Icon.png.webp|120px-MHGU-Ahtal-Ka_Icon.png.webp|120px-MHGU-Akantor_Icon.png.webp|120px-MHGU-Alatreon_Icon.png|120px-MHGU-Amatsu_Icon.png.webp|120px-MHGU-Arzuros_Icon.png.webp|120px-MHGU-Astalos_Icon.png.webp|120px-MHGU-Barioth_Icon.png.webp|120px-MHGU-Barroth_Icon.png.webp|120px-MHGU-Basarios_Icon.png.webp|120px-MHGU-Blangonga_Icon.png.webp|120px-MHGU-Bloodbath_Diablos_Icon.png.webp|120px-MHGU-Boltreaver_Astalos_Icon.png.webp|120px-MHGU-Brachydios_Icon.png.webp|120px-MHGU-Bulldrome_Icon.png.webp|120px-MHGU-Cephadrome_Icon.png.webp|120px-MHGU-Chameleos_Icon.png.webp|120px-MHGU-Chaotic_Gore_Magala_Icon.png.webp|120px-MHGU-Congalala_Icon.png.webp|120px-MHGU-Crimson_Fatalis_Icon.png|120px-MHGU-Crystalbeard_Uragaan_Icon.png.webp|120px-MHGU-Daimyo_Hermitaur_Icon.png.webp|120px-MHGU-Deadeye_Yian_Garuga_Icon.png.webp|120px-MHGU-Deviljho_Icon.png.webp|120px-MHGU-Diablos_Icon.png.webp|120px-MHGU-Dreadking_Rathalos_Icon.png.webp|120px-MHGU-Dreadqueen_Rathian_Icon.png.webp|120px-MHGU-Drilltusk_Tetsucabra_Icon.png.webp|120px-MHGU-Duramboros_Icon.png.webp|120px-MHGU-Elderfrost_Gammoth_Icon.png.webp|120px-MHGU-Fatalis_Icon.png.webp|120px-MHGU-Furious_Rajang_Icon.png.webp|120px-MHGU-Gammoth_Icon.png.webp|120px-MHGU-Gendrome_Icon.png.webp|120px-MHGU-Giadrome_Icon.png.webp|120px-MHGU-Glavenus_Icon.png.webp|120px-MHGU-Gold_Rathian_Icon.png.webp|120px-MHGU-Gore_Magala_Icon.png.webp|120px-MHGU-Gravios_Icon.png.webp|120px-MHGU-Great_Maccao_Icon.png.webp|120px-MHGU-Grimclaw_Tigrex_Icon.png.webp|120px-MHGU-Gypceros_Icon.png.webp|120px-MHGU-Hellblade_Glavenus_Icon.png.webp|120px-MHGU-Iodrome_Icon.png.webp|120px-MHGU-Kecha_Wacha_Icon.png.webp|120px-MHGU-Khezu_Icon.png.webp|120px-MHGU-Kirin_Icon.png.webp|120px-MHGU-Kushala_Daora_Icon.png.webp|120px-MHGU-Lagiacrus_Icon.png.webp|120px-MHGU-Lagombi_Icon.png.webp|120px-MHGU-Lao-Shan_Lung_Icon.png.webp|120px-MHGU-Lavasioth_Icon.png.webp|120px-MHGU-Malfestio_Icon.png.webp|120px-MHGU-Mizutsune_Icon.png.webp|120px-MHGU-Najarala_Icon.png.webp|120px-MHGU-Nakarkos_Icon.png.webp|120px-MHGU-Nargacuga_Icon.png.webp|120px-MHGU-Nerscylla_Icon.png.webp|120px-MHGU-Nibelsnarf_Icon.png.webp|120px-MHGU-Nightcloak_Malfestio_Icon.png.webp|120px-MHGU-Plesioth_Icon.png.webp|120px-MHGU-Raging_Brachydios_Icon.png.webp|120px-MHGU-Rajang_Icon.png.webp|120px-MHGU-Rathalos_Icon.png.webp|120px-MHGU-Rathian_Icon.png.webp|120px-MHGU-Redhelm_Arzuros_Icon.png.webp|120px-MHGU-Royal_Ludroth_Icon.png.webp|120px-MHGU-Rustrazor_Ceanataur_Icon.png.webp|120px-MHGU-Savage_Deviljho_Icon.png.webp|120px-MHGU-Seltas_Icon.png.webp|120px-MHGU-Seltas_Queen_Icon.png.webp|120px-MHGU-Seregios_Icon.png.webp|120px-MHGU-Shagaru_Magala_Icon.png.webp|120px-MHGU-Shogun_Ceanataur_Icon.png.webp|120px-MHGU-Silver_Rathalos_Icon.png.webp|120px-MHGU-Silverwind_Nargacuga_Icon.png.webp|120px-MHGU-Snowbaron_Lagombi_Icon.png.webp|120px-MHGU-Soulseer_Mizutsune_Icon.png.webp|120px-MHGU-Stonefist_Hermitaur_Icon.png.webp|120px-MHGU-Teostra_Icon.png.webp|120px-MHGU-Tetsucabra_Icon.png.webp|120px-MHGU-Thunderlord_Zinogre_Icon.png.webp|120px-MHGU-Tigrex_Icon.png.webp|120px-MHGU-Ukanlos_Icon.png.webp|120px-MHGU-Uragaan_Icon.png.webp|120px-MHGU-Valstrax_Icon.png.webp|120px-MHGU-Velocidrome_Icon.png.webp|120px-MHGU-Volvidon_Icon.png.webp|120px-MHGU-White_Fatalis_Icon.png|120px-MHGU-Yian_Garuga_Icon.png.webp|120px-MHGU-Yian_Kut-Ku_Icon.png.webp|120px-MHGU-Zamtrios_Icon.png.webp|120px-MHGU-Zinogre_Icon.png.webp",
   "monsters/MH4U": "MH4U-Basarios_Icon.png|MH4U-Black_Diablos_Icon.png|MH4U-Blue_Yian_Kut-Ku_Icon.png|MH4U-Brachydios_Icon.png|MH4U-Brute_Tigrex_Icon.png|MH4U-Chameleos_Icon.png|MH4U-Deviljho_Icon.png|MH4U-Diablos_Icon.png|MH4U-Gore_Magala_Icon.png|MH4U-Kirin_Icon.png|MH4U-Kushala_Daora_Icon.png|MH4U-Oroshi_Kirin_Icon.png|MH4U-Plum_Daimyo_Hermitaur_Icon.png|MH4U-Rajang_Icon.png|MH4U-Ruby_Basarios_Icon.png|MH4U-Seregios_Icon.png|MH4U-Shagaru_Magala_Icon.png|MH4U-Stygian_Zinogre_Icon.png|MH4U-Teostra_Icon.png|MH4U-Tigrex_Icon.png|MH4U-Velocidrome_Icon.png|MH4U-Yian_Garuga_Icon.png|MH4U-Yian_Kut-Ku_Icon.png|MH4U-Zinogre_Icon.png",
@@ -6159,25 +6174,24 @@ function videoLink(r, cls, txt, what) {
 
 /* ---------- game + sidebar ---------- */
 /* games whose runs come mainly from another record list – shown as a line below the game tabs */
+const FREE_RULE = "Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.";
+const HERO_RULE = "Heroics: all runs with Heroics share one list, no matter which items were used.";
 const GAME_SOURCE = {
   MH4U: { name: "MH4G TA records wiki", url: "https://w.atwiki.jp/mh4gta/pages/27.html",
-    text: "Runs for this game come from the {link} (Japanese): Guild Quests at level 140, collected until November 2015. The list is closed.",
-    rulesLabel: "Rulesets (TA / Non-TA)",
-    rules: "Solo only. TA = no Palicoes, traps, flash bombs, sonic bombs, bombs, Heroics or relic weapons (relic armor is allowed), monsters must be slain. Non-TA = runs outside these rules. Heroics is a separate category.",
+    text: "Most runs for this game come from the {link} (Japanese): Guild Quests at level 140, collected until November 2015. New runs can be submitted here.",
+    rules: "TA Wiki: solo, no Palicoes, traps, flash bombs, sonic bombs, bombs, relic weapons or Heroics (relic armor is allowed). Monsters must be slain.",
     novid: "= no video (any more) – the run is kept because its time is listed in the record wiki." },
   MHP3rd: { name: "MHP3 TA records wiki", url: "https://w.atwiki.jp/mhp3rdta/pages/11.html",
     text: "Runs for this game come from the {link} (Japanese). The game was only released in Japan, so the English quest names are unofficial translations.",
-    rulesLabel: "Rulesets (TA / Non-TA)",
-    rules: "TA = no traps, flash bombs, smoke bombs, sonic bombs, large barrel bombs, throwing knives, ship weapons or Palicoes. Non-TA = runs with ship weapons, smoke bombs or flash bombs. Heroics is a separate category.",
+    rules: "TA Wiki: solo, no traps, flash bombs, smoke bombs, sonic bombs, large barrel bombs, throwing knives, ship weapons, Palicoes or Heroics.",
     novid: "= no video (any more) – the run is kept because its time is listed in the record wiki." },
   MHFU: { name: "MHP2G TA records wiki", url: "https://w.atwiki.jp/mhp2gta/pages/10.html",
     text: "Runs for this game come mainly from the {link} (Japanese). Runs without a video were checked and confirmed by its admin.",
-    noHeroics: true },
+    rules: "TA Wiki: solo, no flash bombs, sonic bombs, other bombs, traps or Heroics." },
   MHGU: { name: "MHXX/GU Speedrun Archive", url: "https://docs.google.com/spreadsheets/d/15u3SeYxvTXHwvl_S6yM5AXppdbisezKUczMQ6DB58Fo/htmlview",
-    text: "Runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs).",
-    rules: "TA = TA Wiki rules: no capturing, no traps, flash or sonic bombs, large barrel bombs, throwing knives or other restricted items (small barrel bombs only to cancel animations, all Prowler support moves are allowed). Non-TA = runs outside these rules (e.g. HR gear, armorless). Unverified = not checked yet.",
-    novid: "= the video was deleted or set to private – the run is kept from the record archive.",
-    closed: "Runs for this game are taken only from Jeck95's archive – they can't be submitted or reported here. New runs go to the archive." },
+    text: "Most runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs). New runs can be submitted here.",
+    rules: "TA Wiki: no capturing, no traps, flash or sonic bombs, large barrel bombs, throwing knives, other restricted items or Heroics (small barrel bombs only to cancel animations, all Prowler support moves are allowed). Unverified = runs from the archive that have not been checked yet.",
+    novid: "= the video was deleted or set to private – the run is kept from the record archive." },
 };
 /* who collected the runs of a game (shown under its logo) */
 const GAME_CREDIT = { MHW: "ShinSeiKen", MHWI: "String", MHGU: "Jeck95", MH4U: "MH4G TA wiki", MHP3rd: "MHP3 TA wiki", MHFU: "MHP2G TA wiki" };
@@ -6197,15 +6211,11 @@ const GAME_CREDIT_LINKS = {
   MHP3rd: [{ label: "atwiki", url: "https://w.atwiki.jp/mhp3rdta/" }, { label: "X", url: "https://x.com/MHP3TA_wiki" }],
   MHFU: [{ label: "atwiki", url: "https://w.atwiki.jp/mhp2gta/" }],
 };
-/* games that take their runs only from an outside list: no submitting, no reporting */
-const gameClosed = g => !!(GAME_SOURCE[g] && GAME_SOURCE[g].closed);
 const NOVID_NOTE = "= no public video – the run was checked and confirmed by the admin of the record list.";
 const novidNote = g => (GAME_SOURCE[g] || {}).novid || NOVID_NOTE;
 /* photo runs (MHGU archive "Faster Photo Record"): no video, only a photo of the clear time – note starts with "Photo" */
 const isPhoto = r => /^\s*photo\b/i.test(r.note || "");
-const ITEM_NOTE = "TA = normal rules. Non-TA = runs with ship weapons, smoke bombs or flash bombs. All = both together.";
-const ITEM_NOTES = { MH4U: "TA = normal rules. Non-TA = runs with traps, bombs, flash bombs or relic weapons. All = both together." };
-const itemNote = g => ITEM_NOTES[g] || ITEM_NOTE;
+const OLD_NOTE = "TA Wiki = rules of the TA wiki. Freestyle = all items and weapons allowed. Heroics has its own list.";
 const PHOTO_NOTE = "= no video – the clear time is only proven by a photo (the link opens it).";
 function selectGame(game, wantedQuest) {
   if (state.game && game !== state.game) { state.wsAuto = true; state.wsCol = null; }   // not on the first load (the link decides then)
@@ -6249,7 +6259,7 @@ function selectGame(game, wantedQuest) {
       (GAME_CREDIT_LINKS[game] || []).map(l => l.url ? ` · <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>` : ` · ${esc(l.label)}: <span class="gc-id">${esc(l.text)}</span>`).join("") + `</span>` : "";
     el.innerHTML = credit;
     if (src) el.innerHTML += `📚 ${tr(src.text, { link: `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(tr(src.name))}</a>` })}` +
-      (src.rules ? `<details class="game-rules"><summary>${esc(tr(src.rulesLabel || "Rulesets (TA / Non-TA / Unverified)"))}</summary>${esc(tr(src.rules))}</details>` : ""); }
+      (src.rules ? `<details class="game-rules"><summary>${esc(tr("Rules of the categories"))}</summary>${[src.rules, FREE_RULE, HERO_RULE].map(x => esc(tr(x))).join("<br>")}</details>` : ""); }
   nav.scrollLeft = keep;
   updateGameBadges();
   if (calArchive === null) setTimeout(loadCalArchive, 1500);   // the archive adds replaced runs of this week to the counters
@@ -6403,28 +6413,23 @@ function syncControls() {
   document.querySelectorAll("#heroSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.hero === heroMode()));
   // betas: no Heroics switcher (no skill). Games before Rise: switcher plus a note that Heroics is detected automatically.
   // Weapon Strength "By title" keeps the switcher without note, "By OBT" counts as beta.
-  // games whose record list does not allow Heroics at all (GAME_SOURCE.noHeroics): no switcher, just a short note
   const heroNa = state.view === "strength" && state.wsMode === "titles" ? ""
-    : state.view === "strength" && state.wsMode === "obt" ? "beta"
-    : GAME_SOURCE[state.game]?.noHeroics ? "none" : heroUntracked(state.game);
-  // MHGU: ruleset + style switchers instead of Heroics
-  const rules = !!GAME_RULES[state.game], rulesOff = !rules || ["hof", "strength", "posts"].includes(state.view);
-  // MHP3rd: Heroics switcher and TA / Non-TA / All
-  const items = !!ITEM_RULES[state.game] && !["hof", "strength", "posts"].includes(state.view);
-  document.getElementById("ruleSeg").hidden = rulesOff && !items;
-  document.getElementById("styleSeg").hidden = rulesOff;
-  document.querySelectorAll("#ruleSeg button").forEach(b => { b.setAttribute("aria-pressed", String(b.dataset.rule === (items ? itemRuleSel() : state.rule))); if (b.dataset.rule === "unv") b.hidden = items; });
+    : state.view === "strength" && state.wsMode === "obt" ? "beta" : heroUntracked(state.game);
+  // older games: TA Wiki / Freestyle / Heroics (MHGU also Unverified and the hunter style) instead of the Heroics switcher
+  const old = !!OLD_CATS[state.game], noSeg = ["hof", "strength", "posts"].includes(state.view), gu = !!GAME_RULES[state.game];
+  document.getElementById("ruleSeg").hidden = !old || noSeg;
+  document.getElementById("styleSeg").hidden = !gu || noSeg;
+  document.querySelectorAll("#ruleSeg button").forEach(b => { b.setAttribute("aria-pressed", String(b.dataset.rule === ruleSel())); if (b.dataset.rule === "unv") b.hidden = !gu; });
   document.querySelectorAll("#styleSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.style === state.style)));
-  document.getElementById("heroSeg").hidden = rules || heroNa === "beta" || heroNa === "none" || state.view === "hof" || state.view === "strength" || state.view === "posts";
+  document.getElementById("heroSeg").hidden = old || heroNa === "beta" || noSeg;
   const na = document.getElementById("heroNa");
-  na.hidden = rules || !(heroNa || items) || state.view === "hof" || state.view === "strength" || state.view === "posts";
-  na.classList.toggle("warn", heroNa === "old");
+  na.hidden = !(heroNa || old) || noSeg;
+  na.classList.toggle("warn", heroNa === "old" && !old);
   const catOff = heroNa !== "beta" || ["hof", "strength", "posts"].includes(state.view);
   document.getElementById("catSeg").hidden = catOff;
   document.querySelectorAll("#catSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)));
-  na.textContent = items ? tr(itemNote(state.game)) : heroNa === "beta"
+  na.textContent = old ? tr(OLD_NOTE) : heroNa === "beta"
     ? tr("Open beta: bombs (even a single barrel bomb) and Heroics (meal skill お食事火事場力) are ranked separately. Standard = neither.")
-    : heroNa === "none" ? tr("All runs of this game are without Heroics – the rules of its record list don't allow it.")
     : tr("⚠️ Important: for games released before Monster Hunter Rise, Heroics runs are detected automatically from the YouTube video title (YouTube API). Some runs may be marked incorrectly.");
   document.querySelectorAll("#metricSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.metric === state.metric));
   document.querySelectorAll("#sortSeg button").forEach(b => {
@@ -6668,7 +6673,7 @@ function questNotice(q, other) {
     (q.rank ? `<div class="nl nrank" title="${esc(tr(RANK_TIP))}"><span>${esc(tr("Required rank"))}</span><b>${esc(rankText(q))}</b></div>` : "") + line("Runs", fmtNum(countRuns(q.game, q.quest))) +
     `</div></div><div class="optmenu" id="optMenu" role="group" aria-label="${esc(tr("Options"))}"></div></div>`;
 }
-const OPT_SEGS = [["sortSeg", "Sorting"], ["depthSeg", "Places"], ["metricSeg", "Values"], ["heroSeg", "Heroics"], ["catSeg", "Category"], ["ruleSeg", "Rules"], ["styleSeg", "Style"]];
+const OPT_SEGS = [["sortSeg", "Sorting"], ["depthSeg", "Places"], ["metricSeg", "Values"], ["heroSeg", "Heroics"], ["catSeg", "Category"], ["ruleSeg", "Category"], ["styleSeg", "Style"]];
 let optLast = "", optOpen = "";
 function renderOptMenu(box) {
   if (!box) return;
@@ -6725,8 +6730,7 @@ function renderQuestView() {
   const phone = sidePanel();
   title.innerHTML = (phone ? questNotice(q, other) : `<h2 class="with-micons">${monsterIcons(q, "title")}<span>${esc(qn(q))}</span></h2>${sub ? `<p>${sub}</p>` : ""}${hp}${rank}`) +
     // both buttons in one flex row: centred on each other (as inline buttons they sat on the text baseline and looked shifted)
-    (gameClosed(q.game) ? `<p class="qclosed">ℹ️ ${esc(tr(GAME_SOURCE[q.game].closed))}</p>` : "") +
-    (SUBMIT_URL && !gameClosed(q.game) ? `<div class="qactions"><button type="button" class="qsubmit" id="qSubmit"><img src="icons/UI/submit-run.png" alt="" onerror="this.replaceWith('＋ ')">${tr("Submit a missing run")}</button>` +
+    (SUBMIT_URL ? `<div class="qactions"><button type="button" class="qsubmit" id="qSubmit"><img src="icons/UI/submit-run.png" alt="" onerror="this.replaceWith('＋ ')">${tr("Submit a missing run")}</button>` +
       (issueGames().includes(q.game) ? `<button type="button" class="qsubmit qissue" id="qIssue"><span class="qi-e" aria-hidden="true">⚠️</span>${tr("Report an issue")}</button>` : "") + `</div>` : "");
   if (phone) renderOptMenu(document.getElementById("optMenu"));
   const qs = document.getElementById("qSubmit");
@@ -6737,7 +6741,7 @@ function renderQuestView() {
   const board = weaponBoard(q);
   const hints = [];
   if (q.hint) hints.push(q.hint);
-  if (runsOf(q, true).length && !board.total) hints.push(tr(state.hero === "only" ? "This quest has no Heroics runs." : "Every run on this quest uses Heroics."));
+  if (runsOf(q, true).length && !board.total) hints.push(tr(OLD_CATS[state.game] ? "No runs in this category yet." : state.hero === "only" ? "This quest has no Heroics runs." : "Every run on this quest uses Heroics."));
   // with a No Heroics marker the note shows only that one short line (no DPS / ratio explanation)
   const nhNote = heroMode() === "all" && board.order.some(k => board.lists[k][0]?.heroics && board.lists[k].some(x => !x.heroics));
   setNote(nhNote ? [tr(state.metric === "dps" || state.metric === "ratio" ? "▼ = best without Heroics" : "Faint part = best without Heroics")]
@@ -7123,12 +7127,12 @@ function renderNewestView() {
   for (const { r } of runs) {
     const q = qByName.get(r.quest), board = boardOf(q);
     // rank within the same category: Heroics and No Heroics are counted separately
-    const all = (board.lists[r.weapon] || []).filter(x => x.heroics === r.heroics);
+    const all = (board.lists[r.weapon] || []).filter(x => x.heroics === r.heroics && (!OLD_CATS[r.game] || oldCat(x) === oldCat(r)));
     const place = all.indexOf(r) + 1;
     const ratio = board.avg && r.sec ? board.avg / r.sec : null;
     const t = tint(r.weapon, strength(ratio));
     const beta = heroUntracked(r.game) === "beta";
-    const cat = tr(beta ? CAT_LABEL[runCat(r)] : r.heroics ? "Heroics" : "No Heroics");
+    const cat = tr(beta ? CAT_LABEL[runCat(r)] : OLD_CATS[r.game] ? RULE_LABEL[oldCat(r)] : r.heroics ? "Heroics" : "No Heroics");
     const medal = place ? `<span class="nr" title="${esc(tr("Rank {n}", { n: place }) + " · " + cat)}">` +
       (MEDALS[place] ? medalImg(place) : `#${place}`) +
       `<img class="nr-tag" src="${UI_DIR}${beta ? CAT_ICON[runCat(r)] : r.heroics ? "heroics.png" : "no-heroics.png"}" alt="" onerror="this.remove()"></span>` : "";
@@ -7645,7 +7649,7 @@ async function t3Shot(toX, btn) {
   const q = state.view === "quest" ? state.quests.find(x => x.game === state.game && x.quest === state.quest) : null;
   const w = state.view === "weapon" ? W[state.weapon] : null;
   const subjTxt = q ? qn(q) : w ? wn(w.k) : "";
-  const catTxt = heroUntracked(state.game) === "beta" ? " (" + tr(CAT_LABEL[state.cat]) + ")" : "";
+  const catTxt = heroUntracked(state.game) === "beta" ? " (" + tr(CAT_LABEL[state.cat]) + ")" : OLD_CATS[state.game] && !["ta", "all"].includes(ruleSel()) ? " (" + tr(RULE_LABEL[ruleSel()]) + ")" : "";
   const postText = `${subjTxt} · Top 3${catTxt} – MH Speedrun Leaderboards`;
   const phoneShare = !!(toX && navigator.canShare && navigator.canShare({ files: [new File([""], "x.jpg", { type: "image/jpeg" })] }));
   const xWin = toX && !phoneShare ? window.open("", "_blank") : null;   // opened right in the click, or the popup blocker stops it
@@ -7660,7 +7664,8 @@ async function t3Shot(toX, btn) {
     const filters = [tr("Top 3"), pressed("metricSeg")];
     if (shownGroup()) filters.push(tr(shownGroup()));
     const beta = heroUntracked(state.game) === "beta";
-    if (!beta) filters.push(pressed("heroSeg"));
+    if (OLD_CATS[state.game]) { filters.push(pressed("ruleSeg")); if (GAME_RULES[state.game] && state.style !== "all") filters.push(pressed("styleSeg")); }
+    else if (!beta) filters.push(pressed("heroSeg"));
     // open betas: the category (Standard / Bombs / Heroics) with its icon + one line on what it means
     const CAT_NOTE = { std: "Standard: no bombs, no Heroics – Bombs and Heroics are ranked separately.",
       bomb: "Bombs: runs that used bombs (even a single barrel bomb) – Standard and Heroics are ranked separately.",
@@ -8068,7 +8073,7 @@ function renderStrengthView() {
     ? tr("<b>Realistic</b> – up to 3 runs per quest and weapon, so more runs are used")
     : extreme ? tr("<b>Extreme</b> – only the fastest Heroics run per quest and weapon")
     : tr("<b>Best</b> – only the fastest run per quest and weapon")];
-  if (byUpdate && GAME_RULES[state.game]) fl.push(tr("<b>TA runs only</b> – Non-TA and unverified runs are not counted"));
+  if (!extreme && OLD_CATS[byUpdate ? state.game : sel.key]) fl.push(tr("<b>TA Wiki runs only</b> – Freestyle, Heroics and unverified runs are not counted"));
   else if (!noHeroSkill) fl.push(extreme ? tr("<b>Heroics only</b> – values are not comparable with Realistic / Best")
     : tr("<b>No Heroics</b> – Heroics runs are ignored (they distort the results and are not realistic)"));
   const wsGame = byUpdate ? state.game : sel.key, nWeap = gameWeapons(wsGame).length;   // 14, MHFU 11, MHGU 15
@@ -8198,6 +8203,12 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V283", when: "25.12.2026 15:39", items: [
+    "Games before the 5th generation (MHGU, MH4U, MHP3rd, MHFU) now have the same categories, each with its own top 3: TA Wiki, Freestyle and Heroics. MHGU keeps “Unverified” for runs that have not been checked yet. The former Non-TA runs are now in Freestyle.",
+    "Runs for all older games can now be submitted and reported, MHGU included. The form asks for the category, in MHGU also for the hunter style.",
+    "Weapon Strength still uses TA Wiki runs only for these games. Rules and FAQ updated." ] },
+  { v: "V282", when: "25.12.2026 14:47", items: [
+    "Sharper game logos, in the game bar and in saved images." ] },
   { v: "V281", when: "25.12.2026 14:26", items: [
     "New game: Monster Hunter 4 Ultimate – 24 Guild Quests at level 140 and 461 solo runs from the MH4G TA records wiki (linked below the game tabs).",
     "MH4U: Heroics switcher plus TA / Non-TA / All runs; Non-TA = traps, bombs, flash bombs or relic weapons. Rules added. Most runs are proven by a photo (PHOTO)." ] },
@@ -8941,6 +8952,8 @@ const RELEASES = [
   { ver: "4.7.1", from: 279, title: "Weapon Strength starts with “By title”" },
   { ver: "4.7.2", from: 280, title: "S tier only for the top group" },
   { ver: "4.8", from: 281, title: "New game: Monster Hunter 4 Ultimate" },
+  { ver: "4.8.1", from: 282, title: "Sharper game logos" },
+  { ver: "4.9", from: 283, title: "TA Wiki, Freestyle and Heroics for older games" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
@@ -8980,7 +8993,7 @@ const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbx01l_h6_vFuB9e7Hwn6
 function openSubmit(game, quest, weapon) {
   const dlg = document.getElementById("submitDlg");
   const sg = document.getElementById("sGame"), sw = document.getElementById("sWeapon");
-  const open = state.games.filter(g => !gameClosed(g));
+  const open = state.games;
   sg.innerHTML = open.map(g => `<option value="${esc(g)}">${esc(gameName(g))}</option>`).join("");
   sg.value = open.includes(game) ? game : open.includes(state.game) ? state.game : open[0];
   fillSubmitQuests(quest || (sg.value === state.game ? state.quest : null));
@@ -9071,22 +9084,27 @@ async function loadSubmitStats() {
   renderNewBar();
 }
 /* open betas (β) have no Heroics split: the Heroics choice is hidden there */
+/* games before the 5th generation: TA Wiki / Freestyle / Heroics */
+const submitIsOld = () => !!OLD_CATS[document.getElementById("sGame").value];
 const submitIsBeta = () => /β/.test(document.getElementById("sGame").value);
 /* open betas: three categories instead of Heroics / No Heroics – Standard · Bombs · Heroics */
 function syncSubmitHero() {
-  const b = submitIsBeta(), seg = document.getElementById("sHero");
+  const b = submitIsBeta(), seg = document.getElementById("sHero"), old = submitIsOld();
+  document.getElementById("sOldNote").hidden = !old;
   document.getElementById("sBetaNote").hidden = !b;
-  document.getElementById("sHeroF").querySelector("span").textContent = tr(b ? "Category" : "Heroics");
-  document.getElementById("sHeroHint").textContent = tr(b ? "Please select a category." : "Please select: was Heroics active during the run?");
-  seg.querySelector('[data-h="no"]').hidden = b;
+  document.getElementById("sHeroF").querySelector("span").textContent = tr(b || old ? "Category" : "Heroics");
+  document.getElementById("sHeroHint").textContent = tr(b || old ? "Please select a category." : "Please select: was Heroics active during the run?");
+  seg.querySelector('[data-h="no"]').hidden = b || old;
+  seg.querySelector('[data-h="ta"]').hidden = !old;
+  seg.querySelector('[data-h="free"]').hidden = !old;
   seg.querySelector('[data-h="std"]').hidden = !b;
   seg.querySelector('[data-h="bomb"]').hidden = !b;
   // a choice that doesn't exist in the other mode is cleared
   seg.querySelectorAll("button").forEach(x => { if (x.hidden) x.setAttribute("aria-pressed", "false"); });
-  // MHGU: no Heroics question (rulesets instead) – a submitted run is listed as "Unverified" until it is checked
-  const ru = !!GAME_RULES[document.getElementById("sGame").value];
-  document.getElementById("sHeroF").hidden = ru;
-  if (ru) seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.h === "no")));
+  // MHGU: hunter style, not for Prowler
+  const st = document.getElementById("sStyle"), gu = !!GAME_RULES[document.getElementById("sGame").value] && document.getElementById("sWeapon").value !== "Prowler";
+  document.getElementById("sStyleF").hidden = !gu;
+  if (!gu || !st.options.length) st.innerHTML = `<option value="">${esc(tr("Please select"))}</option>` + STYLES.map(x => `<option value="${x}">${esc(tr(x))}</option>`).join("");
 }
 /* current 3rd place of the chosen quest + weapon + category, so people know which time they have to beat */
 function showSubmitThird() {
@@ -9099,10 +9117,10 @@ function showSubmitThird() {
   const hero = pick === "yes";
   // betas: Standard / Bombs / Heroics; other games: No Heroics / Heroics
   const want = beta ? (hero ? "hero" : pick === "bomb" ? "bomb" : "std") : null;
-  const ru = !!GAME_RULES[game];
-  const secs = state.runs.filter(r => r.game === game && r.quest === quest && r.weapon === weapon && (!ITEM_RULES[game] || itemRule(r) === "ta") && (ru ? (r.rule || "unv") === "unv" : beta ? runCat(r) === want : r.heroics === hero))
+  const old = submitIsOld(), wantOld = hero ? "hero" : pick === "free" ? "nonta" : "ta";
+  const secs = state.runs.filter(r => r.game === game && r.quest === quest && r.weapon === weapon && (old ? oldCat(r) === wantOld : beta ? runCat(r) === want : r.heroics === hero))
     .map(r => r.sec).sort((a, b) => a - b);
-  const cat = ru ? tr("Unverified") : beta ? tr(CAT_LABEL[want]) : tr(hero ? "Heroics" : "No Heroics");
+  const cat = old ? tr(RULE_LABEL[wantOld]) : beta ? tr(CAT_LABEL[want]) : tr(hero ? "Heroics" : "No Heroics");
   el.innerHTML = secs.length >= 3
     ? tr("Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.", { w: esc(wn(weapon)), c: cat, t: fmtSubmitTime(secs[2]) })
     : tr("The top 3 for {w} ({c}) is not full yet – every time counts.", { w: esc(wn(weapon)), c: cat });
@@ -9126,9 +9144,15 @@ function fillSubmitQuests(sel) {
     const r = dlg.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
   });
-  document.getElementById("sGame").onchange = () => { fillSubmitQuests(); syncSubmitHero(); showSubmitThird(); };
+  document.getElementById("sGame").onchange = () => {
+    // the weapon list differs per game (MHGU: Prowler, older games: fewer weapons)
+    const sw = document.getElementById("sWeapon"), w = sw.value, list = gameWeapons(document.getElementById("sGame").value);
+    sw.innerHTML = `<option value="" disabled selected>${esc(tr("Please select a weapon"))}</option>` + list.map(([k]) => `<option value="${k}">${esc(wn(k))}</option>`).join("");
+    sw.value = list.some(([k]) => k === w) ? w : "";
+    fillSubmitQuests(); syncSubmitHero(); showSubmitThird();
+  };
   document.getElementById("sQuest").onchange = showSubmitThird;
-  document.getElementById("sWeapon").onchange = showSubmitThird;
+  document.getElementById("sWeapon").onchange = () => { syncSubmitHero(); showSubmitThird(); };
   // Heroics / No Heroics has no default: visitors must actively choose (many had sent Heroics runs as No Heroics)
   const heroSeg = document.getElementById("sHero");
   heroSeg.onclick = e => {
@@ -9152,11 +9176,14 @@ function fillSubmitQuests(sel) {
     if (!document.getElementById("sWeapon").value) { say(tr("Please select a weapon."), "err"); return; }
     if (!/(youtu\.be\/|youtube\.com\/(watch|shorts|live)|nicovideo\.jp\/watch\/|nico\.ms\/)/i.test(link)) { say(tr(MSG.link), "err"); return; }
     const pick = heroSeg.querySelector('button[aria-pressed="true"]');
-    if (!pick) { heroSeg.classList.add("miss"); say(tr(submitIsBeta() ? "Please select a category." : "Please select Heroics or No Heroics."), "err"); return; }
+    if (!pick) { heroSeg.classList.add("miss"); say(tr(submitIsBeta() || submitIsOld() ? "Please select a category." : "Please select Heroics or No Heroics."), "err"); return; }
     const hero = pick.dataset.h === "yes", bomb = submitIsBeta() && pick.dataset.h === "bomb";   // betas: Bombs = 3rd category
+    // older games: category (+ style in MHGU) also at the start of the note, e.g. "[Freestyle · Valor]" – read by einreichungen.gs
+    const old = submitIsOld(), style = !document.getElementById("sStyleF").hidden && document.getElementById("sStyle").value;
+    const mark = old ? "[" + (hero ? "Heroics" : pick.dataset.h === "free" ? "Freestyle" : "TA Wiki") + (style ? " · " + style : "") + "] " : "";
     const data = { game: document.getElementById("sGame").value, quest: document.getElementById("sQuest").value,
-      weapon: document.getElementById("sWeapon").value, heroics: hero, bomb, time, link,
-      note: document.getElementById("sNote").value.trim(), website: document.getElementById("sHp").value, lang: LANG };
+      weapon: document.getElementById("sWeapon").value, heroics: hero, bomb, rule: old && !hero ? (pick.dataset.h === "free" ? "freestyle" : "ta") : "", time, link,
+      note: mark + document.getElementById("sNote").value.trim(), website: document.getElementById("sHp").value, lang: LANG };
     send.disabled = true; say(tr("Sending…"));
     try {
       const res = await fetch(SUBMIT_URL, { method: "POST", body: JSON.stringify(data) });   // text/plain: no CORS preflight
@@ -9190,7 +9217,6 @@ function issueGames() {
   const base = g => (state.titleUpdates || []).find(t => t.game === g && /^base$/i.test(t.label))?.date || "";
   const wilds = base("MHWs");
   return state.games.filter(g => {
-    if (gameClosed(g)) return false;   // MHGU: runs only from the archive
     if (GAME_SOURCE[g]) return true;   // games from an outside record list (MHFU) can be reported too
     if (!wilds) return /^MHWs/.test(g);
     const d = base(String(g).replace(/β/g, ""));
@@ -9226,7 +9252,7 @@ function issueRunsOf(game, quest) {
 function fillIssueRuns() {
   const runs = issueRunsOf(document.getElementById("iGame").value, document.getElementById("iQuest").value);
   document.getElementById("iRun").innerHTML = `<option value="" disabled selected>${esc(tr("Please select a run"))}</option>` +
-    runs.map((r, i) => `<option value="${i}">${esc(wn(r.weapon))} · ${esc(fmtSubmitTime(r.sec))} · ${esc(tr(heroUntracked(r.game) === "beta" ? CAT_LABEL[runCat(r)] : r.heroics ? "Heroics" : "No Heroics"))}${r.channel ? " · " + esc(r.channel) : ""}</option>`).join("");
+    runs.map((r, i) => `<option value="${i}">${esc(wn(r.weapon))} · ${esc(fmtSubmitTime(r.sec))} · ${esc(tr(heroUntracked(r.game) === "beta" ? CAT_LABEL[runCat(r)] : OLD_CATS[r.game] ? RULE_LABEL[oldCat(r)] : r.heroics ? "Heroics" : "No Heroics"))}${r.channel ? " · " + esc(r.channel) : ""}</option>`).join("");
 }
 (function setupIssue() {
   const dlg = document.getElementById("issueDlg"), form = document.getElementById("issueForm");
