@@ -2859,6 +2859,7 @@ const JA = {
   "“New” mark on weapons": "武器にも「新着」マーク",
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter 4 Ultimate": "新作追加：モンスターハンター4G",
+  "added by Fox (channel check)": "Foxが追加（チャンネルチェック）",
   "YouTube channel": "YouTubeチャンネル",
   "Niconico profile": "ニコニコのプロフィール",
   "X profile": "Xのプロフィール",
@@ -2901,7 +2902,7 @@ const JA = {
   "added by Fox (video link)": "Foxが追加（動画リンク）",
   "added by Fox (by hand)": "Foxが追加（手入力）",
   "= submitted by a visitor on this site": "＝訪問者がこのサイトで投稿した記録",
-  "= added later by Fox (video link or Run Finder)": "＝Foxが後から追加した記録（動画リンクまたはRun Finder）",
+  "= added later by Fox (video link, Run Finder or channel check)": "＝Foxが後から追加した記録（動画リンク、Run Finder、チャンネルチェック）",
   "= source not noted": "＝出典の記載なし",
   "All others: {s}": "その他：{s}",
   "Source of every run": "各記録の出典を表示",
@@ -3420,6 +3421,7 @@ const KO = {
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter 4 Ultimate": "새 게임: 몬스터 헌터 4G",
+  "added by Fox (channel check)": "Fox가 추가(채널 확인)",
   "YouTube channel": "YouTube 채널",
   "Niconico profile": "니코니코 프로필",
   "X profile": "X 프로필",
@@ -3462,7 +3464,7 @@ const KO = {
   "added by Fox (video link)": "Fox가 추가(영상 링크)",
   "added by Fox (by hand)": "Fox가 추가(직접 입력)",
   "= submitted by a visitor on this site": "= 방문자가 이 사이트에서 제출한 기록",
-  "= added later by Fox (video link or Run Finder)": "= Fox가 나중에 추가한 기록(영상 링크 또는 Run Finder)",
+  "= added later by Fox (video link, Run Finder or channel check)": "= Fox가 나중에 추가한 기록(영상 링크, Run Finder 또는 채널 확인)",
   "= source not noted": "= 출처 표기 없음",
   "All others: {s}": "그 외: {s}",
   "Source of every run": "기록별 출처 표시",
@@ -4135,6 +4137,7 @@ const ZH = {
   "“New” mark on weapons": "武器也有「新紀錄」標記",
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter 4 Ultimate": "新遊戲：魔物獵人 4G",
+  "added by Fox (channel check)": "由 Fox 新增（頻道檢查）",
   "YouTube channel": "YouTube 頻道",
   "Niconico profile": "Niconico 個人頁面",
   "X profile": "X 個人頁面",
@@ -4177,7 +4180,7 @@ const ZH = {
   "added by Fox (video link)": "由 Fox 新增（影片連結）",
   "added by Fox (by hand)": "由 Fox 新增（手動輸入）",
   "= submitted by a visitor on this site": "＝訪客於本站提交的紀錄",
-  "= added later by Fox (video link or Run Finder)": "＝Fox 之後新增的紀錄（影片連結或 Run Finder）",
+  "= added later by Fox (video link, Run Finder or channel check)": "＝Fox 之後新增的紀錄（影片連結、Run Finder 或頻道檢查）",
   "= source not noted": "＝未註明來源",
   "All others: {s}": "其餘：{s}",
   "Source of every run": "標示每筆紀錄的來源",
@@ -4868,6 +4871,7 @@ const DE = {
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter 4 Ultimate": "Neues Spiel: Monster Hunter 4 Ultimate",
+  "added by Fox (channel check)": "von Fox eingetragen (Kanal-Check)",
   "YouTube channel": "YouTube-Kanal",
   "Niconico profile": "Niconico-Profil",
   "X profile": "X-Profil",
@@ -4910,7 +4914,7 @@ const DE = {
   "added by Fox (video link)": "von Fox eingetragen (Video-Link)",
   "added by Fox (by hand)": "von Fox eingetragen (von Hand)",
   "= submitted by a visitor on this site": "= von einem Besucher auf dieser Seite eingereicht",
-  "= added later by Fox (video link or Run Finder)": "= später von Fox eingetragen (Video-Link oder Run-Finder)",
+  "= added later by Fox (video link, Run Finder or channel check)": "= später von Fox eingetragen (Video-Link, Run-Finder oder Kanal-Check)",
   "= source not noted": "= Quelle nicht vermerkt",
   "All others: {s}": "Alle anderen: {s}",
   "Source of every run": "Quelle bei jedem Run",
@@ -6302,7 +6306,7 @@ function questTag(name) {
 /* where a run entry comes from (Runs column K "Quelle"): "main" = the big collection of the game (record wiki, archive,
    spreadsheet), "sub" = submitted on the site, "fox" = added later by Fox (video link, Run Finder, by hand), "none" = not noted */
 const SRC_ICON = { sub: "submit-run.png", fox: "favicon.png", none: "faq.png" };
-const SRC_NOTE = { sub: "= submitted by a visitor on this site", fox: "= added later by Fox (video link or Run Finder)", none: "= source not noted" };
+const SRC_NOTE = { sub: "= submitted by a visitor on this site", fox: "= added later by Fox (video link, Run Finder or channel check)", none: "= source not noted" };
 function srcOf(r) {
   const q = r.source || "";
   if (!q || /^archiv$/i.test(q)) return { k: "none", t: q ? tr("from the archive, source not noted") : tr("not noted") };
@@ -6310,6 +6314,7 @@ function srcOf(r) {
   if (/^einreichung/i.test(q)) return { k: "sub", t: tr("submitted on this site") };
   if (/^funde/i.test(q)) return { k: "fox", t: tr("added by Fox (Run Finder)") };
   if (/^(links|run-eingabe)/i.test(q)) return { k: "fox", t: tr("added by Fox (video link)") };
+  if (/^kanal-check/i.test(q)) return { k: "fox", t: tr("added by Fox (channel check)") };
   if (/^hand$/i.test(q)) return { k: "fox", t: tr("added by Fox (by hand)") };
   return { k: "fox", t: q };   // own text in the sheet, e.g. another website
 }
@@ -8781,6 +8786,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V293", when: "25.12.2026 23:43", items: [
+    "Source of a run: runs found by going through the channel of a runner are now named as such." ] },
   { v: "V292", when: "25.12.2026 21:57", items: [
     "Hall of Fame: \"All games\" is always the default, also after switching the game at the top. A single game is only picked in the bar of the Hall of Fame." ] },
   { v: "V291", when: "25.12.2026 21:52", items: [
@@ -9563,6 +9570,7 @@ const RELEASES = [
   { ver: "4.13", from: 290, title: "Hall of Fame: links to the runners" },
   { ver: "4.13.1", from: 291, title: "Hall of Fame: runners with two channels" },
   { ver: "4.13.2", from: 292, title: "Hall of Fame: All games is always the default" },
+  { ver: "4.13.3", from: 293, title: "Source: channel check" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
