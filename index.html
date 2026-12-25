@@ -351,6 +351,7 @@
   .ninfo { margin-top: auto; padding-top: 7px; font-size: 12px; color: #7a5a28; }
   .ninfo b { font: 700 15px/1.15 "Barlow Condensed", "Noto Sans JP", sans-serif; color: #3a2810; }
   .nl { display: flex; justify-content: space-between; gap: 6px; padding: 3px 1px; border-top: 1px solid #8a5a1833; } .nl b { text-align: right; min-width: 0; overflow-wrap: anywhere; }
+  .nrank b { white-space: nowrap; }
   .nhp { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #8a5a1833; }
   .nhp > span { padding: 4px 1px 3px; } .nhp > span + span { border-left: 1px solid #8a5a1833; padding-left: 6px; }
   .nhp small, .nhp b { display: block; } .nhp small { font-size: 10px; line-height: 1.1; }
@@ -2752,6 +2753,9 @@ const JA = {
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter Portable 3rd": "新作追加：モンスターハンターポータブル 3rd",
   "Voting removed": "投票機能を終了",
+  "Required Hunter Rank on the quest card": "クエストカードに必要ハンターランクを表示",
+  "Required rank": "必要ランク",
+  "Rank you need for this quest (HR = Hunter Rank, MR = Master Rank)": "このクエストに必要なランク（HR＝ハンターランク、MR＝マスターランク）",
   "TA = normal rules. Non-TA = runs with ship weapons, smoke bombs or flash bombs. All = both together.": "TA＝通常ルール。TA外＝兵器・けむり玉・閃光玉を使用した記録。全記録＝両方。",
   "MHP3 TA records wiki": "MHP3 TA記録まとめWiki",
   "Runs for this game come from the {link} (Japanese). The game was only released in Japan, so the English quest names are unofficial translations.": "このゲームの記録は{link}（日本語）を基にしています。日本国内のみの発売のため、英語のクエスト名は非公式訳です。",
@@ -3209,6 +3213,9 @@ const KO = {
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter Portable 3rd": "새 게임: 몬스터 헌터 포터블 3rd",
   "Voting removed": "투표 기능 종료",
+  "Required Hunter Rank on the quest card": "퀘스트 카드에 필요 헌터 랭크 표시",
+  "Required rank": "필요 랭크",
+  "Rank you need for this quest (HR = Hunter Rank, MR = Master Rank)": "이 퀘스트에 필요한 랭크 (HR = 헌터 랭크, MR = 마스터 랭크)",
   "TA = normal rules. Non-TA = runs with ship weapons, smoke bombs or flash bombs. All = both together.": "TA = 일반 규칙. TA 외 = 배 병기, 연막옥 또는 섬광옥을 사용한 기록. 모든 기록 = 둘 다.",
   "MHP3 TA records wiki": "MHP3 TA 기록 위키",
   "Runs for this game come from the {link} (Japanese). The game was only released in Japan, so the English quest names are unofficial translations.": "이 게임의 기록은 {link}(일본어)에서 가져왔습니다. 일본에만 출시되어 영어 퀘스트 이름은 비공식 번역입니다.",
@@ -3820,6 +3827,9 @@ const ZH = {
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter Portable 3rd": "新遊戲：魔物獵人 攜帶版 3rd",
   "Voting removed": "移除投票功能",
+  "Required Hunter Rank on the quest card": "任務卡顯示所需獵人等級",
+  "Required rank": "所需等級",
+  "Rank you need for this quest (HR = Hunter Rank, MR = Master Rank)": "此任務所需的等級（HR＝獵人等級，MR＝大師等級）",
   "TA = normal rules. Non-TA = runs with ship weapons, smoke bombs or flash bombs. All = both together.": "TA＝一般規則。非TA＝使用船上兵器、煙霧玉或閃光玉的紀錄。所有紀錄＝兩者合併。",
   "MHP3 TA records wiki": "MHP3 TA 紀錄 Wiki",
   "Runs for this game come from the {link} (Japanese). The game was only released in Japan, so the English quest names are unofficial translations.": "此遊戲的紀錄來自{link}（日文）。本作僅在日本發售，因此英文任務名稱為非官方翻譯。",
@@ -4449,6 +4459,9 @@ const DE = {
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter Portable 3rd": "Neues Spiel: Monster Hunter Portable 3rd",
   "Voting removed": "Abstimmung entfernt",
+  "Required Hunter Rank on the quest card": "Benötigter Jägerrang auf der Questkarte",
+  "Required rank": "Rang",
+  "Rank you need for this quest (HR = Hunter Rank, MR = Master Rank)": "Rang, den du für diese Quest brauchst (HR = Jägerrang, MR = Meisterrang)",
   "TA = normal rules. Non-TA = runs with ship weapons, smoke bombs or flash bombs. All = both together.": "TA = normale Regeln. Nicht-TA = Runs mit Schiffswaffen, Rauch- oder Blitzbomben. Alle Runs = beides zusammen.",
   "MHP3 TA records wiki": "MHP3-TA-Rekord-Wiki",
   "Runs for this game come from the {link} (Japanese). The game was only released in Japan, so the English quest names are unofficial translations.": "Die Runs für dieses Spiel stammen aus dem {link} (Japanisch). Das Spiel erschien nur in Japan, die englischen Quest-Namen sind daher inoffizielle Übersetzungen.",
@@ -5569,6 +5582,7 @@ async function load() {
         qtype: String(q["Questtyp"] || "").trim().toLowerCase().replace(/\s+/g, "-"),
         group: String(q["Questtyp"] || "").trim(),   // MHGU: quest group (G1–G2, G3–G4, Hyper …) for the sidebar
         target: String(q["Ziel"] || "").trim().toLowerCase(),
+        rank: String(q["HR"] || "").trim(),   // rank needed for the quest, "HR 100" or "MR 24" (column "HR")
         hp: toInt(q["Effektive HP"]) || toInt(q["HP"]),          // ΔHP: what the weapon has to remove
         hpTotal: toInt(q["HP"]) || toInt(q["Effektive HP"]),     // ΣHP: total monster HP
       };
@@ -5828,7 +5842,7 @@ const ICON_FILES = new Set(Object.entries({
   "monsters/MHW": "120px-MHW-AT_Kirin_Icon.png|120px-MHW-AT_Kushala_Daora_Icon.png|120px-MHW-AT_Lunastra_Icon.png|120px-MHW-AT_Nergigante_Icon.png|120px-MHW-AT_Teostra_Icon.png|120px-MHW-AT_Vaal_Hazak_Icon.png|120px-MHW-AT_Xeno'jiiva_Icon.png|120px-MHW-Behemoth_Icon.png.webp|120px-MHW-Extreme_Behemoth_Icon.png",
   "monsters/MHWA": "120px-MHWA-Araketa_Icon.png|120px-MHWA-Teostra_Icon.png",
   "monsters/MHWI": "120px-MHWI-Alatreon_Icon.png.webp|120px-MHWI-Brute_Tigrex_Icon.png.webp|120px-MHWI-Fatalis_Icon.png.webp|120px-MHWI-Frostfang_Barioth_Icon.png.webp|120px-MHWI-Furious_Rajang_Icon.png.webp|120px-MHWI-Gold_Rathian_Icon.png.webp|120px-MHWI-Nargacuga_Icon.png.webp|120px-MHWI-Raging_Brachydios_Icon.png.webp|120px-MHWI-Rajang_Icon.png.webp|120px-MHWI-Ruiner_Nergigante_Icon.png.webp|120px-MHWI-Shara_Ishvalda_Icon.png.webp|120px-MHWI-Silver_Rathalos_Icon.png.webp|120px-MHWI-Stygian_Zinogre_Icon.png.webp|120px-MHWI-Teostra_Icon.png.webp|120px-MHWI-Tigrex_Icon.png.webp|120px-MHWI-Velkhana_Icon.png.webp|120px-MHWI-Yian_Garuga_Icon.png.webp|120px-MHWI-Zinogre_Icon.png.webp|72px-MHWI-Arch_Tempered_Velkhana_Icon.png.webp",
-  "monsters/MHWs": "120px-MHWA-Arkveld_Icon.webp|120px-MHWA-Rey_Dau_Icon.webp|120px-MHWA-Tempered_Mizutsune_Icon.webp|64px-MHWA-Tempered_Gore_Magala_Icon.webp|64px-MHWA-Tempered_Lagiacrus_Icon.webp|64px-MHWA-Tempered_Seregios_Icon.webp|at-arkveld.webp|at-jin-dahaad.webp|at-nu-udra.webp|at-rey-dau.webp|at-uth-duna.webp|gogmazios.webp|savage-omega-planetes.webp|zoh-shia.webp",
+  "monsters/MHWs": "120px-MHWA-Arkveld_Icon.webp|120px-MHWA-Rey_Dau_Icon.webp|120px-MHWA-Tempered_Mizutsune_Icon.webp|64px-MHWA-Tempered_Gore_Magala_Icon.webp|64px-MHWA-Tempered_Lagiacrus_Icon.webp|64px-MHWA-Tempered_Seregios_Icon.webp|120px-MHWA-Tempered_Uth_Duna_Icon.webp|at-arkveld.webp|at-jin-dahaad.webp|at-nu-udra.webp|at-rey-dau.webp|at-uth-duna.webp|gogmazios.webp|savage-omega-planetes.webp|zoh-shia.webp",
   "weapon": "Bow.png|CB.png|DB.png|GL.png|GS.png|HA.png|HBG.png|HH.png|IG.png|LA.png|LBG.png|LS.png|Prowler.png|SA.png|SnS.png"
 }).flatMap(([d, f]) => f.split("|").map(n => "icons/" + d + "/" + n)));
 const knownFirst = srcs => { const hit = srcs.find(x => ICON_FILES.has(x)); return hit ? [hit, ...srcs.filter(x => x !== hit)] : srcs; };
@@ -5887,6 +5901,8 @@ function hpPair(q, compact = false) {
   return `<span class="hpv" title="${esc(tr(HP_TIP_SUM))}"><b>ΣHP</b> ${f(q.hpTotal || q.hp)}</span>` +
          `<span class="hpv" title="${esc(tr(HP_TIP_DELTA))}"><b>ΔHP</b> ${f(q.hp)}</span>`;
 }
+const RANK_TIP = "Rank you need for this quest (HR = Hunter Rank, MR = Master Rank)";
+const rankText = q => q && q.rank ? q.rank + "+" : "";
 const fmtRatio = x => x.toFixed(2);
 
 /* explanation shown under the title for the active unit */
@@ -6417,7 +6433,8 @@ function questNotice(q, other) {
   return `<div class="qhalf"><div class="qnotice"><i class="npin" aria-hidden="true"></i><div class="nhead">${monsterIcons(q, "nic")}` +
     `<div>${stars ? `<div class="nstar">${esc(stars)}</div>` : ""}${upd ? `<span class="nstamp">${upd}</span>` : ""}</div></div>` +
     `<h2>${esc(name)}</h2>${other ? `<div class="nother">${esc(other)}</div>` : ""}<div class="ninfo">` +
-    (q.monsters && q.monsters.length ? line("Target", [...new Set(q.monsters)].join(", ")) : "") + hp + line("Runs", fmtNum(countRuns(q.game, q.quest))) +
+    (q.monsters && q.monsters.length ? line("Target", [...new Set(q.monsters)].join(", ")) : "") + hp +
+    (q.rank ? `<div class="nl nrank" title="${esc(tr(RANK_TIP))}"><span>${esc(tr("Required rank"))}</span><b>${esc(rankText(q))}</b></div>` : "") + line("Runs", fmtNum(countRuns(q.game, q.quest))) +
     `</div></div><div class="optmenu" id="optMenu" role="group" aria-label="${esc(tr("Options"))}"></div></div>`;
 }
 const OPT_SEGS = [["sortSeg", "Sorting"], ["depthSeg", "Places"], ["metricSeg", "Values"], ["heroSeg", "Heroics"], ["catSeg", "Category"], ["ruleSeg", "Rules"], ["styleSeg", "Style"]];
@@ -6473,8 +6490,9 @@ function renderQuestView() {
   const hp = q.hp
     ? `<p class="hpline">${hpPair(q)}<span class="hpx">${tr("ΣHP = total monster HP, ΔHP = HP removed by the weapon alone")}</span></p>`
     : `<p class="hpline"><span class="hpx">${tr("ΣHP / ΔHP not entered yet")}</span></p>`;
+  const rank = q.rank ? `<p class="hpline"><span class="hpv" title="${esc(tr(RANK_TIP))}"><b>${esc(tr("Required rank"))}</b> ${esc(rankText(q))}</span></p>` : "";
   const phone = sidePanel();
-  title.innerHTML = (phone ? questNotice(q, other) : `<h2 class="with-micons">${monsterIcons(q, "title")}<span>${esc(qn(q))}</span></h2>${sub ? `<p>${sub}</p>` : ""}${hp}`) +
+  title.innerHTML = (phone ? questNotice(q, other) : `<h2 class="with-micons">${monsterIcons(q, "title")}<span>${esc(qn(q))}</span></h2>${sub ? `<p>${sub}</p>` : ""}${hp}${rank}`) +
     // both buttons in one flex row: centred on each other (as inline buttons they sat on the text baseline and looked shifted)
     (gameClosed(q.game) ? `<p class="qclosed">ℹ️ ${esc(tr(GAME_SOURCE[q.game].closed))}</p>` : "") +
     (SUBMIT_URL && !gameClosed(q.game) ? `<div class="qactions"><button type="button" class="qsubmit" id="qSubmit"><img src="icons/UI/submit-run.png" alt="" onerror="this.replaceWith('＋ ')">${tr("Submit a missing run")}</button>` +
@@ -7925,6 +7943,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V272", when: "25.12.2026 10:47", items: [
+    "The quest card now shows the Hunter Rank or Master Rank you need for a quest (Monster Hunter World and newer).",
+    "New quest in Monster Hunter Wilds: 9★ Serenade of Scarlet Water." ] },
   { v: "V271", when: "23.12.2026 22:42", items: [
     "Simpler site: the voting for the next game was removed." ] },
   { v: "V270", when: "23.12.2026 22:31", items: [
@@ -8633,6 +8654,7 @@ const RELEASES = [
   { ver: "4.3.3", from: 269, title: "Design style switch" },
   { ver: "4.4", from: 270, title: "New game: Monster Hunter Portable 3rd" },
   { ver: "4.4.1", from: 271, title: "Voting removed" },
+  { ver: "4.5", from: 272, title: "Required Hunter Rank on the quest card" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
