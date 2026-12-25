@@ -720,7 +720,11 @@
   .hall td.gc.zero { color: var(--ink-3); }
   .hall td.gc.top { color: var(--gold); }
   .hall .hchips { display: none; }
-  .medals .hname { all: unset; cursor: pointer; display: block; width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .medals .hname { all: unset; cursor: pointer; display: inline-block; max-width: calc(100% - 32px); vertical-align: middle; overflow: hidden; text-overflow: ellipsis; }
+  .hlink { display: inline-block; width: 24px; height: 20px; margin-right: 7px; vertical-align: middle; text-align: center; text-decoration: none; }
+  .hlink img { width: 24px; height: 20px; object-fit: contain; display: block; }
+  a.hlink:hover { filter: brightness(1.25); }
+  .hlink b { display: block; font: 700 11px/20px "Barlow Condensed", sans-serif; color: var(--paper); border: 1px solid var(--muted); border-radius: 4px; height: 18px; line-height: 17px; }
   .medals .hname:hover { text-decoration: underline; }
   .medals .hname:focus-visible { outline: 2px solid var(--gold); }
   .medals .hx-row td { text-align: left; font: 400 14px/1.5 "Barlow", sans-serif; white-space: normal; padding: 6px 10px 10px; }
@@ -2855,6 +2859,11 @@ const JA = {
   "“New” mark on weapons": "武器にも「新着」マーク",
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter 4 Ultimate": "新作追加：モンスターハンター4G",
+  "YouTube channel": "YouTubeチャンネル",
+  "Niconico profile": "ニコニコのプロフィール",
+  "X profile": "Xのプロフィール",
+  "Newest Bilibili video": "最新のBilibili動画",
+  "Newest video": "最新の動画",
   "The best runners of all games": "全作品のトップランナー",
   "Ranking of all games": "全作品ランキング",
   "All games in one ranking. Every game gives up to 100 points, medals with few rivals are worth less.": "全作品をまとめたランキング。各作品は最大100点、ライバルが少ないメダルは価値が下がります。",
@@ -2883,7 +2892,7 @@ const JA = {
   "Example: {n}, place 1 right now": "例：現在1位の{n}",
   "Number of medals × value of the medal": "メダルの数×メダルの価値",
   "Good to know": "補足",
-  "Runs without a known channel and channels that collect runs of others keep their place and count as rivals, but are not ranked. Unverified MHGU runs don't count. Runners are recognised by their channel name: someone with different names appears more than once, two runners with the same name appear as one.": "チャンネル不明の記録や、他人の記録を集めたチャンネルは順位を保ちライバルとして数えますが、ランキングには載りません。MHGUの未確認記録は対象外です。ランナーはチャンネル名で判別するため、名前が複数ある人は別々に、同名の2人は1人として表示されます。",
+  "Runs without a known channel and channels that collect runs of others keep their place and count as rivals, but are not ranked. Unverified MHGU runs don't count. Runners are recognised by their channel; where the channel is unknown, by their name. The icon next to a name opens the channel (Bilibili: the newest video).": "チャンネル不明の記録や、他人の記録を集めたチャンネルは順位を保ちライバルとして数えますが、ランキングには載りません。MHGUの未確認記録は対象外です。ランナーはチャンネルで判別し、チャンネル不明の場合は名前で判別します。名前の横のアイコンでチャンネルが開きます（Bilibiliは最新の動画）。",
   "Source: {s}": "出典：{s}",
   "not noted": "記載なし",
   "from the archive, source not noted": "アーカイブより、出典の記載なし",
@@ -3411,6 +3420,11 @@ const KO = {
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter 4 Ultimate": "새 게임: 몬스터 헌터 4G",
+  "YouTube channel": "YouTube 채널",
+  "Niconico profile": "니코니코 프로필",
+  "X profile": "X 프로필",
+  "Newest Bilibili video": "최신 Bilibili 영상",
+  "Newest video": "최신 영상",
   "The best runners of all games": "모든 게임의 최고 러너",
   "Ranking of all games": "전체 게임 순위",
   "All games in one ranking. Every game gives up to 100 points, medals with few rivals are worth less.": "모든 게임을 합친 순위입니다. 게임마다 최대 100점이며, 경쟁자가 적은 메달은 가치가 낮습니다.",
@@ -3439,7 +3453,7 @@ const KO = {
   "Example: {n}, place 1 right now": "예시: 현재 1위 {n}",
   "Number of medals × value of the medal": "메달 수 × 메달의 가치",
   "Good to know": "참고",
-  "Runs without a known channel and channels that collect runs of others keep their place and count as rivals, but are not ranked. Unverified MHGU runs don't count. Runners are recognised by their channel name: someone with different names appears more than once, two runners with the same name appear as one.": "채널을 알 수 없는 기록과 다른 사람의 기록을 모은 채널은 순위를 유지하고 경쟁자로 계산되지만 순위표에는 나오지 않습니다. MHGU의 미확인 기록은 제외됩니다. 러너는 채널 이름으로 구분하므로, 이름이 여러 개인 사람은 여러 번, 이름이 같은 두 사람은 한 명으로 표시됩니다.",
+  "Runs without a known channel and channels that collect runs of others keep their place and count as rivals, but are not ranked. Unverified MHGU runs don't count. Runners are recognised by their channel; where the channel is unknown, by their name. The icon next to a name opens the channel (Bilibili: the newest video).": "채널을 알 수 없는 기록과 다른 사람의 기록을 모은 채널은 순위를 유지하고 경쟁자로 계산되지만 순위표에는 나오지 않습니다. MHGU의 미확인 기록은 제외됩니다. 러너는 채널로 구분하며, 채널을 알 수 없으면 이름으로 구분합니다. 이름 옆 아이콘을 누르면 채널이 열립니다(Bilibili는 최신 영상).",
   "Source: {s}": "출처: {s}",
   "not noted": "표기 없음",
   "from the archive, source not noted": "아카이브, 출처 표기 없음",
@@ -4121,6 +4135,11 @@ const ZH = {
   "“New” mark on weapons": "武器也有「新紀錄」標記",
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter 4 Ultimate": "新遊戲：魔物獵人 4G",
+  "YouTube channel": "YouTube 頻道",
+  "Niconico profile": "Niconico 個人頁面",
+  "X profile": "X 個人頁面",
+  "Newest Bilibili video": "最新的 Bilibili 影片",
+  "Newest video": "最新影片",
   "The best runners of all games": "所有作品的頂尖跑者",
   "Ranking of all games": "所有作品排名",
   "All games in one ranking. Every game gives up to 100 points, medals with few rivals are worth less.": "所有作品合併排名。每款作品最多 100 分，對手少的獎牌價值較低。",
@@ -4149,7 +4168,7 @@ const ZH = {
   "Example: {n}, place 1 right now": "範例：目前第 1 名 {n}",
   "Number of medals × value of the medal": "獎牌數 × 獎牌價值",
   "Good to know": "補充說明",
-  "Runs without a known channel and channels that collect runs of others keep their place and count as rivals, but are not ranked. Unverified MHGU runs don't count. Runners are recognised by their channel name: someone with different names appears more than once, two runners with the same name appear as one.": "頻道不明的紀錄，以及收集他人紀錄的頻道，會保留名次並算作對手，但不列入排名。MHGU 未驗證的紀錄不計。跑者以頻道名稱辨識：使用不同名稱的人會出現多次，同名的兩位跑者會合併為一。",
+  "Runs without a known channel and channels that collect runs of others keep their place and count as rivals, but are not ranked. Unverified MHGU runs don't count. Runners are recognised by their channel; where the channel is unknown, by their name. The icon next to a name opens the channel (Bilibili: the newest video).": "頻道不明的紀錄，以及收集他人紀錄的頻道，會保留名次並算作對手，但不列入排名。MHGU 未驗證的紀錄不計。跑者以頻道辨識；頻道不明時則以名稱辨識。點選名稱旁的圖示可開啟頻道（Bilibili 為最新影片）。",
   "Source: {s}": "來源：{s}",
   "not noted": "未註明",
   "from the archive, source not noted": "來自封存，未註明來源",
@@ -4849,6 +4868,11 @@ const DE = {
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter 4 Ultimate": "Neues Spiel: Monster Hunter 4 Ultimate",
+  "YouTube channel": "YouTube-Kanal",
+  "Niconico profile": "Niconico-Profil",
+  "X profile": "X-Profil",
+  "Newest Bilibili video": "Neuestes Bilibili-Video",
+  "Newest video": "Neuestes Video",
   "The best runners of all games": "Die besten Runner aller Spiele",
   "Ranking of all games": "Rangliste aller Spiele",
   "All games in one ranking. Every game gives up to 100 points, medals with few rivals are worth less.": "Alle Spiele in einer Rangliste. Jedes Spiel gibt bis zu 100 Punkte, Medaillen mit wenig Konkurrenz sind weniger wert.",
@@ -4877,7 +4901,7 @@ const DE = {
   "Example: {n}, place 1 right now": "Beispiel: {n}, aktuell Platz 1",
   "Number of medals × value of the medal": "Anzahl der Medaillen × Wert der Medaille",
   "Good to know": "Gut zu wissen",
-  "Runs without a known channel and channels that collect runs of others keep their place and count as rivals, but are not ranked. Unverified MHGU runs don't count. Runners are recognised by their channel name: someone with different names appears more than once, two runners with the same name appear as one.": "Runs ohne bekannten Kanal und Kanäle, die fremde Runs sammeln, behalten ihren Platz und zählen als Gegner, stehen aber nicht in der Rangliste. Unverified-Runs aus MHGU zählen nicht. Runner werden am Kanalnamen erkannt: Wer verschiedene Namen benutzt, steht mehrfach da, zwei Runner mit gleichem Namen erscheinen als einer.",
+  "Runs without a known channel and channels that collect runs of others keep their place and count as rivals, but are not ranked. Unverified MHGU runs don't count. Runners are recognised by their channel; where the channel is unknown, by their name. The icon next to a name opens the channel (Bilibili: the newest video).": "Runs ohne bekannten Kanal und Kanäle, die fremde Runs sammeln, behalten ihren Platz und zählen als Gegner, stehen aber nicht in der Rangliste. Unverified-Runs aus MHGU zählen nicht. Runner werden am Kanal erkannt; ist er unbekannt, am Namen. Das Icon neben dem Namen öffnet den Kanal (Bilibili: das neueste Video).",
   "Source: {s}": "Quelle: {s}",
   "not noted": "nicht vermerkt",
   "from the archive, source not noted": "aus dem Archiv, Quelle nicht vermerkt",
@@ -7317,9 +7341,73 @@ function renderTableView() {
    Ranking over all games (or one game) for the picked weapon; runners = YouTube channel (column H).
    Most active runners: number of videos uploaded in the chosen period (placings ignored). */
 const HOF_PERIODS = [[30, "30 days"], [90, "90 days"], [365, "1 year"], [0, "All time"]];
-const runnerKey = r => r.channel ? (r.channelFull || r.channel).toLowerCase() : "";
 /* channels that collect runs of other people: they keep their place in the list, but are not ranked themselves */
 const HOF_COLLECTORS = new Set(["archive", "archiv"]);
+/* Tab "Kanal-IDs" (Video · Kanal-ID · Kanalname, filled by kanal-ids.gs), loaded when the Hall of Fame is opened.
+   With it a runner is recognised by the channel instead of the name, and the name gets a link to the channel.
+   Without the tab everything works as before (name = runner, link = newest video). */
+const CHAN = { ids: null, loading: false, runs: null };
+const videoKey = u => (String(u || "").match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/) || [])[1]
+  || ((String(u || "").match(/(?:nicovideo\.jp\/watch\/|nico\.ms\/)((?:sm|nm|so)\d+)/i) || [])[1] || "").toLowerCase();
+const runName = r => r.channel ? (r.channelFull || r.channel).toLowerCase() : "";
+const nameCore = s => { const t = String(s).normalize("NFKC").toLowerCase(); return t.replace(/[^\p{L}\p{N}]/gu, "") || t; };
+function loadChannels() {
+  if (CHAN.ids || CHAN.loading) return;
+  CHAN.loading = true;
+  loadTable("Kanal-IDs").catch(() => []).then(rows => {
+    CHAN.ids = new Map(rows.filter(x => x["Kanal-ID"] && x["Video"]).map(x => [x["Video"].trim(), x["Kanal-ID"].trim()]));
+    CHAN.runs = null;
+    if (CHAN.ids.size && state.view === "hof") renderHallOfFame();
+  });
+}
+/* runner key of every run: the channel, otherwise the name (joined with a channel if only one channel uses that name) */
+function linkRunners() {
+  if (CHAN.runs === state.runs) return;
+  CHAN.runs = state.runs;
+  const names = new Map(), byName = new Map(), ok = r => runName(r) && !HOF_COLLECTORS.has(runName(r));
+  for (const r of state.runs) {
+    r.vk = videoKey(r.video);
+    r.cid = CHAN.ids && r.vk ? CHAN.ids.get(r.vk) || "" : "";
+    if (!/^(UC|nico:)/.test(r.cid) || !ok(r)) continue;
+    if (!names.has(r.cid)) names.set(r.cid, new Set());
+    names.get(r.cid).add(nameCore(runName(r)));
+  }
+  // a channel with runs under more than 3 names shows runs of several people: there the name decides
+  const own = c => names.has(c) && names.get(c).size <= 3;
+  for (const r of state.runs) if (ok(r) && own(r.cid)) {
+    if (!byName.has(runName(r))) byName.set(runName(r), new Set());
+    byName.get(runName(r)).add(r.cid);
+  }
+  CHAN.name = new Map(); CHAN.link = new Map();
+  const newest = new Map(), nl = new Map();
+  for (const r of state.runs) {
+    const n = runName(r), b = byName.get(n);
+    r.rk = !ok(r) ? n : own(r.cid) ? r.cid : b && b.size === 1 ? [...b][0] : n;
+    if (!r.rk || !ok(r)) continue;
+    const d = r.date || "";
+    if (!newest.has(r.rk) || d > newest.get(r.rk)) { newest.set(r.rk, d); CHAN.name.set(r.rk, r); }
+    // best link: YouTube channel, Niconico, X profile, otherwise the newest Bilibili / YouTube video
+    const x = (String(r.video || "").match(/(?:twitter|x)\.com\/(\w+)\/status/) || [])[1];
+    const l = /^UC/.test(r.cid) ? [5, "https://www.youtube.com/channel/" + r.cid, "yt", "YouTube channel"]
+      : /^nico:/.test(r.cid) ? [4, r.cid.startsWith("nico:user/") ? "https://www.nicovideo.jp/" + r.cid.slice(5) : "https://ch.nicovideo.jp/" + r.cid.slice(13), "nico", "Niconico profile"]
+      : x && x !== "i" ? [3, "https://x.com/" + x, "x", "X profile"]
+      : r.cid || !/^https?:/.test(r.video || "") ? null
+      : /bilibili\.com|b23\.tv/i.test(r.video) ? [2, r.video, "bili", "Newest Bilibili video"]
+      : r.vk ? [1, r.video, /^(sm|nm|so)\d+$/.test(r.vk) ? "nico" : "yt", "Newest video"] : null;
+    const old = nl.get(r.rk);
+    if (l && (!old || l[0] > old[0] || (l[0] === old[0] && d > old[4]))) nl.set(r.rk, [...l, d]);
+  }
+  nl.forEach((l, k) => CHAN.link.set(k, { url: l[1], k: l[2], t: l[3] }));
+}
+const runnerKey = r => r.rk || "";
+const runnerName = (k, r) => { const x = CHAN.name.get(k) || r; return { name: x.channel, full: x.channelFull }; };
+const LINK_ICON = { yt: "icons/watch/youtube.png", bili: "icons/watch/bilibili.png", x: "icons/UI/x.png" };
+function runnerLink(k, name) {
+  const l = CHAN.link.get(k);
+  if (!l) return `<span class="hlink"></span>`;
+  const t = `${name}: ${tr(l.t)}`;
+  return `<a class="hlink" href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(t)}" aria-label="${esc(t)}">${LINK_ICON[l.k] ? `<img src="${LINK_ICON[l.k]}" alt="">` : `<b>nico</b>`}</a>`;
+}
 /* Points: every quest + category is an own list. Medal points depend on the number of runners in that list,
    the game score (0–100) makes all games equally important, the total is the sum of all game scores (without betas). */
 const HOF_PTS = [[1], [3, 1], [5, 3, 1]];   // 1 runner, 2 runners, 3 or more
@@ -7356,7 +7444,7 @@ function hofGame(game, weapon) {
       if (!pts) return;
       const k = runnerKey(r);
       if (!k || HOF_COLLECTORS.has(k)) { unknown++; return; }
-      if (!table.has(k)) table.set(k, { k, name: r.channel, full: r.channelFull, m: [0, 0, 0], quests: [[], [], []], pts: 0, by: {} });
+      if (!table.has(k)) table.set(k, { k, ...runnerName(k, r), m: [0, 0, 0], quests: [[], [], []], pts: 0, by: {} });
       const t = table.get(k);
       t.m[place - 1]++; t.pts += pts;
       t.quests[place - 1].push(qn(names.get(r.quest)) + (c === "hero" ? " (Heroics)" : c === "nonta" ? " (Freestyle)" : ""));
@@ -7392,7 +7480,7 @@ function hofActive(game, weapon, days) {
     if ((game && r.game !== game) || (weapon && r.weapon !== weapon)) continue;
     const k = runnerKey(r);
     if (!k || HOF_COLLECTORS.has(k) || !/^\d{4}-\d\d-\d\d$/.test(r.date || "") || (since && r.date < since)) continue;
-    if (!map.has(k)) map.set(k, { name: r.channel, full: r.channelFull, videos: new Set(), last: "" });
+    if (!map.has(k)) map.set(k, { k, ...runnerName(k, r), videos: new Set(), last: "" });
     const t = map.get(k);
     t.videos.add(r.video || r.quest + "|" + r.weapon + "|" + r.time);
     if (r.date > t.last) t.last = r.date;
@@ -7483,10 +7571,12 @@ function hofHelp(tot, one) {
     <p>${tr("Being good in several games pays off. The upload date and the age of a game don't matter. Open betas don't count for the total.")}</p>
     ${ex ? `<h4>${tr("Example: {n}, place 1 right now", { n: `<b>${esc(ex.name)}</b>` })}</h4><p>${tr("Number of medals × value of the medal")}:</p><ul class="hx">${lines}</ul>${tot ? `<p>${tr("Total")}: <b>${hofRound(ex.total)}</b></p>` : ""}` : ""}
     <h4>${tr("Good to know")}</h4>
-    <p>${tr("Runs without a known channel and channels that collect runs of others keep their place and count as rivals, but are not ranked. Unverified MHGU runs don't count. Runners are recognised by their channel name: someone with different names appears more than once, two runners with the same name appear as one.")}</p></div></details>`;
+    <p>${tr("Runs without a known channel and channels that collect runs of others keep their place and count as rivals, but are not ranked. Unverified MHGU runs don't count. Runners are recognised by their channel; where the channel is unknown, by their name. The icon next to a name opens the channel (Bilibili: the newest video).")}</p></div></details>`;
 }
 function renderHallOfFame() {
   const w = W[state.weapon], all = state.hofAll, game = state.game;
+  loadChannels();
+  linkRunners();
   const gname = gameName(game), wname = wn(w.k);
   const tot = all ? hofTotal(w.k) : null, one = all ? null : hofGame(game, w.k);
   document.getElementById("boardTitle").innerHTML =
@@ -7498,7 +7588,7 @@ function renderHallOfFame() {
     hofGames().map(g => `<button type="button" data-g="${esc(g)}" aria-pressed="${!all && g === game}" title="${esc(gameName(g))}" aria-label="${esc(gameName(g))}">${hofLogo(g)}<span>${esc(g)}</span></button>`).join("") + `</div>`;
 
   const src = all ? tot : one, list = src.list, shown = state.hofMore ? list : list.slice(0, HOF_ROWS);
-  const nameTd = t => `<td class="nm"${t.full && t.full !== t.name ? ` title="${esc(t.full)}"` : ""}><button type="button" class="hname" aria-expanded="false">${esc(t.name)}</button>`;
+  const nameTd = t => `<td class="nm"${t.full && t.full !== t.name ? ` title="${esc(t.full)}"` : ""}>${runnerLink(t.k, t.name)}<button type="button" class="hname" aria-expanded="false">${esc(t.name)}</button>`;
   const tip = t => [0, 1, 2].filter(i => t.quests[i].length).map(i => MEDALS[i + 1] + " " + t.quests[i].join(", ")).join("\n");
   let body = "", head = "";
   if (all) {
@@ -7522,7 +7612,7 @@ function renderHallOfFame() {
   const period = tr((HOF_PERIODS.find(x => x[0] === state.hofDays) || HOF_PERIODS[1])[1]);
   const actHtml = act.length
     ? act.slice(0, 20).map((t, i) => `<div class="act"><span class="pos">${i + 1}</span>` +
-        `<span class="nm" title="${esc((t.full || t.name) + " – " + tr("last upload {d}", { d: runDate(t.last) }))}">${esc(t.name)}</span>` +
+        `<span class="nm" title="${esc((t.full || t.name) + " – " + tr("last upload {d}", { d: runDate(t.last) }))}">${runnerLink(t.k, t.name)}${esc(t.name)}</span>` +
         `<span class="track"><span class="fill" style="width:${(t.n / max * 100).toFixed(1)}%"></span></span>` +
         `<span class="n" title="${esc(trn(t.n, "{n} video", "{n} videos"))}">${t.n}</span></div>`).join("")
     : `<p class="hof-none">${state.hofDays ? tr("No uploads in the last {p}.", { p: esc(period) }) : tr("No uploads with a known date.")}</p>`;
@@ -8679,6 +8769,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V290", when: "25.12.2026 21:46", items: [
+    "Hall of Fame: the icon next to a runner opens the channel (YouTube, Niconico, X; Bilibili: the newest video).",
+    "Runners are now recognised by their channel instead of their name: two runners with the same name are separated, one runner with several names is counted as one." ] },
   { v: "V289", when: "25.12.2026 21:35", items: [
     "Hall of Fame across all games: one ranking per weapon with the runners on the left and all games at the top. The game bar switches between all games and a single game.",
     "New points: medals with few rivals are worth less, and every game gives up to 100 points, no matter how many quests it has. \"How do the points work?\" explains it step by step with a live example; a click on a name shows the calculation of that runner.",
@@ -9451,6 +9544,7 @@ const RELEASES = [
   { ver: "4.10.1", from: 285, title: "Credits for Rise, Sunbreak and Wilds" },
   { ver: "4.11", from: 288, title: "Source of every run" },
   { ver: "4.12", from: 289, title: "Hall of Fame across all games" },
+  { ver: "4.13", from: 290, title: "Hall of Fame: links to the runners" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
