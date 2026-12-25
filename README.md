@@ -7,7 +7,7 @@ Collected by **Fox Invictus**.
 
 ## Games
 
-Monster Hunter **Wilds: Ascendance** (open beta), **Wilds**, **Rise / Sunbreak**, **World / Iceborne** – including their open betas – **Generations Ultimate** (MHXX, runs from the MHXX/GU Speedrun Archive by Jeck95 – with TA / Non-TA / Unverified rulesets, hunter styles and Prowler), **Portable 3rd** (MHP3, runs from the Japanese MHP3 TA records wiki) and **Freedom Unite** (MHP2G, runs mainly from the Japanese MHP2G TA records wiki).
+Monster Hunter **Wilds: Ascendance** (open beta), **Wilds**, **Rise / Sunbreak**, **World / Iceborne** – including their open betas – **Generations Ultimate** (MHXX, runs mainly from the MHXX/GU Speedrun Archive by Jeck95 – with hunter styles and Prowler), **4 Ultimate** (MH4G, runs mainly from the Japanese MH4G TA records wiki), **3 Ultimate** (MH3G, runs from the Japanese MH3G TA records wiki), **Portable 3rd** (MHP3, runs from the Japanese MHP3 TA records wiki) and **Freedom Unite** (MHP2G, runs mainly from the Japanese MHP2G TA records wiki).
 
 ## Features
 

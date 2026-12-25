@@ -398,7 +398,7 @@
   .game-tab:is([data-g="MHWs"], [data-g="MHWsβ"]) { --gh: #e9b066; } .game-tab[data-g="MHWAβ"] { --gh: #c4c7fe; }
   .game-tab:is([data-g="MHRS"], [data-g="MHRSβ"]) { --gh: #f3a07c; } .game-tab[data-g="MHR"] { --gh: #a9bdf0; }
   .game-tab[data-g="MHWI"] { --gh: #8fd0ec; } .game-tab[data-g="MHW"] { --gh: #a8cf8f; }
-  .game-tab[data-g="MHGU"] { --gh: #c9b0f2; } .game-tab[data-g="MH4U"] { --gh: #e9ac3e; } .game-tab[data-g="MHP3rd"] { --gh: #fcc532; } .game-tab[data-g="MHFU"] { --gh: #f5c500; }
+  .game-tab[data-g="MHGU"] { --gh: #c9b0f2; } .game-tab[data-g="MH4U"] { --gh: #e9ac3e; } .game-tab[data-g="MH3U"] { --gh: #5db8ff; } .game-tab[data-g="MHP3rd"] { --gh: #fcc532; } .game-tab[data-g="MHFU"] { --gh: #f5c500; }
   @media (hover: hover) and (pointer: fine) and (min-width: 821px) {
     .game-tab { border-radius: 8px 8px 0 0; }
     .game-tab .glogo { transition: transform .16s ease-out; transform-origin: 50% 100%; } .game-tab .glogo > img { transition: filter .16s ease-out; }
@@ -471,7 +471,9 @@
   :root[data-theme="light"] .seg.wsr button.wsr-ext { color: #b0302a; }
   .seg.wsr button.wsr-ext[aria-pressed="true"] { background: #c9392f; color: #fff; }
   :root .seg.wsr button.wsr-real[aria-pressed="true"], :root .seg.wsr button.wsr-ext[aria-pressed="true"] { color: #fff; }
-  .seg.wsr button:disabled { opacity: .4; cursor: not-allowed; }
+  .seg:is(.wsr, .wsrule) button:disabled { opacity: .4; cursor: not-allowed; }
+  .qq-few { grid-column: 1 / -1; display: block; text-align: center; font-weight: 700; color: #ff8a5c; }
+  :root[data-theme="light"] .qq-few { color: #a83c10; }
   .wsr-desc { margin: 0; font-size: 12px; color: var(--muted); }
   .seg[hidden] { display: none; }
   .hero-na { margin: 0; align-self: center; font-size: 13px; color: var(--muted); max-width: 46ch; }
@@ -1401,7 +1403,7 @@
     body[data-view="strength"] .board-head .controls, body[data-view="weapon"] .board-head .controls, body[data-view="table"] .board-head .controls { width: 100%; }
     .board-head .ctl-slot { width: 100%; }
     .board-head .controls > .seg, .board-head .controls .wsr-wrap, .board-head .controls > .trim-ctl { flex: 1 1 auto; }
-    .board-head .controls .wsr { display: flex; }
+    .board-head .controls :is(.wsr, .wsrule) { display: flex; }
     .board-head .controls .ws-disp:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
     body[data-view="strength"] #boardTitle > p { display: none; }   /* part of "How is this calculated?" */
     .board-head .controls .seg button { flex: 1 1 auto; text-align: center; justify-content: center; }
@@ -1990,6 +1992,8 @@
   :root:not(.shot)[data-game="MHGU"][data-theme="light"] { --gold: #4e3379; --on-gold: #fffaf0; }
   :root:not(.shot)[data-game="MH4U"] { --gold: #e9ac3e; --gold-dim: color-mix(in srgb, #e9ac3e 70%, var(--ink)); --gb: linear-gradient(100deg, #17100a, #4d2a0b 24%, #a8650f 50%, #4d2a0b 76%, #17100a); --gt: #ffffff, #d9cdb8; --gs: #fff0cf; --go: #17100a; --gso: #17100a; }
   :root:not(.shot)[data-game="MH4U"][data-theme="light"] { --gold: #7d4a08; --on-gold: #fffaf0; }
+  :root:not(.shot)[data-game="MH3U"] { --gold: #5db8ff; --gold-dim: color-mix(in srgb, #5db8ff 70%, var(--ink)); --gb: linear-gradient(100deg, #06142b, #0d3f86 24%, #1769c4 50%, #0d3f86 76%, #06142b); --gt: #ffffff, #d6ebff; --gs: #ffe08a; --go: #06142b; --gso: #06142b; }
+  :root:not(.shot)[data-game="MH3U"][data-theme="light"] { --gold: #0d4a94; --on-gold: #fffaf0; }
   :root:not(.shot)[data-game="MHP3rd"] { --gold: #fcc532; --gold-dim: color-mix(in srgb, #fcc532 70%, var(--ink)); --gb: linear-gradient(100deg, #2f0e0c, #7f2211 18%, #b6351e 42%, #e55025 62%, #fc6a1f 80%, #fa9d1b); --gt: #ffe783, #f4b73b; --gs: #ffe783; --go: #2f0e0c; --gso: #2f0e0c; }
   :root:not(.shot)[data-game="MHP3rd"][data-theme="light"] { --gold: #8c2513; --on-gold: #fffaf0; }
   :root:not(.shot)[data-game="MHFU"] { --gold: #f5c500; --gold-dim: color-mix(in srgb, #f5c500 70%, var(--ink)); --gb: linear-gradient(115deg, #0c5522, #b1d39b 50%, #0c5522); --gt: #f5c500, #f5c500; --gs: #f5c500; --go: #06300f; --gso: #06300f; }
@@ -2341,6 +2345,14 @@
           <button data-wsmode="updates" aria-pressed="false" title="Title updates of the selected game">By update</button>
           <button data-wsmode="obt" aria-pressed="false" title="All open beta tests side by side">By OBT</button>
         </div>
+        <div class="wsr-wrap" id="wsRuleSeg" hidden>
+          <div class="seg wsrule" role="group" aria-label="Category">
+            <button data-wsrule="free" aria-pressed="true">Freestyle</button>
+            <button data-wsrule="ta" aria-pressed="false">TA rules only</button>
+            <button data-wsrule="hero" aria-pressed="false">Heroics only</button>
+          </div>
+          <p class="wsr-desc" id="wsRuleDesc"></p>
+        </div>
         <div class="wsr-wrap" id="wsRunsSeg" hidden>
           <div class="seg wsr" role="group" aria-label="Runs per quest">
             <button data-wsruns="top3" class="wsr-real" aria-pressed="true"><img src="icons/UI/no-heroics.png" alt="" onerror="this.remove()"><span><b>Realistic</b><small>#1–3</small></span></button>
@@ -2452,7 +2464,7 @@
   <div class="faq-list">
     <details class="faq-q"><summary>What is this site for?</summary><p>This site is about finding out how strong each weapon is when it's played to perfection – not about who the best player is.</p><p>There is a medal ranking, but competition isn't the focus: the goal is to collect as many runs as possible for Weapon Strength.</p><p>The more runs there are, the more reliable Weapon Strength becomes. That's why, for example, offline mods are allowed for open betas, so runs can also be uploaded outside the official beta dates.</p></details>
     <details class="faq-q"><summary>Can I share the Weapon Strength images?</summary><p>Yes – sharing is very welcome! Please use “Save image” or “Share”: the image then includes the calculation, all settings and the data source.</p><p>Please don't post cropped screenshots that only show the bars or tiers – without the calculation and the settings, the values are easily misunderstood.</p></details>
-    <details class="faq-q"><summary>Why do older games have their own rules?</summary><p>Runs for older games were mainly collected by others who ran their own leaderboards with their own rules – I added more runs, but their rules apply to these games.</p><p>The older games (Generations Ultimate, 4 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.</p><p>For very old games there isn't always a video: sometimes only a screenshot was shared, and some MHFU runs from community challenges have no picture at all – they were checked and confirmed by the organiser.</p><p>Since the 5th generation, Heroics and No Heroics runs are strictly separated.</p></details>
+    <details class="faq-q"><summary>Why do older games have their own rules?</summary><p>Runs for older games were mainly collected by others who ran their own leaderboards with their own rules – I added more runs, but their rules apply to these games.</p><p>The older games (Generations Ultimate, 4 Ultimate, 3 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.</p><p>For very old games there isn't always a video: sometimes only a screenshot was shared, and some MHFU runs from community challenges have no picture at all – they were checked and confirmed by the organiser.</p><p>Since the 5th generation, Heroics and No Heroics runs are strictly separated.</p></details>
     <details class="faq-q"><summary>Why are TA Wiki rule runs not listed separately for the newer games?</summary><p>I've been running Monster Hunter leaderboards since 2021 and have always focused on freestyle rankings. This site won't get a separate TA Wiki section: checking every new video in detail against the full ruleset would take far too much time, and with the number of runs coming in every day it isn't technically feasible right now.</p><p>Exception: the games before the 5th generation. Most of their runs come from TA wikis and archives, so they have the categories TA Wiki, Freestyle and Heroics.</p></details>
     <details class="faq-q"><summary>Why is a well-known or popular quest missing?</summary><p>The main goal of this site is a weapon tier list that is as realistic as possible. That only works with quests that get a lot of uploads on YouTube, including long after their release.</p><p>A YouTube API script tracks every quest of each game and checks two things: how many runs have been uploaded, and how well the different weapon types are represented. Some quests have plenty of runs, but certain weapons have none at all. This often happens with Gunlance, Hammer or Lance, or with ranged weapons without Heroics, since those are mostly played with Heroics.</p><p>Without enough weapon types, no meaningful ratio can be calculated. Such quests stay in a queue until there is enough data.</p></details>
     <details class="faq-q"><summary>Why are some quests combined into one?</summary><p>If two or more quests share the same basic conditions (same map, same monster HP and same modifiers), they are merged into a single entry. More runs per quest give a more reliable DPS ratio.</p><p>One example is the Wilds Challenge Quests. The only difference to the regular quest is the HP roll: the Challenge Quest has one fixed HP value, while the regular quest has five possible rolls. Since the site always uses the middle roll for its calculations anyway, the HP in both quests matches exactly.</p></details>
@@ -2531,7 +2543,7 @@
       <li>Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.</li>
       <li>Heroics: all runs with Heroics share one list, no matter which items were used.</li>
       <li>Unverified: runs from the archive that have not been checked yet.</li>
-      <li>Weapon Strength uses TA Wiki runs only.</li>
+      <li>Weapon Strength counts TA Wiki and Freestyle runs together. With “TA rules only” it counts just the TA Wiki runs.</li>
       <li>New runs can be submitted and reported in all three categories.</li>
       <li>Some runs only have a screenshot (PHOTO) or their video was deleted – they are kept from the archive.</li>
       <li>Prowler is listed as its own weapon.</li>
@@ -2543,10 +2555,21 @@
       <li>TA Wiki: no Palicoes, no traps, no flash or sonic bombs, no bombs, no relic weapons, no Heroics and no Fortify. Relic armor and smoke bombs are allowed. The monster must be slain, not captured.</li>
       <li>Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.</li>
       <li>Heroics: all runs with Heroics share one list, no matter which items were used.</li>
-      <li>Weapon Strength uses TA Wiki runs only.</li>
+      <li>Weapon Strength counts TA Wiki and Freestyle runs together. With “TA rules only” it counts just the TA Wiki runs.</li>
       <li>New runs can be submitted and reported in all three categories.</li>
       <li>The quests are Guild Quests at level 140, the highest level.</li>
       <li>Most runs are proven by a photo (PHOTO) – the link opens it. The date is the day the photo was added to the wiki.</li>
+    </ul>
+  </details>
+  <details class="faq-q rg"><summary>Monster Hunter 3 Ultimate</summary>
+    <ul>
+      <li>The runs come from the MH3G TA records wiki (Japanese). Solo runs only, on 3DS or Wii U.</li>
+      <li>TA Wiki: no large barrel bombs, no flash bombs, no traps and no Heroics. Cha-Cha and Kayamba are allowed.</li>
+      <li>The MH3G TA wiki itself allows all items. Only runs marked there as done without these items count as TA Wiki here, all others are in Freestyle – they may have used traps or bombs.</li>
+      <li>Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.</li>
+      <li>Heroics: all runs with Heroics share one list, no matter which items were used.</li>
+      <li>Weapon Strength counts TA Wiki and Freestyle runs together. With “TA rules only” it counts just the TA Wiki runs.</li>
+      <li>New runs can be submitted and reported in all three categories.</li>
     </ul>
   </details>
   <details class="faq-q rg"><summary>Monster Hunter Portable 3rd</summary>
@@ -2555,7 +2578,7 @@
       <li>TA Wiki: no traps, no flash, smoke or sonic bombs, no large barrel bombs, no throwing knives, no ship weapons and no Palicoes.</li>
       <li>Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.</li>
       <li>Heroics: all runs with Heroics share one list, no matter which items were used.</li>
-      <li>Weapon Strength uses TA Wiki runs only.</li>
+      <li>Weapon Strength counts TA Wiki and Freestyle runs together. With “TA rules only” it counts just the TA Wiki runs.</li>
       <li>New runs can be submitted and reported in all three categories.</li>
       <li>PSP, PS Vita or PS3 only – since 2023 the wiki no longer accepts emulator runs.</li>
       <li>Quests with preset equipment (training and challenge quests) are not listed.</li>
@@ -2569,7 +2592,7 @@
       <li>TA Wiki: solo, no flash bombs, sonic bombs, other bombs, traps or Heroics.</li>
       <li>Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.</li>
       <li>Heroics: all runs with Heroics share one list, no matter which items were used.</li>
-      <li>Weapon Strength uses TA Wiki runs only.</li>
+      <li>Weapon Strength counts TA Wiki and Freestyle runs together. With “TA rules only” it counts just the TA Wiki runs.</li>
       <li>PSP, PS Vita or iOS only – no emulators, no modded games or quests.</li>
       <li>Manipulating the random number generator (RNG) is allowed.</li>
       <li>Proof: a video or a screenshot of the clear screen. The wiki's admin checks every record.</li>
@@ -2689,7 +2712,7 @@ const WEAPON_ZH = { GS: "大劍", LS: "太刀", SnS: "單手劍", DB: "雙劍", 
 const WEAPON_DE = { GS: "Großschwert", LS: "Langschwert", SnS: "Schwert & Schild", DB: "Doppelklingen", LA: "Lanze", GL: "Gewehrlanze",
   HA: "Hammer", HH: "Jagdhorn", SA: "Morph-Axt", CB: "Energieklinge", IG: "Insektengleve", LBG: "Leichtes Bogengewehr", HBG: "Schweres Bogengewehr", Bow: "Bogen" };
 /* weapon types that did not exist in a game yet – hidden everywhere while that game is selected */
-const GAME_NO_WEAPONS = { MHFU: ["SA", "CB", "IG"], MHP3rd: ["CB", "IG"] };
+const GAME_NO_WEAPONS = { MHFU: ["SA", "CB", "IG"], MHP3rd: ["CB", "IG"], MH3U: ["CB", "IG"] };
 /* weapons only some games have: Prowler (play as a Felyne) in MHGU */
 const GAME_EXTRA_WEAPONS = { MHGU: ["Prowler"] };
 const EXTRA_WEAPONS = new Set(Object.values(GAME_EXTRA_WEAPONS).flat());
@@ -2720,7 +2743,7 @@ const JA = {
   "Options": "設定",
   "previous option": "前の選択肢",
   "next option": "次の選択肢",
-  "<b>Runners</b> – different speedrunners with a TA run for this weapon in Jeck95's archive. Only runs of this archive count – the real number of players who uploaded time attack videos is far higher.": "<b>走者数</b> – Jeck95さんのアーカイブでこの武器のTA記録を持つ異なる走者の数。このアーカイブの記録のみを集計しており、TA動画を投稿した実際のプレイヤー数ははるかに多くなります。",
+  "<b>Runners</b> – different speedrunners with a run for this weapon in Jeck95's archive. Only runs of this archive count – the real number of players who uploaded time attack videos is far higher.": "<b>走者数</b> – Jeck95さんのアーカイブでこの武器のTA記録を持つ異なる走者の数。このアーカイブの記録のみを集計しており、TA動画を投稿した実際のプレイヤー数ははるかに多くなります。",
   "Show details": "詳細を表示",
   "{n} runs uploaded in the last 7 days": "直近7日間にアップロードされた記録：{n}件",
   "Contact": "連絡",
@@ -2788,9 +2811,27 @@ const JA = {
   "“New” mark on weapons": "武器にも「新着」マーク",
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter 4 Ultimate": "新作追加：モンスターハンター4G",
+  "New game: Monster Hunter 3 Ultimate & Freestyle in Weapon Strength": "新作追加：MH3G、武器の強さにフリースタイル",
+  "Monster Hunter 3 Ultimate": "モンスターハンター3（トライ）G",
+  "MH3G TA records wiki": "MH3GTAwiki",
+  "TA rules only": "TAルールのみ",
+  "This game has no TA Wiki category": "このゲームにはTA Wiki部門がありません",
+  "TA Wiki and Freestyle runs together, without Heroics.": "TA Wikiとフリースタイルの記録の合計（火事場なし）。",
+  "Only TA Wiki runs. Only the older games have this category.": "TA Wikiの記録のみ。この部門があるのは旧作だけです。",
+  "Only 1 quest counts here – this ranking is not very meaningful yet.": "対象クエストは1つだけのため、この順位はまだ参考程度です。",
+  "Only runs with Heroics.": "火事場の記録のみ。",
+  "<b>TA rules only</b> – Freestyle, Heroics and unverified runs are not counted": "<b>TAルールのみ</b> – フリースタイル・火事場・未検証の記録は数えません",
+  "<b>Freestyle</b> – TA Wiki and Freestyle runs together. Heroics and unverified runs are not counted": "<b>フリースタイル</b> – TA Wikiとフリースタイルの記録を合わせて集計。火事場・未検証の記録は数えません",
+  "Weapon Strength counts TA Wiki and Freestyle runs together. With “TA rules only” it counts just the TA Wiki runs.": "武器の強さはTA Wikiとフリースタイルの記録を合わせて集計します。「TAルールのみ」ではTA Wikiの記録だけを集計します。",
+  "Runs for this game come from the {link} (Japanese): G Rank and event quests of the 3DS and Wii U versions. New runs can be submitted here.": "このゲームの記録は{link}（日本語）を基にしています。3DS版・Wii U版のG級クエストとイベントクエストです。新しい記録はここから投稿できます。",
+  "TA Wiki: solo, no large barrel bombs, flash bombs, traps or Heroics. The MH3G TA wiki itself allows these items, so only runs marked there as done without them count as TA Wiki – all others are in Freestyle.": "TA Wiki：ソロ、大タル爆弾・閃光玉・罠・火事場は禁止。MH3G TA wiki自体はこれらのアイテムを認めているため、同Wikiで不使用と明記された記録のみTA Wikiとし、それ以外はフリースタイルに入れています。",
+  "The runs come from the MH3G TA records wiki (Japanese). Solo runs only, on 3DS or Wii U.": "記録はMH3GTAwiki（日本語）のものです。3DS版・Wii U版、ソロのみ。",
+  "TA Wiki: no large barrel bombs, no flash bombs, no traps and no Heroics. Cha-Cha and Kayamba are allowed.": "TA Wiki：大タル爆弾・閃光玉・罠・火事場は禁止。チャチャ・カヤンバは可。",
+  "The MH3G TA wiki itself allows all items. Only runs marked there as done without these items count as TA Wiki here, all others are in Freestyle – they may have used traps or bombs.": "MH3G TA wiki自体は全てのアイテムを認めています。ここでは、同Wikiでこれらのアイテム不使用と明記された記録のみをTA Wikiとし、それ以外は罠や爆弾を使った可能性があるためフリースタイルに入れています。",
+  "Village quest (High Rank).": "村クエスト（上位）。",
+  "Large version of the monster.": "大型サイズのモンスター。",
   "Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.": "フリースタイル：ソロ、火事場なし。それ以外は自由（罠、すべての爆弾、オトモ、捕獲、全武器）。チート・改造は禁止。",
   "Heroics: all runs with Heroics share one list, no matter which items were used.": "火事場：火事場の記録は、使用アイテムに関係なくすべて1つのランキングです。",
-  "Weapon Strength uses TA Wiki runs only.": "武器の強さはTA Wikiの記録のみを使用します。",
   "New runs can be submitted and reported in all three categories.": "3つの部門すべてで新しい記録の投稿と報告ができます。",
   "TA Wiki": "TA Wiki",
   "Freestyle": "フリースタイル",
@@ -2799,7 +2840,6 @@ const JA = {
   "All lists together": "すべてのリストをまとめて表示",
   "TA Wiki = rules of the TA wiki. Freestyle = all items and weapons allowed. Heroics has its own list.": "TA Wiki＝TA Wikiのルール。フリースタイル＝アイテム・武器自由。火事場は別ランキング。",
   "No runs in this category yet.": "この部門の記録はまだありません。",
-  "<b>TA Wiki runs only</b> – Freestyle, Heroics and unverified runs are not counted": "<b>TA Wikiの記録のみ</b> – フリースタイル・火事場・未検証の記録は数えません",
   "TA Wiki: solo, no flash bombs, sonic bombs, other bombs, traps or Heroics.": "TA Wiki：ソロ。閃光玉・音爆弾・その他の爆弾・罠・火事場は禁止。",
   "Rules of the categories": "部門ごとのルール",
   "TA Wiki: solo, no Palicoes, traps, flash bombs, sonic bombs, bombs, relic weapons or Heroics (relic armor is allowed). Monsters must be slain.": "TA Wiki：ソロ。オトモ・罠・閃光玉・音爆弾・爆弾・発掘武器・火事場は禁止（発掘防具は可）。討伐のみ。",
@@ -2811,7 +2851,7 @@ const JA = {
   "Unverified: runs from the archive that have not been checked yet.": "未検証：アーカイブ内のまだ確認されていない記録。",
   "TA Wiki: no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives, no other restricted items and no Heroics.": "TA Wiki：捕獲・罠・閃光玉・音爆弾・大タル爆弾・投げナイフ・その他の制限アイテム・火事場は禁止。",
   "TA Wiki: no traps, no flash, smoke or sonic bombs, no large barrel bombs, no throwing knives, no ship weapons and no Palicoes.": "TA Wiki：罠、閃光玉・けむり玉・音爆弾、大タル爆弾、投げナイフ、兵器、オトモは禁止。",
-  "The older games (Generations Ultimate, 4 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.": "旧作（MHXX・MH4G・MHP3・MHP2G）には、それぞれトップ3を持つ3つの部門があります：TA Wiki、フリースタイル、火事場。MHXXにはアーカイブの未検証の記録もあります。",
+  "The older games (Generations Ultimate, 4 Ultimate, 3 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.": "旧作（MHXX・MH4G・MH3G・MHP3・MHP2G）には、それぞれトップ3を持つ3つの部門があります：TA Wiki、フリースタイル、火事場。MHXXにはアーカイブの未検証の記録もあります。",
   "Exception: the games before the 5th generation. Most of their runs come from TA wikis and archives, so they have the categories TA Wiki, Freestyle and Heroics.": "例外：第5世代より前の作品。記録の多くがTA Wikiやアーカイブのものなので、TA Wiki・フリースタイル・火事場の部門があります。",
   "Hunter style (optional)": "狩猟スタイル（任意）",
   "Please select": "選択してください",
@@ -3218,7 +3258,7 @@ const KO = {
   "Options": "설정",
   "previous option": "이전 옵션",
   "next option": "다음 옵션",
-  "<b>Runners</b> – different speedrunners with a TA run for this weapon in Jeck95's archive. Only runs of this archive count – the real number of players who uploaded time attack videos is far higher.": "<b>러너</b> – Jeck95의 아카이브에 이 무기의 TA 기록이 있는 서로 다른 스피드러너 수. 이 아카이브의 기록만 셉니다 – 타임어택 영상을 올린 실제 플레이어 수는 훨씬 많습니다.",
+  "<b>Runners</b> – different speedrunners with a run for this weapon in Jeck95's archive. Only runs of this archive count – the real number of players who uploaded time attack videos is far higher.": "<b>러너</b> – Jeck95의 아카이브에 이 무기의 TA 기록이 있는 서로 다른 스피드러너 수. 이 아카이브의 기록만 셉니다 – 타임어택 영상을 올린 실제 플레이어 수는 훨씬 많습니다.",
   "Show details": "자세히 보기",
   "{n} runs uploaded in the last 7 days": "최근 7일간 업로드된 기록 {n}개",
   "Contact": "연락",
@@ -3284,9 +3324,27 @@ const KO = {
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter 4 Ultimate": "새 게임: 몬스터 헌터 4G",
+  "New game: Monster Hunter 3 Ultimate & Freestyle in Weapon Strength": "새 게임: MH3G, 무기 강도에 프리스타일",
+  "Monster Hunter 3 Ultimate": "몬스터 헌터 트라이 G",
+  "MH3G TA records wiki": "MH3G TA 기록 위키",
+  "TA rules only": "TA 규칙만",
+  "This game has no TA Wiki category": "이 게임에는 TA 위키 부문이 없습니다",
+  "TA Wiki and Freestyle runs together, without Heroics.": "TA 위키와 프리스타일 기록 전체(재난대처능력 제외).",
+  "Only TA Wiki runs. Only the older games have this category.": "TA 위키 기록만. 이 부문은 이전 작품에만 있습니다.",
+  "Only 1 quest counts here – this ranking is not very meaningful yet.": "집계 대상 퀘스트가 1개뿐이라 이 순위는 아직 큰 의미가 없습니다.",
+  "Only runs with Heroics.": "재난대처능력 기록만.",
+  "<b>TA rules only</b> – Freestyle, Heroics and unverified runs are not counted": "<b>TA 규칙만</b> – 프리스타일, 재난대처능력, 미검증 기록은 제외",
+  "<b>Freestyle</b> – TA Wiki and Freestyle runs together. Heroics and unverified runs are not counted": "<b>프리스타일</b> – TA 위키와 프리스타일 기록을 함께 집계. 재난대처능력과 미검증 기록은 제외",
+  "Weapon Strength counts TA Wiki and Freestyle runs together. With “TA rules only” it counts just the TA Wiki runs.": "무기 강도는 TA 위키와 프리스타일 기록을 함께 집계합니다. ‘TA 규칙만’을 선택하면 TA 위키 기록만 집계합니다.",
+  "Runs for this game come from the {link} (Japanese): G Rank and event quests of the 3DS and Wii U versions. New runs can be submitted here.": "이 게임의 기록은 {link}(일본어)에서 가져왔습니다. 3DS·Wii U판의 G급 퀘스트와 이벤트 퀘스트입니다. 새 기록은 여기에서 제출할 수 있습니다.",
+  "TA Wiki: solo, no large barrel bombs, flash bombs, traps or Heroics. The MH3G TA wiki itself allows these items, so only runs marked there as done without them count as TA Wiki – all others are in Freestyle.": "TA 위키: 솔로, 큰통폭탄·섬광탄·함정·재난대처능력 금지. MH3G TA 위키 자체는 이 아이템들을 허용하므로, 위키에 사용하지 않았다고 표시된 기록만 TA 위키로 하고 나머지는 프리스타일에 넣었습니다.",
+  "The runs come from the MH3G TA records wiki (Japanese). Solo runs only, on 3DS or Wii U.": "기록은 MH3G TA 기록 위키(일본어)에서 가져왔습니다. 3DS 또는 Wii U, 솔로만 인정합니다.",
+  "TA Wiki: no large barrel bombs, no flash bombs, no traps and no Heroics. Cha-Cha and Kayamba are allowed.": "TA 위키: 큰통폭탄, 섬광탄, 함정, 재난대처능력 금지. 차차와 카얀바는 허용.",
+  "The MH3G TA wiki itself allows all items. Only runs marked there as done without these items count as TA Wiki here, all others are in Freestyle – they may have used traps or bombs.": "MH3G TA 위키 자체는 모든 아이템을 허용합니다. 여기서는 위키에 이 아이템들을 쓰지 않았다고 표시된 기록만 TA 위키로 하고, 나머지는 함정이나 폭탄을 썼을 수 있으므로 프리스타일에 넣었습니다.",
+  "Village quest (High Rank).": "마을 퀘스트(상위).",
+  "Large version of the monster.": "대형 크기의 몬스터.",
   "Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.": "프리스타일: 솔로, 재난대처능력 없음. 그 외에는 모두 허용 – 함정, 모든 폭탄, 동반자, 포획, 모든 무기. 치트와 모드는 금지.",
   "Heroics: all runs with Heroics share one list, no matter which items were used.": "재난대처능력: 사용한 아이템과 상관없이 모든 재난대처능력 기록이 하나의 순위에 들어갑니다.",
-  "Weapon Strength uses TA Wiki runs only.": "무기 강도는 TA 위키 기록만 사용합니다.",
   "New runs can be submitted and reported in all three categories.": "세 부문 모두 새 기록을 제출하고 신고할 수 있습니다.",
   "TA Wiki": "TA 위키",
   "Freestyle": "프리스타일",
@@ -3295,7 +3353,6 @@ const KO = {
   "All lists together": "모든 목록을 함께 표시",
   "TA Wiki = rules of the TA wiki. Freestyle = all items and weapons allowed. Heroics has its own list.": "TA 위키 = TA 위키 규칙. 프리스타일 = 모든 아이템과 무기 허용. 재난대처능력은 별도 순위입니다.",
   "No runs in this category yet.": "이 부문에는 아직 기록이 없습니다.",
-  "<b>TA Wiki runs only</b> – Freestyle, Heroics and unverified runs are not counted": "<b>TA 위키 기록만</b> – 프리스타일, 재난대처능력, 미검증 기록은 제외",
   "TA Wiki: solo, no flash bombs, sonic bombs, other bombs, traps or Heroics.": "TA 위키: 솔로. 섬광탄, 음폭탄, 기타 폭탄, 함정, 재난대처능력 금지.",
   "Rules of the categories": "부문별 규칙",
   "TA Wiki: solo, no Palicoes, traps, flash bombs, sonic bombs, bombs, relic weapons or Heroics (relic armor is allowed). Monsters must be slain.": "TA 위키: 솔로. 동반자, 함정, 섬광탄, 음폭탄, 폭탄, 발굴 무기, 재난대처능력 금지 (발굴 방어구는 허용). 토벌만 인정.",
@@ -3307,7 +3364,7 @@ const KO = {
   "Unverified: runs from the archive that have not been checked yet.": "미검증: 아카이브에서 아직 확인되지 않은 기록.",
   "TA Wiki: no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives, no other restricted items and no Heroics.": "TA 위키: 포획, 함정, 섬광탄, 음폭탄, 대형 폭탄, 투척 나이프, 기타 제한 아이템, 재난대처능력 금지.",
   "TA Wiki: no traps, no flash, smoke or sonic bombs, no large barrel bombs, no throwing knives, no ship weapons and no Palicoes.": "TA 위키: 함정, 섬광탄·연막탄·음폭탄, 대형 폭탄, 투척 나이프, 배 병기, 동반자 금지.",
-  "The older games (Generations Ultimate, 4 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.": "이전 작품(MHXX, MH4G, MHP3, MHP2G)에는 각각 상위 3개를 갖는 세 부문이 있습니다: TA 위키, 프리스타일, 재난대처능력. MHXX에는 아카이브의 미검증 기록도 있습니다.",
+  "The older games (Generations Ultimate, 4 Ultimate, 3 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.": "이전 작품(MHXX, MH4G, MH3G, MHP3, MHP2G)에는 각각 상위 3개를 갖는 세 부문이 있습니다: TA 위키, 프리스타일, 재난대처능력. MHXX에는 아카이브의 미검증 기록도 있습니다.",
   "Exception: the games before the 5th generation. Most of their runs come from TA wikis and archives, so they have the categories TA Wiki, Freestyle and Heroics.": "예외: 5세대 이전 작품. 대부분의 기록이 TA 위키와 아카이브에서 왔기 때문에 TA 위키, 프리스타일, 재난대처능력 부문이 있습니다.",
   "Hunter style (optional)": "수렵 스타일 (선택)",
   "Please select": "선택해 주세요",
@@ -3877,7 +3934,7 @@ const ZH = {
   "Options": "設定",
   "previous option": "上一個選項",
   "next option": "下一個選項",
-  "<b>Runners</b> – different speedrunners with a TA run for this weapon in Jeck95's archive. Only runs of this archive count – the real number of players who uploaded time attack videos is far higher.": "<b>跑者</b> – 在 Jeck95 的存檔中以此武器留下 TA 紀錄的不同速通玩家數。只計算此存檔的紀錄——實際上傳過 TA 影片的玩家數遠高於此。",
+  "<b>Runners</b> – different speedrunners with a run for this weapon in Jeck95's archive. Only runs of this archive count – the real number of players who uploaded time attack videos is far higher.": "<b>跑者</b> – 在 Jeck95 的存檔中以此武器留下 TA 紀錄的不同速通玩家數。只計算此存檔的紀錄——實際上傳過 TA 影片的玩家數遠高於此。",
   "Show details": "顯示詳情",
   "{n} runs uploaded in the last 7 days": "最近 7 天上傳的紀錄 {n} 筆",
   "Contact": "聯絡",
@@ -3934,9 +3991,27 @@ const ZH = {
   "“New” mark on weapons": "武器也有「新紀錄」標記",
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter 4 Ultimate": "新遊戲：魔物獵人 4G",
+  "New game: Monster Hunter 3 Ultimate & Freestyle in Weapon Strength": "新遊戲：MH3G，武器強度加入自由式",
+  "Monster Hunter 3 Ultimate": "魔物獵人 3G",
+  "MH3G TA records wiki": "MH3G TA 紀錄 Wiki",
+  "TA rules only": "僅限 TA 規則",
+  "This game has no TA Wiki category": "此遊戲沒有 TA Wiki 類別",
+  "TA Wiki and Freestyle runs together, without Heroics.": "TA Wiki 與自由式紀錄合計，不含火場怪力。",
+  "Only TA Wiki runs. Only the older games have this category.": "僅限 TA Wiki 紀錄。只有舊作才有此類別。",
+  "Only 1 quest counts here – this ranking is not very meaningful yet.": "此處只計入 1 個任務，此排名目前參考價值有限。",
+  "Only runs with Heroics.": "僅限使用火場怪力的紀錄。",
+  "<b>TA rules only</b> – Freestyle, Heroics and unverified runs are not counted": "<b>僅限 TA 規則</b>——不計入自由式、火場怪力與未驗證紀錄",
+  "<b>Freestyle</b> – TA Wiki and Freestyle runs together. Heroics and unverified runs are not counted": "<b>自由式</b>——TA Wiki 與自由式紀錄合併計算，不計入火場怪力與未驗證紀錄",
+  "Weapon Strength counts TA Wiki and Freestyle runs together. With “TA rules only” it counts just the TA Wiki runs.": "武器強度將 TA Wiki 與自由式紀錄合併計算。選擇「僅限 TA 規則」時只計入 TA Wiki 紀錄。",
+  "Runs for this game come from the {link} (Japanese): G Rank and event quests of the 3DS and Wii U versions. New runs can be submitted here.": "本作紀錄來自{link}（日文）：3DS 與 Wii U 版的 G 級任務與活動任務。新紀錄可在此提交。",
+  "TA Wiki: solo, no large barrel bombs, flash bombs, traps or Heroics. The MH3G TA wiki itself allows these items, so only runs marked there as done without them count as TA Wiki – all others are in Freestyle.": "TA Wiki：單人，禁止大桶爆彈、閃光玉、陷阱與火場怪力。MH3G TA Wiki 本身允許這些道具，因此只有在該處標明未使用的紀錄才算 TA Wiki，其餘皆列入自由式。",
+  "The runs come from the MH3G TA records wiki (Japanese). Solo runs only, on 3DS or Wii U.": "紀錄來自 MH3G TA 紀錄 Wiki（日文）。僅限單人，3DS 或 Wii U。",
+  "TA Wiki: no large barrel bombs, no flash bombs, no traps and no Heroics. Cha-Cha and Kayamba are allowed.": "TA Wiki：禁止大桶爆彈、閃光玉、陷阱與火場怪力。可帶恰恰與卡揚巴。",
+  "The MH3G TA wiki itself allows all items. Only runs marked there as done without these items count as TA Wiki here, all others are in Freestyle – they may have used traps or bombs.": "MH3G TA Wiki 本身允許所有道具。此處只有在該 Wiki 標明未使用這些道具的紀錄才算 TA Wiki，其餘可能使用過陷阱或炸彈，因此列入自由式。",
+  "Village quest (High Rank).": "村莊任務（上位）。",
+  "Large version of the monster.": "大型尺寸的魔物。",
   "Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.": "自由式：單人且無火場怪力，其餘皆可：陷阱、所有炸彈、隨從貓、捕獲與任何武器。禁止作弊與模組。",
   "Heroics: all runs with Heroics share one list, no matter which items were used.": "火場怪力：所有使用火場怪力的紀錄都在同一份排名，不論使用哪些道具。",
-  "Weapon Strength uses TA Wiki runs only.": "武器強度僅使用 TA Wiki 紀錄。",
   "New runs can be submitted and reported in all three categories.": "三個類別皆可提交新紀錄與回報問題。",
   "TA Wiki": "TA Wiki",
   "Freestyle": "自由式",
@@ -3945,7 +4020,6 @@ const ZH = {
   "All lists together": "合併顯示所有列表",
   "TA Wiki = rules of the TA wiki. Freestyle = all items and weapons allowed. Heroics has its own list.": "TA Wiki＝TA Wiki 規則。自由式＝道具與武器不限。火場怪力另有排名。",
   "No runs in this category yet.": "此類別尚無紀錄。",
-  "<b>TA Wiki runs only</b> – Freestyle, Heroics and unverified runs are not counted": "<b>僅限 TA Wiki 紀錄</b>——不計入自由式、火場怪力與未驗證紀錄",
   "TA Wiki: solo, no flash bombs, sonic bombs, other bombs, traps or Heroics.": "TA Wiki：單人，禁止閃光玉、音爆彈、其他炸彈、陷阱與火場怪力。",
   "Rules of the categories": "各類別規則",
   "TA Wiki: solo, no Palicoes, traps, flash bombs, sonic bombs, bombs, relic weapons or Heroics (relic armor is allowed). Monsters must be slain.": "TA Wiki：單人，禁止隨從貓、陷阱、閃光玉、音爆彈、炸彈、發掘武器與火場怪力（可用發掘防具）。必須討伐。",
@@ -3957,7 +4031,7 @@ const ZH = {
   "Unverified: runs from the archive that have not been checked yet.": "未驗證：封存庫中尚未確認的紀錄。",
   "TA Wiki: no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives, no other restricted items and no Heroics.": "TA Wiki：禁止捕獲、陷阱、閃光玉、音爆彈、大桶爆彈、投擲小刀、其他限制道具與火場怪力。",
   "TA Wiki: no traps, no flash, smoke or sonic bombs, no large barrel bombs, no throwing knives, no ship weapons and no Palicoes.": "TA Wiki：禁止陷阱、閃光玉、煙霧玉、音爆彈、大桶爆彈、投擲小刀、船上兵器與隨從貓。",
-  "The older games (Generations Ultimate, 4 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.": "較舊作品（MHXX、MH4G、MHP3、MHP2G）分為三個類別，各有前三名：TA Wiki、自由式與火場怪力。MHXX 另有封存庫中的未驗證紀錄。",
+  "The older games (Generations Ultimate, 4 Ultimate, 3 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.": "較舊作品（MHXX、MH4G、MH3G、MHP3、MHP2G）分為三個類別，各有前三名：TA Wiki、自由式與火場怪力。MHXX 另有封存庫中的未驗證紀錄。",
   "Exception: the games before the 5th generation. Most of their runs come from TA wikis and archives, so they have the categories TA Wiki, Freestyle and Heroics.": "例外：第 5 世代之前的作品。其多數紀錄來自 TA Wiki 與封存庫，因此分為 TA Wiki、自由式與火場怪力。",
   "Hunter style (optional)": "狩獵風格（選填）",
   "Please select": "請選擇",
@@ -4536,7 +4610,7 @@ const DE = {
   "Options": "Einstellungen",
   "previous option": "vorherige Option",
   "next option": "nächste Option",
-  "<b>Runners</b> – different speedrunners with a TA run for this weapon in Jeck95's archive. Only runs of this archive count – the real number of players who uploaded time attack videos is far higher.": "<b>Runner</b> – verschiedene Speedrunner mit einem TA-Run für diese Waffe in Jeck95s Archiv. Gezählt werden nur Runs aus diesem Archiv – die echte Zahl der Spieler, die Time-Attack-Videos hochgeladen haben, ist weit höher.",
+  "<b>Runners</b> – different speedrunners with a run for this weapon in Jeck95's archive. Only runs of this archive count – the real number of players who uploaded time attack videos is far higher.": "<b>Runner</b> – verschiedene Speedrunner mit einem TA-Run für diese Waffe in Jeck95s Archiv. Gezählt werden nur Runs aus diesem Archiv – die echte Zahl der Spieler, die Time-Attack-Videos hochgeladen haben, ist weit höher.",
   "Show details": "Details anzeigen",
   "{n} runs uploaded in the last 7 days": "{n} Runs in den letzten 7 Tagen hochgeladen",
   "Contact": "Kontakt",
@@ -4602,9 +4676,27 @@ const DE = {
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter 4 Ultimate": "Neues Spiel: Monster Hunter 4 Ultimate",
+  "New game: Monster Hunter 3 Ultimate & Freestyle in Weapon Strength": "Neues Spiel: Monster Hunter 3 Ultimate und Freestyle in der Waffenstärke",
+  "Monster Hunter 3 Ultimate": "Monster Hunter 3 Ultimate",
+  "MH3G TA records wiki": "MH3G-TA-Rekord-Wiki",
+  "TA rules only": "Nur TA-Regeln",
+  "This game has no TA Wiki category": "Dieses Spiel hat keine TA-Wiki-Kategorie",
+  "TA Wiki and Freestyle runs together, without Heroics.": "TA-Wiki- und Freestyle-Runs zusammen, ohne Heroics.",
+  "Only TA Wiki runs. Only the older games have this category.": "Nur TA-Wiki-Runs. Diese Kategorie gibt es nur bei den älteren Spielen.",
+  "Only 1 quest counts here – this ranking is not very meaningful yet.": "Hier zählt nur 1 Quest – die Rangliste ist noch nicht sehr aussagekräftig.",
+  "Only runs with Heroics.": "Nur Runs mit Heroics.",
+  "<b>TA rules only</b> – Freestyle, Heroics and unverified runs are not counted": "<b>Nur TA-Regeln</b> – Freestyle, Heroics und ungeprüfte Runs zählen nicht",
+  "<b>Freestyle</b> – TA Wiki and Freestyle runs together. Heroics and unverified runs are not counted": "<b>Freestyle</b> – TA-Wiki- und Freestyle-Runs zusammen. Heroics und ungeprüfte Runs zählen nicht",
+  "Weapon Strength counts TA Wiki and Freestyle runs together. With “TA rules only” it counts just the TA Wiki runs.": "Die Waffenstärke zählt TA-Wiki- und Freestyle-Runs zusammen. Mit „Nur TA-Regeln“ zählen nur die TA-Wiki-Runs.",
+  "Runs for this game come from the {link} (Japanese): G Rank and event quests of the 3DS and Wii U versions. New runs can be submitted here.": "Die Runs dieses Spiels stammen aus dem {link} (Japanisch): G-Rang- und Event-Quests der 3DS- und Wii-U-Version. Neue Runs kannst du hier einreichen.",
+  "TA Wiki: solo, no large barrel bombs, flash bombs, traps or Heroics. The MH3G TA wiki itself allows these items, so only runs marked there as done without them count as TA Wiki – all others are in Freestyle.": "TA Wiki: Solo, keine großen Fassbomben, Blitzbomben, Fallen oder Heroics. Das MH3G-TA-Wiki selbst erlaubt diese Items. Deshalb zählen nur Runs als TA Wiki, die dort als „ohne diese Items“ markiert sind – alle anderen sind in Freestyle.",
+  "The runs come from the MH3G TA records wiki (Japanese). Solo runs only, on 3DS or Wii U.": "Die Runs stammen aus dem MH3G-TA-Rekord-Wiki (Japanisch). Nur Solo-Runs, auf 3DS oder Wii U.",
+  "TA Wiki: no large barrel bombs, no flash bombs, no traps and no Heroics. Cha-Cha and Kayamba are allowed.": "TA Wiki: keine großen Fassbomben, keine Blitzbomben, keine Fallen und kein Heroics. Cha-Cha und Kayamba sind erlaubt.",
+  "The MH3G TA wiki itself allows all items. Only runs marked there as done without these items count as TA Wiki here, all others are in Freestyle – they may have used traps or bombs.": "Das MH3G-TA-Wiki selbst erlaubt alle Items. Hier zählen nur Runs als TA Wiki, die dort als „ohne diese Items“ markiert sind. Alle anderen sind in Freestyle, weil Fallen oder Bomben benutzt worden sein können.",
+  "Village quest (High Rank).": "Dorf-Quest (High Rank).",
+  "Large version of the monster.": "Große Version des Monsters.",
   "Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.": "Freestyle: solo und ohne Heroics – sonst ist alles erlaubt: Fallen, alle Bomben, Palicos, Fangen und jede Waffe. Keine Cheats und keine Mods.",
   "Heroics: all runs with Heroics share one list, no matter which items were used.": "Heroics: Alle Runs mit Heroics stehen in einer gemeinsamen Liste, egal welche Items benutzt wurden.",
-  "Weapon Strength uses TA Wiki runs only.": "Die Waffenstärke nutzt nur TA-Wiki-Runs.",
   "New runs can be submitted and reported in all three categories.": "Neue Runs kannst du in allen drei Kategorien einreichen und melden.",
   "TA Wiki": "TA Wiki",
   "Freestyle": "Freestyle",
@@ -4613,7 +4705,6 @@ const DE = {
   "All lists together": "Alle Listen zusammen",
   "TA Wiki = rules of the TA wiki. Freestyle = all items and weapons allowed. Heroics has its own list.": "TA Wiki = Regeln vom TA-Wiki. Freestyle = alle Items und Waffen erlaubt. Heroics hat eine eigene Liste.",
   "No runs in this category yet.": "In dieser Kategorie gibt es noch keine Runs.",
-  "<b>TA Wiki runs only</b> – Freestyle, Heroics and unverified runs are not counted": "<b>Nur TA-Wiki-Runs</b> – Freestyle, Heroics und ungeprüfte Runs zählen nicht",
   "TA Wiki: solo, no flash bombs, sonic bombs, other bombs, traps or Heroics.": "TA Wiki: solo, keine Blitz-, Schall- oder anderen Bomben, keine Fallen und kein Heroics.",
   "Rules of the categories": "Regeln der Kategorien",
   "TA Wiki: solo, no Palicoes, traps, flash bombs, sonic bombs, bombs, relic weapons or Heroics (relic armor is allowed). Monsters must be slain.": "TA Wiki: solo, keine Palicos, Fallen, Blitz- und Schallbomben, Bomben, Relic-Waffen und kein Heroics (Relic-Rüstung ist erlaubt). Das Monster muss erlegt werden.",
@@ -4625,7 +4716,7 @@ const DE = {
   "Unverified: runs from the archive that have not been checked yet.": "Ungeprüft: Runs aus dem Archiv, die noch nicht kontrolliert wurden.",
   "TA Wiki: no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives, no other restricted items and no Heroics.": "TA Wiki: kein Fangen, keine Fallen, keine Blitz- oder Schallbomben, keine großen Fassbomben, keine Wurfmesser, keine anderen gesperrten Items und kein Heroics.",
   "TA Wiki: no traps, no flash, smoke or sonic bombs, no large barrel bombs, no throwing knives, no ship weapons and no Palicoes.": "TA Wiki: keine Fallen, keine Blitz-, Rauch- oder Schallbomben, keine großen Fassbomben, keine Wurfmesser, keine Schiffswaffen und keine Palicos.",
-  "The older games (Generations Ultimate, 4 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.": "Die älteren Spiele (Generations Ultimate, 4 Ultimate, Portable 3rd und Freedom Unite) haben drei Kategorien mit jeweils eigener Top 3: TA Wiki, Freestyle und Heroics. Bei Generations Ultimate gibt es außerdem ungeprüfte Runs aus dem Archiv.",
+  "The older games (Generations Ultimate, 4 Ultimate, 3 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.": "Die älteren Spiele (Generations Ultimate, 4 Ultimate, 3 Ultimate, Portable 3rd und Freedom Unite) haben drei Kategorien mit jeweils eigener Top 3: TA Wiki, Freestyle und Heroics. Bei Generations Ultimate gibt es außerdem ungeprüfte Runs aus dem Archiv.",
   "Exception: the games before the 5th generation. Most of their runs come from TA wikis and archives, so they have the categories TA Wiki, Freestyle and Heroics.": "Ausnahme: die Spiele vor der 5. Generation. Ihre Runs stammen größtenteils aus TA-Wikis und Archiven, deshalb gibt es dort die Kategorien TA Wiki, Freestyle und Heroics.",
   "Hunter style (optional)": "Jagdstil (optional)",
   "Please select": "Bitte wählen",
@@ -5206,6 +5297,7 @@ const GAME_JA = {
   "MHWI": "モンスターハンターワールド：アイスボーン", "MHWIβ": "モンスターハンターワールド：アイスボーン ベータテスト",
   "MHW": "モンスターハンター：ワールド", "MHWβ": "モンスターハンター：ワールド ベータテスト",
   "MH4U": "モンスターハンター4G",
+  "MH3U": "モンスターハンター3（トライ）G",
   "MHP3rd": "モンスターハンターポータブル 3rd",
   "MHFU": "モンスターハンターポータブル 2nd G",
   "MHGU": "モンスターハンターダブルクロス",
@@ -5218,6 +5310,7 @@ const GAME_ZH = {
   "MHWI": "魔物獵人 世界：Iceborne", "MHWIβ": "魔物獵人 世界：Iceborne 公開測試版",
   "MHW": "魔物獵人 世界", "MHWβ": "魔物獵人 世界 公開測試版",
   "MH4U": "魔物獵人 4G",
+  "MH3U": "魔物獵人 3G",
   "MHP3rd": "魔物獵人 攜帶版 3rd",
   "MHFU": "魔物獵人 攜帶版 2nd G",
   "MHGU": "魔物獵人 XX",
@@ -5230,6 +5323,7 @@ const GAME_KO = {
   "MHWI": "몬스터 헌터 월드: 아이스본", "MHWIβ": "몬스터 헌터 월드: 아이스본 베타 테스트",
   "MHW": "몬스터 헌터: 월드", "MHWβ": "몬스터 헌터: 월드 베타 테스트",
   "MH4U": "몬스터 헌터 4G",
+  "MH3U": "몬스터 헌터 트라이 G",
   "MHP3rd": "몬스터 헌터 포터블 3rd",
   "MHFU": "몬스터 헌터 포터블 2nd G",
   "MHGU": "몬스터 헌터 더블 크로스",
@@ -5675,8 +5769,12 @@ function channelTag(r, cls = "ch") {
 
 /* ---------- state ---------- */
 const state = { gameNames: {}, runs: [], quests: [], games: [], updates: [], game: null, view: "table", quest: null, weapon: "GS", depth: 3, hero: "all", metric: "time", sort: "release",
-  wsMode: "updates", trim: 15, wsCol: null, wsRuns: "top3", wsDisp: "bars", wsMinW: 10, wsHero: "no", cat: "std", rule: "ta", style: "all", hofDays: 90, hofScope: "weapon", newestW: [], wfOpen: false };
+  wsMode: "updates", trim: 15, wsCol: null, wsRuns: "top3", wsDisp: "bars", wsMinW: 10, wsHero: "no", cat: "std", rule: "", wsRule: "free", style: "all", hofDays: 90, hofScope: "weapon", newestW: [], wfOpen: false };
 /* Heroics filter of the active view: Weapon Strength has its own setting (default "No Heroics"), all other views share one (default "All runs") */
+/* Weapon Strength category: "free" = TA Wiki + Freestyle (all runs without Heroics), "ta" = TA Wiki only.
+   Only games before the 5th generation have a TA Wiki category, so "ta" is off for title updates of newer games and for betas */
+const wsTaOk = () => state.wsMode === "titles" || (state.wsMode === "updates" && !!OLD_CATS[state.game]);
+const wsRule = () => state.wsRule === "ta" && wsTaOk() ? "ta" : "free";
 const heroMode = () => state.view === "strength" ? state.wsHero
   : OLD_CATS[state.game] ? (state.view === "hof" || ruleSel() === "all" ? "all" : ruleSel() === "hero" ? "only" : "no") : state.hero;
 const VIEWS = ["table", "quest", "weapon", "newest", "strength", "hof", "posts"];
@@ -5685,7 +5783,7 @@ const TRIM_DEFAULT = 15;
 function readHash() {
   const p = new URLSearchParams(location.hash.slice(1));
   return { game: p.get("game"), view: p.get("view"), quest: p.get("quest"), weapon: p.get("weapon"), depth: p.get("top"), hero: p.get("heroics"), cat: p.get("cat"), metric: p.get("bars"), sort: p.get("order"),
-    wsMode: p.get("compare"), trim: p.get("trim"), wsCol: p.get("col"), wsRuns: p.get("runs"), wsDisp: p.get("show"), wsMinW: p.get("minw"), hofDays: p.get("days"), hofScope: p.get("active"), nw: p.get("w"), lang: p.get("lang"), rule: p.get("rules"), style: p.get("style") };
+    wsMode: p.get("compare"), trim: p.get("trim"), wsCol: p.get("col"), wsRuns: p.get("runs"), wsDisp: p.get("show"), wsMinW: p.get("minw"), wsRule: p.get("cat"), hofDays: p.get("days"), hofScope: p.get("active"), nw: p.get("w"), lang: p.get("lang"), rule: p.get("rules"), style: p.get("style") };
 }
 function writeHash() {
   const p = new URLSearchParams();
@@ -5703,7 +5801,7 @@ function writeHash() {
   else if (state.hero !== "all" && !OLD_CATS[state.game]) p.set("heroics", state.hero);
   if (state.cat !== "std" && heroUntracked(state.game) === "beta" && !["strength", "hof"].includes(state.view)) p.set("cat", state.cat);
   if (OLD_CATS[state.game] && !["strength", "hof"].includes(state.view)) {
-    if (ruleSel() !== "ta") p.set("rules", ruleSel());
+    if (state.rule && ruleSel() !== defRule(state.game)) p.set("rules", ruleSel());
     if (GAME_RULES[state.game] && state.style !== "all") p.set("style", state.style);
   }
   if (state.metric !== "time") p.set("bars", state.metric);
@@ -5713,6 +5811,7 @@ function writeHash() {
     if (state.trim !== TRIM_DEFAULT) p.set("trim", state.trim);
     if (state.wsCol) p.set("col", state.wsCol);
     if (state.wsRuns !== "top3") p.set("runs", state.wsRuns);
+    if (state.wsRule !== "free") p.set("cat", state.wsRule);
     if (state.wsDisp !== "bars") p.set("show", state.wsDisp);
     if (state.wsMinW !== 10) p.set("minw", state.wsMinW);
   }
@@ -5860,7 +5959,7 @@ function init() {
   state.hero = !wsLink && ["no", "only"].includes(h.hero) ? h.hero : "all";
   state.wsHero = "no";   // Weapon Strength: Heroics runs are always ignored
   state.cat = ["bomb", "hero"].includes(h.cat) ? h.cat : "std";   // open betas: Standard is the default
-  state.rule = RULES.some(x => x.k === h.rule) ? h.rule : h.hero === "only" && OLD_CATS[h.game] ? "hero" : "ta";   // older games: TA Wiki is the default
+  state.rule = RULES.some(x => x.k === h.rule) ? h.rule : h.hero === "only" && OLD_CATS[h.game] ? "hero" : "";   // "" = nothing picked yet (defRule)
   state.style = STYLES.includes(h.style) ? h.style : "all";
   state.metric = ["dps", "ratio"].includes(h.metric) ? h.metric : "time";
   state.quest = h.quest;
@@ -5872,6 +5971,7 @@ function init() {
   // older links without "compare" but with a title update (col=TU4) still open "By update"
   if (state.wsAuto && !h.wsMode && h.wsCol && !state.games.includes(h.wsCol)) { state.wsAuto = false; state.wsMode = "updates"; }
   state.wsRuns = ["best", "hero"].includes(h.wsRuns) ? h.wsRuns : "top3";
+  state.wsRule = h.wsRule === "ta" ? "ta" : "free";
   state.wsHero = state.wsRuns === "hero" ? "only" : "no";   // Extreme = Heroics runs only, the other two = No Heroics
   state.wsDisp = ["sheet", "tier"].includes(h.wsDisp) ? h.wsDisp : "bars";
   state.wsMinW = Math.min(14, Math.max(4, parseInt(h.wsMinW, 10) || 10));
@@ -5933,11 +6033,14 @@ const CAT_LABEL = { std: "Standard", bomb: "Bombs", hero: "Heroics" };
 const CAT_ICON = { std: "no-heroics.png", bomb: "bomb.png", hero: "heroics.png" };
 /* Games before the 5th generation: categories instead of Heroics / No Heroics, each with its own top 3 –
    TA Wiki · Freestyle (sheet: ruleset "Non-TA" or "Freestyle") · Heroics (always first, no matter which items) · Unverified (MHGU only).
-   Weapon Strength uses TA Wiki runs only. A run without ruleset counts as TA Wiki, in MHGU as Unverified. */
-const OLD_CATS = { MHGU: true, MH4U: true, MHP3rd: true, MHFU: true };
+   Weapon Strength counts TA Wiki and Freestyle together, or TA Wiki only (wsRule). A run without ruleset counts as TA Wiki, in MHGU as Unverified. */
+const OLD_CATS = { MHGU: true, MH4U: true, MH3U: true, MHP3rd: true, MHFU: true };
+/* category shown first, as long as none was picked: TA Wiki. MH3U: "All runs", because most of its runs are Freestyle */
+const DEF_RULE = { MH3U: "all" };
+const defRule = g => DEF_RULE[g] || "ta";
 const oldHero = { runs: null, set: new Set() };
 const oldCat = r => r.heroics ? "hero" : r.rule === "nonta" ? "nonta" : r.game === "MHGU" && r.rule !== "ta" ? "unv" : "ta";
-const ruleSel = () => state.rule === "unv" && state.game !== "MHGU" ? "ta" : state.rule;
+const ruleSel = () => { const k = state.rule || defRule(state.game); return k === "unv" && state.game !== "MHGU" ? "ta" : k; };
 /* MHGU also has hunter styles (filter) and quest groups */
 const GAME_RULES = { MHGU: true };
 const RULES = [{ k: "ta", label: "TA Wiki" }, { k: "nonta", label: "Freestyle" }, { k: "hero", label: "Heroics" }, { k: "unv", label: "Unverified" }, { k: "all", label: "All runs" }];
@@ -5967,7 +6070,7 @@ function heroOk(r) {
   const h = heroMode();
   if (OLD_CATS[r.game]) {
     const c = oldCat(r);
-    if (state.view === "strength") return c === (h === "only" ? "hero" : "ta");
+    if (state.view === "strength") return h === "only" ? c === "hero" : c === "ta" || (c === "nonta" && wsRule() === "free");
     if (state.view === "hof") return c === "ta" || c === "hero";
     return (ruleSel() === "all" || c === ruleSel()) && (!GAME_RULES[r.game] || state.style === "all" || r.style === state.style);
   }
@@ -6027,7 +6130,7 @@ function monsterSrcs(game, m) {
   const g = String(game || "").trim(), base = g.replace(/\u03b2/g, "");
   // MHP3rd: folder "MHP3"; the wiki has no own icon for Alatreon and Amatsu there → the ones of MHGU
   // MH4U: monsters without an own icon yet use the ones of MHGU
-  const dirs = base === "MHP3rd" ? ["MHP3", "MHGU"] : base === "MH4U" ? ["MH4U", "MHGU"] : [...new Set([g, g.toUpperCase(), base, base.toUpperCase()].filter(Boolean))];
+  const dirs = base === "MHP3rd" ? ["MHP3", "MHGU"] : base === "MH4U" ? ["MH4U", "MHGU"] : base === "MH3U" ? ["MH3U", "MHGU"] : [...new Set([g, g.toUpperCase(), base, base.toUpperCase()].filter(Boolean))];
   const names = [...new Set([m.trim(), wikiMonster(m)])];
   const srcs = [];
   for (const d of dirs) {
@@ -6065,9 +6168,10 @@ function gameLogo(g) {
 /* list of the icon files that exist in icons/ (made from the GitHub folder) – so the page loads the right file at once
    instead of trying many names. An icon that isn't listed yet is still found by trying the names, as before. */
 const ICON_FILES = new Set(Object.entries({
-  "game": "MH4U-Logo.webp|MHFU-Logo.webp|MHGU-Logo.webp|MHP3-Logo.webp|MHR-Logo.webp|MHRS-Logo.webp|MHW-Logo.webp|MHWA-Logo.webp|MHWI-Logo.webp|MHWs-Logo.webp",
+  "game": "MH3U-Logo.png|MH4U-Logo.webp|MHFU-Logo.webp|MHGU-Logo.webp|MHP3-Logo.webp|MHR-Logo.webp|MHRS-Logo.webp|MHW-Logo.webp|MHWA-Logo.webp|MHWI-Logo.webp|MHWs-Logo.webp",
   "monsters/MHFU": "120px-MHFU-Black_Diablos_Icon.png|120px-MHFU-Black_Gravios_Icon.png|120px-MHFU-Emerald_Congalala_Icon.png|120px-MHFU-Furious_Rajang_Icon.png|120px-MHFU-Gold_Rathian_Icon.png|120px-MHFU-Kirin_Icon.png.webp|120px-MHFU-Kushala_Daora_Icon.png.webp|120px-MHFU-Nargacuga_Icon.png.webp|120px-MHFU-Pink-Rathian_Icon.png|120px-MHFU-Pink_Rathian_Icon.png|120px-MHFU-Rajang_Icon.png.webp|120px-MHFU-Rathalos_Icon.png.webp|120px-MHFU-Teostra_Icon.png.webp|120px-MHFU-Tigrex_Icon.png.webp|120px-MHFU-Ukanlos_Icon.png|120px-MHFU-Yian_Garuga_Icon.png.webp",
   "monsters/MHGU": "120px-MHGU-Agnaktor_Icon.png.webp|120px-MHGU-Ahtal-Ka_Icon.png.webp|120px-MHGU-Akantor_Icon.png.webp|120px-MHGU-Alatreon_Icon.png|120px-MHGU-Amatsu_Icon.png.webp|120px-MHGU-Arzuros_Icon.png.webp|120px-MHGU-Astalos_Icon.png.webp|120px-MHGU-Barioth_Icon.png.webp|120px-MHGU-Barroth_Icon.png.webp|120px-MHGU-Basarios_Icon.png.webp|120px-MHGU-Blangonga_Icon.png.webp|120px-MHGU-Bloodbath_Diablos_Icon.png.webp|120px-MHGU-Boltreaver_Astalos_Icon.png.webp|120px-MHGU-Brachydios_Icon.png.webp|120px-MHGU-Bulldrome_Icon.png.webp|120px-MHGU-Cephadrome_Icon.png.webp|120px-MHGU-Chameleos_Icon.png.webp|120px-MHGU-Chaotic_Gore_Magala_Icon.png.webp|120px-MHGU-Congalala_Icon.png.webp|120px-MHGU-Crimson_Fatalis_Icon.png|120px-MHGU-Crystalbeard_Uragaan_Icon.png.webp|120px-MHGU-Daimyo_Hermitaur_Icon.png.webp|120px-MHGU-Deadeye_Yian_Garuga_Icon.png.webp|120px-MHGU-Deviljho_Icon.png.webp|120px-MHGU-Diablos_Icon.png.webp|120px-MHGU-Dreadking_Rathalos_Icon.png.webp|120px-MHGU-Dreadqueen_Rathian_Icon.png.webp|120px-MHGU-Drilltusk_Tetsucabra_Icon.png.webp|120px-MHGU-Duramboros_Icon.png.webp|120px-MHGU-Elderfrost_Gammoth_Icon.png.webp|120px-MHGU-Fatalis_Icon.png.webp|120px-MHGU-Furious_Rajang_Icon.png.webp|120px-MHGU-Gammoth_Icon.png.webp|120px-MHGU-Gendrome_Icon.png.webp|120px-MHGU-Giadrome_Icon.png.webp|120px-MHGU-Glavenus_Icon.png.webp|120px-MHGU-Gold_Rathian_Icon.png.webp|120px-MHGU-Gore_Magala_Icon.png.webp|120px-MHGU-Gravios_Icon.png.webp|120px-MHGU-Great_Maccao_Icon.png.webp|120px-MHGU-Grimclaw_Tigrex_Icon.png.webp|120px-MHGU-Gypceros_Icon.png.webp|120px-MHGU-Hellblade_Glavenus_Icon.png.webp|120px-MHGU-Iodrome_Icon.png.webp|120px-MHGU-Kecha_Wacha_Icon.png.webp|120px-MHGU-Khezu_Icon.png.webp|120px-MHGU-Kirin_Icon.png.webp|120px-MHGU-Kushala_Daora_Icon.png.webp|120px-MHGU-Lagiacrus_Icon.png.webp|120px-MHGU-Lagombi_Icon.png.webp|120px-MHGU-Lao-Shan_Lung_Icon.png.webp|120px-MHGU-Lavasioth_Icon.png.webp|120px-MHGU-Malfestio_Icon.png.webp|120px-MHGU-Mizutsune_Icon.png.webp|120px-MHGU-Najarala_Icon.png.webp|120px-MHGU-Nakarkos_Icon.png.webp|120px-MHGU-Nargacuga_Icon.png.webp|120px-MHGU-Nerscylla_Icon.png.webp|120px-MHGU-Nibelsnarf_Icon.png.webp|120px-MHGU-Nightcloak_Malfestio_Icon.png.webp|120px-MHGU-Plesioth_Icon.png.webp|120px-MHGU-Raging_Brachydios_Icon.png.webp|120px-MHGU-Rajang_Icon.png.webp|120px-MHGU-Rathalos_Icon.png.webp|120px-MHGU-Rathian_Icon.png.webp|120px-MHGU-Redhelm_Arzuros_Icon.png.webp|120px-MHGU-Royal_Ludroth_Icon.png.webp|120px-MHGU-Rustrazor_Ceanataur_Icon.png.webp|120px-MHGU-Savage_Deviljho_Icon.png.webp|120px-MHGU-Seltas_Icon.png.webp|120px-MHGU-Seltas_Queen_Icon.png.webp|120px-MHGU-Seregios_Icon.png.webp|120px-MHGU-Shagaru_Magala_Icon.png.webp|120px-MHGU-Shogun_Ceanataur_Icon.png.webp|120px-MHGU-Silver_Rathalos_Icon.png.webp|120px-MHGU-Silverwind_Nargacuga_Icon.png.webp|120px-MHGU-Snowbaron_Lagombi_Icon.png.webp|120px-MHGU-Soulseer_Mizutsune_Icon.png.webp|120px-MHGU-Stonefist_Hermitaur_Icon.png.webp|120px-MHGU-Teostra_Icon.png.webp|120px-MHGU-Tetsucabra_Icon.png.webp|120px-MHGU-Thunderlord_Zinogre_Icon.png.webp|120px-MHGU-Tigrex_Icon.png.webp|120px-MHGU-Ukanlos_Icon.png.webp|120px-MHGU-Uragaan_Icon.png.webp|120px-MHGU-Valstrax_Icon.png.webp|120px-MHGU-Velocidrome_Icon.png.webp|120px-MHGU-Volvidon_Icon.png.webp|120px-MHGU-White_Fatalis_Icon.png|120px-MHGU-Yian_Garuga_Icon.png.webp|120px-MHGU-Yian_Kut-Ku_Icon.png.webp|120px-MHGU-Zamtrios_Icon.png.webp|120px-MHGU-Zinogre_Icon.png.webp",
+  "monsters/MH3U": "MH3U-Abyssal_Lagiacrus_Icon.png|MH3U-Alatreon_Icon.png|MH3U-Azure_Rathalos_Icon.png|MH3U-Barioth_Icon.png|MH3U-Brachydios_Icon.png|MH3U-Deviljho_Icon.png|MH3U-Dire_Miralis_Icon.png|MH3U-Glacial_Agnaktor_Icon.png|MH3U-Goldbeard_Ceadeus_Icon.png|MH3U-Green_Nargacuga_Icon.png|MH3U-Green_Plesioth_Icon.png|MH3U-Ivory_Lagiacrus_Icon.png|MH3U-Jhen_Mohran_Icon.png|MH3U-Lucent_Nargacuga_Icon.png|MH3U-Nargacuga_Icon.png|MH3U-Plesioth_Icon.png|MH3U-Qurupeco_Icon.png|MH3U-Savage_Deviljho_Icon.png|MH3U-Steel_Uragaan_Icon.png|MH3U-Stygian_Zinogre_Icon.png|MH3U-Zinogre_Icon.png",
   "monsters/MH4U": "MH4U-Basarios_Icon.png|MH4U-Black_Diablos_Icon.png|MH4U-Blue_Yian_Kut-Ku_Icon.png|MH4U-Brachydios_Icon.png|MH4U-Brute_Tigrex_Icon.png|MH4U-Chameleos_Icon.png|MH4U-Deviljho_Icon.png|MH4U-Diablos_Icon.png|MH4U-Gore_Magala_Icon.png|MH4U-Kirin_Icon.png|MH4U-Kushala_Daora_Icon.png|MH4U-Oroshi_Kirin_Icon.png|MH4U-Plum_Daimyo_Hermitaur_Icon.png|MH4U-Rajang_Icon.png|MH4U-Ruby_Basarios_Icon.png|MH4U-Seregios_Icon.png|MH4U-Shagaru_Magala_Icon.png|MH4U-Stygian_Zinogre_Icon.png|MH4U-Teostra_Icon.png|MH4U-Tigrex_Icon.png|MH4U-Velocidrome_Icon.png|MH4U-Yian_Garuga_Icon.png|MH4U-Yian_Kut-Ku_Icon.png|MH4U-Zinogre_Icon.png",
   "monsters/MHP3": "120px-MHP3-Agnaktor_Icon.png.webp|MHP3-Akantor_Icon.png|MHP3-Baleful_Gigginox_Icon.png|MHP3-Barioth_Icon.png|MHP3-Black_Diablos_Icon.png|MHP3-Brute_Tigrex_Icon.png|MHP3-Bulldrome_Icon.png|MHP3-Deviljho_Icon.png|MHP3-Diablos_Icon.png|MHP3-Duramboros_Icon.png|MHP3-Gigginox_Icon.png|MHP3-Glacial_Agnaktor_Icon.png|MHP3-Gold_Rathian_Icon.png|MHP3-Green_Nargacuga_Icon.png|MHP3-Jade_Barroth_Icon.png|MHP3-Jhen_Mohran_Icon.png|MHP3-Nargacuga_Icon.png|MHP3-Nibelsnarf_Icon.png|MHP3-Purple_Ludroth_Icon.png|MHP3-Qurupeco_Icon.png|MHP3-Rathalos_Icon.png|MHP3-Rathian_Icon.png|MHP3-Royal_Ludroth_Icon.png|MHP3-Sand_Barioth_Icon.png|MHP3-Silver_Rathalos_Icon.png|MHP3-Steel_Uragaan_Icon.png|MHP3-Tigrex_Icon.png|MHP3-Ukanlos_Icon.png|MHP3-Zinogre_Icon.png",
   "monsters/MHR": "120px-MHRS-Apex_Diablos_Icon.png.webp|120px-MHRS-Apex_Mizutsune_Icon.png.webp|120px-MHRS-Apex_Rathalos_Icon.png.webp|120px-MHRS-Apex_Rathian_Icon.png.webp|120px-MHRS-Apex_Zinogre_Icon.png.webp|120px-MHRS-Bazelgeuse_Icon.png.webp|120px-MHRS-Chameleos_Icon.png.webp|120px-MHRS-Crimson_Glow_Valstrax_Icon.png.webp|120px-MHRS-Kushala_Daora_Icon.png.webp|120px-MHRS-Magnamalo_Icon.png.webp|120px-MHRS-Mizutsune_Icon.png.webp|120px-MHRS-Narwa_the_Allmother_Icon.png.webp|120px-MHRS-Rajang_Icon.png.webp|120px-MHRS-Rathian_Icon.png.webp|120px-MHRS-Teostra_Icon.png.webp|120px-MHRS-Thunder_Serpent_Narwa_Icon.png.webp|120px-MHRS-Tigrex_Icon.png.webp|120px-MHRS-Wind_Serpent_Ibushi_Icon.png.webp|120px-MHRS-Zinogre_Icon.png.webp",
@@ -6181,6 +6285,10 @@ const GAME_SOURCE = {
     text: "Most runs for this game come from the {link} (Japanese): Guild Quests at level 140, collected until November 2015. New runs can be submitted here.",
     rules: "TA Wiki: solo, no Palicoes, traps, flash bombs, sonic bombs, bombs, relic weapons or Heroics (relic armor is allowed). Monsters must be slain.",
     novid: "= no video (any more) – the run is kept because its time is listed in the record wiki." },
+  MH3U: { name: "MH3G TA records wiki", url: "https://w.atwiki.jp/mh3gta/",
+    text: "Runs for this game come from the {link} (Japanese): G Rank and event quests of the 3DS and Wii U versions. New runs can be submitted here.",
+    rules: "TA Wiki: solo, no large barrel bombs, flash bombs, traps or Heroics. The MH3G TA wiki itself allows these items, so only runs marked there as done without them count as TA Wiki – all others are in Freestyle.",
+    novid: "= no video (any more) – the run is kept because its time is listed in the record wiki." },
   MHP3rd: { name: "MHP3 TA records wiki", url: "https://w.atwiki.jp/mhp3rdta/pages/11.html",
     text: "Runs for this game come from the {link} (Japanese). The game was only released in Japan, so the English quest names are unofficial translations.",
     rules: "TA Wiki: solo, no traps, flash bombs, smoke bombs, sonic bombs, large barrel bombs, throwing knives, ship weapons, Palicoes or Heroics.",
@@ -6194,13 +6302,13 @@ const GAME_SOURCE = {
     novid: "= the video was deleted or set to private – the run is kept from the record archive." },
 };
 /* who collected the runs of a game (shown under its logo) */
-const GAME_CREDIT = { MHW: "ShinSeiKen", MHWI: "String", MHGU: "Jeck95", MH4U: "MH4G TA wiki", MHP3rd: "MHP3 TA wiki", MHFU: "MHP2G TA wiki" };
+const GAME_CREDIT = { MHW: "ShinSeiKen", MHWI: "String", MHGU: "Jeck95", MH4U: "MH4G TA wiki", MH3U: "MH3G TA wiki", MHP3rd: "MHP3 TA wiki", MHFU: "MHP2G TA wiki" };
 /* name colour per game (matches the logo): World gold, Iceborne icy light blue, MHGU violet, MHFU green – with a soft glow */
-const GAME_CREDIT_COLOR = { MHW: "#f0d28a", MHWI: "#c8eeff", MHGU: "#d2b3ff", MH4U: "#f0bd62", MHP3rd: "#fcc532", MHFU: "#5fcf7a" };
+const GAME_CREDIT_COLOR = { MHW: "#f0d28a", MHWI: "#c8eeff", MHGU: "#d2b3ff", MH4U: "#f0bd62", MH3U: "#8ccbff", MHP3rd: "#fcc532", MHFU: "#5fcf7a" };
 /* light (beige) theme: darker versions of the same colours, so the name stays readable */
-const GAME_CREDIT_COLOR_LIGHT = { MHW: "#8a5a00", MHWI: "#1d6a94", MHGU: "#6a3cb0", MH4U: "#7d4a08", MHP3rd: "#8c2513", MHFU: "#1d7633" };
+const GAME_CREDIT_COLOR_LIGHT = { MHW: "#8a5a00", MHWI: "#1d6a94", MHGU: "#6a3cb0", MH4U: "#7d4a08", MH3U: "#0d4a94", MHP3rd: "#8c2513", MHFU: "#1d7633" };
 /* glow around the name inside the logo: white on the yellow MHFU logo, otherwise the name colour */
-const GAME_CREDIT_GLOW = { MH4U: "#a8650f", MHP3rd: "#b6351e", MHFU: "#ffffff" };
+const GAME_CREDIT_GLOW = { MH4U: "#a8650f", MH3U: "#1769c4", MHP3rd: "#b6351e", MHFU: "#ffffff" };
 const creditStyle = g => `--cc:${GAME_CREDIT_COLOR[g] || "var(--gold)"};--cl:${GAME_CREDIT_COLOR_LIGHT[g] || "var(--gold)"};--cg:${GAME_CREDIT_GLOW[g] || GAME_CREDIT_COLOR[g] || "var(--gold)"}`;
 /* socials of the collectors – shown in a line below the game tabs; Discord names are plain text (no link) */
 const GAME_CREDIT_LINKS = {
@@ -6208,6 +6316,7 @@ const GAME_CREDIT_LINKS = {
   MHWI: [{ label: "Discord", text: "String#8918" }],
   MHGU: [{ label: "Discord", text: "Jeck95#4374" }, { label: "Reddit", url: "https://www.reddit.com/user/jeck95" }],
   MH4U: [{ label: "atwiki", url: "https://w.atwiki.jp/mh4gta/" }],
+  MH3U: [{ label: "atwiki", url: "https://w.atwiki.jp/mh3gta/" }, { label: "X", url: "https://x.com/MH3G_TA" }],
   MHP3rd: [{ label: "atwiki", url: "https://w.atwiki.jp/mhp3rdta/" }, { label: "X", url: "https://x.com/MHP3TA_wiki" }],
   MHFU: [{ label: "atwiki", url: "https://w.atwiki.jp/mhp2gta/" }],
 };
@@ -6440,6 +6549,7 @@ function syncControls() {
   document.querySelectorAll("#wsModeSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.wsmode === state.wsMode));
   document.getElementById("wsModeSeg").hidden = !ws;
   document.getElementById("wsRunsSeg").hidden = !ws;
+  document.getElementById("wsRuleSeg").hidden = !ws;
   document.getElementById("wsDispSeg").hidden = !ws;
   document.querySelectorAll("#wsDispSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.wsdisp === state.wsDisp));
   // Extreme needs Heroics: not in open betas (no Heroics skill) and not for games without Heroics data
@@ -6450,6 +6560,14 @@ function syncControls() {
     if (b.dataset.wsruns === "hero") { b.disabled = extremeOff; b.title = extremeOff ? tr("No Heroics data for this game") : ""; }
   });
   document.getElementById("wsRunsDesc").textContent = tr(WS_RUNS_DESC[state.wsRuns]);
+  const wsCat = state.wsRuns === "hero" ? "hero" : wsRule();
+  document.querySelectorAll("#wsRuleSeg button").forEach(b => {
+    const k = b.dataset.wsrule;
+    b.setAttribute("aria-pressed", String(k === wsCat));
+    b.disabled = k === "ta" ? !wsTaOk() : k === "hero" && extremeOff;
+    b.title = !b.disabled ? tr(WS_RULE_DESC[k]) : tr(k === "ta" ? "This game has no TA Wiki category" : "No Heroics data for this game");
+  });
+  document.getElementById("wsRuleDesc").textContent = tr(WS_RULE_DESC[wsCat]);
   if (!ws) { const ww = document.getElementById("wsWarn"); ww.hidden = true; ww.classList.remove("ext"); ww.innerHTML = ""; }
   document.getElementById("trimCtl").hidden = !ws;
   const trimLock = state.wsRuns === "hero";   // Extreme: always 0 %, the slider is locked
@@ -6513,6 +6631,12 @@ onSeg("styleSeg",  d => { state.style = d.style; });
 onSeg("metricSeg", d => { state.metric = d.metric; });
 onSeg("sortSeg",   d => { state.sort = d.sort; });
 onSeg("wsModeSeg", d => { state.wsMode = d.wsmode; state.wsCol = null; state.wsAuto = false; });
+// Freestyle / TA rules only / Heroics only; Heroics only = "Extreme", the other two go back to "Realistic"
+onSeg("wsRuleSeg", d => {
+  if (d.wsrule === "hero") { state.wsRuns = "hero"; state.wsHero = "only"; return; }
+  state.wsRule = d.wsrule;
+  if (state.wsRuns === "hero") { state.wsRuns = "top3"; state.wsHero = "no"; }
+});
 onSeg("wsRunsSeg", d => { state.wsRuns = d.wsruns; state.wsHero = d.wsruns === "hero" ? "only" : "no"; });
 onSeg("wsDispSeg", d => { state.wsDisp = d.wsdisp; });
 document.getElementById("trimRange").addEventListener("input", e => { state.trim = Number(e.target.value); render(); });
@@ -6521,7 +6645,7 @@ document.getElementById("trimRange").addEventListener("input", e => { state.trim
 /* Weapon Strength default comparison: OBT for beta games, By title otherwise (starts with the selected game) */
 function wsDefault() { return /\u03b2/.test(state.game) ? "obt" : "titles"; }
 /* colours of the selected game; betas use those of their main game */
-const GAME_COLORS = new Set(["MHWs", "MHWA", "MHRS", "MHR", "MHWI", "MHW", "MHGU", "MH4U", "MHP3rd", "MHFU"]);
+const GAME_COLORS = new Set(["MHWs", "MHWA", "MHRS", "MHR", "MHWI", "MHW", "MHGU", "MH4U", "MH3U", "MHP3rd", "MHFU"]);
 function paintGame() {
   const g = String(state.game || "").replace("\u03b2", "");
   if (GAME_COLORS.has(g)) document.documentElement.dataset.game = g; else delete document.documentElement.dataset.game;
@@ -6740,7 +6864,7 @@ function renderQuestView() {
 
   const board = weaponBoard(q);
   const hints = [];
-  if (q.hint) hints.push(q.hint);
+  if (q.hint) hints.push(tr(q.hint));
   if (runsOf(q, true).length && !board.total) hints.push(tr(OLD_CATS[state.game] ? "No runs in this category yet." : state.hero === "only" ? "This quest has no Heroics runs." : "Every run on this quest uses Heroics."));
   // with a No Heroics marker the note shows only that one short line (no DPS / ratio explanation)
   const nhNote = heroMode() === "all" && board.order.some(k => board.lists[k][0]?.heroics && board.lists[k].some(x => !x.heroics));
@@ -7439,6 +7563,7 @@ const desktop = window.matchMedia("(min-width: 821px)");
    floor(n·2X) runs are removed, rounded down to an even number, half at each end) – with few runs per weapon, single extreme times would distort the average.
    A run belongs to the newest counted title update (Updates tab, Zählt = Ja) released on or before its upload date. */
 let wsCache = null, wsCacheBy = {};
+const FEW1 = "Only 1 quest counts here – this ranking is not very meaningful yet.";
 const WS_FEW = 3;   // cells with fewer runs are faded
 /* optional: number of different speedrunners per weapon in a Weapon Strength column –
    every run ever submitted counts (leaderboard + archive), same Heroics / ruleset filter as the chart */
@@ -7469,8 +7594,8 @@ function wsRunnersEver(sel, byGame) {
   return out.size;
 }
 function wsBase() {
-  const hero = heroMode();
-  wsCache = wsCacheBy[hero];
+  const hero = heroMode(), ck = hero + "|" + wsRule();
+  wsCache = wsCacheBy[ck];
   if (wsCache && wsCache.runs === state.runs && wsCache.updates === state.updates) return wsCache;
   const runs = state.runs.filter(heroOk);   // reference and runs from the same Heroics selection
   const best = new Map();
@@ -7494,9 +7619,10 @@ function wsBase() {
     else if ((byGame[r.game] || []).length === 1) upd = byGame[r.game][0].label;
     return { r, ratio, upd };
   }).filter(x => x.ratio);
-  return (wsCache = wsCacheBy[hero] = { runs: state.runs, updates: state.updates, hero, items, byGame });
+  return (wsCache = wsCacheBy[ck] = { runs: state.runs, updates: state.updates, hero, items, byGame });
 }
 /* short description under the three mode buttons */
+const WS_RULE_DESC = { free: "TA Wiki and Freestyle runs together, without Heroics.", ta: "Only TA Wiki runs. Only the older games have this category.", hero: "Only runs with Heroics." };
 const WS_RUNS_DESC = { top3: "Top 3 No Heroics runs per weapon.", best: "Fastest No Heroics run per weapon.", hero: "Fastest Heroics run per weapon." };
 /* "Realistic" / "Best" / "Extreme": per quest and weapon keep only the n fastest runs (several runs of the same runner allowed) */
 function limitRuns(list, n) {
@@ -7958,7 +8084,7 @@ function renderStrengthView() {
       pick: x => x.r.game === state.game && x.upd === u.label }));
   } else {
     const obt = state.wsMode === "obt";
-    cols = [...state.games].reverse().filter(g => /β/.test(g) === obt).map(g => ({ key: g, label: g, sub: gname(g) !== g ? gname(g).replace(/^Monster Hunter:? /, "").replace(/^モンスターハンター[：:]?\s*/, "") : "", title: gname(g), pick: x => x.r.game === g }));
+    cols = [...state.games].reverse().filter(g => /β/.test(g) === obt && (state.wsRuns === "hero" || wsRule() === "free" || OLD_CATS[g])).map(g => ({ key: g, label: g, sub: gname(g) !== g ? gname(g).replace(/^Monster Hunter:? /, "").replace(/^モンスターハンター[：:]?\s*/, "") : "", title: gname(g), pick: x => x.r.game === g }));
   }
   const noHeroSkill = state.wsMode === "obt" || (byUpdate && heroUntracked(state.game) === "beta");   // betas have no Heroics skill
   title.innerHTML = byUpdate
@@ -8073,12 +8199,13 @@ function renderStrengthView() {
     ? tr("<b>Realistic</b> – up to 3 runs per quest and weapon, so more runs are used")
     : extreme ? tr("<b>Extreme</b> – only the fastest Heroics run per quest and weapon")
     : tr("<b>Best</b> – only the fastest run per quest and weapon")];
-  if (!extreme && OLD_CATS[byUpdate ? state.game : sel.key]) fl.push(tr("<b>TA Wiki runs only</b> – Freestyle, Heroics and unverified runs are not counted"));
+  if (!extreme && OLD_CATS[byUpdate ? state.game : sel.key]) fl.push(tr(wsRule() === "ta" ? "<b>TA rules only</b> – Freestyle, Heroics and unverified runs are not counted"
+    : "<b>Freestyle</b> – TA Wiki and Freestyle runs together. Heroics and unverified runs are not counted"));
   else if (!noHeroSkill) fl.push(extreme ? tr("<b>Heroics only</b> – values are not comparable with Realistic / Best")
     : tr("<b>No Heroics</b> – Heroics runs are ignored (they distort the results and are not realistic)"));
   const wsGame = byUpdate ? state.game : sel.key, nWeap = gameWeapons(wsGame).length;   // 14, MHFU 11, MHGU 15
   if (state.wsMinW > 1) fl.push(tr("<b>Quality {n}/{t}</b> – only quests where at least {n} weapons have a run", { n: state.wsMinW, t: nWeap }));
-  if (disp !== "tier" && wsRunnersOn) fl.push(`<img class="rn-ico" src="${UI_DIR}runners.png" alt="" onerror="this.replaceWith('👤 ')">` + tr(GAME_RULES[wsGame] ? "<b>Runners</b> – different speedrunners with a TA run for this weapon in Jeck95's archive. Only runs of this archive count – the real number of players who uploaded time attack videos is far higher."
+  if (disp !== "tier" && wsRunnersOn) fl.push(`<img class="rn-ico" src="${UI_DIR}runners.png" alt="" onerror="this.replaceWith('👤 ')">` + tr(GAME_RULES[wsGame] ? "<b>Runners</b> – different speedrunners with a run for this weapon in Jeck95's archive. Only runs of this archive count – the real number of players who uploaded time attack videos is far higher."
     : "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher."));
   fl.push(extreme ? tr("<b>Ignore extremes off</b> – Extreme uses the fastest runs as they are") : state.trim ? tr("<b>Ignore extremes {p} %</b> – outliers at the top and bottom are left out", { p: state.trim }) : tr("<b>Ignore extremes off</b> – every value counts"));
   // tier list: standard score – the formula is always shown (also in the saved image)
@@ -8107,6 +8234,7 @@ function renderStrengthView() {
     `<span class="qq-track">${wsCurve(colAll[sel.key])}<input type="range" id="wsQQ" min="4" max="14" step="1" value="${state.wsMinW}"><i class="qq-mark" title="${esc(tr("Recommended: 10"))}"><b>10</b></i></span>` +
     `<span class="qq-side ${acc.cls}" title="${accTitle}"><strong>${Math.round(colAcc[sel.key] * 100)} %</strong><small>${tr(acc.label)}</small><span class="qq-l">${tr("Quality")}</span></span>` +
     `<small class="qq-v" id="wsQQv">${qqLabel(state.wsMinW, colQ[sel.key])}</small>` +
+    (colQ[sel.key] === 1 ? `<small class="qq-few">⚠ ${tr(FEW1)}</small>` : "") +
     `<small class="qq-rec"><b>${tr("Recommended setting: at least 10 weapons per quest")}</b><br>${tr("Quests with runs of fewer weapons are weighted lower.")}</small>` +
     `<span class="qq-info"><span class="qi"><strong><img src="${UI_DIR}runners.png" alt="" onerror="this.remove()">${fmtNum(wsRunnersEver(sel, base.byGame))}</strong><small>${tr("runners who ever made it into a top 3 (incl. archive)")}</small></span>` +
     (bal ? `<span class="qi"><strong class="bal${bal.lv}">${(w => w.charAt(0).toUpperCase() + w.slice(1))(tr(bal.word))}</strong><small>${balWhy ? tr(balWhy) : `${tr("Balance")} ×${bal.q.toFixed(2)}`}</small></span>` : "") + `</span></label>`;
@@ -8141,7 +8269,7 @@ function renderStrengthView() {
   chartEl.querySelectorAll(".ws-cols button").forEach(b => b.onclick = () => { state.wsCol = b.dataset.col; render(); });
 
   chartEl.querySelectorAll(".shot-btn[data-shot]").forEach(b => b.onclick = () => tierShot(b.dataset.shot === "share", b,
-    (byUpdate ? gname(state.game) + " · " + sel.label : gname(sel.key)) + " · " + tr({ top3: "Realistic", best: "Best", hero: "Extreme" }[state.wsRuns]),
+    (byUpdate ? gname(state.game) + " · " + sel.label : gname(sel.key)) + " · " + tr({ top3: "Realistic", best: "Best", hero: "Extreme" }[state.wsRuns]) + (!extreme && wsRule() === "ta" ? " · " + tr("TA rules only") : ""),
     disp === "tier" ? "Weapon tier list" : "Weapon ranking",
     // logo in the image: game of the column + its label (title update / "All versions" / "OBT")
     byUpdate ? { game: state.game, tag: /β/.test(state.game) ? "OBT" : sel.label }
@@ -8203,6 +8331,10 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V284", when: "25.12.2026 16:26", items: [
+    "New game: Monster Hunter 3 Ultimate – 27 quests and 104 solo runs from the MH3G TA records wiki (linked below the game tabs). 24 runs marked there as done without bombs, flash bombs and traps are in TA Wiki, the other 80 in Freestyle.",
+    "Weapon Strength: new buttons “Freestyle”, “TA rules only” and “Heroics only”. Freestyle is the default and counts TA Wiki and Freestyle runs of the older games together (before: TA Wiki runs only).",
+    "“Heroics only” belongs to “Extreme”: choosing one switches the other on too." ] },
   { v: "V283", when: "25.12.2026 15:39", items: [
     "Games before the 5th generation (MHGU, MH4U, MHP3rd, MHFU) now have the same categories, each with its own top 3: TA Wiki, Freestyle and Heroics. MHGU keeps “Unverified” for runs that have not been checked yet. The former Non-TA runs are now in Freestyle.",
     "Runs for all older games can now be submitted and reported, MHGU included. The form asks for the category, in MHGU also for the hunter style.",
@@ -8954,6 +9086,7 @@ const RELEASES = [
   { ver: "4.8", from: 281, title: "New game: Monster Hunter 4 Ultimate" },
   { ver: "4.8.1", from: 282, title: "Sharper game logos" },
   { ver: "4.9", from: 283, title: "TA Wiki, Freestyle and Heroics for older games" },
+  { ver: "4.10", from: 284, title: "New game: Monster Hunter 3 Ultimate & Freestyle in Weapon Strength" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
