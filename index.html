@@ -2811,6 +2811,8 @@ const JA = {
   "“New” mark on weapons": "武器にも「新着」マーク",
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter 4 Ultimate": "新作追加：モンスターハンター4G",
+  "Most runs for this game come from the spreadsheet {link}, updated until June 2022. New runs can be submitted here.": "このゲームの記録の多くはスプレッドシート「{link}」（2022年6月まで更新）を基にしています。新しい記録はここから投稿できます。",
+  "Credits for Rise, Sunbreak and Wilds": "Rise・Sunbreak・Wildsの記録収集者を表記",
   "New game: Monster Hunter 3 Ultimate & Freestyle in Weapon Strength": "新作追加：MH3G、武器の強さにフリースタイル",
   "Monster Hunter 3 Ultimate": "モンスターハンター3（トライ）G",
   "MH3G TA records wiki": "MH3GTAwiki",
@@ -3324,6 +3326,8 @@ const KO = {
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter 4 Ultimate": "새 게임: 몬스터 헌터 4G",
+  "Most runs for this game come from the spreadsheet {link}, updated until June 2022. New runs can be submitted here.": "이 게임의 기록은 대부분 스프레드시트 {link}(2022년 6월까지 갱신)에서 가져왔습니다. 새 기록은 여기에서 제출할 수 있습니다.",
+  "Credits for Rise, Sunbreak and Wilds": "라이즈·선브레이크·와일즈 기록 수집자 표기",
   "New game: Monster Hunter 3 Ultimate & Freestyle in Weapon Strength": "새 게임: MH3G, 무기 강도에 프리스타일",
   "Monster Hunter 3 Ultimate": "몬스터 헌터 트라이 G",
   "MH3G TA records wiki": "MH3G TA 기록 위키",
@@ -3991,6 +3995,8 @@ const ZH = {
   "“New” mark on weapons": "武器也有「新紀錄」標記",
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter 4 Ultimate": "新遊戲：魔物獵人 4G",
+  "Most runs for this game come from the spreadsheet {link}, updated until June 2022. New runs can be submitted here.": "本作多數紀錄來自試算表 {link}（更新至 2022 年 6 月）。新紀錄可在此提交。",
+  "Credits for Rise, Sunbreak and Wilds": "新增崛起、破曉與荒野的紀錄收集者",
   "New game: Monster Hunter 3 Ultimate & Freestyle in Weapon Strength": "新遊戲：MH3G，武器強度加入自由式",
   "Monster Hunter 3 Ultimate": "魔物獵人 3G",
   "MH3G TA records wiki": "MH3G TA 紀錄 Wiki",
@@ -4676,6 +4682,8 @@ const DE = {
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter 4 Ultimate": "Neues Spiel: Monster Hunter 4 Ultimate",
+  "Most runs for this game come from the spreadsheet {link}, updated until June 2022. New runs can be submitted here.": "Die meisten Runs dieses Spiels stammen aus der Tabelle {link} (Stand: Juni 2022). Neue Runs kannst du hier einreichen.",
+  "Credits for Rise, Sunbreak and Wilds": "Nennung der Mitwirkenden bei Rise, Sunbreak und Wilds",
   "New game: Monster Hunter 3 Ultimate & Freestyle in Weapon Strength": "Neues Spiel: Monster Hunter 3 Ultimate und Freestyle in der Waffenstärke",
   "Monster Hunter 3 Ultimate": "Monster Hunter 3 Ultimate",
   "MH3G TA records wiki": "MH3G-TA-Rekord-Wiki",
@@ -6281,6 +6289,8 @@ function videoLink(r, cls, txt, what) {
 const FREE_RULE = "Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.";
 const HERO_RULE = "Heroics: all runs with Heroics share one list, no matter which items were used.";
 const GAME_SOURCE = {
+  MHR: { name: "MH Rise Speedrun Weapon Tier List - Leaderboards", url: "https://docs.google.com/spreadsheets/d/1KwvlgujvFoTRoG8ONzDdhZbjslZml1x5DZFZ9CXb1jo/edit?gid=1388747818#gid=1388747818",
+    text: "Most runs for this game come from the spreadsheet {link}, updated until June 2022. New runs can be submitted here." },
   MH4U: { name: "MH4G TA records wiki", url: "https://w.atwiki.jp/mh4gta/pages/27.html",
     text: "Most runs for this game come from the {link} (Japanese): Guild Quests at level 140, collected until November 2015. New runs can be submitted here.",
     rules: "TA Wiki: solo, no Palicoes, traps, flash bombs, sonic bombs, bombs, relic weapons or Heroics (relic armor is allowed). Monsters must be slain.",
@@ -6302,16 +6312,22 @@ const GAME_SOURCE = {
     novid: "= the video was deleted or set to private – the run is kept from the record archive." },
 };
 /* who collected the runs of a game (shown under its logo) */
-const GAME_CREDIT = { MHW: "ShinSeiKen", MHWI: "String", MHGU: "Jeck95", MH4U: "MH4G TA wiki", MH3U: "MH3G TA wiki", MHP3rd: "MHP3 TA wiki", MHFU: "MHP2G TA wiki" };
+const GAME_CREDIT = { MHRS: "ほっとくりん & Fox", MHR: "Mira, Team Kaixaerla & Fox", MHW: "ShinSeiKen", MHWI: "String", MHGU: "Jeck95", MH4U: "MH4G TA wiki", MH3U: "MH3G TA wiki", MHP3rd: "MHP3 TA wiki", MHFU: "MHP2G TA wiki" };
+/* shorter name for the small line inside the logo */
+const GAME_CREDIT_SHORT = { MHRS: "ほっとくりん & Fox", MHR: "Mira, KXRLA & Fox" };
+/* only written into the logo – "collected by Fox Invictus" is already in the header */
+const GAME_CREDIT_LOGO = { MHWs: "Fox Invictus" };
 /* name colour per game (matches the logo): World gold, Iceborne icy light blue, MHGU violet, MHFU green – with a soft glow */
-const GAME_CREDIT_COLOR = { MHW: "#f0d28a", MHWI: "#c8eeff", MHGU: "#d2b3ff", MH4U: "#f0bd62", MH3U: "#8ccbff", MHP3rd: "#fcc532", MHFU: "#5fcf7a" };
+const GAME_CREDIT_COLOR = { MHWs: "#ecd9a0", MHRS: "#ffb596", MHR: "#b9cbff", MHW: "#f0d28a", MHWI: "#c8eeff", MHGU: "#d2b3ff", MH4U: "#f0bd62", MH3U: "#8ccbff", MHP3rd: "#fcc532", MHFU: "#5fcf7a" };
 /* light (beige) theme: darker versions of the same colours, so the name stays readable */
-const GAME_CREDIT_COLOR_LIGHT = { MHW: "#8a5a00", MHWI: "#1d6a94", MHGU: "#6a3cb0", MH4U: "#7d4a08", MH3U: "#0d4a94", MHP3rd: "#8c2513", MHFU: "#1d7633" };
+const GAME_CREDIT_COLOR_LIGHT = { MHWs: "#7a5a12", MHRS: "#a3321a", MHR: "#2e4f9e", MHW: "#8a5a00", MHWI: "#1d6a94", MHGU: "#6a3cb0", MH4U: "#7d4a08", MH3U: "#0d4a94", MHP3rd: "#8c2513", MHFU: "#1d7633" };
 /* glow around the name inside the logo: white on the yellow MHFU logo, otherwise the name colour */
-const GAME_CREDIT_GLOW = { MH4U: "#a8650f", MH3U: "#1769c4", MHP3rd: "#b6351e", MHFU: "#ffffff" };
+const GAME_CREDIT_GLOW = { MHRS: "#a3321a", MHR: "#24418a", MH4U: "#a8650f", MH3U: "#1769c4", MHP3rd: "#b6351e", MHFU: "#ffffff" };
 const creditStyle = g => `--cc:${GAME_CREDIT_COLOR[g] || "var(--gold)"};--cl:${GAME_CREDIT_COLOR_LIGHT[g] || "var(--gold)"};--cg:${GAME_CREDIT_GLOW[g] || GAME_CREDIT_COLOR[g] || "var(--gold)"}`;
 /* socials of the collectors – shown in a line below the game tabs; Discord names are plain text (no link) */
 const GAME_CREDIT_LINKS = {
+  MHRS: [{ label: "ほっとくりん (X)", url: "https://x.com/blob_cozy" }],
+  MHR:  [{ label: "Mira (X)", url: "https://x.com/MhriseT" }],
   MHW:  [{ label: "X", url: "https://x.com/ShinSeiKenX" }],
   MHWI: [{ label: "Discord", text: "String#8918" }],
   MHGU: [{ label: "Discord", text: "Jeck95#4374" }, { label: "Reddit", url: "https://www.reddit.com/user/jeck95" }],
@@ -6346,7 +6362,7 @@ function selectGame(game, wantedQuest) {
     // phones: betas are small chips with their short code ("MHWAβ"); the full name is shown below the tiles
     const shortBeta = /\u03b2/.test(g) ? g : "";
     // who collected the runs: written into the logo itself (bottom edge), so the tile keeps its size
-    const cred = GAME_CREDIT[g] ? `<span class="gcred" style="${creditStyle(g)}">${esc(tr("by {n}", { n: GAME_CREDIT[g] }))}</span>` : "";
+    const cred = GAME_CREDIT[g] || GAME_CREDIT_LOGO[g] ? `<span class="gcred" style="${creditStyle(g)}">${esc(GAME_CREDIT_SHORT[g] || tr("by {n}", { n: GAME_CREDIT[g] || GAME_CREDIT_LOGO[g] }))}</span>` : "";
     b.innerHTML = gameLogo(g).replace(/<\/span>$/, cred + "</span>") + (shortBeta ? `<span class="gbn">${esc(shortBeta)}</span>` : "") + `<span class="gtxt">${esc(g)}${full && g === game ? `<small>${esc(full)}</small>` : ""}</span>` +
       `<span class="gstat">${trn(nq, "{n} quest", "{n} quests")} · ${trn(nr, "{n} run", "{n} runs", { n: fmtNum(nr) })}</span>`;
     b.title = (full || g) + (/\u03b2/.test(g) ? tr(" (open beta test)") : "");
@@ -8331,6 +8347,10 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V286", when: "25.12.2026 16:58", items: [
+    "Sunbreak: the runs were collected together by ほっとくりん and Fox – named in the logo and below the game tabs. The Wilds logo now names Fox Invictus." ] },
+  { v: "V285", when: "25.12.2026 16:56", items: [
+    "Monster Hunter Rise: the runs were collected together by Mira, Team Kaixaerla and Fox – now named in the logo and below the game tabs, with a link to their spreadsheet." ] },
   { v: "V284", when: "25.12.2026 16:26", items: [
     "New game: Monster Hunter 3 Ultimate – 27 quests and 104 solo runs from the MH3G TA records wiki (linked below the game tabs). 24 runs marked there as done without bombs, flash bombs and traps are in TA Wiki, the other 80 in Freestyle.",
     "Weapon Strength: new buttons “Freestyle”, “TA rules only” and “Heroics only”. Freestyle is the default and counts TA Wiki and Freestyle runs of the older games together (before: TA Wiki runs only).",
@@ -9087,6 +9107,7 @@ const RELEASES = [
   { ver: "4.8.1", from: 282, title: "Sharper game logos" },
   { ver: "4.9", from: 283, title: "TA Wiki, Freestyle and Heroics for older games" },
   { ver: "4.10", from: 284, title: "New game: Monster Hunter 3 Ultimate & Freestyle in Weapon Strength" },
+  { ver: "4.10.1", from: 285, title: "Credits for Rise, Sunbreak and Wilds" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
@@ -9350,7 +9371,7 @@ function issueGames() {
   const base = g => (state.titleUpdates || []).find(t => t.game === g && /^base$/i.test(t.label))?.date || "";
   const wilds = base("MHWs");
   return state.games.filter(g => {
-    if (GAME_SOURCE[g]) return true;   // games from an outside record list (MHFU) can be reported too
+    if (OLD_CATS[g]) return true;   // games from an outside record list (MHFU) can be reported too
     if (!wilds) return /^MHWs/.test(g);
     const d = base(String(g).replace(/β/g, ""));
     // a beta of a game that isn't out yet (no "Base" date, e.g. MHWAβ) is newer than Wilds as well
