@@ -7374,15 +7374,24 @@ function linkRunners() {
   }
   // a channel with runs under more than 3 names shows runs of several people: there the name decides
   const own = c => names.has(c) && names.get(c).size <= 3;
+  // the record wikis use one name per runner: same name in the same wiki game = same person, even with several channels
+  // (many moved from Niconico to YouTube) → these channels count as one
+  const root = new Map(), find = c => { while (root.has(c)) c = root.get(c); return c; }, wiki = new Map();
+  for (const r of state.runs) if (ok(r) && own(r.cid) && /^atwiki/i.test(r.source || "")) {
+    const k = r.game + "|" + runName(r);
+    if (!wiki.has(k)) { wiki.set(k, r.cid); continue; }
+    const a = find(wiki.get(k)), b = find(r.cid);
+    if (a !== b) root.set(b, a);
+  }
   for (const r of state.runs) if (ok(r) && own(r.cid)) {
     if (!byName.has(runName(r))) byName.set(runName(r), new Set());
-    byName.get(runName(r)).add(r.cid);
+    byName.get(runName(r)).add(find(r.cid));
   }
   CHAN.name = new Map(); CHAN.link = new Map();
   const newest = new Map(), nl = new Map();
   for (const r of state.runs) {
     const n = runName(r), b = byName.get(n);
-    r.rk = !ok(r) ? n : own(r.cid) ? r.cid : b && b.size === 1 ? [...b][0] : n;
+    r.rk = !ok(r) ? n : own(r.cid) ? find(r.cid) : b && b.size === 1 ? [...b][0] : n;
     if (!r.rk || !ok(r)) continue;
     const d = r.date || "";
     if (!newest.has(r.rk) || d > newest.get(r.rk)) { newest.set(r.rk, d); CHAN.name.set(r.rk, r); }
@@ -8769,6 +8778,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V291", when: "25.12.2026 21:52", items: [
+    "Hall of Fame: runners of the record wikis with a Niconico and a YouTube channel are counted as one runner again." ] },
   { v: "V290", when: "25.12.2026 21:46", items: [
     "Hall of Fame: the icon next to a runner opens the channel (YouTube, Niconico, X; Bilibili: the newest video).",
     "Runners are now recognised by their channel instead of their name: two runners with the same name are separated, one runner with several names is counted as one." ] },
@@ -9545,6 +9556,7 @@ const RELEASES = [
   { ver: "4.11", from: 288, title: "Source of every run" },
   { ver: "4.12", from: 289, title: "Hall of Fame across all games" },
   { ver: "4.13", from: 290, title: "Hall of Fame: links to the runners" },
+  { ver: "4.13.1", from: 291, title: "Hall of Fame: runners with two channels" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
