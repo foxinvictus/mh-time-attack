@@ -963,6 +963,8 @@
   .rep-item .rep-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-weight: 700; }
   .rep-item .rep-prob { color: var(--gold); }
   .rep-item .rep-note { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .rep-item .rep-fox { padding-top: 7px; border-top: 1px solid var(--ink-3); }
+  .rep-item .rep-fox b { color: var(--gold); }
   .rep-item .rep-note.none { color: var(--muted); font-style: italic; }
   .t3-freshnote { margin: 8px 2px 0; font-size: 14px; color: var(--muted); }
   .t3-shot .t3-freshnote { margin-top: 8px; }
@@ -2920,6 +2922,7 @@ const JA = {
   "“New” mark on weapons": "武器にも「新着」マーク",
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter 4 Ultimate": "新作追加：モンスターハンター4G",
+  "Comment by Fox": "Foxのコメント",
   "Archive": "アーカイブ",
   "Search runs outside the top 3": "トップ3以外の記録を検索",
   "Experimental": "試験運用",
@@ -3512,6 +3515,7 @@ const KO = {
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter 4 Ultimate": "새 게임: 몬스터 헌터 4G",
+  "Comment by Fox": "Fox의 코멘트",
   "Archive": "아카이브",
   "Search runs outside the top 3": "톱 3 밖의 기록 검색",
   "Experimental": "실험 기능",
@@ -4258,6 +4262,7 @@ const ZH = {
   "“New” mark on weapons": "武器也有「新紀錄」標記",
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter 4 Ultimate": "新遊戲：魔物獵人 4G",
+  "Comment by Fox": "Fox 的留言",
   "Archive": "封存",
   "Search runs outside the top 3": "搜尋前三名以外的紀錄",
   "Experimental": "實驗功能",
@@ -5022,6 +5027,7 @@ const DE = {
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter 4 Ultimate": "Neues Spiel: Monster Hunter 4 Ultimate",
+  "Comment by Fox": "Kommentar von Fox",
   "Archive": "Archiv",
   "Search runs outside the top 3": "Runs außerhalb der Top 3 suchen",
   "Experimental": "Experimentell",
@@ -9108,6 +9114,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V296", when: "27.12.2026 17:43", items: [
+    "Open reports (⚠️): my comment is now shown below the report while I am still checking it. The window is now fully translated." ] },
   { v: "V295", when: "27.12.2026 17:30", items: [
     "The Archive tab is now part of the Leaderboards instead of the Community." ] },
   { v: "V294", when: "27.12.2026 17:12", items: [
@@ -9900,6 +9908,7 @@ const RELEASES = [
   { ver: "4.13.3", from: 293, title: "Source: channel check" },
   { ver: "4.14", from: 294, title: "Archive search (experimental)" },
   { ver: "4.14.1", from: 295, title: "Archive moved to the Leaderboards" },
+  { ver: "4.14.2", from: 296, title: "Comments on open reports" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
@@ -10004,7 +10013,10 @@ function openReports(key) {
   const label = k => (ISSUE_PROBLEMS.find(p => p[0] === k) || ISSUE_PROBLEMS[ISSUE_PROBLEMS.length - 1])[1];
   document.getElementById("repList").innerHTML = list.map(x =>
     `<div class="rep-item"><div class="rep-meta"><span>${esc(x.d ? fmtDate(x.d) : "")}</span><span class="rep-prob">${esc(tr(label(x.p)))}</span></div>` +
-    (x.n ? `<p class="rep-note">${esc(x.n)}</p>` : `<p class="rep-note none">${esc(tr("No note"))}</p>`) + `</div>`).join("");
+    (x.n ? `<p class="rep-note">${esc(x.n)}</p>` : `<p class="rep-note none">${esc(tr("No note"))}</p>`) +
+    (x.c ? `<p class="rep-note rep-fox"><b>${esc(tr("Comment by Fox"))}:</b> ${esc(x.c).replace(/https?:\/\/(?:(?!&quot;|&lt;|&gt;|&#39;)[^\s])+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`)}</p>` : "") + `</div>`).join("");
+  document.querySelector("#repTitle > span:last-child").textContent = tr("Reported run");
+  document.querySelector("#repDlg .rep-lead").textContent = tr("This run has been reported and is waiting to be checked. The mark disappears once the report has been handled.");
   const dlg = document.getElementById("repDlg");
   dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
 }
