@@ -1679,6 +1679,62 @@
   /* posts archive */
   body[data-view="posts"] main { grid-template-columns: 1fr; }
   body[data-view="posts"] .side { display: none; }
+  /* archive search */
+  body[data-view="archive"] main { grid-template-columns: 1fr; }
+  body[data-view="archive"] .side { display: none; }
+  body[data-view="archive"] .table-wrap { border: 0; overflow: visible; max-height: none; }
+  .ar-form { background: var(--ink-2); border: 1px solid var(--ink-3); border-radius: 8px; padding: 14px; margin-bottom: 14px; }
+  .ar-exp { margin: 0 0 12px; padding: 9px 12px; border-left: 3px solid var(--gold); background: var(--ink-3); border-radius: 4px; font-size: 15px; line-height: 1.45; }
+  .ar-sel { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; }
+  .ar-sel label { display: grid; gap: 4px; min-width: 0; font: 600 15px/1.2 "Barlow Condensed", sans-serif; color: var(--muted); }
+  .ar-sel select { width: 100%; min-width: 0; height: 42px; padding: 0 10px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink-3); border-radius: 6px; font: 500 16px/1 "Barlow", "Noto Sans JP", sans-serif; }
+  .ar-ticks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0; }
+  .ar-tick { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; font-size: 15px; }
+  .ar-tick input { width: 18px; height: 18px; accent-color: var(--gold); flex: none; }
+  .ar-go { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 9px 22px; min-height: 46px; background: var(--gold); color: var(--ink); border: 0; border-radius: 8px; font: 700 19px/1 "Barlow Condensed", "Noto Sans JP", sans-serif; cursor: pointer; }
+  .ar-go:hover { filter: brightness(1.08); }
+  .ar-go img { width: 28px; height: 28px; object-fit: contain; }
+  .ar-warn { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+  .ar-count { margin: 0 0 8px; font-weight: 600; }
+  .ar-tab { width: 100%; border-collapse: collapse; }
+  .ar-tab th { text-align: left; padding: 6px 8px; font: 600 14px/1.2 "Barlow Condensed", sans-serif; color: var(--muted); border-bottom: 1px solid var(--ink-3); }
+  .ar-tab td { padding: 7px 8px; border-bottom: 1px solid var(--ink-3); vertical-align: middle; font-size: 15px; line-height: 1.35; }
+  .a-q, .a-w { font-weight: 600; }
+  .a-q > *, .a-w > * { vertical-align: middle; }
+  .a-w > span:last-child { margin-left: 6px; }
+  .a-w { white-space: nowrap; }
+  .a-qi { display: flex; align-items: center; gap: 7px; }
+  .a-t .cell { font: 700 20px/1 "Barlow Condensed", sans-serif; color: var(--gold); text-decoration: none; white-space: nowrap; }
+  .a-t small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .a-v img { width: 26px; display: block; }
+  .a-r { overflow-wrap: anywhere; }
+  .a-d { white-space: nowrap; }
+  .a-n > span { display: block; }
+  .a-n .ar-note { margin-top: 2px; color: var(--muted); overflow-wrap: anywhere; }
+  .a-n .ar-note b { color: var(--paper); }
+  .ar-b { display: inline-block; padding: 3px 8px; border: 1px solid var(--muted); border-radius: 5px; font: 600 14px/1.1 "Barlow Condensed", "Noto Sans JP", sans-serif; white-space: nowrap; }
+  .ar-top .ar-b { border-color: var(--gold); color: var(--gold); }
+  .ar-sub .ar-b { border-color: #4a90c4; }
+  .ar-rem .ar-b { border-color: #c0503c; }
+  @media (max-width: 820px) {
+    .ar-form { padding: 11px; }
+    .ar-sel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .ar-sel label:first-child { grid-column: 1 / -1; }
+    .ar-ticks { display: grid; gap: 9px; }
+    .ar-go { width: 100%; }
+    .ar-tab, .ar-tab tbody { display: block; }
+    .ar-tab thead { display: none; }
+    .ar-tab tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 5px 10px; align-items: center; padding: 10px; margin-bottom: 8px; background: var(--ink-2); border: 1px solid var(--ink-3); border-radius: 8px; }
+    .ar-tab td { display: block; padding: 0; border: 0; }
+    .a-q { grid-column: 1 / -1; order: 1; }
+    .a-t { order: 2; }
+    .a-r { order: 3; }
+    .a-w { order: 4; } .a-w > span:last-child { display: none; }
+    .a-v { order: 5; }
+    .a-n { grid-column: 1 / -1; order: 6; }
+    .a-s { grid-column: 1 / 4; order: 7; }
+    .a-d { order: 8; font-size: 13px !important; color: var(--muted); }
+  }
   body[data-view="posts"] .table-wrap { border: 0; overflow: visible; max-height: none; }
   .posts-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
   .posts-filter button { border: 1px solid var(--ink-3); background: var(--ink-2); color: var(--paper); border-radius: 7px; padding: 5px 12px; font: 600 14px/1.2 "Barlow", "Noto Sans JP", sans-serif; cursor: pointer; }
@@ -1874,6 +1930,10 @@
     .views button[data-view="table"], .quickbar button[data-view="table"] { display: none; }
     .vcat:first-child button:first-child { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--ink-3); }
     .vcat:first-child button[data-view="weapon"] { border-right: 0; }
+    /* Community: Hall of Fame | Posts, Archive below (three in one row would overlap) */
+    .vcat:nth-child(3) .vgroup { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vcat:nth-child(3) button[data-view="posts"] { border-right: 0; }
+    .vcat:nth-child(3) button[data-view="archive"] { grid-column: 1 / -1; border-top: 1px solid var(--ink-3); }
     .views .vicon { width: 26px; height: 26px; margin-right: 8px; }
     .newest td { padding: 6px 6px; }
     .ws thead th.ws-lab { width: 44px; padding: 6px 4px; font-size: 0; }
@@ -2335,6 +2395,7 @@
    <div class="vcat"><span class="vcap" aria-hidden="true">Community</span><div class="vgroup">
     <button role="tab" data-view="hof" aria-selected="false"><img class="vicon" src="icons/UI/hall-of-fame.png" alt="" onerror="this.remove()"><strong>Hall of Fame</strong><span>The best runners of all games</span></button>
     <button role="tab" data-view="posts" aria-selected="false"><img class="vicon" src="icons/UI/posts-archive.png" alt="" onerror="this.remove()"><strong>Posts</strong><span>Analyses, threads & bar chart races</span></button>
+    <button role="tab" data-view="archive" aria-selected="false"><img class="vicon" src="icons/UI/archive.png" alt="" onerror="this.remove()"><strong>Archive</strong><span>Search runs outside the top 3</span></button>
    </div></div>
   </div>
 </div>
@@ -2351,6 +2412,7 @@
   <button data-view="strength"><img src="icons/UI/weapon-strength.png" alt="" onerror="this.remove()"><span>Weapon Strength</span></button>
   <button data-view="hof"><img src="icons/UI/hall-of-fame.png" alt="" onerror="this.remove()"><span>Hall of Fame</span></button>
   <button data-view="posts"><img src="icons/UI/posts-archive.png" alt="" onerror="this.replaceWith('📰')"><span>Posts</span></button>
+  <button data-view="archive"><img src="icons/UI/archive.png" alt="" onerror="this.replaceWith('🗄️')"><span>Archive</span></button>
   </div>
 </nav>
 <!-- light / dark: big floating button, always reachable -->
@@ -2859,6 +2921,36 @@ const JA = {
   "“New” mark on weapons": "武器にも「新着」マーク",
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter 4 Ultimate": "新作追加：モンスターハンター4G",
+  "Archive": "アーカイブ",
+  "Search runs outside the top 3": "トップ3以外の記録を検索",
+  "Experimental": "試験運用",
+  "Search runs that are not in the top 3: replaced runs, submissions that were not added and removed runs – with my notes.": "トップ3に入っていない記録を検索できます。更新された記録、掲載されなかった投稿、削除された記録を、私のメモ付きで表示します。",
+  "This is an experimental feature, added because several of you asked for it. I'm watching how often it is used. If hardly anyone uses it, I will remove it again, because I want to keep the website as simple as possible. – Fox": "これは、複数のご要望をいただいて私が追加した試験的な機能です。どのくらい使われるか様子を見ています。サイトをできるだけシンプルに保ちたいので、あまり使われない場合は削除します。Foxより",
+  "Submissions not added": "掲載されなかった投稿",
+  "Removed runs": "削除された記録",
+  "Also show the current top 3 runs": "現在のトップ3も表示",
+  "Search archive": "アーカイブを検索",
+  "The submissions can't be loaded right now.": "現在、投稿を読み込めません。",
+  "{n} run found": "{n}件見つかりました",
+  "{n} runs found": "{n}件見つかりました",
+  "Nothing found. Try all weapons, all quests or more checkboxes.": "見つかりませんでした。すべての武器・クエストを選ぶか、チェックを増やしてください。",
+  "All categories": "全部門",
+  "Origin": "種別",
+  "Reason and notes": "理由とメモ",
+  "Submission": "投稿",
+  "Removed": "削除",
+  "Note": "メモ",
+  "Note from the submission": "投稿時のメモ",
+  "Show more": "もっと見る",
+  "No longer in the top 3 (place {n} on {d})": "トップ3から外れました（{d}時点で{n}位）",
+  "Pushed out of the top 3 by {t} ({d})": "{t}の記録によりトップ3から外れました（{d}）",
+  "Removed after a check ({d})": "確認後に削除（{d}）",
+  "Removed after a check": "確認後に削除",
+  "In the archive, reason not noted": "アーカイブ（理由の記載なし）",
+  "On the leaderboard right now": "現在ランキングに掲載中",
+  "Submitted, but not fast enough for the top 3 (place {n})": "投稿されましたが、トップ3に届きませんでした（{n}位）",
+  "Submitted, but not fast enough for the top 3": "投稿されましたが、トップ3に届きませんでした",
+  "Submitted, but not accepted": "投稿されましたが、採用されませんでした",
   "added by Fox (channel check)": "Foxが追加（チャンネルチェック）",
   "YouTube channel": "YouTubeチャンネル",
   "Niconico profile": "ニコニコのプロフィール",
@@ -3421,6 +3513,36 @@ const KO = {
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter 4 Ultimate": "새 게임: 몬스터 헌터 4G",
+  "Archive": "아카이브",
+  "Search runs outside the top 3": "톱 3 밖의 기록 검색",
+  "Experimental": "실험 기능",
+  "Search runs that are not in the top 3: replaced runs, submissions that were not added and removed runs – with my notes.": "톱 3에 없는 기록을 검색합니다. 밀려난 기록, 추가되지 않은 제출, 삭제된 기록을 제 메모와 함께 보여 줍니다.",
+  "This is an experimental feature, added because several of you asked for it. I'm watching how often it is used. If hardly anyone uses it, I will remove it again, because I want to keep the website as simple as possible. – Fox": "여러분의 요청으로 제가 추가한 실험 기능입니다. 얼마나 사용되는지 지켜보고 있습니다. 사이트를 최대한 단순하게 유지하고 싶기 때문에, 거의 사용되지 않으면 다시 삭제할 예정입니다. – Fox",
+  "Submissions not added": "추가되지 않은 제출",
+  "Removed runs": "삭제된 기록",
+  "Also show the current top 3 runs": "현재 톱 3도 표시",
+  "Search archive": "아카이브 검색",
+  "The submissions can't be loaded right now.": "지금은 제출 기록을 불러올 수 없습니다.",
+  "{n} run found": "기록 {n}개 찾음",
+  "{n} runs found": "기록 {n}개 찾음",
+  "Nothing found. Try all weapons, all quests or more checkboxes.": "찾은 기록이 없습니다. 모든 무기나 모든 퀘스트를 선택하거나 체크 항목을 늘려 보세요.",
+  "All categories": "모든 부문",
+  "Origin": "출처",
+  "Reason and notes": "이유와 메모",
+  "Submission": "제출",
+  "Removed": "삭제됨",
+  "Note": "메모",
+  "Note from the submission": "제출 시 메모",
+  "Show more": "더 보기",
+  "No longer in the top 3 (place {n} on {d})": "톱 3에서 밀려남({d} 기준 {n}위)",
+  "Pushed out of the top 3 by {t} ({d})": "{t} 기록에 밀려 톱 3에서 제외됨({d})",
+  "Removed after a check ({d})": "확인 후 삭제됨({d})",
+  "Removed after a check": "확인 후 삭제됨",
+  "In the archive, reason not noted": "아카이브, 이유 표기 없음",
+  "On the leaderboard right now": "현재 순위표에 있음",
+  "Submitted, but not fast enough for the top 3 (place {n})": "제출되었지만 톱 3에 들지 못함({n}위)",
+  "Submitted, but not fast enough for the top 3": "제출되었지만 톱 3에 들지 못함",
+  "Submitted, but not accepted": "제출되었지만 승인되지 않음",
   "added by Fox (channel check)": "Fox가 추가(채널 확인)",
   "YouTube channel": "YouTube 채널",
   "Niconico profile": "니코니코 프로필",
@@ -4137,6 +4259,36 @@ const ZH = {
   "“New” mark on weapons": "武器也有「新紀錄」標記",
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter 4 Ultimate": "新遊戲：魔物獵人 4G",
+  "Archive": "封存",
+  "Search runs outside the top 3": "搜尋前三名以外的紀錄",
+  "Experimental": "實驗功能",
+  "Search runs that are not in the top 3: replaced runs, submissions that were not added and removed runs – with my notes.": "搜尋不在前三名的紀錄：被超越的紀錄、未收錄的投稿與已移除的紀錄，並附上我的備註。",
+  "This is an experimental feature, added because several of you asked for it. I'm watching how often it is used. If hardly anyone uses it, I will remove it again, because I want to keep the website as simple as possible. – Fox": "這是應多位玩家要求，由我新增的實驗功能。我會觀察使用情況。因為我想讓網站盡量保持簡單，如果幾乎沒有人使用，我會再將它移除。– Fox",
+  "Submissions not added": "未收錄的投稿",
+  "Removed runs": "已移除的紀錄",
+  "Also show the current top 3 runs": "同時顯示目前的前三名",
+  "Search archive": "搜尋封存",
+  "The submissions can't be loaded right now.": "目前無法載入投稿。",
+  "{n} run found": "找到 {n} 筆紀錄",
+  "{n} runs found": "找到 {n} 筆紀錄",
+  "Nothing found. Try all weapons, all quests or more checkboxes.": "找不到紀錄。請試試所有武器、所有任務，或勾選更多選項。",
+  "All categories": "所有類別",
+  "Origin": "來源",
+  "Reason and notes": "原因與備註",
+  "Submission": "投稿",
+  "Removed": "已移除",
+  "Note": "備註",
+  "Note from the submission": "投稿備註",
+  "Show more": "顯示更多",
+  "No longer in the top 3 (place {n} on {d})": "已不在前三名（{d} 為第 {n} 名）",
+  "Pushed out of the top 3 by {t} ({d})": "被 {t} 的紀錄擠出前三名（{d}）",
+  "Removed after a check ({d})": "檢查後移除（{d}）",
+  "Removed after a check": "檢查後移除",
+  "In the archive, reason not noted": "已封存，未註明原因",
+  "On the leaderboard right now": "目前在排行榜上",
+  "Submitted, but not fast enough for the top 3 (place {n})": "已投稿，但未進入前三名（第 {n} 名）",
+  "Submitted, but not fast enough for the top 3": "已投稿，但未進入前三名",
+  "Submitted, but not accepted": "已投稿，但未獲接受",
   "added by Fox (channel check)": "由 Fox 新增（頻道檢查）",
   "YouTube channel": "YouTube 頻道",
   "Niconico profile": "Niconico 個人頁面",
@@ -4871,6 +5023,36 @@ const DE = {
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter 4 Ultimate": "Neues Spiel: Monster Hunter 4 Ultimate",
+  "Archive": "Archiv",
+  "Search runs outside the top 3": "Runs außerhalb der Top 3 suchen",
+  "Experimental": "Experimentell",
+  "Search runs that are not in the top 3: replaced runs, submissions that were not added and removed runs – with my notes.": "Durchsuche Runs, die nicht in der Top 3 sind: überholte Runs, nicht übernommene Einreichungen und entfernte Runs – mit meinen Notizen.",
+  "This is an experimental feature, added because several of you asked for it. I'm watching how often it is used. If hardly anyone uses it, I will remove it again, because I want to keep the website as simple as possible. – Fox": "Das ist eine experimentelle Funktion, die ich auf Wunsch mehrerer Leute eingebaut habe. Ich beobachte, wie oft sie genutzt wird. Nutzt sie kaum jemand, entferne ich sie wieder, weil ich die Website so einfach wie möglich halten will. – Fox",
+  "Submissions not added": "Nicht übernommene Einreichungen",
+  "Removed runs": "Entfernte Runs",
+  "Also show the current top 3 runs": "Aktuelle Top-3-Runs mit anzeigen",
+  "Search archive": "Archiv durchsuchen",
+  "The submissions can't be loaded right now.": "Die Einreichungen können gerade nicht geladen werden.",
+  "{n} run found": "{n} Run gefunden",
+  "{n} runs found": "{n} Runs gefunden",
+  "Nothing found. Try all weapons, all quests or more checkboxes.": "Nichts gefunden. Probier alle Waffen, alle Quests oder mehr Häkchen.",
+  "All categories": "Alle Kategorien",
+  "Origin": "Herkunft",
+  "Reason and notes": "Grund und Notizen",
+  "Submission": "Einreichung",
+  "Removed": "Entfernt",
+  "Note": "Notiz",
+  "Note from the submission": "Notiz der Einreichung",
+  "Show more": "Mehr anzeigen",
+  "No longer in the top 3 (place {n} on {d})": "Nicht mehr in der Top 3 (Platz {n} am {d})",
+  "Pushed out of the top 3 by {t} ({d})": "Aus der Top 3 verdrängt durch {t} ({d})",
+  "Removed after a check ({d})": "Nach Prüfung entfernt ({d})",
+  "Removed after a check": "Nach Prüfung entfernt",
+  "In the archive, reason not noted": "Im Archiv, Grund nicht vermerkt",
+  "On the leaderboard right now": "Aktuell auf der Bestenliste",
+  "Submitted, but not fast enough for the top 3 (place {n})": "Eingereicht, aber nicht schnell genug für die Top 3 (Platz {n})",
+  "Submitted, but not fast enough for the top 3": "Eingereicht, aber nicht schnell genug für die Top 3",
+  "Submitted, but not accepted": "Eingereicht, aber nicht angenommen",
   "added by Fox (channel check)": "von Fox eingetragen (Kanal-Check)",
   "YouTube channel": "YouTube-Kanal",
   "Niconico profile": "Niconico-Profil",
@@ -6021,7 +6203,7 @@ const wsTaOk = () => state.wsMode === "titles" || (state.wsMode === "updates" &&
 const wsRule = () => state.wsRule === "ta" && wsTaOk() ? "ta" : "free";
 const heroMode = () => state.view === "strength" ? state.wsHero
   : OLD_CATS[state.game] ? (state.view === "hof" || ruleSel() === "all" ? "all" : ruleSel() === "hero" ? "only" : "no") : state.hero;
-const VIEWS = ["table", "quest", "weapon", "newest", "strength", "hof", "posts"];
+const VIEWS = ["table", "quest", "weapon", "newest", "strength", "hof", "posts", "archive"];
 const TRIM_DEFAULT = 15;
 
 function readHash() {
@@ -6035,6 +6217,12 @@ function writeHash() {
   p.set("view", state.view);   // always in the link, so a shared view opens the same on every device
   if (state.view === "quest" && state.quest) p.set("quest", state.quest);
   if (state.view === "weapon" || state.view === "hof") p.set("weapon", state.weapon);
+  if (state.view === "archive" && ARC.game === state.game && (ARC.res || ARC.auto)) {   // after a search: the link repeats it
+    if (ARC.f.quest) p.set("quest", ARC.f.quest);
+    if (ARC.f.weapon) p.set("weapon", ARC.f.weapon);
+    if (ARC.f.cat) p.set("cat", ARC.f.cat);
+    p.set("find", arcFlags() || "-");
+  }
   if (state.view === "newest" && state.newestW.length) p.set("w", state.newestW.join(","));
   if (state.view === "hof") {
     if (state.hofDays !== 90) p.set("days", state.hofDays);
@@ -6044,7 +6232,7 @@ function writeHash() {
   if (state.depth !== 3) p.set("top", state.depth);   // Top 3 is the default
   // Weapon Strength always ignores Heroics runs (no URL parameter needed)
   else if (state.hero !== "all" && !OLD_CATS[state.game]) p.set("heroics", state.hero);
-  if (state.cat !== "std" && heroUntracked(state.game) === "beta" && !["strength", "hof"].includes(state.view)) p.set("cat", state.cat);
+  if (state.cat !== "std" && heroUntracked(state.game) === "beta" && !["strength", "hof", "archive"].includes(state.view)) p.set("cat", state.cat);
   if (OLD_CATS[state.game] && !["strength", "hof"].includes(state.view)) {
     if (state.rule && ruleSel() !== defRule(state.game)) p.set("rules", ruleSel());
     if (GAME_RULES[state.game] && state.style !== "all") p.set("style", state.style);
@@ -6196,6 +6384,7 @@ const defaultView = () => "newest";
 function init() {
   const h = readHash();
   state.view = VIEWS.includes(h.view) ? h.view : defaultView();
+  arcFromHash();
   state.sort = h.sort === "pop" || h.sort === "diff" ? h.sort : "release";
   state.weapon = W[h.weapon] ? h.weapon : "GS";
   state.depth = h.depth === "1" ? 1 : 3;
@@ -6800,7 +6989,7 @@ function syncControls() {
   const heroNa = state.view === "strength" && state.wsMode === "titles" ? ""
     : state.view === "strength" && state.wsMode === "obt" ? "beta" : heroUntracked(state.game);
   // older games: TA Wiki / Freestyle / Heroics (MHGU also Unverified and the hunter style) instead of the Heroics switcher
-  const old = !!OLD_CATS[state.game], noSeg = ["hof", "strength", "posts"].includes(state.view), gu = !!GAME_RULES[state.game];
+  const old = !!OLD_CATS[state.game], noSeg = state.view === "archive" || ["hof", "strength", "posts"].includes(state.view), gu = !!GAME_RULES[state.game];
   document.getElementById("ruleSeg").hidden = !old || noSeg;
   document.getElementById("styleSeg").hidden = !gu || noSeg;
   document.querySelectorAll("#ruleSeg button").forEach(b => { b.setAttribute("aria-pressed", String(b.dataset.rule === ruleSel())); if (b.dataset.rule === "unv") b.hidden = !gu; });
@@ -6809,7 +6998,7 @@ function syncControls() {
   const na = document.getElementById("heroNa");
   na.hidden = !(heroNa || old) || noSeg;
   na.classList.toggle("warn", heroNa === "old" && !old);
-  const catOff = heroNa !== "beta" || ["hof", "strength", "posts"].includes(state.view);
+  const catOff = state.view === "archive" || heroNa !== "beta" || ["hof", "strength", "posts"].includes(state.view);
   document.getElementById("catSeg").hidden = catOff;
   document.querySelectorAll("#catSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)));
   na.textContent = old ? tr(OLD_NOTE) : heroNa === "beta"
@@ -6851,7 +7040,7 @@ function syncControls() {
   tc.classList.toggle("locked", trimLock);
   tc.title = tr(trimLock ? "Extreme: fastest runs, nothing is ignored" : "Share of runs ignored at the top and at the bottom of every weapon");
   document.getElementById("trimOut").textContent = (trimLock ? 0 : state.trim) + " %";
-  const hof = state.view === "hof" || state.view === "posts";   // views without the table controls
+  const hof = state.view === "hof" || state.view === "posts" || state.view === "archive";   // views without the table controls
   document.getElementById("sortSeg").hidden = state.view === "newest" || ws || hof;
   document.getElementById("depthSeg").hidden = state.view === "table" || state.view === "newest" || ws || hof;
   document.getElementById("metricSeg").hidden = state.view === "newest" || ws || hof;
@@ -6944,13 +7133,14 @@ function render() {
   const rowsEl = document.getElementById("rows");
   const tableEl = document.getElementById("table");
   const top3 = state.depth === 3 && (state.view === "quest" || state.view === "weapon");
-  const inTable = state.view === "table" || state.view === "newest" || state.view === "strength" || state.view === "hof" || state.view === "posts" || top3;
+  const inTable = state.view === "table" || state.view === "newest" || state.view === "strength" || state.view === "hof" || state.view === "posts" || state.view === "archive" || top3;
   rowsEl.hidden = inTable;
   tableEl.hidden = !inTable;
   document.getElementById("wsChart").hidden = state.view !== "strength";
   document.getElementById("qgBar").hidden = true;   // shown again by groupedQuests()
   if (state.view === "hof") renderHallOfFame();
   else if (state.view === "posts") renderPostsView();
+  else if (state.view === "archive") renderArchiveView();
   else if (state.view === "strength") renderStrengthView();
   else if (state.view === "quest") renderQuestView();
   else if (state.view === "weapon") renderWeaponView();
@@ -7343,6 +7533,139 @@ function renderTableView() {
   tableEl.innerHTML = html;
   tableEl.querySelectorAll(".qbtn").forEach(b => b.onclick = () => { state.view = "quest"; state.quest = b.dataset.q; render(); });
   tableEl.querySelectorAll(".wbtn").forEach(b => b.onclick = () => { state.view = "weapon"; state.weapon = b.dataset.w; render(); });
+}
+
+/* ---------- view: Archive (experimental) ----------
+   Runs that are not (or no longer) in a top 3: tab "Archiv Runs" (main sheet) and submissions that were not added
+   (web app, GET ?action=archive). Nothing is listed before the button "Search archive" is pressed. */
+const ARC_ICON = UI_DIR + "archive.png", ARC_STEP = 100;
+const ARC = { rows: null, subs: null, notes: {}, subsOk: false, loading: false, res: null, shown: ARC_STEP, game: null,
+  f: { quest: "", weapon: "", cat: "", arc: true, sub: true, rem: true, top: false } };
+const ARC_SRC = { arc: "Archive", sub: "Submission", rem: "Removed", top: "Top 3" };
+const arcDay = s => { const m = String(s || "").match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/); return m ? fmtDate(`${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`) : s; };
+/* column "Notiz": automatic remarks ("Aufräumen 17.10.2026: Platz 4 Regular", "Ratio-Check …") become the reason, the rest is Fox's own note */
+function arcRead(raw) {
+  const own = [];
+  let why = "", src = "arc", m;
+  for (const p of String(raw || "").split(" · ").map(x => x.trim()).filter(Boolean)) {
+    if ((m = p.match(/^Aufräumen ([\d.]+): Platz (\d+)/))) why = tr("No longer in the top 3 (place {n} on {d})", { n: m[2], d: arcDay(m[1]) });
+    else if ((m = p.match(/^Ratio-Check ([\d.]+): gelöscht/))) { why = tr("Removed after a check ({d})", { d: arcDay(m[1]) }); src = "rem"; }
+    else if ((m = p.match(/^Ratio-Check ([\d.]+): verdrängt von (.+)$/))) why = tr("Pushed out of the top 3 by {t} ({d})", { t: m[2], d: arcDay(m[1]) });
+    else own.push(p);
+  }
+  if (own.some(p => /\bmods?\b.*disclosed/i.test(p))) { src = "rem"; why = why || tr("Removed after a check"); }
+  return { src, why: why || tr("In the archive, reason not noted"), note: own.join(" · ") };
+}
+const arcRun = o => ({ ...o, sec: toSeconds(o.time), channel: shortChannel(o.channelFull), added: "", source: o.source || "" });
+function arcLoad() {
+  if (ARC.loading || (ARC.rows && ARC.subs)) return;
+  ARC.loading = true;
+  const a = loadTable("Archiv Runs").catch(() => []).then(rows => {
+    ARC.rows = rows.map(r => arcRun({ game: String(r["Spiel"] || "").trim(), quest: String(r["Quest"] || "").trim(), weapon: String(r["Waffe"] || "").trim(), time: String(r["Zeit"] || "").trim(),
+      date: toISO(r["Datum"]) || r["Datum"], heroics: /^(ja|yes|y|true|x)$/i.test(r["Heroics"]), video: r["Video"], note: String(r["Notiz"] || ""), channelFull: String(r["Kanal"] || "").trim(),
+      source: String(r["Quelle"] || "").trim(), rule: ruleKey(r["Regelsatz"]), style: String(r["Stil"] || "").trim() }))
+      .filter(r => r.game && r.quest && W[r.weapon] && !isNaN(r.sec));
+  });
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
+  const b = (SUBMIT_URL ? fetch(SUBMIT_URL + "?action=archive", { signal: ctl.signal }).then(r => r.json()) : Promise.reject()).then(o => {
+    if (!Array.isArray(o.runs)) throw 0;
+    ARC.notes = o.notes || {};
+    ARC.subs = o.runs.map(r => arcRun({ game: r.game, quest: r.quest, weapon: r.weapon, time: r.time, date: r.date, heroics: !!r.heroics, video: /^https:\/\//.test(r.video) ? r.video : "",
+      note: r.note || "", channelFull: r.channel || "", rule: r.rule === "Freestyle" ? "nonta" : OLD_CATS[r.game] ? "ta" : "", style: r.style || "", status: r.status || "", place: r.place || "" }))
+      .filter(r => r.game && r.quest && W[r.weapon] && !isNaN(r.sec));
+    ARC.subsOk = true;
+  }).catch(() => { ARC.subs = []; }).finally(() => clearTimeout(t));
+  Promise.all([a, b]).then(() => { ARC.loading = false; if (ARC.auto) { ARC.auto = false; arcSearch(false); } if (state.view === "archive") renderArchiveView(); });
+}
+const arcId = r => { const v = videoKey(r.video) || String(r.video || "").trim(); return v ? [r.game, r.quest, r.weapon, v].join("|") : ""; };
+/* everything of the game, each entry once: archive, submissions, and the runs on the leaderboards */
+function arcAll(game) {
+  const out = [], seen = new Set(), sub = r => { const n = String(ARC.notes[videoKey(r.video)] || "").trim(); return /^(bombs?|heroics?|nicht nötig)$/i.test(n) ? "" : n; };
+  const add = (r, x) => { const k = arcId(r); if (k && seen.has(k)) return; if (k) seen.add(k); out.push({ r, ...x }); };
+  for (const r of state.runs) if (r.game === game) add(r, { src: "top", why: tr("On the leaderboard right now"), note: r.note || "", sub: sub(r) });
+  for (const r of ARC.rows || []) if (r.game === game) add(r, { ...arcRead(r.note), sub: sub(r) });
+  for (const r of ARC.subs || []) if (r.game === game) {
+    const no = /^abgelehnt/i.test(r.status), n = (r.place.match(/#(\d+)/) || [])[1];
+    const s = r.note.trim();
+    add(r, { src: "sub", why: no ? tr("Submitted, but not accepted") : n ? tr("Submitted, but not fast enough for the top 3 (place {n})", { n }) : tr("Submitted, but not fast enough for the top 3"),
+      note: no ? r.status.replace(/^abgelehnt\s*[:–-]?\s*/i, "") : r.status.replace(/^nicht nötig\s*[:–-]?\s*/i, ""), sub: /^(bombs?|heroics?|nicht nötig)$/i.test(s) ? "" : s });
+  }
+  return out;
+}
+const arcCatLabel = r => tr(heroUntracked(r.game) === "beta" ? CAT_LABEL[runCat(r)] : OLD_CATS[r.game] ? RULE_LABEL[oldCat(r)] : r.heroics ? "Heroics" : "No Heroics");
+function arcSearch(log) {
+  const f = ARC.f;
+  ARC.game = state.game; ARC.shown = ARC_STEP;
+  ARC.res = arcAll(state.game).filter(x => f[x.src] && (!f.quest || x.r.quest === f.quest) && (!f.weapon || x.r.weapon === f.weapon) && (!f.cat || hofCat(x.r) === f.cat));
+  const pos = new Map(questsOf(state.game).map((q, i) => [q.quest, i])), wi = k => WEAPONS.findIndex(w => w[0] === k);
+  ARC.res.sort((a, b) => (pos.get(a.r.quest) ?? 999) - (pos.get(b.r.quest) ?? 999) || a.r.quest.localeCompare(b.r.quest) || wi(a.r.weapon) - wi(b.r.weapon) || a.r.sec - b.r.sec);
+  if (log) gcEvent("archive-search", "Archive: search");
+}
+const arcFlags = () => ["arc", "sub", "rem", "top"].filter(k => ARC.f[k]).map(k => k[0]).join("");
+/* a shared link opens with the same filters and searches by itself */
+function arcFromHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (p.get("view") !== "archive" || !p.get("find")) return;
+  const s = p.get("find");
+  Object.assign(ARC.f, { quest: p.get("quest") || "", weapon: W[p.get("weapon")] ? p.get("weapon") : "", cat: p.get("cat") || "", arc: s.includes("a"), sub: s.includes("s"), rem: s.includes("r"), top: s.includes("t") });
+  ARC.game = p.get("game"); ARC.auto = true;
+}
+function renderArchiveView() {
+  arcLoad();
+  const f = ARC.f, game = state.game, ready = ARC.rows && ARC.subs, el = document.getElementById("table");
+  if (ARC.game && ARC.game !== game) { ARC.res = null; ARC.game = null; ARC.auto = false; f.quest = f.cat = ""; }   // other game: start again
+  if (f.weapon && !gameWeapons(game).some(([k]) => k === f.weapon)) f.weapon = "";
+  setNote([]);
+  document.getElementById("boardTitle").innerHTML = `<h2 class="with-icon"><img class="vicon" src="${ARC_ICON}" alt="" onerror="this.remove()"><span>${tr("Archive")}</span><em class="excl">${tr("Experimental")}</em></h2>` +
+    `<p>${tr("Search runs that are not in the top 3: replaced runs, submissions that were not added and removed runs – with my notes.")}</p>`;
+  if (!ready) { el.innerHTML = `<p class="posts-none">${tr("Loading…")}</p>`; return; }
+
+  const all = arcAll(game), cnt = (k, v) => all.filter(x => f[x.src] && (k === "quest" ? x.r.quest === v && (!f.weapon || x.r.weapon === f.weapon) : x.r.weapon === v && (!f.quest || x.r.quest === f.quest))).length;
+  const quests = questsOf(game), known = new Set(quests.map(q => q.quest));
+  const qopt = quests.map(q => [q.quest, qn(q)]).concat([...new Set(all.map(x => x.r.quest))].filter(q => !known.has(q)).map(q => [q, q]));
+  const opt = (v, l, sel, n) => `<option value="${esc(v)}"${v === sel ? " selected" : ""}>${esc(l)}${n == null ? "" : ` (${n})`}</option>`;
+  const cats = heroUntracked(game) === "beta" ? Object.entries(CAT_LABEL) : OLD_CATS[game] ? Object.entries(RULE_LABEL).filter(([k]) => k !== "unv" || game === "MHGU") : [["std", "No Heroics"], ["hero", "Heroics"]];
+  if (f.cat && !cats.some(c => c[0] === f.cat)) f.cat = "";
+  const tick = (k, l) => `<label class="ar-tick"><input type="checkbox" data-k="${k}"${f[k] ? " checked" : ""}> <span>${tr(l)} (${all.filter(x => x.src === k).length})</span></label>`;
+  const form = `<form class="ar-form" id="arForm">
+    <p class="ar-exp">${tr("This is an experimental feature, added because several of you asked for it. I'm watching how often it is used. If hardly anyone uses it, I will remove it again, because I want to keep the website as simple as possible. – Fox")}</p>
+    <div class="ar-sel">
+      <label><span>${tr("Quest")}</span><select data-k="quest">${opt("", tr("All quests"), f.quest)}${qopt.map(([v, l]) => opt(v, l, f.quest, cnt("quest", v))).join("")}</select></label>
+      <label><span>${tr("Weapon")}</span><select data-k="weapon">${opt("", tr("All weapons"), f.weapon)}${gameWeapons(game).map(([k]) => opt(k, wn(k), f.weapon, cnt("weapon", k))).join("")}</select></label>
+      <label><span>${tr("Category")}</span><select data-k="cat">${opt("", tr("All categories"), f.cat)}${cats.map(([k, l]) => opt(k, tr(l), f.cat)).join("")}</select></label>
+    </div>
+    <div class="ar-ticks">${tick("arc", "Archive")}${tick("sub", "Submissions not added")}${tick("rem", "Removed runs")}${tick("top", "Also show the current top 3 runs")}</div>
+    <button type="submit" class="ar-go"><img src="${ARC_ICON}" alt="" onerror="this.remove()"><span>${tr("Search archive")}</span></button>
+    ${ARC.subsOk ? "" : `<p class="ar-warn">${tr("The submissions can't be loaded right now.")}</p>`}</form>`;
+
+  let html = "";
+  if (ARC.res) {
+    const list = ARC.res.slice(0, ARC.shown), qByName = new Map(quests.map(q => [q.quest, q]));
+    html = `<p class="ar-count">${trn(ARC.res.length, "{n} run found", "{n} runs found", { n: fmtNum(ARC.res.length) })}</p>`;
+    if (!list.length) html += `<p class="posts-none">${tr("Nothing found. Try all weapons, all quests or more checkboxes.")}</p>`;
+    else html += `<table class="ar-tab"><thead><tr>${["Quest", "Weapon", "Time", "", "Runner", "Origin", "Reason and notes", "Upload"].map(h => `<th scope="col">${h ? tr(h) : `<span class="sr-only">${tr("Video")}</span>`}</th>`).join("")}</tr></thead><tbody>` + list.map(({ r, src, why, note, sub }) => {
+      const q = qByName.get(r.quest), what = `${wn(r.weapon)} ${q ? qn(q) : r.quest}`, cat = arcCatLabel(r);
+      return `<tr class="ar-${src}"><td class="a-q"><div class="a-qi">${q ? monsterIcons(q, "ov") : ""}<span>${esc(q ? qn(q) : r.quest)}</span></div></td>
+        <td class="a-w">${weaponIcon(r.weapon, "small")}<span>${esc(wn(r.weapon))}</span></td>
+        <td class="a-t">${videoLink(r, "cell", r.time, what)}<small>${esc(cat)}${r.style ? " · " + esc(tr(r.style)) : ""}</small></td>
+        <td class="a-v">${watchLink(r, what)}</td>
+        <td class="a-r">${channelTag(r)}</td>
+        <td class="a-s"><span class="ar-b">${tr(ARC_SRC[src])}</span></td>
+        <td class="a-n"><span>${esc(why)}</span>${note ? `<span class="ar-note"><b>${tr("Note")}:</b> ${esc(note)}</span>` : ""}${sub ? `<span class="ar-note"><b>${tr("Note from the submission")}:</b> ${esc(sub)}</span>` : ""}</td>
+        <td class="a-d">${r.date ? runDate(r.date) : "–"}</td></tr>`;
+    }).join("") + `</tbody></table>` + (ARC.res.length > list.length ? `<button type="button" class="hof-more" id="arMore">${tr("Show more")} (${fmtNum(ARC.res.length - list.length)})</button>` : "");
+  }
+  el.innerHTML = form + `<div id="arRes" aria-live="polite">${html}</div>`;
+  const fm = document.getElementById("arForm");
+  fm.addEventListener("change", e => {
+    const k = e.target.dataset.k; if (!k) return;
+    f[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+    const y = scrollY; renderArchiveView(); scrollTo(0, y);                                // new numbers in the lists; the results stay until the next search
+    document.querySelector(`#arForm [data-k="${k}"]`)?.focus({ preventScroll: true });
+  });
+  fm.addEventListener("submit", e => { e.preventDefault(); arcSearch(true); writeHash(); renderArchiveView(); document.getElementById("arRes").scrollIntoView({ block: "nearest" }); });
+  const more = document.getElementById("arMore");
+  if (more) more.onclick = () => { ARC.shown += ARC_STEP; const y = scrollY; renderArchiveView(); scrollTo(0, y); };
 }
 
 /* ---------- view 6: Hall of Fame ----------
@@ -8786,6 +9109,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V294", when: "27.12.2026 17:12", items: [
+    "New tab: Archive (experimental). Search runs that are not in the top 3 – replaced runs, submissions that were not added and removed runs – by quest, weapon and category, with the reason and my notes.",
+    "The current top 3 runs can be shown as well. If hardly anyone uses the archive, I will remove it again." ] },
   { v: "V293", when: "25.12.2026 23:43", items: [
     "Source of a run: runs found by going through the channel of a runner are now named as such." ] },
   { v: "V292", when: "25.12.2026 21:57", items: [
@@ -9571,6 +9897,7 @@ const RELEASES = [
   { ver: "4.13.1", from: 291, title: "Hall of Fame: runners with two channels" },
   { ver: "4.13.2", from: 292, title: "Hall of Fame: All games is always the default" },
   { ver: "4.13.3", from: 293, title: "Source: channel check" },
+  { ver: "4.14", from: 294, title: "Archive search (experimental)" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
@@ -10016,6 +10343,7 @@ window.addEventListener("hashchange", () => {
   if (!state.games.length) return;
   const h = readHash();
   if (h.lang && h.lang !== LANG) setLang(h.lang, false);
+  arcFromHash();
   if (h.game && h.game !== state.game && state.games.includes(h.game)) return selectGame(h.game, h.quest);
   state.view = VIEWS.includes(h.view) ? h.view : defaultView();
   if (h.quest) state.quest = h.quest;
