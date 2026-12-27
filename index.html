@@ -1926,14 +1926,13 @@
     .vcat:first-child { grid-column: 1 / -1; }
     .vcat:nth-child(n+2) { grid-column: 1 / -1; }   /* Analysis and Community: one full row each */
     .vcat:first-child .vgroup { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    /* no Overview on phones (unreadable there): Newest Runs gets the full first row, By quest | By weapon below */
+    /* no Overview on phones (unreadable there): Newest Runs | Archive, below By quest | By weapon */
     .views button[data-view="table"], .quickbar button[data-view="table"] { display: none; }
-    .vcat:first-child button:first-child { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--ink-3); }
+    .vcat:first-child button { order: 2; }
+    .vcat:first-child button:first-child, .vcat:first-child button[data-view="archive"] { order: 1; border-bottom: 1px solid var(--ink-3); }
+    .vcat:first-child button:first-child { border-right: 1px solid var(--ink-3); }
+    .vcat:first-child button[data-view="archive"] { border-right: 0; }
     .vcat:first-child button[data-view="weapon"] { border-right: 0; }
-    /* Community: Hall of Fame | Posts, Archive below (three in one row would overlap) */
-    .vcat:nth-child(3) .vgroup { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .vcat:nth-child(3) button[data-view="posts"] { border-right: 0; }
-    .vcat:nth-child(3) button[data-view="archive"] { grid-column: 1 / -1; border-top: 1px solid var(--ink-3); }
     .views .vicon { width: 26px; height: 26px; margin-right: 8px; }
     .newest td { padding: 6px 6px; }
     .ws thead th.ws-lab { width: 44px; padding: 6px 4px; font-size: 0; }
@@ -2388,6 +2387,7 @@
     <button role="tab" data-view="quest" aria-selected="false"><img class="vicon" src="icons/UI/quest.png" alt="" onerror="this.remove()"><strong>By quest</strong><span>Pick a quest, compare all 14 weapons</span></button>
     <button role="tab" data-view="weapon" aria-selected="false"><img class="vicon" src="icons/UI/weapon.png" alt="" onerror="this.remove()"><strong>By weapon</strong><span>Pick a weapon, see it in every quest</span></button>
     <button role="tab" data-view="table" aria-selected="false"><img class="vicon" src="icons/UI/overview.png" alt="" onerror="this.remove()"><strong>Overview</strong><span>Every quest and weapon in one table</span></button>
+    <button role="tab" data-view="archive" aria-selected="false"><img class="vicon" src="icons/UI/archive.png" alt="" onerror="this.remove()"><strong>Archive</strong><span>Search runs outside the top 3</span></button>
    </div></div>
    <div class="vcat"><span class="vcap" aria-hidden="true">Analysis</span><div class="vgroup">
     <button role="tab" data-view="strength" aria-selected="false"><img class="vicon" src="icons/UI/weapon-strength.png" alt="" onerror="this.remove()"><strong>Weapon Strength</strong><span>Average ratio per title update</span><em class="excl">Exclusive</em></button>
@@ -2395,7 +2395,6 @@
    <div class="vcat"><span class="vcap" aria-hidden="true">Community</span><div class="vgroup">
     <button role="tab" data-view="hof" aria-selected="false"><img class="vicon" src="icons/UI/hall-of-fame.png" alt="" onerror="this.remove()"><strong>Hall of Fame</strong><span>The best runners of all games</span></button>
     <button role="tab" data-view="posts" aria-selected="false"><img class="vicon" src="icons/UI/posts-archive.png" alt="" onerror="this.remove()"><strong>Posts</strong><span>Analyses, threads & bar chart races</span></button>
-    <button role="tab" data-view="archive" aria-selected="false"><img class="vicon" src="icons/UI/archive.png" alt="" onerror="this.remove()"><strong>Archive</strong><span>Search runs outside the top 3</span></button>
    </div></div>
   </div>
 </div>
@@ -2409,10 +2408,10 @@
   <button data-view="quest"><img src="icons/UI/quest.png" alt="" onerror="this.remove()"><span>By quest</span></button>
   <button data-view="weapon"><img src="icons/UI/weapon.png" alt="" onerror="this.remove()"><span>By weapon</span></button>
   <button data-view="table"><img src="icons/UI/overview.png" alt="" onerror="this.remove()"><span>Overview</span></button>
+  <button data-view="archive"><img src="icons/UI/archive.png" alt="" onerror="this.replaceWith('🗄️')"><span>Archive</span></button>
   <button data-view="strength"><img src="icons/UI/weapon-strength.png" alt="" onerror="this.remove()"><span>Weapon Strength</span></button>
   <button data-view="hof"><img src="icons/UI/hall-of-fame.png" alt="" onerror="this.remove()"><span>Hall of Fame</span></button>
   <button data-view="posts"><img src="icons/UI/posts-archive.png" alt="" onerror="this.replaceWith('📰')"><span>Posts</span></button>
-  <button data-view="archive"><img src="icons/UI/archive.png" alt="" onerror="this.replaceWith('🗄️')"><span>Archive</span></button>
   </div>
 </nav>
 <!-- light / dark: big floating button, always reachable -->
@@ -9109,6 +9108,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V295", when: "27.12.2026 17:30", items: [
+    "The Archive tab is now part of the Leaderboards instead of the Community." ] },
   { v: "V294", when: "27.12.2026 17:12", items: [
     "New tab: Archive (experimental). Search runs that are not in the top 3 – replaced runs, submissions that were not added and removed runs – by quest, weapon and category, with the reason and my notes.",
     "The current top 3 runs can be shown as well. If hardly anyone uses the archive, I will remove it again." ] },
@@ -9898,6 +9899,7 @@ const RELEASES = [
   { ver: "4.13.2", from: 292, title: "Hall of Fame: All games is always the default" },
   { ver: "4.13.3", from: 293, title: "Source: channel check" },
   { ver: "4.14", from: 294, title: "Archive search (experimental)" },
+  { ver: "4.14.1", from: 295, title: "Archive moved to the Leaderboards" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
