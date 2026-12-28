@@ -2134,7 +2134,7 @@
   :root:not(.shot)[data-game="MHP3rd"][data-theme="light"] { --gold: #8c2513; --on-gold: #fffaf0; }
   :root:not(.shot)[data-game="MHFU"] { --gold: #f5c500; --gold-dim: color-mix(in srgb, #f5c500 70%, var(--ink)); --gb: linear-gradient(115deg, #0c5522, #b1d39b 50%, #0c5522); --gt: #f5c500, #f5c500; --gs: #f5c500; --go: #06300f; --gso: #06300f; }
   :root:not(.shot)[data-game="MHFU"][data-theme="light"] { --gold: #0c5522; --on-gold: #fffaf0; }
-  :root:not(.shot)[data-game] :is(.views button[aria-selected="true"], .seg:not(.wsr) button[aria-pressed="true"], .quickbar button[aria-current="true"], .ws-cols button[aria-pressed="true"], .qgroups button[aria-pressed="true"], .posts-filter button[aria-pressed="true"]) { background: var(--gb); border-color: var(--go); color: var(--gs);
+  :root:not(.shot)[data-game] :is(.views button[aria-selected="true"], .seg:not(.wsr) button[aria-pressed="true"], .quickbar button[aria-current="true"], .ws-cols button[aria-pressed="true"], .qgroups button[aria-pressed="true"], .posts-filter button[aria-pressed="true"], .olist button[aria-selected="true"], .orow.olast) { background: var(--gb); border-color: var(--go); color: var(--gs);
     font-weight: 600; text-shadow: 1px 0 0 var(--gso), -1px 0 0 var(--gso), 0 1px 0 var(--gso), 0 -1px 0 var(--gso); }
   :root:not(.shot)[data-game] :is(.views button[aria-selected="true"], .seg:not(.wsr) button[aria-pressed="true"], .quickbar button[aria-current="true"], .ws-cols button[aria-pressed="true"], .qgroups button[aria-pressed="true"], .posts-filter button[aria-pressed="true"]) :is(small, span):not(.excl) { color: var(--gs); opacity: 1; }
   :root:not(.shot)[data-game] .views button .excl { color: #102f37; text-shadow: none; }
@@ -2142,10 +2142,14 @@
     background: linear-gradient(180deg, var(--gt)); -webkit-background-clip: text; background-clip: text;
     filter: drop-shadow(1px 0 0 var(--go)) drop-shadow(-1px 0 0 var(--go)) drop-shadow(0 1px 0 var(--go)) drop-shadow(0 -1px 0 var(--go)); }
   :root:not(.shot)[data-game] .views button[aria-selected="true"] .vicon, :root:not(.shot)[data-game] .quickbar button[aria-current="true"] img { filter: drop-shadow(0 0 1px #fff8) drop-shadow(0 0 2px #fff6); }
-  :root:not(.shot)[data-game][data-style="glossy"] :is(.views button[aria-selected="true"], .seg:not(.wsr) button[aria-pressed="true"], .quickbar button[aria-current="true"], .ws-cols button[aria-pressed="true"], .qgroups button[aria-pressed="true"], .posts-filter button[aria-pressed="true"]) { background: linear-gradient(to bottom, rgba(255,255,255,.38), rgba(255,255,255,.10) 48%, rgba(0,0,0,.10) 52%, rgba(255,255,255,.10)), var(--gb); }
+  :root:not(.shot)[data-game][data-style="glossy"] :is(.views button[aria-selected="true"], .seg:not(.wsr) button[aria-pressed="true"], .quickbar button[aria-current="true"], .ws-cols button[aria-pressed="true"], .qgroups button[aria-pressed="true"], .posts-filter button[aria-pressed="true"], .olist button[aria-selected="true"], .orow.olast) { background: linear-gradient(to bottom, rgba(255,255,255,.38), rgba(255,255,255,.10) 48%, rgba(0,0,0,.10) 52%, rgba(255,255,255,.10)), var(--gb); }
   :root:not(.shot)[data-game][data-theme="light"] .optmenu { --ol: color-mix(in srgb, var(--gold) 53%, transparent); --od: color-mix(in srgb, var(--gold) 33%, transparent); --ob: color-mix(in srgb, var(--gold) 65%, var(--ink-3)); --ov: var(--gold);
     --oh: linear-gradient(90deg, color-mix(in srgb, var(--gold) 28%, transparent), transparent); --oht: var(--gold); --osel: var(--gold); }
   :root:not(.shot)[data-game]:not([data-theme="light"]) .optmenu { --ov: var(--gold); }
+  /* options menu: last changed line and picked choice in the colours of the game, like the selected buttons (was green everywhere) */
+  :root:not(.shot)[data-game] .orow.olast { border-radius: 5px; }
+  :root:not(.shot)[data-game] .orow.olast :is(.olab, .oarr) { color: var(--gs); }
+  :root:not(.shot)[data-game] .orow.olast :is(.oval, .olist button:not([aria-selected="true"])) { text-shadow: none; }
   /* ---------- wide screens: uses the full window width, compact header (phones have their own layout above) ---------- */
   @media (min-width: 821px) {
     header, main, footer, .viewbar, body[data-view="table"] :is(header, main, footer, .viewbar) { max-width: 1800px; }
@@ -9155,6 +9159,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V298", when: "28.12.2026 16:54", items: [
+    "By quest, options menu: the highlight of the last changed line and of the picked choice now uses the colours of the selected game instead of green." ] },
   { v: "V297", when: "28.12.2026 11:51", items: [
     "Phones, By quest: the quest notice now uses the full width with the options right below it. It stays compact, also for long quest names and quests with several monsters." ] },
   { v: "V296", when: "27.12.2026 17:43", items: [
@@ -9953,6 +9959,7 @@ const RELEASES = [
   { ver: "4.14.1", from: 295, title: "Archive moved to the Leaderboards" },
   { ver: "4.14.2", from: 296, title: "Comments on open reports" },
   { ver: "4.14.3", from: 297, title: "Compact quest notice on phones" },
+  { ver: "4.14.4", from: 298, title: "Options menu in the colours of the game" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
