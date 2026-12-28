@@ -1364,6 +1364,13 @@
   .lang-btn .lang-more { display: inline-flex; align-items: center; gap: 3px; padding-left: 7px; border-left: 1px solid var(--ink-3); }
   .lang-btn .lang-more .flag { width: 15px; height: 10px; }
   /* language and design: gold frame, so visitors notice that both can be changed */
+  .lang-hint { position: fixed; z-index: 90; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); box-sizing: border-box; width: min(560px, calc(100vw - 20px));
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding: 12px 14px; background: var(--ink-2); color: var(--paper); border: 2px solid var(--gold); border-radius: 8px; box-shadow: 0 8px 28px rgba(0,0,0,.45); }
+  .lang-hint p { flex: 1 1 240px; display: flex; align-items: center; gap: 10px; margin: 0; font: 600 16px/1.35 "Barlow", "Noto Sans JP", sans-serif; }
+  .lang-hint .flag { flex: none; width: 30px; height: 20px; }
+  .lang-hint div { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .lang-hint .lh-go { min-height: 42px; padding: 8px 16px; border: 0; border-radius: 6px; background: var(--gold); color: var(--on-gold, var(--ink)); font: 700 16px/1.1 "Barlow", "Noto Sans JP", sans-serif; cursor: pointer; }
+  .lang-hint .lh-x { width: 42px; height: 42px; border: 1px solid var(--ink-3); border-radius: 6px; background: none; color: var(--paper); font-size: 16px; cursor: pointer; }
   #langBtn { border-color: var(--gold); color: var(--paper); background: color-mix(in srgb, var(--gold) 12%, transparent); white-space: nowrap; }
   #langBtn span { font-weight: 700; }
   #langBtn .lang-caret { font-style: normal; font-size: 11px; color: var(--gold); opacity: 1; margin-left: 0; }
@@ -5993,7 +6000,6 @@ async function loadVisits() {
 }
 function setLang(l, rerender = true) {
   LANG = LANGS.includes(l) ? l : "en";
-  try { localStorage.setItem("mhlb-lang", LANG); } catch (e) {}
   document.documentElement.lang = LANG === "zh" ? "zh-Hant" : LANG;
   const b = document.getElementById("langBtn");
   // the button shows the CURRENT language and the flags of the others; the menu lists all of them
@@ -6297,8 +6303,7 @@ function writeHash() {
     if (state.wsDisp !== "bars") p.set("show", state.wsDisp);
     if (state.wsMinW !== 10) p.set("minw", state.wsMinW);
   }
-  if (LANG !== "en") p.set("lang", LANG);
-  else if (SEARCH_LANG === "ja" || SEARCH_LANG === "ko" || SEARCH_LANG === "zh" || SEARCH_LANG === "de") p.set("lang", "en");   // opened as ?lang=ja/ko but switched to English: keep English on reload
+  // the language is deliberately NOT part of the link: everybody who opens a shared link sees the site in their own language
   history.replaceState(null, "", "#" + p.toString());
 }
 
@@ -9176,6 +9181,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V300", when: "28.12.2026 17:16", items: [
+    "Shared links no longer contain the language: everybody sees the site in their own language, also with old links.",
+    "New hint, written in the visitor's own language, if the site is shown in another language or if the browser translates it by machine – with a button to the proper version." ] },
   { v: "V299", when: "28.12.2026 17:06", items: [
     "Options menu (By quest, By weapon): the open list is now exactly as wide as its box.",
     "Heroics: shorter names with the Mega Potion and Heroics icons. Values: icons for Time, DPS and Ratio." ] },
@@ -9981,6 +9989,7 @@ const RELEASES = [
   { ver: "4.14.3", from: 297, title: "Compact quest notice on phones" },
   { ver: "4.14.4", from: 298, title: "Options menu in the colours of the game" },
   { ver: "4.14.5", from: 299, title: "Options menu: icons and equal widths" },
+  { ver: "4.15", from: 300, title: "Language hint" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
@@ -10399,7 +10408,6 @@ function setUiStyle(st) {
   setUiStyle(saved);
 })();
 
-/* language: "lang=ja" in the link wins, otherwise the last choice in this browser, otherwise English */
 function setupLangMenu(btnId, menuId) {
   const btn = document.getElementById(btnId), menu = document.getElementById(menuId);
   menu.innerHTML = LANGS.map(l => `<button class="lang-opt" type="button" role="menuitemradio" data-lang="${l}" aria-checked="false" lang="${l}">${langFlag(l)}<span>${LANG_INFO[l].name}</span></button>`).join("");
@@ -10408,6 +10416,7 @@ function setupLangMenu(btnId, menuId) {
   menu.onclick = e => {
     const o = e.target.closest(".lang-opt"); if (!o) return;
     close();
+    rememberLang(o.dataset.lang); hideLangHint();
     if (o.dataset.lang !== LANG) { setLang(o.dataset.lang); gcEvent("lang-" + LANG, "Language: " + LANG); }
   };
   document.addEventListener("click", e => { if (!menu.hidden && !menu.contains(e.target)) close(); });
@@ -10416,19 +10425,56 @@ function setupLangMenu(btnId, menuId) {
 }
 setupLangMenu("langBtn", "langMenu");
 window.addEventListener("scroll", setupLangMenu("qbLang", "qbLangMenu"), { passive: true });   // pinned bar (phones): closes on scrolling
-/* language: #lang= in the link > ?lang=ja/ko (Google) > last choice in this browser > browser language (first visit) > English */
+/* language: picked by the visitor (menu or hint) > ?lang=ja/ko (Google versions) > saved by an older build > browser language > English.
+   "#lang=" of old shared links is ignored: it showed e.g. the Japanese site to visitors who can't read it. */
+const LANG_PICK = "mhlb-lang-pick";      // only set when the visitor picks a language himself
+function rememberLang(l) { try { localStorage.setItem(LANG_PICK, l); localStorage.removeItem("mhlb-lang"); } catch (e) {} }
+const store = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+const NAV_LANGS = [...(navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"])].map(x => String(x).toLowerCase().slice(0, 2));
+const ownLang = LANGS.includes(NAV_LANGS[0]) ? NAV_LANGS[0] : "en";     // French, Italian … → English
 {
-  let l = readHash().lang || (LANGS.includes(SEARCH_LANG) && SEARCH_LANG !== "en" ? SEARCH_LANG : "");
-  if (!l) try { l = localStorage.getItem("mhlb-lang"); } catch (e) {}
-  if (!l) { const nav = (navigator.languages || [navigator.language || ""]).map(x => String(x).toLowerCase());
-    l = LANGS.find(x => x !== "en" && (nav[0] || "").startsWith(x)) || "en"; }   // only the browser's FIRST language counts
-  setLang(l || "en", false);
+  const ok = l => LANGS.includes(l) ? l : "";
+  setLang(ok(store(LANG_PICK)) || (SEARCH_LANG !== "en" && ok(SEARCH_LANG)) || ok(store("mhlb-lang")) || ownLang, false);
 }
+/* Hint at the bottom, written in the visitor's own language:
+   1. the site is shown in another language than the browser's ("This page is also available in English"),
+   2. the browser translates the page by machine (Chrome sets the class "translated-ltr" on <html>).
+   Closing it or picking a language hides it for good. translate="no": the hint itself must not be translated. */
+const HINT_TXT = {
+  en: ["This page is also available in English.", "Switch to English", "Automatic translations of this page are often wrong. There is a proper English version.", "Automatic translations of this page can be wrong, especially quest and weapon names."],
+  de: ["Diese Seite gibt es auch auf Deutsch.", "Auf Deutsch umschalten", "Automatische Übersetzungen dieser Seite sind oft falsch. Es gibt eine richtige deutsche Version.", "Automatische Übersetzungen dieser Seite können falsch sein, vor allem bei Quest- und Waffennamen."],
+  ja: ["このページは日本語でもご覧いただけます。", "日本語に切り替える", "このページの自動翻訳は間違いが多くあります。正式な日本語版があります。", "このページの自動翻訳は、特にクエスト名や武器名で間違うことがあります。"],
+  ko: ["이 페이지는 한국어로도 볼 수 있습니다.", "한국어로 전환", "이 페이지의 자동 번역은 틀린 경우가 많습니다. 정식 한국어 버전이 있습니다.", "이 페이지의 자동 번역은 특히 퀘스트와 무기 이름에서 틀릴 수 있습니다."],
+  zh: ["本頁面也提供繁體中文版。", "切換為繁體中文", "本頁面的自動翻譯經常有誤。網站有正式的繁體中文版。", "本頁面的自動翻譯可能有誤，尤其是任務與武器名稱。"],
+};
+const isTranslated = () => /\btranslated-(ltr|rtl)\b/.test(document.documentElement.className);
+function hideLangHint() { document.getElementById("langHint")?.remove(); }
+function showLangHint() {
+  const auto = isTranslated(), key = "mhlb-lang-hint" + (auto ? "-auto" : "");
+  let to = "";
+  if (auto) to = ownLang;
+  else if (!store(LANG_PICK)) to = ownLang !== LANG ? ownLang : LANG === "en" ? NAV_LANGS.find(l => l !== "en" && LANGS.includes(l)) || "" : "";
+  if (!to || store(key) || /bot|crawl|spider/i.test(navigator.userAgent)) return;   // not in the search results
+  const change = to !== LANG, T = HINT_TXT[to];
+  hideLangHint();
+  const el = document.createElement("div");
+  el.id = "langHint"; el.className = "lang-hint notranslate"; el.setAttribute("translate", "no"); el.setAttribute("role", "status"); el.lang = to === "zh" ? "zh-Hant" : to;
+  el.innerHTML = `<p>${change ? langFlag(to) : ""}<span>${T[auto ? (change ? 2 : 3) : 0]}</span></p><div>${change ? `<button type="button" class="lh-go">${T[1]}</button>` : ""}<button type="button" class="lh-x" aria-label="Close">✕</button></div>`;
+  el.querySelector(".lh-x").onclick = () => { try { localStorage.setItem(key, "1"); } catch (e) {} hideLangHint(); };
+  if (change) el.querySelector(".lh-go").onclick = () => {
+    rememberLang(to); hideLangHint(); gcEvent("lang-hint-" + to, "Language hint: " + to);
+    // a page that is being translated has to be loaded again, otherwise the browser goes on translating the new text
+    if (auto && store(LANG_PICK) === to) setTimeout(() => location.reload(), 300); else setLang(to);
+  };
+  document.body.appendChild(el);
+}
+showLangHint();
+{ let was = isTranslated();
+  new MutationObserver(() => { const is = isTranslated(); if (is !== was) { was = is; hideLangHint(); showLangHint(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] }); }
 
 window.addEventListener("hashchange", () => {
   if (!state.games.length) return;
   const h = readHash();
-  if (h.lang && h.lang !== LANG) setLang(h.lang, false);
   arcFromHash();
   if (h.game && h.game !== state.game && state.games.includes(h.game)) return selectGame(h.game, h.quest);
   state.view = VIEWS.includes(h.view) ? h.view : defaultView();
