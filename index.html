@@ -1470,6 +1470,8 @@
   .sub-f select:focus, .sub-f input:focus { outline: 2px solid var(--gold); outline-offset: 0; }
   .sub-f .seg { justify-self: start; }
   .sub-f .seg.need { outline: 2px dashed var(--gold); outline-offset: 2px; }
+  .sub-f select.need { outline: 2px dashed var(--gold); outline-offset: 2px; }
+  .sub-f select.miss { outline: 2px solid var(--hero); outline-offset: 2px; }
   .sub-f .seg.miss { outline: 2px solid var(--hero); outline-offset: 2px; }
   .sub-small.sub-need { color: var(--gold); }
   .sub-small { font-size: 12px; color: var(--muted); }
@@ -2596,7 +2598,7 @@
       <div class="seg need" role="group" aria-label="Heroics" id="sHero"><button type="button" data-h="no" aria-pressed="false">No Heroics</button><button type="button" data-h="std" aria-pressed="false" hidden>Standard</button><button type="button" data-h="bomb" aria-pressed="false" hidden>Bombs</button><button type="button" data-h="ta" aria-pressed="false" hidden>TA Wiki</button><button type="button" data-h="free" aria-pressed="false" hidden>Freestyle</button><button type="button" data-h="yes" aria-pressed="false">Heroics</button></div>
       <small class="sub-small sub-need" id="sHeroHint">Please select: was Heroics active during the run?</small>
     </div>
-    <label class="sub-f" id="sStyleF" hidden><span>Hunter style (optional)</span><select id="sStyle"></select></label>
+    <label class="sub-f" id="sStyleF" hidden><span>Hunter style</span><select id="sStyle" class="need" required></select><small class="sub-small sub-need" id="sStyleHint">Please select the hunter style.</small></label>
     <p class="sub-rule" id="sOldNote" hidden>ℹ️ TA Wiki = the rules of the TA wiki were followed (see “Rules”). Freestyle = any items and weapons, without Heroics. Heroics = Heroics was active, no matter which items were used.</p>
     <p class="sub-rule" id="sBetaNote" hidden>ℹ️ Open beta: choose the category – Standard (no bombs, no Heroics), Bombs (even a single barrel bomb) or Heroics (meal skill お食事火事場力 triggered). Bombs + Heroics = Heroics.</p>
     <p class="sub-rule">⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).</p>
@@ -2965,6 +2967,7 @@ const JA = {
   "“New” mark on weapons": "武器にも「新着」マーク",
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter 4 Ultimate": "新作追加：モンスターハンター4G",
+  "Please select the hunter style.": "狩猟スタイルを選んでください。",
   "Without": "なし",
   "Only": "のみ",
   "Comment by Fox": "Foxのコメント",
@@ -3089,7 +3092,6 @@ const JA = {
   "TA Wiki: no traps, no flash, smoke or sonic bombs, no large barrel bombs, no throwing knives, no ship weapons and no Palicoes.": "TA Wiki：罠、閃光玉・けむり玉・音爆弾、大タル爆弾、投げナイフ、兵器、オトモは禁止。",
   "The older games (Generations Ultimate, 4 Ultimate, 3 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.": "旧作（MHXX・MH4G・MH3G・MHP3・MHP2G）には、それぞれトップ3を持つ3つの部門があります：TA Wiki、フリースタイル、火事場。MHXXにはアーカイブの未検証の記録もあります。",
   "Exception: the games before the 5th generation. Most of their runs come from TA wikis and archives, so they have the categories TA Wiki, Freestyle and Heroics.": "例外：第5世代より前の作品。記録の多くがTA Wikiやアーカイブのものなので、TA Wiki・フリースタイル・火事場の部門があります。",
-  "Hunter style (optional)": "狩猟スタイル（任意）",
   "Please select": "選択してください",
   "ℹ️ TA Wiki = the rules of the TA wiki were followed (see “Rules”). Freestyle = any items and weapons, without Heroics. Heroics = Heroics was active, no matter which items were used.": "ℹ️ TA Wiki＝TA Wikiのルールを守った記録（「ルール」参照）。フリースタイル＝アイテム・武器自由、火事場なし。火事場＝火事場が発動した記録（アイテムは問わない）。",
   "TA Wiki: no Palicoes, no traps, no flash or sonic bombs, no bombs, no relic weapons, no Heroics and no Fortify. Relic armor and smoke bombs are allowed. The monster must be slain, not captured.": "TA Wiki：オトモ・罠・閃光玉・音爆弾・爆弾・発掘武器・火事場・不屈は禁止。発掘防具とけむり玉は可。捕獲ではなく討伐のみ。",
@@ -3560,6 +3562,7 @@ const KO = {
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter 4 Ultimate": "새 게임: 몬스터 헌터 4G",
+  "Please select the hunter style.": "수렵 스타일을 선택해 주세요.",
   "Without": "제외",
   "Only": "전용",
   "Comment by Fox": "Fox의 코멘트",
@@ -3684,7 +3687,6 @@ const KO = {
   "TA Wiki: no traps, no flash, smoke or sonic bombs, no large barrel bombs, no throwing knives, no ship weapons and no Palicoes.": "TA 위키: 함정, 섬광탄·연막탄·음폭탄, 대형 폭탄, 투척 나이프, 배 병기, 동반자 금지.",
   "The older games (Generations Ultimate, 4 Ultimate, 3 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.": "이전 작품(MHXX, MH4G, MH3G, MHP3, MHP2G)에는 각각 상위 3개를 갖는 세 부문이 있습니다: TA 위키, 프리스타일, 재난대처능력. MHXX에는 아카이브의 미검증 기록도 있습니다.",
   "Exception: the games before the 5th generation. Most of their runs come from TA wikis and archives, so they have the categories TA Wiki, Freestyle and Heroics.": "예외: 5세대 이전 작품. 대부분의 기록이 TA 위키와 아카이브에서 왔기 때문에 TA 위키, 프리스타일, 재난대처능력 부문이 있습니다.",
-  "Hunter style (optional)": "수렵 스타일 (선택)",
   "Please select": "선택해 주세요",
   "ℹ️ TA Wiki = the rules of the TA wiki were followed (see “Rules”). Freestyle = any items and weapons, without Heroics. Heroics = Heroics was active, no matter which items were used.": "ℹ️ TA 위키 = TA 위키 규칙을 지킨 기록(“규칙” 참고). 프리스타일 = 아이템과 무기 자유, 재난대처능력 없음. 재난대처능력 = 사용한 아이템과 상관없이 발동한 기록.",
   "TA Wiki: no Palicoes, no traps, no flash or sonic bombs, no bombs, no relic weapons, no Heroics and no Fortify. Relic armor and smoke bombs are allowed. The monster must be slain, not captured.": "TA 위키: 동반자, 함정, 섬광탄, 음폭탄, 폭탄, 발굴 무기, 재난대처능력, 불굴 금지. 발굴 방어구와 연막탄은 허용. 포획이 아닌 토벌만 인정.",
@@ -4309,6 +4311,7 @@ const ZH = {
   "“New” mark on weapons": "武器也有「新紀錄」標記",
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter 4 Ultimate": "新遊戲：魔物獵人 4G",
+  "Please select the hunter style.": "請選擇狩獵風格。",
   "Without": "不含",
   "Only": "僅限",
   "Comment by Fox": "Fox 的留言",
@@ -4433,7 +4436,6 @@ const ZH = {
   "TA Wiki: no traps, no flash, smoke or sonic bombs, no large barrel bombs, no throwing knives, no ship weapons and no Palicoes.": "TA Wiki：禁止陷阱、閃光玉、煙霧玉、音爆彈、大桶爆彈、投擲小刀、船上兵器與隨從貓。",
   "The older games (Generations Ultimate, 4 Ultimate, 3 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.": "較舊作品（MHXX、MH4G、MH3G、MHP3、MHP2G）分為三個類別，各有前三名：TA Wiki、自由式與火場怪力。MHXX 另有封存庫中的未驗證紀錄。",
   "Exception: the games before the 5th generation. Most of their runs come from TA wikis and archives, so they have the categories TA Wiki, Freestyle and Heroics.": "例外：第 5 世代之前的作品。其多數紀錄來自 TA Wiki 與封存庫，因此分為 TA Wiki、自由式與火場怪力。",
-  "Hunter style (optional)": "狩獵風格（選填）",
   "Please select": "請選擇",
   "ℹ️ TA Wiki = the rules of the TA wiki were followed (see “Rules”). Freestyle = any items and weapons, without Heroics. Heroics = Heroics was active, no matter which items were used.": "ℹ️ TA Wiki＝遵守 TA Wiki 規則（見「規則」）。自由式＝道具與武器不限，無火場怪力。火場怪力＝有發動火場怪力，不論使用哪些道具。",
   "TA Wiki: no Palicoes, no traps, no flash or sonic bombs, no bombs, no relic weapons, no Heroics and no Fortify. Relic armor and smoke bombs are allowed. The monster must be slain, not captured.": "TA Wiki：禁止隨從貓、陷阱、閃光玉、音爆彈、炸彈、發掘武器、火場怪力與不屈。可用發掘防具與煙霧玉。必須討伐，不可捕獲。",
@@ -5076,6 +5078,7 @@ const DE = {
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter 4 Ultimate": "Neues Spiel: Monster Hunter 4 Ultimate",
+  "Please select the hunter style.": "Bitte wähle den Jagdstil.",
   "Without": "Ohne",
   "Only": "Nur",
   "Comment by Fox": "Kommentar von Fox",
@@ -5200,7 +5203,6 @@ const DE = {
   "TA Wiki: no traps, no flash, smoke or sonic bombs, no large barrel bombs, no throwing knives, no ship weapons and no Palicoes.": "TA Wiki: keine Fallen, keine Blitz-, Rauch- oder Schallbomben, keine großen Fassbomben, keine Wurfmesser, keine Schiffswaffen und keine Palicos.",
   "The older games (Generations Ultimate, 4 Ultimate, 3 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.": "Die älteren Spiele (Generations Ultimate, 4 Ultimate, 3 Ultimate, Portable 3rd und Freedom Unite) haben drei Kategorien mit jeweils eigener Top 3: TA Wiki, Freestyle und Heroics. Bei Generations Ultimate gibt es außerdem ungeprüfte Runs aus dem Archiv.",
   "Exception: the games before the 5th generation. Most of their runs come from TA wikis and archives, so they have the categories TA Wiki, Freestyle and Heroics.": "Ausnahme: die Spiele vor der 5. Generation. Ihre Runs stammen größtenteils aus TA-Wikis und Archiven, deshalb gibt es dort die Kategorien TA Wiki, Freestyle und Heroics.",
-  "Hunter style (optional)": "Jagdstil (optional)",
   "Please select": "Bitte wählen",
   "ℹ️ TA Wiki = the rules of the TA wiki were followed (see “Rules”). Freestyle = any items and weapons, without Heroics. Heroics = Heroics was active, no matter which items were used.": "ℹ️ TA Wiki = die Regeln vom TA-Wiki wurden eingehalten (siehe „Regeln“). Freestyle = beliebige Items und Waffen, ohne Heroics. Heroics = Heroics war aktiv, egal welche Items benutzt wurden.",
   "TA Wiki: no Palicoes, no traps, no flash or sonic bombs, no bombs, no relic weapons, no Heroics and no Fortify. Relic armor and smoke bombs are allowed. The monster must be slain, not captured.": "TA Wiki: keine Palicos, keine Fallen, keine Blitz- oder Schallbomben, keine Bomben, keine Relic-Waffen, kein Heroics und kein Fortify. Relic-Rüstung und Rauchbomben sind erlaubt. Das Monster muss erlegt werden, nicht gefangen.",
@@ -9181,6 +9183,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V301", when: "29.12.2026 12:10", items: [
+    "Submit a run, MHGU: the hunter style now has to be selected, just like the category (TA Wiki, Freestyle or Heroics)." ] },
   { v: "V300", when: "28.12.2026 17:16", items: [
     "Shared links no longer contain the language: everybody sees the site in their own language, also with old links.",
     "New hint, written in the visitor's own language, if the site is shown in another language or if the browser translates it by machine – with a button to the proper version." ] },
@@ -9990,6 +9994,7 @@ const RELEASES = [
   { ver: "4.14.4", from: 298, title: "Options menu in the colours of the game" },
   { ver: "4.14.5", from: 299, title: "Options menu: icons and equal widths" },
   { ver: "4.15", from: 300, title: "Language hint" },
+  { ver: "4.15.1", from: 301, title: "MHGU submissions: hunter style required" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
@@ -10043,6 +10048,7 @@ function openSubmit(game, quest, weapon) {
   hs.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false"));
   hs.classList.add("need"); hs.classList.remove("miss");
   document.getElementById("sHeroHint").hidden = false;
+  document.getElementById("sStyle").value = ""; markSubmitStyle();
   syncSubmitHero();
   showSubmitThird();
   document.getElementById("sSend").disabled = false;
@@ -10144,6 +10150,13 @@ function syncSubmitHero() {
   const st = document.getElementById("sStyle"), gu = !!GAME_RULES[document.getElementById("sGame").value] && document.getElementById("sWeapon").value !== "Prowler";
   document.getElementById("sStyleF").hidden = !gu;
   if (!gu || !st.options.length) st.innerHTML = `<option value="">${esc(tr("Please select"))}</option>` + STYLES.map(x => `<option value="${x}">${esc(tr(x))}</option>`).join("");
+  markSubmitStyle();
+}
+/* MHGU: the hunter style has to be picked, marked like the category as long as it is missing */
+function markSubmitStyle(miss = false) {
+  const st = document.getElementById("sStyle"), open = !st.value;
+  st.classList.toggle("need", open && !miss); st.classList.toggle("miss", open && miss);
+  document.getElementById("sStyleHint").hidden = !open;
 }
 /* current 3rd place of the chosen quest + weapon + category, so people know which time they have to beat */
 function showSubmitThird() {
@@ -10194,6 +10207,7 @@ function fillSubmitQuests(sel) {
   document.getElementById("sWeapon").onchange = () => { syncSubmitHero(); showSubmitThird(); };
   // Heroics / No Heroics has no default: visitors must actively choose (many had sent Heroics runs as No Heroics)
   const heroSeg = document.getElementById("sHero");
+  document.getElementById("sStyle").addEventListener("change", () => markSubmitStyle());
   heroSeg.onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
     heroSeg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
@@ -10216,6 +10230,7 @@ function fillSubmitQuests(sel) {
     if (!/(youtu\.be\/|youtube\.com\/(watch|shorts|live)|nicovideo\.jp\/watch\/|nico\.ms\/)/i.test(link)) { say(tr(MSG.link), "err"); return; }
     const pick = heroSeg.querySelector('button[aria-pressed="true"]');
     if (!pick) { heroSeg.classList.add("miss"); say(tr(submitIsBeta() || submitIsOld() ? "Please select a category." : "Please select Heroics or No Heroics."), "err"); return; }
+    if (!document.getElementById("sStyleF").hidden && !document.getElementById("sStyle").value) { markSubmitStyle(true); say(tr("Please select the hunter style."), "err"); return; }
     const hero = pick.dataset.h === "yes", bomb = submitIsBeta() && pick.dataset.h === "bomb";   // betas: Bombs = 3rd category
     // older games: category (+ style in MHGU) also at the start of the note, e.g. "[Freestyle · Valor]" – read by einreichungen.gs
     const old = submitIsOld(), style = !document.getElementById("sStyleF").hidden && document.getElementById("sStyle").value;
