@@ -2371,6 +2371,8 @@
   .shot-foot .shot-fl { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .shot-foot .shot-ver { font: 500 11px/1.3 "Barlow", "Noto Sans JP", sans-serif; color: var(--muted); opacity: .8; white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .fx-wag, .fx-eyes, h1:hover .fx-wag { animation: none; } }
+  html[lang^="ko"] .qnotice .nl > span { white-space: nowrap; }
+  html[lang^="ko"] .qnotice .nl > b, html[lang^="ko"] .qnotice .ntar b { word-break: keep-all; }
 </style>
 </head>
 <body>
@@ -6727,12 +6729,89 @@ function formBadge(q) {
   // own wrapper: the icons must not count as monster images in the 2×2 / 3×3 grid (img:nth-of-type rules)
   return t || g ? `<span class="qforms">` + (t ? img(t, "lv1" + base) : "") + (g ? img(g, (t ? "lv2" : "lv1") + base) : "") + `</span>` : "";
 }
+/* Korean monster names, only for the games that were released in Korean (World to Wilds). Display only: icons keep using the English name.
+   World and Rise write "고어-마가라", Wilds "고어 마가라" */
+const KO_MON_GAMES = /^MHW|^MHR/;
+const MON_KO = {
+ "Kirin": "키린",
+ "Vaal Hazak": "발하자크",
+ "Behemoth": "베히모스",
+ "Extreme Behemoth": "극 베히모스",
+ "Teostra": "테오-테스카토르",
+ "Kushala Daora": "크샬다오라",
+ "Lunastra": "나나-테스카토리",
+ "Xeno'jiiva": "제노-지바",
+ "Nergigante": "네르기간테",
+ "Ruiner Nergigante": "모두를 멸하는 네르기간테",
+ "Velkhana": "이베르카나",
+ "Gold Rathian": "리오레이아 희소종",
+ "Silver Rathalos": "리오레우스 희소종",
+ "Shara Ishvalda": "안-이슈왈다",
+ "Tigrex": "티가렉스",
+ "Brute Tigrex": "티가렉스 아종",
+ "Nargacuga": "나르가쿠르가",
+ "Zinogre": "진오우거",
+ "Stygian Zinogre": "진오우거 아종",
+ "Yian Garuga": "얀가루루가",
+ "Rajang": "라잔",
+ "Furious Rajang": "격앙 라잔",
+ "Raging Brachydios": "사납게 터지는 브라키디오스",
+ "Alatreon": "알바트리온",
+ "Frostfang Barioth": "얼음 칼날을 찬 벨리오로스",
+ "Fatalis": "밀라보레아스",
+ "Rathian": "리오레이아",
+ "Rathalos": "리오레우스",
+ "Diablos": "디아블로스",
+ "Mizutsune": "타마미츠네",
+ "Magnamalo": "마가이마가도",
+ "Scorned Magnamalo": "원망 서린 마가이마가도",
+ "Wind Serpent Ibushi": "이부시마키히코",
+ "Thunder Serpent Narwa": "나루하타타히메",
+ "Narwa the Allmother": "백룡 연원 나루하타타히메",
+ "Bazelgeuse": "바젤기우스",
+ "Chameleos": "오나즈치",
+ "Crimson Glow Valstrax": "영묘한 광채의 발파루크",
+ "Risen Crimson Glow Valstrax": "괴이 극복 발파루크",
+ "Malzeno": "멜-제나",
+ "Primordial Malzeno": "원초를 새기는 멜-제나",
+ "Astalos": "라이젝스",
+ "Gaismagorm": "가이아델름",
+ "Shagaru Magala": "샤가르마가라",
+ "Gore Magala": "고어-마가라",
+ "Chaotic Gore Magala": "혼돈에 신음하는 고어-마가라",
+ "Violet Mizutsune": "타마미츠네 희소종",
+ "Flaming Espinas": "에스피나스 아종",
+ "Amatsu": "아마츠마가츠치",
+ "Rey Dau": "레 다우",
+ "Uth Duna": "우드 투나",
+ "Nu Udra": "누 이그드라",
+ "Jin Dahaad": "진 다하드",
+ "Arkveld": "알슈베르도",
+ "Lagiacrus": "라기아크루스",
+ "Seregios": "셀레기오스",
+ "Omega Planetes": "오메가 플라네테스",
+ "Savage Omega Planetes": "0식 오메가 플라네테스",
+ "Zoh Shia": "조 시아",
+ "Gogmazios": "고그마지오스",
+ "Araketa": "아라케타"
+};
+const MON_KO_PRE = [[/^(arch[- ]tempered|AT)\s+/i, "역전왕"], [/^tempered\s+/i, "역전"], [/^apex\s+/i, "주인"]];
+function monName(g, m) {
+  if (LANG !== "ko" || !KO_MON_GAMES.test(g)) return m;
+  let pre = "", base = m;
+  for (const [re, ko] of MON_KO_PRE) if (re.test(m)) { pre = ko + " "; base = m.replace(re, ""); break; }
+  let n = MON_KO[base];
+  if (!n) return m;   // unknown monster: stays English as a whole
+  if (/^MHW(s|A)/.test(g)) n = n.replace(/-/g, " ");
+  return pre + n;
+}
+const monPre = (g, p) => LANG === "ko" && KO_MON_GAMES.test(g) ? (MON_KO_PRE.find(([re]) => re.test(p + " ")) || [0, p])[1] : p;
 function monsterIcons(q, cls = "") {
   if (!q || !q.monsters || !q.monsters.length) return "";
   const n = q.monsters.length, c = Math.ceil(Math.sqrt(n));
   return `<span class="micons ${cls}${n > 1 ? " multi c" + c : ""}" style="--c:${c}" aria-hidden="true">` + formBadge(q) + updBadge(q) + q.monsters.map(m => {
     const [first, ...next] = monsterSrcs(q.game, m);
-    return `<img src="${esc(first)}" data-next="${esc(next.join("|"))}" alt="" title="${esc(m)}" loading="lazy" onerror="monsterIconError(this)">`;
+    return `<img src="${esc(first)}" data-next="${esc(next.join("|"))}" alt="" title="${esc(monName(q.game, m))}" loading="lazy" onerror="monsterIconError(this)">`;
   }).join("") + `</span>`;
 }
 function monsterTags(q, cls = "") {
@@ -6740,7 +6819,7 @@ function monsterTags(q, cls = "") {
   return `<span class="mtags ${cls}">` + q.monsters.map(m => {
     const at = /^AT\s+/i.test(m);
     const name = at ? m.replace(/^AT\s+/i, "") : m;
-    return `<span class="mtag${at ? " at" : ""}" title="${esc(at ? "Arch-Tempered " + name : name)}">${at ? "<i>AT</i>" : ""}${esc(name)}</span>`;
+    return `<span class="mtag${at ? " at" : ""}" title="${esc(monName(q.game, at ? "Arch-Tempered " + name : name))}">${at ? "<i>AT</i>" : ""}${esc(monName(q.game, name))}</span>`;
   }).join("") + `</span>`;
 }
 function hpPair(q, compact = false) {
@@ -6992,7 +7071,7 @@ function renderSidebar() {
         b.className = "qtile"; b.dataset.key = q.quest;
         b.setAttribute("aria-current", q.quest === state.quest);
         b.innerHTML = monsterIcons(q, "qt") +
-          `<span class="qfb">${esc(String((q.monsters || [])[0] || title).replace(/^(arch[- ]tempered|tempered)\s+/i, ""))}</span>` +
+          `<span class="qfb">${esc(monName(q.game, String((q.monsters || [])[0] || title).replace(/^(arch[- ]tempered|tempered)\s+/i, "")))}</span>` +
           `<span class="qst">${esc(stars)}</span><span class="qn">[${n}]</span>` +
           // "new" mark: this quest has a run uploaded in the last 7 days
           (isNew ? newMark() : "");
@@ -7328,7 +7407,7 @@ function questNotice(q, other) {
     return `<div class="qhalf qflat"><div class="qnotice"><i class="npin" aria-hidden="true"></i><div class="nhead">${monsterIcons(q, "nic")}` +
       `<div class="nname">${stars || upd ? `<div class="ntop">${stars ? `<span class="nstar">${esc(stars)}</span>` : ""}${upd ? `<span class="nstamp">${upd}</span>` : ""}</div>` : ""}` +
       `<h2>${esc(name)}</h2>${other ? `<div class="nother">${esc(other)}</div>` : ""}</div></div><div class="ninfo">` +
-      (mons.length ? `<div class="ntar"><small>${esc(tr("Target"))}</small><b>${pre ? `<i>${esc(pre.trim())}:</i> ` : ""}${mons.map(m => `<span>${esc(m.slice(pre.length))}</span>`).join(" · ")}</b></div>` : "") +
+      (mons.length ? `<div class="ntar"><small>${esc(tr("Target"))}</small><b>${pre ? `<i>${esc(monPre(q.game, pre.trim()))}:</i> ` : ""}${mons.map(m => `<span>${esc(monName(q.game, m.slice(pre.length)))}</span>`).join(" · ")}</b></div>` : "") +
       `<div class="nfacts">` + (q.hp ? cell("ΣHP total", fmtNum(q.hpTotal || q.hp), HP_TIP_SUM) + cell("ΔHP weapon", fmtNum(q.hp), HP_TIP_DELTA) : "") +
       (q.rank ? cell("Required rank", rankText(q), RANK_TIP) : "") + cell("Runs", fmtNum(countRuns(q.game, q.quest))) +
       `</div></div></div><div class="optmenu" id="optMenu" role="group" aria-label="${esc(tr("Options"))}"></div></div>`;
@@ -7336,7 +7415,7 @@ function questNotice(q, other) {
   return `<div class="qhalf"><div class="qnotice"><i class="npin" aria-hidden="true"></i><div class="nhead">${monsterIcons(q, "nic")}` +
     `<div>${stars ? `<div class="nstar">${esc(stars)}</div>` : ""}${upd ? `<span class="nstamp">${upd}</span>` : ""}</div></div>` +
     `<h2>${esc(name)}</h2>${other ? `<div class="nother">${esc(other)}</div>` : ""}<div class="ninfo">` +
-    (q.monsters && q.monsters.length ? line("Target", [...new Set(q.monsters)].join(", ")) : "") + hp +
+    (q.monsters && q.monsters.length ? line("Target", [...new Set(q.monsters)].map(m => monName(q.game, m)).join(", ")) : "") + hp +
     (q.rank ? `<div class="nl nrank" title="${esc(tr(RANK_TIP))}"><span>${esc(tr("Required rank"))}</span><b>${esc(rankText(q))}</b></div>` : "") + line("Runs", fmtNum(countRuns(q.game, q.quest))) +
     `</div></div><div class="optmenu" id="optMenu" role="group" aria-label="${esc(tr("Options"))}"></div></div>`;
 }
@@ -9183,6 +9262,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V302", when: "29.12.2026 12:32", items: [
+    "Korean: monster names are now shown in Korean, too (World, Iceborne, Rise, Sunbreak and Wilds).",
+    "Korean: missing and wrong quest names of Wilds, Rise and Sunbreak completed and corrected." ] },
   { v: "V301", when: "29.12.2026 12:10", items: [
     "Submit a run, MHGU: the hunter style now has to be selected, just like the category (TA Wiki, Freestyle or Heroics)." ] },
   { v: "V300", when: "28.12.2026 17:16", items: [
@@ -9995,6 +10077,7 @@ const RELEASES = [
   { ver: "4.14.5", from: 299, title: "Options menu: icons and equal widths" },
   { ver: "4.15", from: 300, title: "Language hint" },
   { ver: "4.15.1", from: 301, title: "MHGU submissions: hunter style required" },
+  { ver: "4.15.2", from: 302, title: "Korean monster names" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
