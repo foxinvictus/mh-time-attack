@@ -2594,6 +2594,7 @@
   </div>
   <form id="submitForm" novalidate>
     <label class="sub-f"><span>Game</span><select id="sGame"></select></label>
+    <label class="sub-f" id="sMonF" hidden><span>Monster</span><select id="sMon"></select></label>
     <label class="sub-f"><span>Quest</span><select id="sQuest"></select></label>
     <label class="sub-f"><span>Weapon</span><select id="sWeapon"></select></label>
     <div class="sub-f" id="sHeroF"><span>Heroics</span>
@@ -2969,6 +2970,11 @@ const JA = {
   "“New” mark on weapons": "武器にも「新着」マーク",
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter 4 Ultimate": "新作追加：モンスターハンター4G",
+  "Monster": "モンスター",
+  "Please select a monster": "モンスターを選択してください",
+  "Please select a monster first": "先にモンスターを選択してください",
+  "Please select a quest": "クエストを選択してください",
+  "Deviants": "二つ名持ちモンスター",
   "Please select the hunter style.": "狩猟スタイルを選んでください。",
   "Without": "なし",
   "Only": "のみ",
@@ -3564,6 +3570,10 @@ const KO = {
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter 4 Ultimate": "새 게임: 몬스터 헌터 4G",
+  "Monster": "몬스터",
+  "Please select a monster": "몬스터를 선택해 주세요",
+  "Please select a monster first": "먼저 몬스터를 선택해 주세요",
+  "Please select a quest": "퀘스트를 선택해 주세요",
   "Please select the hunter style.": "수렵 스타일을 선택해 주세요.",
   "Without": "제외",
   "Only": "전용",
@@ -4313,6 +4323,10 @@ const ZH = {
   "“New” mark on weapons": "武器也有「新紀錄」標記",
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter 4 Ultimate": "新遊戲：魔物獵人 4G",
+  "Monster": "魔物",
+  "Please select a monster": "請選擇魔物",
+  "Please select a monster first": "請先選擇魔物",
+  "Please select a quest": "請選擇任務",
   "Please select the hunter style.": "請選擇狩獵風格。",
   "Without": "不含",
   "Only": "僅限",
@@ -5080,6 +5094,10 @@ const DE = {
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter 4 Ultimate": "Neues Spiel: Monster Hunter 4 Ultimate",
+  "Monster": "Monster",
+  "Please select a monster": "Bitte ein Monster auswählen",
+  "Please select a monster first": "Bitte zuerst ein Monster auswählen",
+  "Please select a quest": "Bitte eine Quest auswählen",
   "Please select the hunter style.": "Bitte wähle den Jagdstil.",
   "Without": "Ohne",
   "Only": "Nur",
@@ -9262,6 +9280,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V303", when: "29.12.2026 12:37", items: [
+    "Submit a run, MHGU: pick the monster first, then only its quests are listed (sorted by G1–G2, G3–G4, Hyper …) instead of one list with about 300 quests." ] },
   { v: "V302", when: "29.12.2026 12:32", items: [
     "Korean: monster names are now shown in Korean, too (World, Iceborne, Rise, Sunbreak and Wilds).",
     "Korean: missing and wrong quest names of Wilds, Rise and Sunbreak completed and corrected." ] },
@@ -10078,6 +10098,7 @@ const RELEASES = [
   { ver: "4.15", from: 300, title: "Language hint" },
   { ver: "4.15.1", from: 301, title: "MHGU submissions: hunter style required" },
   { ver: "4.15.2", from: 302, title: "Korean monster names" },
+  { ver: "4.15.3", from: 303, title: "MHGU submissions: pick the monster first" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
@@ -10262,10 +10283,36 @@ function showSubmitThird() {
   el.hidden = false;
 }
 const fmtSubmitTime = sec => String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(Math.round(sec % 60)).padStart(2, "0");
+/* MHGU has ~300 quests: pick the monster first (A–Z, deviants at the end), then only its quests are listed, sorted by quest group */
+const submitByMonster = () => !!GAME_RULES[document.getElementById("sGame").value];
 function fillSubmitQuests(sel) {
-  const sg = document.getElementById("sGame"), sq = document.getElementById("sQuest");
-  sq.innerHTML = questsOf(sg.value).map(q => `<option value="${esc(q.quest)}">${esc(qn(q))}</option>`).join("");
+  const game = document.getElementById("sGame").value, sq = document.getElementById("sQuest"), sm = document.getElementById("sMon"), by = submitByMonster();
+  document.getElementById("sMonF").hidden = !by;
+  if (by) {
+    const qs = state.quests.filter(q => q.game === game), dev = new Set(qs.filter(q => /^EX /.test(q.quest)).flatMap(q => q.monsters));
+    const all = [...new Set(qs.flatMap(q => q.monsters))].sort((a, b) => a.localeCompare(b, "en"));
+    const opts = l => l.map(m => `<option value="${esc(m)}">${esc(monName(game, m))}</option>`).join("");
+    sm.innerHTML = `<option value="" disabled selected>${esc(tr("Please select a monster"))}</option>` + opts(all.filter(m => !dev.has(m))) +
+      `<optgroup label="${esc(tr("Deviants"))}">${opts(all.filter(m => dev.has(m)))}</optgroup>`;
+    const q = sel && qs.find(x => x.quest === sel);
+    sm.value = q ? q.monsters[0] || "" : "";
+    fillSubmitMonster(sel);
+    return;
+  }
+  sq.disabled = false; sq.classList.remove("miss"); sm.classList.remove("miss");
+  sq.innerHTML = questsOf(game).map(q => `<option value="${esc(q.quest)}">${esc(qn(q))}</option>`).join("");
   if (sel && [...sq.options].some(o => o.value === sel)) sq.value = sel;
+}
+function fillSubmitMonster(sel) {
+  const game = document.getElementById("sGame").value, sq = document.getElementById("sQuest"), mon = document.getElementById("sMon").value;
+  const qs = mon ? state.quests.filter(q => q.game === game && q.monsters.includes(mon)).sort((a, b) => a.order - b.order) : [];
+  document.getElementById("sMon").classList.remove("miss"); sq.classList.remove("miss");
+  sq.disabled = !mon;
+  sq.innerHTML = `<option value="" disabled selected>${esc(tr(mon ? "Please select a quest" : "Please select a monster first"))}</option>` +
+    questGroups(game).map(g => [g, qs.filter(q => q.group === g)]).filter(([, l]) => l.length).map(([g, l]) =>
+      `<optgroup label="${esc(tr(g))}">${l.map(q => `<option value="${esc(q.quest)}">${esc(qn(q))}</option>`).join("")}</optgroup>`).join("");
+  // only one quest: nothing to choose
+  sq.value = qs.length === 1 ? qs[0].quest : qs.some(q => q.quest === sel) ? sel : "";
 }
 (function setupSubmit() {
   const dlg = document.getElementById("submitDlg"), form = document.getElementById("submitForm");
@@ -10286,7 +10333,8 @@ function fillSubmitQuests(sel) {
     sw.value = list.some(([k]) => k === w) ? w : "";
     fillSubmitQuests(); syncSubmitHero(); showSubmitThird();
   };
-  document.getElementById("sQuest").onchange = showSubmitThird;
+  document.getElementById("sMon").onchange = () => { fillSubmitMonster(); showSubmitThird(); };
+  document.getElementById("sQuest").onchange = () => { document.getElementById("sQuest").classList.remove("miss"); showSubmitThird(); };
   document.getElementById("sWeapon").onchange = () => { syncSubmitHero(); showSubmitThird(); };
   // Heroics / No Heroics has no default: visitors must actively choose (many had sent Heroics runs as No Heroics)
   const heroSeg = document.getElementById("sHero");
@@ -10309,6 +10357,11 @@ function fillSubmitQuests(sel) {
     if (!SUBMIT_URL) return;
     const time = document.getElementById("sTime").value.trim(), link = document.getElementById("sLink").value.trim();
     if (!/^\d{1,2}\s*(?::|'|′|’|分)\s*[0-5]?\d(?:\s*(?:[.:"″”]|''|秒)\s*\d{0,3})?$/.test(time.normalize("NFKC"))) { say(tr(MSG.time), "err"); return; }
+    if (!document.getElementById("sQuest").value) {
+      const noMon = submitByMonster() && !document.getElementById("sMon").value, el = document.getElementById(noMon ? "sMon" : "sQuest");
+      el.classList.add("miss"); el.scrollIntoView({ block: "center" });
+      say(tr(noMon ? "Please select a monster" : "Please select a quest"), "err"); return;
+    }
     if (!document.getElementById("sWeapon").value) { say(tr("Please select a weapon."), "err"); return; }
     if (!/(youtu\.be\/|youtube\.com\/(watch|shorts|live)|nicovideo\.jp\/watch\/|nico\.ms\/)/i.test(link)) { say(tr(MSG.link), "err"); return; }
     const pick = heroSeg.querySelector('button[aria-pressed="true"]');
