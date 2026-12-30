@@ -1449,6 +1449,8 @@
   .about-card strong { display: block; font: 700 19px/1.1 "Barlow Condensed", sans-serif; }
   .about-card span { display: block; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
   .about-card .arrow { color: var(--gold); font-size: 18px; flex: none; }
+  .about-card .about-cup { display: grid; place-items: center; flex: none; font-size: 26px; line-height: 1; color: inherit; }
+  .about-give { margin-top: 6px; font-size: 14px; line-height: 1.45; }
   .about-note { margin: 14px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
   /* submit a run */
   .top-actions .submit-btn { color: var(--gold); border-color: var(--gold); font-weight: 600; }
@@ -2576,6 +2578,8 @@
   <ul class="about-links">
     <li><a class="about-card" href="https://x.com/fox_invictus" target="_blank" rel="noopener"><img class="about-icon" src="icons/UI/x.png" alt="" onerror="this.remove()"><div><strong>X / Twitter</strong><span>@fox_invictus</span></div><span class="arrow" aria-hidden="true">↗</span></a></li>
     <li><a class="about-card" href="https://www.youtube.com/@FoxInvictus" target="_blank" rel="noopener"><img class="about-icon" src="icons/UI/youtube.png" alt="" onerror="this.remove()"><div><strong>YouTube</strong><span>@FoxInvictus</span></div><span class="arrow" aria-hidden="true">↗</span></a></li>
+    <li class="about-give">All donations go into developing and improving this website.</li>
+    <li><a class="about-card" href="https://ko-fi.com/foxinvictus" target="_blank" rel="noopener"><span class="about-icon about-cup" aria-hidden="true">☕</span><div><strong>Support on Ko-fi</strong><span>No Ko-fi account needed</span></div><span class="arrow" aria-hidden="true">↗</span></a></li>
     <li><a class="about-card" href="https://www.paypal.com/donate?hosted_button_id=7C863EJY5KN2N" target="_blank" rel="noopener"><img class="about-icon" src="icons/UI/paypal.png" alt="" onerror="this.remove()"><div><strong>Support on PayPal</strong><span>Donate via PayPal</span></div><span class="arrow" aria-hidden="true">↗</span></a></li>
   </ul>
   <p class="about-note">Unofficial fan project.</p>
@@ -2978,6 +2982,9 @@ const JA = {
   "“New” mark on weapons": "武器にも「新着」マーク",
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter 4 Ultimate": "新作追加：モンスターハンター4G",
+  "Support on Ko-fi": "Ko-fiで支援",
+  "No Ko-fi account needed": "Ko-fiのアカウントは不要",
+  "All donations go into developing and improving this website.": "いただいたご支援は、すべてこのサイトの開発と改善に使います。",
   "Runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs). He updates his spreadsheet regularly, and this MHGU section is updated from it at regular intervals.": "このゲームの記録はJeck95さんの{link}から掲載しています（G級と闘技場クエスト、エミュレーター不可）。Jeck95さんはスプレッドシートを定期的に更新しており、このMHXXページもそれに合わせて定期的に更新されます。",
   "Jeck95 updates his spreadsheet regularly, and this MHGU section is updated from it at regular intervals.": "Jeck95さんはスプレッドシートを定期的に更新しており、このMHXXページもそれに合わせて定期的に更新されます。",
   "Dragonheart runs from the archive are not shown here because the skill raises raw too much.": "アーカイブにある龍気活性の記録は、攻撃力の上昇が大きすぎるため、ここには掲載していません。",
@@ -3583,6 +3590,9 @@ const KO = {
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter 4 Ultimate": "새 게임: 몬스터 헌터 4G",
+  "Support on Ko-fi": "Ko-fi로 후원",
+  "No Ko-fi account needed": "Ko-fi 계정 불필요",
+  "All donations go into developing and improving this website.": "후원금은 모두 이 사이트의 개발과 개선에 사용됩니다.",
   "Runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs). He updates his spreadsheet regularly, and this MHGU section is updated from it at regular intervals.": "이 게임의 기록은 Jeck95의 {link}에서 가져왔습니다(G급 및 투기장 퀘스트, 에뮬레이터 기록 제외). Jeck95는 스프레드시트를 정기적으로 업데이트하며, 이 MHXX 섹션도 그에 맞춰 정기적으로 업데이트됩니다.",
   "Jeck95 updates his spreadsheet regularly, and this MHGU section is updated from it at regular intervals.": "Jeck95는 스프레드시트를 정기적으로 업데이트하며, 이 MHXX 섹션도 그에 맞춰 정기적으로 업데이트됩니다.",
   "Dragonheart runs from the archive are not shown here because the skill raises raw too much.": "아카이브의 용기활성(Dragonheart) 기록은 공격력 상승이 너무 커서 여기에 표시하지 않습니다.",
@@ -4341,6 +4351,9 @@ const ZH = {
   "“New” mark on weapons": "武器也有「新紀錄」標記",
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter 4 Ultimate": "新遊戲：魔物獵人 4G",
+  "Support on Ko-fi": "透過 Ko-fi 支持",
+  "No Ko-fi account needed": "不需要 Ko-fi 帳號",
+  "All donations go into developing and improving this website.": "所有贊助都會用於本網站的開發與改善。",
   "Runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs). He updates his spreadsheet regularly, and this MHGU section is updated from it at regular intervals.": "本作的紀錄來自 Jeck95 的{link}（G 級與鬥技場任務，不含模擬器紀錄）。他會定期更新試算表，本站的 MHXX 部分也會據此定期更新。",
   "Jeck95 updates his spreadsheet regularly, and this MHGU section is updated from it at regular intervals.": "Jeck95 會定期更新試算表，本站的 MHXX 部分也會據此定期更新。",
   "Dragonheart runs from the archive are not shown here because the skill raises raw too much.": "存檔中使用龍氣活性（Dragonheart）的紀錄因攻擊力提升過高，本站不予列出。",
@@ -5117,6 +5130,9 @@ const DE = {
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter 4 Ultimate": "Neues Spiel: Monster Hunter 4 Ultimate",
+  "Support on Ko-fi": "Über Ko-fi unterstützen",
+  "No Ko-fi account needed": "Kein Ko-fi-Konto nötig",
+  "All donations go into developing and improving this website.": "Alle Spenden fließen in die Entwicklung und Verbesserung dieser Website.",
   "Runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs). He updates his spreadsheet regularly, and this MHGU section is updated from it at regular intervals.": "Die Runs dieses Spiels stammen aus dem {link} von Jeck95 (G-Rang- und Arena-Quests, keine Emulator-Runs). Er aktualisiert sein Spreadsheet regelmäßig, und dieser MHGU-Bereich wird in regelmäßigen Abständen daraus aktualisiert.",
   "Jeck95 updates his spreadsheet regularly, and this MHGU section is updated from it at regular intervals.": "Jeck95 aktualisiert sein Spreadsheet regelmäßig, und dieser MHGU-Bereich wird in regelmäßigen Abständen daraus aktualisiert.",
   "Dragonheart runs from the archive are not shown here because the skill raises raw too much.": "Dragonheart-Runs aus dem Archiv werden hier nicht gezeigt, weil der Skill den Raw-Wert zu stark erhöht.",
@@ -9312,6 +9328,10 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V307", when: "30.12.2026 12:30", items: [
+    "Contact dialog: external references extended, dictionary entries synchronised." ] },
+  { v: "V306", when: "30.12.2026 12:29", items: [
+    "Contact dialog: minor content and layout maintenance." ] },
   { v: "V305", when: "30.12.2026 10:31", items: [
     "Phones, MHGU: tidier hunter style buttons – “All styles” wide on top, the six styles below in equal size. The category row no longer runs off the screen." ] },
   { v: "V304", when: "30.12.2026 09:57", items: [
@@ -10138,6 +10158,8 @@ const RELEASES = [
   { ver: "4.15.3", from: 303, title: "MHGU submissions: pick the monster first" },
   { ver: "4.15.4", from: 304, title: "MHGU: runs only from Jeck95's archive" },
   { ver: "4.15.5", from: 305, title: "MHGU style buttons on phones" },
+  { ver: "4.15.6", from: 306, title: "Contact dialog maintenance" },
+  { ver: "4.15.7", from: 307, title: "Contact dialog: references" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
