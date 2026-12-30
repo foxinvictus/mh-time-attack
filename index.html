@@ -2373,6 +2373,13 @@
   @media (prefers-reduced-motion: reduce) { .fx-wag, .fx-eyes, h1:hover .fx-wag { animation: none; } }
   html[lang^="ko"] .qnotice .nl > span { white-space: nowrap; }
   html[lang^="ko"] .qnotice .nl > b, html[lang^="ko"] .qnotice .ntar b { word-break: keep-all; }
+  /* phones, older games: category in one row that fits the screen; hunter style: "All styles" wide on top, the six styles below in equal tiles */
+  @media (max-width: 820px) {
+    .board-head .controls #ruleSeg:not([hidden]) { display: flex; width: 100%; }
+    .board-head .controls #styleSeg:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+    .board-head .controls #styleSeg button[data-style="all"] { grid-column: 1 / -1; }
+    .board-head .controls :is(#ruleSeg, #styleSeg) button { padding-left: 2px; padding-right: 2px; white-space: nowrap; }
+  }
 </style>
 </head>
 <body>
@@ -2697,13 +2704,14 @@
   </details>
   <details class="faq-q rg"><summary>Monster Hunter Generations Ultimate</summary>
     <ul>
-      <li>Most runs come from Jeck95's MHXX/GU Speedrun Archive.</li>
+      <li>All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.</li>
+      <li>Jeck95 updates his spreadsheet regularly, and this MHGU section is updated from it at regular intervals.</li>
+      <li>Dragonheart runs from the archive are not shown here because the skill raises raw too much.</li>
       <li>TA Wiki: no capturing, no traps, no flash or sonic bombs, no large barrel bombs, no throwing knives, no other restricted items and no Heroics.</li>
       <li>Freestyle: solo and without Heroics – everything else is allowed: traps, all bombs, Palicoes, capturing and every weapon. No cheats and no mods.</li>
       <li>Heroics: all runs with Heroics share one list, no matter which items were used.</li>
       <li>Unverified: runs from the archive that have not been checked yet.</li>
       <li>Weapon Strength counts TA Wiki and Freestyle runs together. With “TA rules only” it counts just the TA Wiki runs.</li>
-      <li>New runs can be submitted and reported in all three categories.</li>
       <li>Some runs only have a screenshot (PHOTO) or their video was deleted – they are kept from the archive.</li>
       <li>Prowler is listed as its own weapon.</li>
     </ul>
@@ -2970,6 +2978,11 @@ const JA = {
   "“New” mark on weapons": "武器にも「新着」マーク",
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter 4 Ultimate": "新作追加：モンスターハンター4G",
+  "Runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs). He updates his spreadsheet regularly, and this MHGU section is updated from it at regular intervals.": "このゲームの記録はJeck95さんの{link}から掲載しています（G級と闘技場クエスト、エミュレーター不可）。Jeck95さんはスプレッドシートを定期的に更新しており、このMHXXページもそれに合わせて定期的に更新されます。",
+  "Jeck95 updates his spreadsheet regularly, and this MHGU section is updated from it at regular intervals.": "Jeck95さんはスプレッドシートを定期的に更新しており、このMHXXページもそれに合わせて定期的に更新されます。",
+  "Dragonheart runs from the archive are not shown here because the skill raises raw too much.": "アーカイブにある龍気活性の記録は、攻撃力の上昇が大きすぎるため、ここには掲載していません。",
+  "Runs for this game are taken only from Jeck95's archive – they can't be submitted or reported here. New runs go to the archive.": "この作品の記録はJeck95さんのアーカイブからのみ掲載しています。ここでは投稿・報告できません。新しい記録はアーカイブへ。",
+  "All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.": "すべての記録はJeck95さんのMHXX/GU Speedrun Archiveからのもので、そのルールが適用されます。MHXXの記録はここでは投稿・報告できません。",
   "Monster": "モンスター",
   "Please select a monster": "モンスターを選択してください",
   "Please select a monster first": "先にモンスターを選択してください",
@@ -3570,6 +3583,11 @@ const KO = {
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter 4 Ultimate": "새 게임: 몬스터 헌터 4G",
+  "Runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs). He updates his spreadsheet regularly, and this MHGU section is updated from it at regular intervals.": "이 게임의 기록은 Jeck95의 {link}에서 가져왔습니다(G급 및 투기장 퀘스트, 에뮬레이터 기록 제외). Jeck95는 스프레드시트를 정기적으로 업데이트하며, 이 MHXX 섹션도 그에 맞춰 정기적으로 업데이트됩니다.",
+  "Jeck95 updates his spreadsheet regularly, and this MHGU section is updated from it at regular intervals.": "Jeck95는 스프레드시트를 정기적으로 업데이트하며, 이 MHXX 섹션도 그에 맞춰 정기적으로 업데이트됩니다.",
+  "Dragonheart runs from the archive are not shown here because the skill raises raw too much.": "아카이브의 용기활성(Dragonheart) 기록은 공격력 상승이 너무 커서 여기에 표시하지 않습니다.",
+  "Runs for this game are taken only from Jeck95's archive – they can't be submitted or reported here. New runs go to the archive.": "이 게임의 기록은 Jeck95의 아카이브에서만 가져옵니다. 여기서는 제출하거나 신고할 수 없습니다. 새 기록은 아카이브로 보내 주세요.",
+  "All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.": "모든 기록은 Jeck95의 MHXX/GU Speedrun Archive에서 가져왔으며 그의 규칙이 적용됩니다. MHGU 기록은 여기서 제출하거나 신고할 수 없습니다.",
   "Monster": "몬스터",
   "Please select a monster": "몬스터를 선택해 주세요",
   "Please select a monster first": "먼저 몬스터를 선택해 주세요",
@@ -4323,6 +4341,11 @@ const ZH = {
   "“New” mark on weapons": "武器也有「新紀錄」標記",
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter 4 Ultimate": "新遊戲：魔物獵人 4G",
+  "Runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs). He updates his spreadsheet regularly, and this MHGU section is updated from it at regular intervals.": "本作的紀錄來自 Jeck95 的{link}（G 級與鬥技場任務，不含模擬器紀錄）。他會定期更新試算表，本站的 MHXX 部分也會據此定期更新。",
+  "Jeck95 updates his spreadsheet regularly, and this MHGU section is updated from it at regular intervals.": "Jeck95 會定期更新試算表，本站的 MHXX 部分也會據此定期更新。",
+  "Dragonheart runs from the archive are not shown here because the skill raises raw too much.": "存檔中使用龍氣活性（Dragonheart）的紀錄因攻擊力提升過高，本站不予列出。",
+  "Runs for this game are taken only from Jeck95's archive – they can't be submitted or reported here. New runs go to the archive.": "本作的紀錄僅取自 Jeck95 的紀錄檔案，無法在此投稿或回報。新紀錄請提交至該檔案。",
+  "All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.": "所有紀錄均來自 Jeck95 的 MHXX/GU Speedrun Archive，適用他的規則。MHGU 紀錄無法在此投稿或回報。",
   "Monster": "魔物",
   "Please select a monster": "請選擇魔物",
   "Please select a monster first": "請先選擇魔物",
@@ -5094,6 +5117,11 @@ const DE = {
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter 4 Ultimate": "Neues Spiel: Monster Hunter 4 Ultimate",
+  "Runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs). He updates his spreadsheet regularly, and this MHGU section is updated from it at regular intervals.": "Die Runs dieses Spiels stammen aus dem {link} von Jeck95 (G-Rang- und Arena-Quests, keine Emulator-Runs). Er aktualisiert sein Spreadsheet regelmäßig, und dieser MHGU-Bereich wird in regelmäßigen Abständen daraus aktualisiert.",
+  "Jeck95 updates his spreadsheet regularly, and this MHGU section is updated from it at regular intervals.": "Jeck95 aktualisiert sein Spreadsheet regelmäßig, und dieser MHGU-Bereich wird in regelmäßigen Abständen daraus aktualisiert.",
+  "Dragonheart runs from the archive are not shown here because the skill raises raw too much.": "Dragonheart-Runs aus dem Archiv werden hier nicht gezeigt, weil der Skill den Raw-Wert zu stark erhöht.",
+  "Runs for this game are taken only from Jeck95's archive – they can't be submitted or reported here. New runs go to the archive.": "Die Runs dieses Spiels kommen nur aus Jeck95s Archiv – hier kann man sie nicht einreichen oder melden. Neue Runs gehen ans Archiv.",
+  "All runs come from Jeck95's MHXX/GU Speedrun Archive – his rules apply. MHGU runs can't be submitted or reported here.": "Alle Runs stammen aus Jeck95s MHXX/GU Speedrun Archive – es gelten seine Regeln. MHGU-Runs können hier nicht eingereicht oder gemeldet werden.",
   "Monster": "Monster",
   "Please select a monster": "Bitte ein Monster auswählen",
   "Please select a monster first": "Bitte zuerst ein Monster auswählen",
@@ -6907,7 +6935,8 @@ const GAME_SOURCE = {
     text: "Runs for this game come mainly from the {link} (Japanese). Runs without a video were checked and confirmed by its admin.",
     rules: "TA Wiki: solo, no flash bombs, sonic bombs, other bombs, traps or Heroics." },
   MHGU: { name: "MHXX/GU Speedrun Archive", url: "https://docs.google.com/spreadsheets/d/15u3SeYxvTXHwvl_S6yM5AXppdbisezKUczMQ6DB58Fo/htmlview",
-    text: "Most runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs). New runs can be submitted here.",
+    text: "Runs for this game come from the {link} by Jeck95 (G Rank and Arena quests, no emulator runs). He updates his spreadsheet regularly, and this MHGU section is updated from it at regular intervals.",
+    closed: "Runs for this game are taken only from Jeck95's archive – they can't be submitted or reported here. New runs go to the archive.",
     rules: "TA Wiki: no capturing, no traps, flash or sonic bombs, large barrel bombs, throwing knives, other restricted items or Heroics (small barrel bombs only to cancel animations, all Prowler support moves are allowed). Unverified = runs from the archive that have not been checked yet.",
     novid: "= the video was deleted or set to private – the run is kept from the record archive." },
 };
@@ -6937,6 +6966,8 @@ const GAME_CREDIT_LINKS = {
   MHFU: [{ label: "atwiki", url: "https://w.atwiki.jp/mhp2gta/" }],
 };
 const NOVID_NOTE = "= no public video – the run was checked and confirmed by the admin of the record list.";
+/* games whose runs come only from an outside archive: no submitting or reporting here (MHGU) */
+const gameClosed = g => !!(GAME_SOURCE[g] && GAME_SOURCE[g].closed);
 const novidNote = g => (GAME_SOURCE[g] || {}).novid || NOVID_NOTE;
 /* photo runs (MHGU archive "Faster Photo Record"): no video, only a photo of the clear time – note starts with "Photo" */
 const isPhoto = r => /^\s*photo\b/i.test(r.note || "");
@@ -7498,7 +7529,8 @@ function renderQuestView() {
   const phone = sidePanel();
   title.innerHTML = (phone ? questNotice(q, other) : `<h2 class="with-micons">${monsterIcons(q, "title")}<span>${esc(qn(q))}</span></h2>${sub ? `<p>${sub}</p>` : ""}${hp}${rank}`) +
     // both buttons in one flex row: centred on each other (as inline buttons they sat on the text baseline and looked shifted)
-    (SUBMIT_URL ? `<div class="qactions"><button type="button" class="qsubmit" id="qSubmit"><img src="icons/UI/submit-run.png" alt="" onerror="this.replaceWith('＋ ')">${tr("Submit a missing run")}</button>` +
+    (gameClosed(q.game) ? `<p class="qclosed">ℹ️ ${esc(tr(GAME_SOURCE[q.game].closed))}</p>` : "") +
+    (SUBMIT_URL && !gameClosed(q.game) ? `<div class="qactions"><button type="button" class="qsubmit" id="qSubmit"><img src="icons/UI/submit-run.png" alt="" onerror="this.replaceWith('＋ ')">${tr("Submit a missing run")}</button>` +
       (issueGames().includes(q.game) ? `<button type="button" class="qsubmit qissue" id="qIssue"><span class="qi-e" aria-hidden="true">⚠️</span>${tr("Report an issue")}</button>` : "") + `</div>` : "");
   if (phone) renderOptMenu(document.getElementById("optMenu"));
   const qs = document.getElementById("qSubmit");
@@ -9280,6 +9312,11 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V305", when: "30.12.2026 10:31", items: [
+    "Phones, MHGU: tidier hunter style buttons – “All styles” wide on top, the six styles below in equal size. The category row no longer runs off the screen." ] },
+  { v: "V304", when: "30.12.2026 09:57", items: [
+    "MHGU: runs can no longer be submitted or reported here. They come from Jeck95's archive, which he updates regularly – this section is updated from it at regular intervals.",
+    "MHGU rules: Dragonheart runs from the archive are not shown because the skill raises raw too much." ] },
   { v: "V303", when: "29.12.2026 12:37", items: [
     "Submit a run, MHGU: pick the monster first, then only its quests are listed (sorted by G1–G2, G3–G4, Hyper …) instead of one list with about 300 quests." ] },
   { v: "V302", when: "29.12.2026 12:32", items: [
@@ -10099,6 +10136,8 @@ const RELEASES = [
   { ver: "4.15.1", from: 301, title: "MHGU submissions: hunter style required" },
   { ver: "4.15.2", from: 302, title: "Korean monster names" },
   { ver: "4.15.3", from: 303, title: "MHGU submissions: pick the monster first" },
+  { ver: "4.15.4", from: 304, title: "MHGU: runs only from Jeck95's archive" },
+  { ver: "4.15.5", from: 305, title: "MHGU style buttons on phones" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
@@ -10138,7 +10177,7 @@ const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbx01l_h6_vFuB9e7Hwn6
 function openSubmit(game, quest, weapon) {
   const dlg = document.getElementById("submitDlg");
   const sg = document.getElementById("sGame"), sw = document.getElementById("sWeapon");
-  const open = state.games;
+  const open = state.games.filter(g => !gameClosed(g));
   sg.innerHTML = open.map(g => `<option value="${esc(g)}">${esc(gameName(g))}</option>`).join("");
   sg.value = open.includes(game) ? game : open.includes(state.game) ? state.game : open[0];
   fillSubmitQuests(quest || (sg.value === state.game ? state.quest : null));
@@ -10407,6 +10446,7 @@ function issueGames() {
   const base = g => (state.titleUpdates || []).find(t => t.game === g && /^base$/i.test(t.label))?.date || "";
   const wilds = base("MHWs");
   return state.games.filter(g => {
+    if (gameClosed(g)) return false;   // MHGU: runs only from the archive
     if (OLD_CATS[g]) return true;   // games from an outside record list (MHFU) can be reported too
     if (!wilds) return /^MHWs/.test(g);
     const d = base(String(g).replace(/β/g, ""));
