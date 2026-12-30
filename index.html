@@ -1160,6 +1160,14 @@
   .ws-shot.ws-portrait .wsb .dl { display: flex; justify-content: center; }
   .wsb .track .rn { color: #fff; text-shadow: 0 0 2px rgba(0,0,0,.55); display: inline-flex; align-items: center; gap: 3px; position: absolute; left: 5px; top: 50%; transform: translateY(-50%); z-index: 2; font: 700 12px/1 "Barlow", sans-serif; white-space: nowrap; }
   .wsb .track .rn img { width: 15px; height: 15px; object-fit: contain; }
+  .wsb .track .rn .rc { display: inline-flex; align-items: center; gap: 2px; margin-left: 4px; font-size: .88em; font-weight: 600; opacity: .85; }
+  .wsb .track .rn .rc img { width: 12px; height: 12px; }
+  @media (max-width: 820px) {
+    .wsb .track .rn:has(.rc) { left: 3px; gap: 2px; }
+    .wsb .track .rn .rc { margin-left: 2px; gap: 1px; font-size: .84em; letter-spacing: -.02em; }
+    .wsb .track .rn .rc img { width: 10px; height: 10px; }
+  }
+  .ws-shot .wsb .track .rn .rc img { width: 14px; height: 14px; } .ws-shot.ws-portrait .wsb .track .rn .rc img { width: 17px; height: 17px; }
   .ws-shot .wsb .track .rn { font-size: 14px; } .ws-shot .wsb .track .rn img { width: 18px; height: 18px; }
   .shot-tier { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 24px; border-radius: 5px; color: #fff; font: 800 18px/1 "Barlow Condensed", sans-serif; }
   .shot-tier.dark { color: #2a1d05; }
@@ -2983,6 +2991,8 @@ const JA = {
   "“New” mark on weapons": "武器にも「新着」マーク",
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter 4 Ultimate": "新作追加：モンスターハンター4G",
+  "All known runs with these settings": "この条件に当てはまるすべての記録",
+  "<b>Runs</b> – all known runs with these settings, also those that are not (or no longer) in a top 3 (leaderboard + archive + submissions)": "<b>記録数</b> – この条件に当てはまるすべての記録。上位3位に入っていない（または外れた）記録も含みます（ランキング＋アーカイブ＋投稿）",
   "No emulator runs: Jeck95 does not accept them in his archive.": "エミュレーターの記録はありません。Jeck95さんのアーカイブでは受け付けていません。",
   "Open Jeck95's spreadsheet": "Jeck95さんのスプレッドシートを開く",
   "Support on Ko-fi": "Ko-fiで支援",
@@ -3593,6 +3603,8 @@ const KO = {
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter 4 Ultimate": "새 게임: 몬스터 헌터 4G",
+  "All known runs with these settings": "이 설정에 해당하는 모든 기록",
+  "<b>Runs</b> – all known runs with these settings, also those that are not (or no longer) in a top 3 (leaderboard + archive + submissions)": "<b>기록 수</b> – 이 설정에 해당하는 모든 기록. 상위 3위에 없거나 밀려난 기록도 포함합니다(순위표 + 아카이브 + 제출)",
   "No emulator runs: Jeck95 does not accept them in his archive.": "에뮬레이터 기록 없음: Jeck95는 아카이브에 에뮬레이터 기록을 받지 않습니다.",
   "Open Jeck95's spreadsheet": "Jeck95의 스프레드시트 열기",
   "Support on Ko-fi": "Ko-fi로 후원",
@@ -4356,6 +4368,8 @@ const ZH = {
   "“New” mark on weapons": "武器也有「新紀錄」標記",
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter 4 Ultimate": "新遊戲：魔物獵人 4G",
+  "All known runs with these settings": "符合這些設定的所有紀錄",
+  "<b>Runs</b> – all known runs with these settings, also those that are not (or no longer) in a top 3 (leaderboard + archive + submissions)": "<b>紀錄數</b> – 符合這些設定的所有已知紀錄，包含未進入或已跌出前 3 名的紀錄（排行榜＋存檔＋投稿）",
   "No emulator runs: Jeck95 does not accept them in his archive.": "不含模擬器紀錄：Jeck95 的存檔不接受模擬器紀錄。",
   "Open Jeck95's spreadsheet": "開啟 Jeck95 的試算表",
   "Support on Ko-fi": "透過 Ko-fi 支持",
@@ -5137,6 +5151,8 @@ const DE = {
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter 4 Ultimate": "Neues Spiel: Monster Hunter 4 Ultimate",
+  "All known runs with these settings": "Alle bekannten Runs zu diesen Einstellungen",
+  "<b>Runs</b> – all known runs with these settings, also those that are not (or no longer) in a top 3 (leaderboard + archive + submissions)": "<b>Runs</b> – alle bekannten Runs zu diesen Einstellungen, auch solche, die nicht (mehr) in den Top 3 sind (Rangliste + Archiv + Einreichungen)",
   "No emulator runs: Jeck95 does not accept them in his archive.": "Keine Emulator-Runs: Jeck95 nimmt sie in seinem Archiv nicht an.",
   "Open Jeck95's spreadsheet": "Jeck95s Spreadsheet öffnen",
   "Support on Ko-fi": "Über Ko-fi unterstützen",
@@ -7803,7 +7819,7 @@ function arcLoad() {
       .filter(r => r.game && r.quest && W[r.weapon] && !isNaN(r.sec));
     ARC.subsOk = true;
   }).catch(() => { ARC.subs = []; }).finally(() => clearTimeout(t));
-  Promise.all([a, b]).then(() => { ARC.loading = false; if (ARC.auto) { ARC.auto = false; arcSearch(false); } if (state.view === "archive") renderArchiveView(); });
+  Promise.all([a, b]).then(() => { ARC.loading = false; if (ARC.auto) { ARC.auto = false; arcSearch(false); } if (state.view === "archive") renderArchiveView(); else if (state.view === "strength") render(); });
 }
 const arcId = r => { const v = videoKey(r.video) || String(r.video || "").trim(); return v ? [r.game, r.quest, r.weapon, v].join("|") : ""; };
 /* everything of the game, each entry once: archive, submissions, and the runs on the leaderboards */
@@ -8586,6 +8602,32 @@ function wsRunnerCounts(sel, byGame) {
   }
   return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.size]));
 }
+/* number of runs per weapon behind the runner count: every known run that matches the same filters, also runs that are not
+   (or no longer) in a top 3 – leaderboard + "Archiv Runs" + submissions that were not fast enough. Each run once;
+   declined submissions and runs removed after a check are left out. null = archive / submissions still loading */
+const RUNS_ICON = "data:image/png;base64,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";   // Hall of Fame icon in grey (inline: the saved image can't use CSS filters)
+let wsAllRuns = null;
+function wsRunCounts(sel, byGame) {
+  if (!ARC.rows || !ARC.subs) return null;
+  if (!wsAllRuns || wsAllRuns.src !== state.runs) {
+    const seen = new Set(), list = [];
+    for (const r of [...state.runs, ...ARC.rows.filter(r => arcRead(r.note).src !== "rem"), ...ARC.subs.filter(r => !/^abgelehnt/i.test(r.status))]) {
+      const k = arcId(r) || [r.game, r.quest, r.weapon, r.sec, String(r.channelFull || r.channel || "").trim().toLowerCase()].join("|");
+      if (seen.has(k)) continue;
+      seen.add(k); list.push(r);
+    }
+    wsAllRuns = { src: state.runs, list };
+  }
+  const out = {};
+  for (const r of wsAllRuns.list) {
+    if (!heroOk(r)) continue;
+    let upd = null;
+    if (/^\d{4}-\d\d-\d\d$/.test(r.date || "")) { for (const u of byGame[r.game] || []) if (u.date <= r.date) upd = u.label; }
+    else if ((byGame[r.game] || []).length === 1) upd = byGame[r.game][0].label;
+    if (sel.pick({ r, upd })) out[r.weapon] = (out[r.weapon] || 0) + 1;
+  }
+  return out;
+}
 /* all different runners of a column who ever made it into a top 3: leaderboard + archive, with and without Heroics */
 function wsRunnersEver(sel, byGame) {
   const out = new Set();
@@ -9213,6 +9255,7 @@ function renderStrengthView() {
   if (state.wsMinW > 1) fl.push(tr("<b>Quality {n}/{t}</b> – only quests where at least {n} weapons have a run", { n: state.wsMinW, t: nWeap }));
   if (disp !== "tier" && wsRunnersOn) fl.push(`<img class="rn-ico" src="${UI_DIR}runners.png" alt="" onerror="this.replaceWith('👤 ')">` + tr(GAME_RULES[wsGame] ? "<b>Runners</b> – different speedrunners with a run for this weapon in Jeck95's archive. Only runs of this archive count – the real number of players who uploaded time attack videos is far higher."
     : "<b>Runners</b> – different speedrunners (channels) with this weapon here. Only runners who made it into a top 3 at least once count (leaderboard + archive) – so these are top runners only, the real number of players who uploaded time attack videos is far higher."));
+  if (disp !== "tier" && wsRunnersOn) fl.push(`<img class="rn-ico" src="${RUNS_ICON}" alt="">` + tr("<b>Runs</b> – all known runs with these settings, also those that are not (or no longer) in a top 3 (leaderboard + archive + submissions)"));
   fl.push(extreme ? tr("<b>Ignore extremes off</b> – Extreme uses the fastest runs as they are") : state.trim ? tr("<b>Ignore extremes {p} %</b> – outliers at the top and bottom are left out", { p: state.trim }) : tr("<b>Ignore extremes off</b> – every value counts"));
   // tier list: standard score – the formula is always shown (also in the saved image)
   const mid = middleOf(rows.map(o => o.x.v)), sd = sigmaOf(rows.map(o => o.x.v), mid), cuts = tierCuts(rows.map(o => (o.x.v - mid) / sd));
@@ -9246,6 +9289,8 @@ function renderStrengthView() {
     (bal ? `<span class="qi"><strong class="bal${bal.lv}">${(w => w.charAt(0).toUpperCase() + w.slice(1))(tr(bal.word))}</strong><small>${balWhy ? tr(balWhy) : `${tr("Balance")} ×${bal.q.toFixed(2)}`}</small></span>` : "") + `</span></label>`;
   const runners = disp !== "tier" && wsRunnersOn ? wsRunnerCounts(sel, base.byGame) : null;
   if (!Array.isArray(calArchive)) loadCalArchive();
+  const runCnt = runners ? wsRunCounts(sel, base.byGame) : null;
+  if (runners && !runCnt) arcLoad();
   const shotFull = `<p class="shot-note">📣 ${tr("Sharing is very welcome! Please share the <b>full image from “Save image” or “Share”</b> – it includes the calculation and all settings, so everyone can see what the values are based on. Please <b>don't post cropped screenshots</b> that only show the bars or tiers.")}</p>`;
   const shotNote = PHONE.matches ? `<p class="shot-note">📣 ${tr("Want to share it? Please use <b>“Save image” or “Share”</b> – <b>no cropped screenshots</b>, otherwise the calculation and settings are missing.")}</p>` : shotFull;   // phones: short, but always readable without a tap
   const shotBtns = `<span class="shot-btns"><button type="button" class="shot-btn" data-shot="save">⤓ ${tr("Save image")}</button>` +
@@ -9266,12 +9311,13 @@ function renderStrengthView() {
         const t = tint(o.k, Math.min(1, 0.3 + strength(o.x.v)));   // ranking bars: stronger colours than the table
         return `<div class="wsb" data-v="${o.x.v}"><span class="pos">${MEDALS[i + 1] ? medalImg(i + 1) : "#" + (i + 1)}</span><span class="nm">${weaponIcon(o.k, "small")}<span class="wn">${o.en}</span></span>` +
           `<span class="track"><span class="fill" style="display:block;width:${pc(o.x.v)}%;background:${t.bg}"></span>` +
-          (runners ? `<span class="rn" title="${esc(tr("Different speedrunners"))}"><img src="${UI_DIR}runners.png" alt="" onerror="this.replaceWith('👤')">${runners[o.k] || 0}</span>` : "") +
+          (runners ? `<span class="rn" title="${esc(tr("Different speedrunners"))}"><img src="${UI_DIR}runners.png" alt="" onerror="this.replaceWith('👤')">${runners[o.k] || 0}${runCnt ? `<span class="rc" title="${esc(tr("All known runs with these settings"))}"><img src="${RUNS_ICON}" alt="">${runCnt[o.k] || 0}</span>` : ""}</span>` : "") +
           (bestV(o.k) ? `<span class="nhtri wsg" style="left:${pc(bestV(o.k))}%" title="${esc(tr("Best without Heroics: {v}", { v: fmtRatio(bestV(o.k)) }))}"></span>` : "") +
           (top3 && o.x.hi > o.x.lo ? `<span class="rng" style="left:${pc(o.x.lo)}%;width:${(pc(o.x.hi) - pc(o.x.lo)).toFixed(1)}%" title="${esc(tr("Counted runs: ratio {a} to {b}", { a: fmtRatio(o.x.lo), b: fmtRatio(o.x.hi) }))}"></span>` : "") + `</span>` +
           `<span class="val">${fixNum(fmtRatio(o.x.v))}${accDot(wAcc[sel.key][o.k], o.en)}</span><span class="dl">${tierTag(tierBy.get(o.k))}</span></div>`;
       }).join("") + `</div><div class="ws-side">${stats}${filterLine}</div></div>`
     : stats + `<p class="status">${tr(state.wsMinW > 4 ? "No quests with at least {n} weapons yet – move the slider to the left." : "No runs in {x} yet.", { x: esc(sel.label), n: state.wsMinW })}</p>`);
+  clearRunLines();
   chartEl.querySelectorAll(".ws-cols button").forEach(b => b.onclick = () => { state.wsCol = b.dataset.col; render(); });
 
   chartEl.querySelectorAll(".shot-btn[data-shot]").forEach(b => b.onclick = () => tierShot(b.dataset.shot === "share", b,
@@ -9292,6 +9338,14 @@ function renderStrengthView() {
   if (WIDE.matches) panel.replaceChildren(...[".ws-cols", ".ws-qq"].map(c => chartEl.querySelector(c)).filter(Boolean));
 }
 /* wide windows, Weapon Strength: bars / tiers as high as the window allows, so every weapon is visible */
+/* narrow screens: the thin range line must not run through the run count – the part behind the number is hidden */
+function clearRunLines() {
+  const cut = [...document.querySelectorAll("#wsChart .wsb")].map(b => { const n = b.querySelector(".rn"), g = b.querySelector(".rng"); if (!n || !g) return null;
+    const a = g.getBoundingClientRect(); return [g, n.getBoundingClientRect().right + 3 - a.left, a.width]; }).filter(Boolean);
+  cut.forEach(([g, d, w]) => g.style.clipPath = d > 0 ? `inset(-2px 0 -2px ${Math.min(d, w)}px)` : "");
+}
+window.addEventListener("resize", () => clearRunLines());
+document.fonts?.ready.then(() => clearRunLines());
 function fitStrength() {
   const main = document.querySelector("#wsChart .ws-main, #wsChart .tiers");
   if (!WIDE.matches || !main || state.view !== "strength") return;
@@ -9337,6 +9391,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V309", when: "30.12.2026 17:12", items: [
+    "Weapon Strength: behind the number of runners, each bar now also shows how many runs exist for the selected settings – including runs that are not (or no longer) in a top 3." ] },
   { v: "V308", when: "30.12.2026 12:48", items: [
     "MHGU rules explained in more detail: no emulator runs, banned skills, and Dragonheart as its own category in Jeck95's spreadsheet (now linked)." ] },
   { v: "V307", when: "30.12.2026 12:30", items: [
@@ -10172,6 +10228,7 @@ const RELEASES = [
   { ver: "4.15.6", from: 306, title: "Contact dialog maintenance" },
   { ver: "4.15.7", from: 307, title: "Contact dialog: references" },
   { ver: "4.15.8", from: 308, title: "MHGU rules in more detail" },
+  { ver: "4.16.0", from: 309, title: "Weapon Strength: number of runs" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
