@@ -1480,6 +1480,7 @@
   .sub-f select:focus, .sub-f input:focus { outline: 2px solid var(--gold); outline-offset: 0; }
   .sub-f .seg { justify-self: start; }
   .sub-f .seg.need { outline: 2px dashed var(--gold); outline-offset: 2px; }
+  .sub-f input.need { outline: 2px dashed var(--gold); outline-offset: 2px; }
   .sub-f select.need { outline: 2px dashed var(--gold); outline-offset: 2px; }
   .sub-f select.miss { outline: 2px solid var(--hero); outline-offset: 2px; }
   .sub-f .seg.miss { outline: 2px solid var(--hero); outline-offset: 2px; }
@@ -2623,6 +2624,7 @@
     <label class="sub-f" id="sStyleF" hidden><span>Hunter style</span><select id="sStyle" class="need" required></select><small class="sub-small sub-need" id="sStyleHint">Please select the hunter style.</small></label>
     <p class="sub-rule" id="sOldNote" hidden>ℹ️ TA Wiki = the rules of the TA wiki were followed (see “Rules”). Freestyle = any items and weapons, without Heroics. Heroics = Heroics was active, no matter which items were used.</p>
     <p class="sub-rule" id="sBetaNote" hidden>ℹ️ Open beta: choose the category – Standard (no bombs, no Heroics), Bombs (even a single barrel bomb) or Heroics (meal skill お食事火事場力 triggered). Bombs + Heroics = Heroics.</p>
+    <p class="sub-rule" id="sModNote">✅ Always allowed mods: lowest HP roll, field of view (FOV), HunterPie, DPS overlays and enhanced damage numbers.</p>
     <p class="sub-rule">⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).</p>
     <p class="sub-third" id="sThird" hidden></p>
     <label class="sub-f"><span>Clear time</span><input id="sTime" type="text" placeholder="mm:ss – e.g. 03:24" autocomplete="off" required><small class="sub-small">Format mm:ss – milliseconds are not needed.</small></label>
@@ -2672,11 +2674,19 @@
     </ul>
     <h3>Mods (PC)</h3>
     <p>Mods are common on PC and can't all be detected. Listing them is not required, but it helps a lot: please name the mods you used in the video description.</p>
-    <h4 class="ok">Allowed</h4>
+    <h4 class="ok">Always allowed</h4>
+    <p class="rules-note">Mods are not forbidden in general. These mods are always allowed:</p>
+    <ul class="ok">
+      <li>Lowest HP roll mod</li>
+      <li>Field of view (FOV) mods</li>
+      <li>HunterPie and other overlays, including DPS overlays</li>
+      <li>Enhanced damage numbers, for example with the elemental damage shown separately</li>
+    </ul>
+    <p class="rules-note">Also allowed, as long as everything stays possible in normal gameplay:</p>
     <ul class="ok">
       <li>Cosmetic mods that don't change physics or weapon hitboxes.</li>
       <li>Fixing the monster's starting position, if that position is possible in normal gameplay.</li>
-      <li>Lowest HP roll mod, or changing a monster's size to values that are possible in normal gameplay.</li>
+      <li>Changing a monster's size to values that are possible in normal gameplay.</li>
       <li>Editing charms to charms that are possible in normal gameplay (check the charm tables).</li>
     </ul>
     <h4 class="no">Counts as cheating</h4>
@@ -2798,7 +2808,8 @@
     <label class="sub-f"><span>Quest</span><select id="iQuest"></select></label>
     <label class="sub-f"><span>Run</span><select id="iRun"></select></label>
     <label class="sub-f"><span>Problem</span><select id="iProblem"></select></label>
-    <label class="sub-f"><span>Note (optional)</span><input id="iNote" type="text" maxlength="300" autocomplete="off"></label>
+    <p class="sub-rule" id="iModNote" hidden>✅ Always allowed mods: lowest HP roll, field of view (FOV), HunterPie, DPS overlays and enhanced damage numbers.</p>
+    <label class="sub-f"><span id="iNoteL">Note (optional)</span><input id="iNote" type="text" maxlength="300" autocomplete="off"></label>
     <input class="sub-hp" id="iHp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="sub-hint">ℹ️ Reports are possible for Monster Hunter Wilds and newer games.</p>
     <button class="sub-send" id="iSend" type="submit">Send report</button>
@@ -2991,6 +3002,21 @@ const JA = {
   "“New” mark on weapons": "武器にも「新着」マーク",
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter 4 Ultimate": "新作追加：モンスターハンター4G",
+  "Breaks the rules (UI off, edited video …)": "ルール違反（UI非表示・動画の編集など）",
+  "Forbidden mods": "禁止MODの使用",
+  "Note (required)": "メモ（必須）",
+  "Which mod exactly?": "どのMODですか？",
+  "Please explain in the note which forbidden mod was used.": "どの禁止MODが使われたかをメモに書いてください。",
+  "Breaks the rules (UI off, forbidden mods, edited video …)": "ルール違反（UI非表示・禁止MOD・動画の編集など）",
+  "Mods are not forbidden in general. These mods are always allowed:": "MODがすべて禁止というわけではありません。次のMODは必ず許可されます：",
+  "Lowest HP roll mod": "モンスターの体力を最低値に固定するMOD",
+  "Field of view (FOV) mods": "視野角（FOV）MOD",
+  "HunterPie and other overlays, including DPS overlays": "HunterPieなどのオーバーレイ（DPSオーバーレイも可）",
+  "Enhanced damage numbers, for example with the elemental damage shown separately": "ダメージ表示の拡張（例：属性ダメージを別に表示）",
+  "Also allowed, as long as everything stays possible in normal gameplay:": "次のものも、通常プレイで起こり得る範囲なら許可されます：",
+  "Changing a monster's size to values that are possible in normal gameplay.": "モンスターのサイズを通常プレイで起こり得る値に変更すること。",
+  "✅ Always allowed mods: lowest HP roll, field of view (FOV), HunterPie, DPS overlays and enhanced damage numbers.": "✅ 必ず許可されるMOD：体力最低値固定、視野角（FOV）、HunterPie、DPSオーバーレイ、ダメージ表示の拡張。",
+  "Always allowed": "必ず許可",
   "All known runs with these settings": "この条件に当てはまるすべての記録",
   "<b>Runs</b> – all known runs with these settings, also those that are not (or no longer) in a top 3 (leaderboard + archive + submissions)": "<b>記録数</b> – この条件に当てはまるすべての記録。上位3位に入っていない（または外れた）記録も含みます（ランキング＋アーカイブ＋投稿）",
   "No emulator runs: Jeck95 does not accept them in his archive.": "エミュレーターの記録はありません。Jeck95さんのアーカイブでは受け付けていません。",
@@ -3603,6 +3629,21 @@ const KO = {
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter 4 Ultimate": "새 게임: 몬스터 헌터 4G",
+  "Breaks the rules (UI off, edited video …)": "규칙 위반 (UI 끔, 편집된 영상 …)",
+  "Forbidden mods": "금지된 모드 사용",
+  "Note (required)": "메모 (필수)",
+  "Which mod exactly?": "정확히 어떤 모드인가요?",
+  "Please explain in the note which forbidden mod was used.": "어떤 금지된 모드가 사용되었는지 메모에 적어 주세요.",
+  "Breaks the rules (UI off, forbidden mods, edited video …)": "규칙 위반 (UI 끔, 금지된 모드, 편집된 영상 …)",
+  "Mods are not forbidden in general. These mods are always allowed:": "모드가 모두 금지된 것은 아닙니다. 다음 모드는 항상 허용됩니다:",
+  "Lowest HP roll mod": "최저 체력 롤 모드",
+  "Field of view (FOV) mods": "시야각(FOV) 모드",
+  "HunterPie and other overlays, including DPS overlays": "HunterPie 등 오버레이 (DPS 오버레이 포함)",
+  "Enhanced damage numbers, for example with the elemental damage shown separately": "확장된 대미지 표시 (예: 속성 대미지를 따로 표시)",
+  "Also allowed, as long as everything stays possible in normal gameplay:": "다음도 일반 플레이에서 가능한 범위라면 허용됩니다:",
+  "Changing a monster's size to values that are possible in normal gameplay.": "몬스터 크기를 일반 플레이에서 가능한 값으로 변경.",
+  "✅ Always allowed mods: lowest HP roll, field of view (FOV), HunterPie, DPS overlays and enhanced damage numbers.": "✅ 항상 허용되는 모드: 최저 체력 롤, 시야각(FOV), HunterPie, DPS 오버레이, 확장된 대미지 표시.",
+  "Always allowed": "항상 허용",
   "All known runs with these settings": "이 설정에 해당하는 모든 기록",
   "<b>Runs</b> – all known runs with these settings, also those that are not (or no longer) in a top 3 (leaderboard + archive + submissions)": "<b>기록 수</b> – 이 설정에 해당하는 모든 기록. 상위 3위에 없거나 밀려난 기록도 포함합니다(순위표 + 아카이브 + 제출)",
   "No emulator runs: Jeck95 does not accept them in his archive.": "에뮬레이터 기록 없음: Jeck95는 아카이브에 에뮬레이터 기록을 받지 않습니다.",
@@ -4368,6 +4409,21 @@ const ZH = {
   "“New” mark on weapons": "武器也有「新紀錄」標記",
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter 4 Ultimate": "新遊戲：魔物獵人 4G",
+  "Breaks the rules (UI off, edited video …)": "違反規則（關閉 UI、剪輯過的影片 …）",
+  "Forbidden mods": "使用禁止的模組",
+  "Note (required)": "備註（必填）",
+  "Which mod exactly?": "具體是哪個模組？",
+  "Please explain in the note which forbidden mod was used.": "請在備註中說明使用了哪個禁止的模組。",
+  "Breaks the rules (UI off, forbidden mods, edited video …)": "違反規則（關閉 UI、禁止的模組、剪輯過的影片 …）",
+  "Mods are not forbidden in general. These mods are always allowed:": "並非所有模組都被禁止。以下模組一律允許：",
+  "Lowest HP roll mod": "最低 HP 浮動模組",
+  "Field of view (FOV) mods": "視野（FOV）模組",
+  "HunterPie and other overlays, including DPS overlays": "HunterPie 等覆蓋介面，包含 DPS 顯示",
+  "Enhanced damage numbers, for example with the elemental damage shown separately": "強化傷害數字（例如另外顯示屬性傷害）",
+  "Also allowed, as long as everything stays possible in normal gameplay:": "以下項目只要在正常遊玩中可能出現，也允許：",
+  "Changing a monster's size to values that are possible in normal gameplay.": "將魔物尺寸改為正常遊玩中可能出現的數值。",
+  "✅ Always allowed mods: lowest HP roll, field of view (FOV), HunterPie, DPS overlays and enhanced damage numbers.": "✅ 一律允許的模組：最低 HP 浮動、視野（FOV）、HunterPie、DPS 顯示、強化傷害數字。",
+  "Always allowed": "一律允許",
   "All known runs with these settings": "符合這些設定的所有紀錄",
   "<b>Runs</b> – all known runs with these settings, also those that are not (or no longer) in a top 3 (leaderboard + archive + submissions)": "<b>紀錄數</b> – 符合這些設定的所有已知紀錄，包含未進入或已跌出前 3 名的紀錄（排行榜＋存檔＋投稿）",
   "No emulator runs: Jeck95 does not accept them in his archive.": "不含模擬器紀錄：Jeck95 的存檔不接受模擬器紀錄。",
@@ -5151,6 +5207,21 @@ const DE = {
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter 4 Ultimate": "Neues Spiel: Monster Hunter 4 Ultimate",
+  "Breaks the rules (UI off, edited video …)": "Verstößt gegen die Regeln (UI aus, geschnittenes Video …)",
+  "Forbidden mods": "Verbotene Mods",
+  "Note (required)": "Notiz (Pflicht)",
+  "Which mod exactly?": "Welcher Mod genau?",
+  "Please explain in the note which forbidden mod was used.": "Bitte erkläre in der Notiz, welcher verbotene Mod benutzt wurde.",
+  "Breaks the rules (UI off, forbidden mods, edited video …)": "Verstößt gegen die Regeln (UI aus, verbotene Mods, geschnittenes Video …)",
+  "Mods are not forbidden in general. These mods are always allowed:": "Mods sind nicht grundsätzlich verboten. Diese Mods sind immer erlaubt:",
+  "Lowest HP roll mod": "Mod für den niedrigsten HP-Roll",
+  "Field of view (FOV) mods": "Sichtfeld-Mods (Field of View, FOV)",
+  "HunterPie and other overlays, including DPS overlays": "HunterPie und andere Overlays, auch DPS-Overlays",
+  "Enhanced damage numbers, for example with the elemental damage shown separately": "Erweiterte Schadenszahlen, die zum Beispiel den Elementarschaden extra anzeigen",
+  "Also allowed, as long as everything stays possible in normal gameplay:": "Auch erlaubt, solange alles im normalen Spiel möglich bleibt:",
+  "Changing a monster's size to values that are possible in normal gameplay.": "Die Größe eines Monsters auf Werte ändern, die im normalen Spiel möglich sind.",
+  "✅ Always allowed mods: lowest HP roll, field of view (FOV), HunterPie, DPS overlays and enhanced damage numbers.": "✅ Immer erlaubte Mods: niedrigster HP-Roll, Field of View (FOV), HunterPie, DPS-Overlays und erweiterte Schadenszahlen.",
+  "Always allowed": "Immer erlaubt",
   "All known runs with these settings": "Alle bekannten Runs zu diesen Einstellungen",
   "<b>Runs</b> – all known runs with these settings, also those that are not (or no longer) in a top 3 (leaderboard + archive + submissions)": "<b>Runs</b> – alle bekannten Runs zu diesen Einstellungen, auch solche, die nicht (mehr) in den Top 3 sind (Rangliste + Archiv + Einreichungen)",
   "No emulator runs: Jeck95 does not accept them in his archive.": "Keine Emulator-Runs: Jeck95 nimmt sie in seinem Archiv nicht an.",
@@ -9391,6 +9462,10 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V311", when: "31.12.2026 10:05", items: [
+    "Report an issue: \"Forbidden mods\" is now its own reason – the note must say exactly which mod was used." ] },
+  { v: "V310", when: "31.12.2026 10:01", items: [
+    "Rules: clearer list of mods that are always allowed (lowest HP roll, field of view, HunterPie and DPS overlays, enhanced damage numbers) – also shown when submitting or reporting a run." ] },
   { v: "V309", when: "30.12.2026 17:12", items: [
     "Weapon Strength: behind the number of runners, each bar now also shows how many runs exist for the selected settings – including runs that are not (or no longer) in a top 3." ] },
   { v: "V308", when: "30.12.2026 12:48", items: [
@@ -10229,6 +10304,8 @@ const RELEASES = [
   { ver: "4.15.7", from: 307, title: "Contact dialog: references" },
   { ver: "4.15.8", from: 308, title: "MHGU rules in more detail" },
   { ver: "4.16.0", from: 309, title: "Weapon Strength: number of runs" },
+  { ver: "4.16.1", from: 310, title: "Allowed mods explained" },
+  { ver: "4.16.2", from: 311, title: "Report: forbidden mods" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
@@ -10369,7 +10446,7 @@ const submitIsBeta = () => /β/.test(document.getElementById("sGame").value);
 /* open betas: three categories instead of Heroics / No Heroics – Standard · Bombs · Heroics */
 function syncSubmitHero() {
   const b = submitIsBeta(), seg = document.getElementById("sHero"), old = submitIsOld();
-  document.getElementById("sOldNote").hidden = !old;
+  document.getElementById("sOldNote").hidden = !old; document.getElementById("sModNote").hidden = old;
   document.getElementById("sBetaNote").hidden = !b;
   document.getElementById("sHeroF").querySelector("span").textContent = tr(b || old ? "Category" : "Heroics");
   document.getElementById("sHeroHint").textContent = tr(b || old ? "Please select a category." : "Please select: was Heroics active during the run?");
@@ -10530,9 +10607,18 @@ const ISSUE_PROBLEMS = [
   ["turf", "NPC hunters in quest or additional players"],
   ["heroics", "Heroics label is wrong"],
   ["weapon", "Wrong weapon"],
-  ["rules", "Breaks the rules (UI off, mods, edited video …)"],
+  ["mods", "Forbidden mods"],
+  ["rules", "Breaks the rules (UI off, edited video …)"],
   ["other", "Something else (please add a note)"],
 ];
+/* "Forbidden mods": note is required (which mod exactly) + reminder which mods are allowed (older games have their own rules: no mods) */
+function syncIssueMods() {
+  const p = document.getElementById("iProblem").value, note = document.getElementById("iNote"), need = p === "mods" || p === "other";
+  document.getElementById("iModNote").hidden = p !== "mods" || !!OLD_CATS[document.getElementById("iGame").value];
+  document.getElementById("iNoteL").textContent = tr(need ? "Note (required)" : "Note (optional)");
+  note.required = need; note.classList.toggle("need", need && !note.value.trim());
+  note.placeholder = p === "mods" ? tr("Which mod exactly?") : "";
+}
 function issueGames() {
   const base = g => (state.titleUpdates || []).find(t => t.game === g && /^base$/i.test(t.label))?.date || "";
   const wilds = base("MHWs");
@@ -10553,7 +10639,7 @@ function openIssue(game, quest) {
   fillIssueQuests(quest || (ig.value === state.game ? state.quest : null));
   document.getElementById("iProblem").innerHTML = `<option value="" disabled selected>${esc(tr("Please select a problem"))}</option>` +
     ISSUE_PROBLEMS.map(([k, t]) => `<option value="${k}">${esc(tr(t))}</option>`).join("");
-  document.getElementById("iNote").value = "";
+  document.getElementById("iNote").value = ""; syncIssueMods();
   const st = document.getElementById("iStatus"); st.textContent = ""; st.className = "sub-status";
   document.getElementById("iSend").disabled = false;
   dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
@@ -10587,11 +10673,13 @@ function fillIssueRuns() {
     const r = dlg.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
   });
-  document.getElementById("iGame").onchange = () => fillIssueQuests();
+  document.getElementById("iGame").onchange = () => { fillIssueQuests(); syncIssueMods(); };
   document.getElementById("iQuest").onchange = fillIssueRuns;
+  document.getElementById("iProblem").onchange = syncIssueMods;
+  document.getElementById("iNote").addEventListener("input", syncIssueMods);
   const say = (msg, cls) => { st.textContent = msg; st.className = "sub-status " + (cls || ""); };
   const MSG = {
-    run: "This run could not be found – maybe it was already changed.", dup: "This problem has already been reported – thank you!",
+    run: "This run could not be found – maybe it was already changed.", dup: "This problem has already been reported – thank you!", note: "Please describe the problem in the note.",
     limit: "Too many submissions right now. Please try again later.", busy: "Too many submissions right now. Please try again later.",
   };
   form.onsubmit = async e => {
@@ -10603,6 +10691,7 @@ function fillIssueRuns() {
     const run = issueRunsOf(game, quest)[+idx];
     if (idx === "" || !run) { say(tr("Please select a run."), "err"); return; }
     if (!problem) { say(tr("Please select a problem."), "err"); return; }
+    if (problem === "mods" && note.length < 3) { say(tr("Please explain in the note which forbidden mod was used."), "err"); document.getElementById("iNote").focus(); return; }
     if (problem === "other" && !note) { say(tr("Please describe the problem in the note."), "err"); return; }
     const data = { action: "issue", game, quest, weapon: run.weapon, time: fmtSubmitTime(run.sec), heroics: run.heroics,
       video: run.video || "", channel: run.channelFull || "", problem, note, website: document.getElementById("iHp").value, lang: LANG };
