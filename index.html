@@ -3011,6 +3011,12 @@ const JA = {
   "“New” mark on weapons": "武器にも「新着」マーク",
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter 4 Ultimate": "新作追加：モンスターハンター4G",
+  "Which time is correct?": "正しいタイムは？",
+  "Which quest is it really?": "実際はどのクエストですか？",
+  "What exactly, and at which minute?": "何が、動画の何分ごろですか？",
+  "What is wrong?": "何が間違っていますか？",
+  "At which minute of the video?": "動画の何分ごろですか？",
+  "Something else": "その他",
   "What makes this site special?": "このサイトの特徴は？",
   "Speedruns from five Monster Hunter generations in one place – not as separate lists, but brought together in one system.": "モンスターハンター5世代分のスピードランを1か所に。別々のリストではなく、1つの仕組みにまとめています。",
   "All generations: ten games from Freedom Unite to Wilds plus the open betas, with more than 9,000 runs.": "全世代対応：MHP2Gからワイルズまでの10作品とオープンベータ、9,000件以上の記録。",
@@ -3655,6 +3661,12 @@ const KO = {
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter 4 Ultimate": "새 게임: 몬스터 헌터 4G",
+  "Which time is correct?": "올바른 시간은 무엇인가요?",
+  "Which quest is it really?": "실제로는 어떤 퀘스트인가요?",
+  "What exactly, and at which minute?": "무엇이, 영상 몇 분쯤인가요?",
+  "What is wrong?": "무엇이 잘못되었나요?",
+  "At which minute of the video?": "영상 몇 분쯤인가요?",
+  "Something else": "기타",
   "What makes this site special?": "이 사이트만의 특징은 무엇인가요?",
   "Speedruns from five Monster Hunter generations in one place – not as separate lists, but brought together in one system.": "몬스터 헌터 5세대의 스피드런을 한곳에 모았습니다. 따로 나뉜 목록이 아니라 하나의 시스템으로 통합되어 있습니다.",
   "All generations: ten games from Freedom Unite to Wilds plus the open betas, with more than 9,000 runs.": "모든 세대: Freedom Unite(MHP2G)부터 와일즈까지 10개 작품과 오픈 베타, 9,000개 이상의 기록.",
@@ -4452,6 +4464,12 @@ const ZH = {
   "“New” mark on weapons": "武器也有「新紀錄」標記",
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter 4 Ultimate": "新遊戲：魔物獵人 4G",
+  "Which time is correct?": "正確的時間是多少？",
+  "Which quest is it really?": "實際上是哪個任務？",
+  "What exactly, and at which minute?": "什麼問題？在第幾分鐘？",
+  "What is wrong?": "哪裡有問題？",
+  "At which minute of the video?": "在影片的第幾分鐘？",
+  "Something else": "其他",
   "What makes this site special?": "本站有什麼特別之處？",
   "Speedruns from five Monster Hunter generations in one place – not as separate lists, but brought together in one system.": "五個世代的魔物獵人速刷紀錄集中在一處，並非各自獨立的清單，而是整合在同一個系統中。",
   "All generations: ten games from Freedom Unite to Wilds plus the open betas, with more than 9,000 runs.": "橫跨世代：從 Freedom Unite（MHP2G）到 Wilds 共十款作品及公開測試，超過 9,000 筆紀錄。",
@@ -5267,6 +5285,12 @@ const DE = {
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter 4 Ultimate": "Neues Spiel: Monster Hunter 4 Ultimate",
+  "Which time is correct?": "Welche Zeit ist richtig?",
+  "Which quest is it really?": "Welche Quest ist es wirklich?",
+  "What exactly, and at which minute?": "Was genau? Bei welcher Minute?",
+  "What is wrong?": "Was stimmt nicht?",
+  "At which minute of the video?": "Bei welcher Minute im Video?",
+  "Something else": "Sonstiges",
   "What makes this site special?": "Was macht diese Seite besonders?",
   "Speedruns from five Monster Hunter generations in one place – not as separate lists, but brought together in one system.": "Speedruns aus fünf Monster-Hunter-Generationen an einem Ort – nicht als getrennte Listen, sondern in einem gemeinsamen System.",
   "All generations: ten games from Freedom Unite to Wilds plus the open betas, with more than 9,000 runs.": "Alle Generationen: zehn Spiele von Freedom Unite bis Wilds plus die offenen Betas, mit mehr als 9.000 Runs.",
@@ -9539,6 +9563,9 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V315", when: "31.12.2026 19:32", items: [
+    "Report an issue: a short explanation is now required for wrong time, wrong quest and rule violations, and the note field asks the matching question.",
+    "Several reports for the same run are possible." ] },
   { v: "V314", when: "31.12.2026 14:44", items: [
     "FAQ: new first question \"What makes this site special?\"." ] },
   { v: "V313", when: "31.12.2026 14:22", items: [
@@ -10392,6 +10419,7 @@ const RELEASES = [
   { ver: "4.16.3", from: 312, title: "Report runs in every game" },
   { ver: "4.17.0", from: 313, title: "Submit Bilibili runs" },
   { ver: "4.17.1", from: 314, title: "FAQ: what makes this site special" },
+  { ver: "4.17.2", from: 315, title: "Reports with explanation" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
@@ -10708,15 +10736,21 @@ const ISSUE_PROBLEMS = [
   ["weapon", "Wrong weapon"],
   ["mods", "Forbidden mods"],
   ["rules", "Breaks the rules (UI off, edited video …)"],
-  ["other", "Something else (please add a note)"],
+  ["other", "Something else"],
 ];
+/* reasons that need an explanation: [minimum length, question shown in the note field]. Same list in meldungen.gs (MEL_PFLICHT) */
+const ISSUE_NEED = {
+  time: [1, "Which time is correct?"], quest: [1, "Which quest is it really?"], mods: [3, "Which mod exactly?"],
+  rules: [3, "What exactly, and at which minute?"], other: [1, "What is wrong?"],
+};
+const ISSUE_HINT = { turf: "At which minute of the video?" };   // optional note, only a hint
 /* "Forbidden mods": note is required (which mod exactly) + reminder which mods are allowed (older games have their own rules: no mods) */
 function syncIssueMods() {
-  const p = document.getElementById("iProblem").value, note = document.getElementById("iNote"), need = p === "mods" || p === "other";
+  const p = document.getElementById("iProblem").value, note = document.getElementById("iNote"), need = !!ISSUE_NEED[p];
   document.getElementById("iModNote").hidden = p !== "mods" || !!OLD_CATS[document.getElementById("iGame").value];
   document.getElementById("iNoteL").textContent = tr(need ? "Note (required)" : "Note (optional)");
   note.required = need; note.classList.toggle("need", need && !note.value.trim());
-  note.placeholder = p === "mods" ? tr("Which mod exactly?") : "";
+  note.placeholder = need ? tr(ISSUE_NEED[p][1]) : ISSUE_HINT[p] ? tr(ISSUE_HINT[p]) : "";
 }
 function issueGames() { return state.games.filter(g => !gameClosed(g)); }
 function openIssue(game, quest) {
@@ -10780,7 +10814,7 @@ function fillIssueRuns() {
     if (idx === "" || !run) { say(tr("Please select a run."), "err"); return; }
     if (!problem) { say(tr("Please select a problem."), "err"); return; }
     if (problem === "mods" && note.length < 3) { say(tr("Please explain in the note which forbidden mod was used."), "err"); document.getElementById("iNote").focus(); return; }
-    if (problem === "other" && !note) { say(tr("Please describe the problem in the note."), "err"); return; }
+    if (ISSUE_NEED[problem] && note.length < ISSUE_NEED[problem][0]) { say(tr("Please describe the problem in the note.") + " " + tr(ISSUE_NEED[problem][1]), "err"); document.getElementById("iNote").focus(); return; }
     const data = { action: "issue", game, quest, weapon: run.weapon, time: fmtSubmitTime(run.sec), heroics: run.heroics,
       video: run.video || "", channel: run.channelFull || "", problem, note, website: document.getElementById("iHp").value, lang: LANG };
     send.disabled = true; say(tr("Sending…"));
