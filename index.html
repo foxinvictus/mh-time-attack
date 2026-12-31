@@ -1533,6 +1533,7 @@
   .faq-q { background: var(--ink); border: 1px solid var(--ink-3); border-radius: 8px; padding: 0 12px; }
   .faq-q summary { cursor: pointer; padding: 10px 0; font: 700 17px/1.25 "Barlow Condensed", "Noto Sans JP", sans-serif; color: var(--paper); }
   .faq-q[open] summary { color: var(--gold); }
+  .faq-list .faq-q > ul { margin: 0 0 10px; padding-left: 18px; display: grid; gap: 5px; font-size: 14px; line-height: 1.5; color: var(--muted); }
   .faq-q p { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: var(--muted); }
   /* report an issue */
   .top-actions .issue-btn[hidden] { display: none; }
@@ -2649,6 +2650,7 @@
     <button class="theme-btn about-x" id="faqClose" type="button" aria-label="Close">✕</button>
   </div>
   <div class="faq-list">
+    <details class="faq-q"><summary>What makes this site special?</summary><p>Speedruns from five Monster Hunter generations in one place – not as separate lists, but brought together in one system.</p><ul><li>All generations: ten games from Freedom Unite to Wilds plus the open betas, with more than 9,000 runs.</li><li>Weapon Strength: calculated from real runs. Quests with a lot of competition count more than quests with little data, and you can adjust the settings yourself.</li><li>Hall of Fame: a points system across all games that also honours great runners who are no longer active.</li><li>Heroics and No Heroics are strictly separated.</li><li>Easy to take part: submitting or reporting a run takes about a minute. For YouTube videos, the runner name and upload date are filled in automatically.</li><li>Transparency: open reports, the number of submitted runs and every change to the site are visible to everyone.</li><li>Daily search for new runs: a script searches YouTube, and I check every new run by hand.</li><li>Made for phones, in five languages, free, without ads and without an account.</li></ul><p>Many runs of the older games were collected by others over many years. Without their archives this wouldn't be possible – they are credited on the page of each game.</p></details>
     <details class="faq-q"><summary>What is this site for?</summary><p>This site is about finding out how strong each weapon is when it's played to perfection – not about who the best player is.</p><p>There is a medal ranking, but competition isn't the focus: the goal is to collect as many runs as possible for Weapon Strength.</p><p>The more runs there are, the more reliable Weapon Strength becomes. That's why, for example, offline mods are allowed for open betas, so runs can also be uploaded outside the official beta dates.</p></details>
     <details class="faq-q"><summary>Can I share the Weapon Strength images?</summary><p>Yes – sharing is very welcome! Please use “Save image” or “Share”: the image then includes the calculation, all settings and the data source.</p><p>Please don't post cropped screenshots that only show the bars or tiers – without the calculation and the settings, the values are easily misunderstood.</p></details>
     <details class="faq-q"><summary>Why do older games have their own rules?</summary><p>Runs for older games were mainly collected by others who ran their own leaderboards with their own rules – I added more runs, but their rules apply to these games.</p><p>The older games (Generations Ultimate, 4 Ultimate, 3 Ultimate, Portable 3rd and Freedom Unite) have three categories, each with its own top 3: TA Wiki, Freestyle and Heroics. Generations Ultimate also has unverified runs from its archive.</p><p>For very old games there isn't always a video: sometimes only a screenshot was shared, and some MHFU runs from community challenges have no picture at all – they were checked and confirmed by the organiser.</p><p>Since the 5th generation, Heroics and No Heroics runs are strictly separated.</p></details>
@@ -3009,6 +3011,17 @@ const JA = {
   "“New” mark on weapons": "武器にも「新着」マーク",
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter 4 Ultimate": "新作追加：モンスターハンター4G",
+  "What makes this site special?": "このサイトの特徴は？",
+  "Speedruns from five Monster Hunter generations in one place – not as separate lists, but brought together in one system.": "モンスターハンター5世代分のスピードランを1か所に。別々のリストではなく、1つの仕組みにまとめています。",
+  "All generations: ten games from Freedom Unite to Wilds plus the open betas, with more than 9,000 runs.": "全世代対応：MHP2Gからワイルズまでの10作品とオープンベータ、9,000件以上の記録。",
+  "Weapon Strength: calculated from real runs. Quests with a lot of competition count more than quests with little data, and you can adjust the settings yourself.": "武器の強さ：実際の記録から計算。競争の激しいクエストほど、データの少ないクエストより重視されます。設定は自分で変更できます。",
+  "Hall of Fame: a points system across all games that also honours great runners who are no longer active.": "殿堂：全作品共通のポイント制。現在は活動していない名走者も称えます。",
+  "Heroics and No Heroics are strictly separated.": "火事場ありと火事場なしを厳密に分けています。",
+  "Easy to take part: submitting or reporting a run takes about a minute. For YouTube videos, the runner name and upload date are filled in automatically.": "参加は簡単：投稿も報告も1分ほど。YouTubeの動画なら走者名と投稿日は自動で入力されます。",
+  "Transparency: open reports, the number of submitted runs and every change to the site are visible to everyone.": "透明性：対応中の報告、投稿された記録の数、サイトの変更履歴はすべて公開しています。",
+  "Daily search for new runs: a script searches YouTube, and I check every new run by hand.": "毎日更新を確認：スクリプトがYouTubeを検索し、新しい記録はすべて私が手作業で確認しています。",
+  "Made for phones, in five languages, free, without ads and without an account.": "スマホに最適化、5言語対応。無料、広告なし、アカウント不要。",
+  "Many runs of the older games were collected by others over many years. Without their archives this wouldn't be possible – they are credited on the page of each game.": "旧作の記録の多くは、他の方々が長年かけて集めたものです。そのアーカイブなしにこのサイトは成り立ちません。各作品のページに出典を記載しています。",
   "YouTube, Niconico or Bilibili": "YouTube・ニコニコ動画・Bilibili",
   "ℹ️ Bilibili link: please also enter the runner name and the upload date – they can't be read automatically there.": "ℹ️ Bilibiliのリンクは自動で読み取れないため、走者名と投稿日も入力してください。",
   "Runner name (exactly as on Bilibili)": "走者名（Bilibiliの表記どおり）",
@@ -3642,6 +3655,17 @@ const KO = {
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter 4 Ultimate": "새 게임: 몬스터 헌터 4G",
+  "What makes this site special?": "이 사이트만의 특징은 무엇인가요?",
+  "Speedruns from five Monster Hunter generations in one place – not as separate lists, but brought together in one system.": "몬스터 헌터 5세대의 스피드런을 한곳에 모았습니다. 따로 나뉜 목록이 아니라 하나의 시스템으로 통합되어 있습니다.",
+  "All generations: ten games from Freedom Unite to Wilds plus the open betas, with more than 9,000 runs.": "모든 세대: Freedom Unite(MHP2G)부터 와일즈까지 10개 작품과 오픈 베타, 9,000개 이상의 기록.",
+  "Weapon Strength: calculated from real runs. Quests with a lot of competition count more than quests with little data, and you can adjust the settings yourself.": "무기 강도: 실제 기록으로 계산합니다. 경쟁이 치열한 퀘스트는 데이터가 적은 퀘스트보다 더 크게 반영되며, 설정은 직접 바꿀 수 있습니다.",
+  "Hall of Fame: a points system across all games that also honours great runners who are no longer active.": "명예의 전당: 모든 작품을 아우르는 점수 시스템으로, 지금은 활동하지 않는 뛰어난 러너도 기립니다.",
+  "Heroics and No Heroics are strictly separated.": "재난대처능력 기록과 일반 기록을 엄격히 구분합니다.",
+  "Easy to take part: submitting or reporting a run takes about a minute. For YouTube videos, the runner name and upload date are filled in automatically.": "쉬운 참여: 기록 제출과 신고는 1분 정도면 됩니다. YouTube 영상은 러너 이름과 업로드 날짜가 자동으로 입력됩니다.",
+  "Transparency: open reports, the number of submitted runs and every change to the site are visible to everyone.": "투명성: 처리 중인 신고, 제출된 기록 수, 사이트의 모든 변경 사항을 누구나 볼 수 있습니다.",
+  "Daily search for new runs: a script searches YouTube, and I check every new run by hand.": "매일 새 기록 확인: 스크립트가 YouTube를 검색하고, 새 기록은 모두 제가 직접 확인합니다.",
+  "Made for phones, in five languages, free, without ads and without an account.": "모바일에 최적화, 5개 언어 지원. 무료이며 광고도 계정도 필요 없습니다.",
+  "Many runs of the older games were collected by others over many years. Without their archives this wouldn't be possible – they are credited on the page of each game.": "이전 작품의 기록 상당수는 다른 분들이 오랜 세월 모은 것입니다. 그분들의 아카이브가 없었다면 불가능했을 것이며, 각 작품 페이지에 출처를 표기했습니다.",
   "YouTube, Niconico or Bilibili": "YouTube, 니코니코 또는 Bilibili",
   "ℹ️ Bilibili link: please also enter the runner name and the upload date – they can't be read automatically there.": "ℹ️ Bilibili 링크는 자동으로 읽을 수 없으므로 러너 이름과 업로드 날짜도 입력해 주세요.",
   "Runner name (exactly as on Bilibili)": "러너 이름 (Bilibili 표기 그대로)",
@@ -4428,6 +4452,17 @@ const ZH = {
   "“New” mark on weapons": "武器也有「新紀錄」標記",
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter 4 Ultimate": "新遊戲：魔物獵人 4G",
+  "What makes this site special?": "本站有什麼特別之處？",
+  "Speedruns from five Monster Hunter generations in one place – not as separate lists, but brought together in one system.": "五個世代的魔物獵人速刷紀錄集中在一處，並非各自獨立的清單，而是整合在同一個系統中。",
+  "All generations: ten games from Freedom Unite to Wilds plus the open betas, with more than 9,000 runs.": "橫跨世代：從 Freedom Unite（MHP2G）到 Wilds 共十款作品及公開測試，超過 9,000 筆紀錄。",
+  "Weapon Strength: calculated from real runs. Quests with a lot of competition count more than quests with little data, and you can adjust the settings yourself.": "武器強度：以實際紀錄計算。競爭激烈的任務比資料較少的任務權重更高，設定可自行調整。",
+  "Hall of Fame: a points system across all games that also honours great runners who are no longer active.": "名人堂：橫跨所有作品的積分系統，也向已不再活躍的傑出跑者致敬。",
+  "Heroics and No Heroics are strictly separated.": "火場怪力與無火場怪力的紀錄嚴格分開。",
+  "Easy to take part: submitting or reporting a run takes about a minute. For YouTube videos, the runner name and upload date are filled in automatically.": "輕鬆參與：投稿或回報約一分鐘即可完成。YouTube 影片會自動填入跑者名稱與上傳日期。",
+  "Transparency: open reports, the number of submitted runs and every change to the site are visible to everyone.": "公開透明：處理中的回報、投稿紀錄數與網站的每次更新，所有人都能查看。",
+  "Daily search for new runs: a script searches YouTube, and I check every new run by hand.": "每日搜尋新紀錄：程式會搜尋 YouTube，每筆新紀錄都由我親自檢查。",
+  "Made for phones, in five languages, free, without ads and without an account.": "專為手機設計，支援五種語言，免費、無廣告、無需帳號。",
+  "Many runs of the older games were collected by others over many years. Without their archives this wouldn't be possible – they are credited on the page of each game.": "舊作的許多紀錄是由他人多年來蒐集而成。沒有他們的存檔就不可能有本站，來源皆標示於各作品頁面。",
   "YouTube, Niconico or Bilibili": "YouTube、Niconico 或 Bilibili",
   "ℹ️ Bilibili link: please also enter the runner name and the upload date – they can't be read automatically there.": "ℹ️ Bilibili 連結無法自動讀取，請一併填寫跑者名稱與上傳日期。",
   "Runner name (exactly as on Bilibili)": "跑者名稱（與 Bilibili 上完全相同）",
@@ -5232,6 +5267,17 @@ const DE = {
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter 4 Ultimate": "Neues Spiel: Monster Hunter 4 Ultimate",
+  "What makes this site special?": "Was macht diese Seite besonders?",
+  "Speedruns from five Monster Hunter generations in one place – not as separate lists, but brought together in one system.": "Speedruns aus fünf Monster-Hunter-Generationen an einem Ort – nicht als getrennte Listen, sondern in einem gemeinsamen System.",
+  "All generations: ten games from Freedom Unite to Wilds plus the open betas, with more than 9,000 runs.": "Alle Generationen: zehn Spiele von Freedom Unite bis Wilds plus die offenen Betas, mit mehr als 9.000 Runs.",
+  "Weapon Strength: calculated from real runs. Quests with a lot of competition count more than quests with little data, and you can adjust the settings yourself.": "Waffenstärke: berechnet aus echten Runs. Quests mit viel Konkurrenz zählen mehr als Quests mit wenig Daten, und du kannst alles selbst einstellen.",
+  "Hall of Fame: a points system across all games that also honours great runners who are no longer active.": "Ruhmeshalle: ein Punktesystem über alle Spiele, das auch große Runner ehrt, die nicht mehr aktiv sind.",
+  "Heroics and No Heroics are strictly separated.": "Heroics und No Heroics sind strikt getrennt.",
+  "Easy to take part: submitting or reporting a run takes about a minute. For YouTube videos, the runner name and upload date are filled in automatically.": "Einfach mitmachen: Einreichen oder Melden dauert etwa eine Minute. Bei YouTube-Videos werden Runner-Name und Upload-Datum automatisch übernommen.",
+  "Transparency: open reports, the number of submitted runs and every change to the site are visible to everyone.": "Transparenz: Offene Meldungen, die Zahl der eingereichten Runs und jede Änderung an der Seite sind für alle sichtbar.",
+  "Daily search for new runs: a script searches YouTube, and I check every new run by hand.": "Täglich auf der Suche nach neuen Runs: Ein Script durchsucht YouTube, und ich prüfe jeden neuen Run von Hand.",
+  "Made for phones, in five languages, free, without ads and without an account.": "Fürs Handy gemacht, in fünf Sprachen, kostenlos, ohne Werbung und ohne Anmeldung.",
+  "Many runs of the older games were collected by others over many years. Without their archives this wouldn't be possible – they are credited on the page of each game.": "Viele Runs der älteren Spiele haben andere über Jahre gesammelt. Ohne ihre Archive wäre das nicht möglich – sie werden auf der Seite des jeweiligen Spiels genannt.",
   "YouTube, Niconico or Bilibili": "YouTube, Niconico oder Bilibili",
   "ℹ️ Bilibili link: please also enter the runner name and the upload date – they can't be read automatically there.": "ℹ️ Bilibili-Link: Bitte gib auch den Runner-Namen und das Upload-Datum an, dort lässt sich beides nicht automatisch auslesen.",
   "Runner name (exactly as on Bilibili)": "Runner-Name (genau wie auf Bilibili)",
@@ -9493,6 +9539,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V314", when: "31.12.2026 14:44", items: [
+    "FAQ: new first question \"What makes this site special?\"." ] },
   { v: "V313", when: "31.12.2026 14:22", items: [
     "Submit a run: Bilibili links are accepted now. With a Bilibili link the runner name and the upload date have to be entered as well." ] },
   { v: "V312", when: "31.12.2026 11:40", items: [
@@ -10343,6 +10391,7 @@ const RELEASES = [
   { ver: "4.16.2", from: 311, title: "Report: forbidden mods" },
   { ver: "4.16.3", from: 312, title: "Report runs in every game" },
   { ver: "4.17.0", from: 313, title: "Submit Bilibili runs" },
+  { ver: "4.17.1", from: 314, title: "FAQ: what makes this site special" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
