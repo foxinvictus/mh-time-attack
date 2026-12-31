@@ -1480,6 +1480,8 @@
   .sub-f select:focus, .sub-f input:focus { outline: 2px solid var(--gold); outline-offset: 0; }
   .sub-f .seg { justify-self: start; }
   .sub-f .seg.need { outline: 2px dashed var(--gold); outline-offset: 2px; }
+  #sBili:not([hidden]) { display: grid; gap: 14px; } #sBili .sub-rule { margin: 0; }
+  #sDate { color-scheme: dark; } :root[data-theme="light"] #sDate { color-scheme: light; }
   .sub-f input.need { outline: 2px dashed var(--gold); outline-offset: 2px; }
   .sub-f select.need { outline: 2px dashed var(--gold); outline-offset: 2px; }
   .sub-f select.miss { outline: 2px solid var(--hero); outline-offset: 2px; }
@@ -2628,10 +2630,15 @@
     <p class="sub-rule">⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).</p>
     <p class="sub-third" id="sThird" hidden></p>
     <label class="sub-f"><span>Clear time</span><input id="sTime" type="text" placeholder="mm:ss – e.g. 03:24" autocomplete="off" required><small class="sub-small">Format mm:ss – milliseconds are not needed.</small></label>
-    <label class="sub-f"><span>Video link</span><input id="sLink" type="url" placeholder="https://youtu.be/…" autocomplete="off" required></label>
+    <label class="sub-f"><span>Video link</span><input id="sLink" type="url" placeholder="https://youtu.be/…" autocomplete="off" required><small class="sub-small">YouTube, Niconico or Bilibili</small></label>
+    <div id="sBili" hidden>
+      <p class="sub-rule">ℹ️ Bilibili link: please also enter the runner name and the upload date – they can't be read automatically there.</p>
+      <label class="sub-f"><span>Runner name (exactly as on Bilibili)</span><input id="sRunner" type="text" maxlength="60" autocomplete="off"></label>
+      <label class="sub-f"><span>Upload date of the video</span><input id="sDate" type="date" min="2005-01-01"></label>
+    </div>
     <label class="sub-f"><span>Note (optional)</span><input id="sNote" type="text" maxlength="300" autocomplete="off"></label>
     <input class="sub-hp" id="sHp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <p class="sub-hint">ℹ️ Upload date and runner name are detected automatically from the video – you only need to enter the time and the link.</p>
+    <p class="sub-hint" id="sAuto">ℹ️ Upload date and runner name are detected automatically from the video – you only need to enter the time and the link.</p>
     <button class="sub-send" id="sSend" type="submit">Submit</button>
     <p class="sub-status" id="sStatus" aria-live="polite"></p>
   </form>
@@ -3002,6 +3009,12 @@ const JA = {
   "“New” mark on weapons": "武器にも「新着」マーク",
   "Design style switch": "デザイン切り替えスイッチ",
   "New game: Monster Hunter 4 Ultimate": "新作追加：モンスターハンター4G",
+  "YouTube, Niconico or Bilibili": "YouTube・ニコニコ動画・Bilibili",
+  "ℹ️ Bilibili link: please also enter the runner name and the upload date – they can't be read automatically there.": "ℹ️ Bilibiliのリンクは自動で読み取れないため、走者名と投稿日も入力してください。",
+  "Runner name (exactly as on Bilibili)": "走者名（Bilibiliの表記どおり）",
+  "Upload date of the video": "動画の投稿日",
+  "Please enter the runner name.": "走者名を入力してください。",
+  "Please enter the upload date of the video.": "動画の投稿日を入力してください。",
   "Breaks the rules (UI off, edited video …)": "ルール違反（UI非表示・動画の編集など）",
   "Forbidden mods": "禁止MODの使用",
   "Note (required)": "メモ（必須）",
@@ -3519,7 +3532,7 @@ const JA = {
   "Report": "報告",          "⚠️ The run must be faster than the current 3rd place for this weapon and category (with / without Heroics).": "⚠️ 投稿できるのは、その武器・カテゴリー（火事場あり／なし）の現在の3位より速い記録だけです。",
   "Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.": "現在の3位（{w}・{c}）：<strong>{t}</strong> – これより速いタイムが必要です。",
   "The top 3 for {w} ({c}) is not full yet – every time counts.": "{w}（{c}）のトップ3はまだ埋まっていません。どのタイムでも投稿できます。", "Please select a weapon.": "武器を選択してください。",
-  "Please enter a YouTube or Niconico link to the run.": "記録のYouTubeまたはニコニコ動画のリンクを入力してください。",
+  "Please enter a YouTube, Niconico or Bilibili link to the run.": "記録のYouTube、ニコニコ動画、Bilibiliのリンクを入力してください。",
   "This run is already on the leaderboard.": "この記録はすでにランキングに掲載されています。",
   "This run can't be submitted.": "この記録は申請できません。", "Reason: {r}": "理由：{r}",
   "This run has already been submitted – thank you!": "この記録はすでに投稿されています。ありがとうございます！",
@@ -3629,6 +3642,12 @@ const KO = {
   "“New” mark on weapons": "무기에도 ‘새 기록’ 표시",
   "Design style switch": "디자인 스타일 전환 스위치",
   "New game: Monster Hunter 4 Ultimate": "새 게임: 몬스터 헌터 4G",
+  "YouTube, Niconico or Bilibili": "YouTube, 니코니코 또는 Bilibili",
+  "ℹ️ Bilibili link: please also enter the runner name and the upload date – they can't be read automatically there.": "ℹ️ Bilibili 링크는 자동으로 읽을 수 없으므로 러너 이름과 업로드 날짜도 입력해 주세요.",
+  "Runner name (exactly as on Bilibili)": "러너 이름 (Bilibili 표기 그대로)",
+  "Upload date of the video": "영상 업로드 날짜",
+  "Please enter the runner name.": "러너 이름을 입력해 주세요.",
+  "Please enter the upload date of the video.": "영상 업로드 날짜를 입력해 주세요.",
   "Breaks the rules (UI off, edited video …)": "규칙 위반 (UI 끔, 편집된 영상 …)",
   "Forbidden mods": "금지된 모드 사용",
   "Note (required)": "메모 (필수)",
@@ -4284,7 +4303,7 @@ const KO = {
   "Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.": "현재 3위 ({w}, {c}): <strong>{t}</strong> – 이보다 빠른 타임이어야 합니다.",
   "The top 3 for {w} ({c}) is not full yet – every time counts.": "{w} ({c})의 Top 3는 아직 다 차지 않았습니다 – 어떤 타임이든 환영합니다.",
   "Please select a weapon.": "무기를 선택해 주세요.",
-  "Please enter a YouTube or Niconico link to the run.": "기록의 YouTube 또는 니코니코 링크를 입력해 주세요.",
+  "Please enter a YouTube, Niconico or Bilibili link to the run.": "기록의 YouTube, 니코니코 또는 Bilibili 링크를 입력해 주세요.",
   "This run is already on the leaderboard.": "이 기록은 이미 랭킹에 있습니다.",
   "This run can't be submitted.": "이 기록은 제출할 수 없습니다.",
   "Reason: {r}": "사유: {r}",
@@ -4409,6 +4428,12 @@ const ZH = {
   "“New” mark on weapons": "武器也有「新紀錄」標記",
   "Design style switch": "設計風格切換開關",
   "New game: Monster Hunter 4 Ultimate": "新遊戲：魔物獵人 4G",
+  "YouTube, Niconico or Bilibili": "YouTube、Niconico 或 Bilibili",
+  "ℹ️ Bilibili link: please also enter the runner name and the upload date – they can't be read automatically there.": "ℹ️ Bilibili 連結無法自動讀取，請一併填寫跑者名稱與上傳日期。",
+  "Runner name (exactly as on Bilibili)": "跑者名稱（與 Bilibili 上完全相同）",
+  "Upload date of the video": "影片上傳日期",
+  "Please enter the runner name.": "請輸入跑者名稱。",
+  "Please enter the upload date of the video.": "請輸入影片上傳日期。",
   "Breaks the rules (UI off, edited video …)": "違反規則（關閉 UI、剪輯過的影片 …）",
   "Forbidden mods": "使用禁止的模組",
   "Note (required)": "備註（必填）",
@@ -5073,7 +5098,7 @@ const ZH = {
   "Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.": "目前第 3 名（{w}，{c}）：<strong>{t}</strong>——你的時間必須更快。",
   "The top 3 for {w} ({c}) is not full yet – every time counts.": "{w}（{c}）的前 3 名尚未額滿——任何時間都算。",
   "Please select a weapon.": "請選擇武器。",
-  "Please enter a YouTube or Niconico link to the run.": "請輸入紀錄的 YouTube 或 Niconico 連結。",
+  "Please enter a YouTube, Niconico or Bilibili link to the run.": "請輸入紀錄的 YouTube、Niconico 或 Bilibili 連結。",
   "This run is already on the leaderboard.": "此紀錄已在排行榜上。",
   "This run can't be submitted.": "此紀錄無法投稿。",
   "Reason: {r}": "原因：{r}",
@@ -5207,6 +5232,12 @@ const DE = {
   "“New” mark on weapons": "Neu-Markierung auch bei Waffen",
   "Design style switch": "Umschalter für den Design-Stil",
   "New game: Monster Hunter 4 Ultimate": "Neues Spiel: Monster Hunter 4 Ultimate",
+  "YouTube, Niconico or Bilibili": "YouTube, Niconico oder Bilibili",
+  "ℹ️ Bilibili link: please also enter the runner name and the upload date – they can't be read automatically there.": "ℹ️ Bilibili-Link: Bitte gib auch den Runner-Namen und das Upload-Datum an, dort lässt sich beides nicht automatisch auslesen.",
+  "Runner name (exactly as on Bilibili)": "Runner-Name (genau wie auf Bilibili)",
+  "Upload date of the video": "Upload-Datum des Videos",
+  "Please enter the runner name.": "Bitte gib den Runner-Namen ein.",
+  "Please enter the upload date of the video.": "Bitte gib das Upload-Datum des Videos ein.",
   "Breaks the rules (UI off, edited video …)": "Verstößt gegen die Regeln (UI aus, geschnittenes Video …)",
   "Forbidden mods": "Verbotene Mods",
   "Note (required)": "Notiz (Pflicht)",
@@ -5862,7 +5893,7 @@ const DE = {
   "Current 3rd place ({w}, {c}): <strong>{t}</strong> – your time must be faster.": "Aktueller 3. Platz ({w}, {c}): <strong>{t}</strong> – deine Zeit muss schneller sein.",
   "The top 3 for {w} ({c}) is not full yet – every time counts.": "Die Top 3 für {w} ({c}) sind noch nicht voll – jede Zeit zählt.",
   "Please select a weapon.": "Bitte eine Waffe auswählen.",
-  "Please enter a YouTube or Niconico link to the run.": "Bitte gib einen YouTube- oder Niconico-Link zum Run ein.",
+  "Please enter a YouTube, Niconico or Bilibili link to the run.": "Bitte gib einen YouTube-, Niconico- oder Bilibili-Link zum Run ein.",
   "This run is already on the leaderboard.": "Dieser Run steht schon in der Rangliste.",
   "This run can't be submitted.": "Dieser Run kann nicht eingereicht werden.",
   "Reason: {r}": "Grund: {r}",
@@ -9462,6 +9493,8 @@ document.fonts?.ready.then(fitRows);
 /* ---------- info + changelog ----------
    New version = new entry at the TOP of this list. Times are Europe/Berlin. */
 const CHANGELOG = [
+  { v: "V313", when: "31.12.2026 14:22", items: [
+    "Submit a run: Bilibili links are accepted now. With a Bilibili link the runner name and the upload date have to be entered as well." ] },
   { v: "V312", when: "31.12.2026 11:40", items: [
     "\"Report an issue\" is now also available for World, Iceborne, Rise and Sunbreak – every game except MHGU." ] },
   { v: "V311", when: "31.12.2026 10:05", items: [
@@ -10309,6 +10342,7 @@ const RELEASES = [
   { ver: "4.16.1", from: 310, title: "Allowed mods explained" },
   { ver: "4.16.2", from: 311, title: "Report: forbidden mods" },
   { ver: "4.16.3", from: 312, title: "Report runs in every game" },
+  { ver: "4.17.0", from: 313, title: "Submit Bilibili runs" },
 ];
 const buildNo = e => +String(e.v).replace(/\D/g, "");
 const releaseOf = n => RELEASES.filter(r => r.from <= n).pop() || RELEASES[0];
@@ -10524,6 +10558,14 @@ function fillSubmitMonster(sel) {
   // only one quest: nothing to choose
   sq.value = qs.length === 1 ? qs[0].quest : qs.some(q => q.quest === sel) ? sel : "";
 }
+/* Bilibili can't be read automatically: runner name + upload date become required fields as soon as such a link is entered */
+const isBiliLink = s => /bilibili\.com\/\S*(?:\bbv1[0-9a-z]{9}\b|av\d+|[?&]aid=\d+)|\bb23\.tv\/[0-9a-z]{4,}/i.test(s);
+function syncSubmitBili() {
+  const b = isBiliLink(document.getElementById("sLink").value), run = document.getElementById("sRunner"), date = document.getElementById("sDate");
+  document.getElementById("sBili").hidden = !b; document.getElementById("sAuto").hidden = b;
+  run.required = date.required = b; date.max = new Date().toLocaleDateString("sv-SE");
+  run.classList.toggle("need", b && !run.value.trim()); date.classList.toggle("need", b && !date.value);
+}
 (function setupSubmit() {
   const dlg = document.getElementById("submitDlg"), form = document.getElementById("submitForm");
   const st = document.getElementById("sStatus"), send = document.getElementById("sSend");
@@ -10556,9 +10598,10 @@ function fillSubmitMonster(sel) {
     document.getElementById("sHeroHint").hidden = true;
     showSubmitThird();
   };
+  ["sLink", "sRunner", "sDate"].forEach(id => document.getElementById(id).addEventListener("input", syncSubmitBili));
   const say = (msg, cls) => { st.textContent = msg; st.className = "sub-status " + (cls || ""); };
   const MSG = {
-    time: "Please enter the time as mm:ss, e.g. 03:24.", weapon: "Please select a weapon.", link: "Please enter a YouTube or Niconico link to the run.",
+    time: "Please enter the time as mm:ss, e.g. 03:24.", weapon: "Please select a weapon.", link: "Please enter a YouTube, Niconico or Bilibili link to the run.", runner: "Please enter the runner name.", date: "Please enter the upload date of the video.",
     known: "This run is already on the leaderboard.", dup: "This run has already been submitted – thank you!",
     limit: "Too many submissions right now. Please try again later.", busy: "Too many submissions right now. Please try again later.",
   };
@@ -10573,7 +10616,10 @@ function fillSubmitMonster(sel) {
       say(tr(noMon ? "Please select a monster" : "Please select a quest"), "err"); return;
     }
     if (!document.getElementById("sWeapon").value) { say(tr("Please select a weapon."), "err"); return; }
-    if (!/(youtu\.be\/|youtube\.com\/(watch|shorts|live)|nicovideo\.jp\/watch\/|nico\.ms\/)/i.test(link)) { say(tr(MSG.link), "err"); return; }
+    if (!/(youtu\.be\/|youtube\.com\/(watch|shorts|live)|nicovideo\.jp\/watch\/|nico\.ms\/)/i.test(link) && !isBiliLink(link)) { say(tr(MSG.link), "err"); return; }
+    const runner = document.getElementById("sRunner"), date = document.getElementById("sDate"), bili = isBiliLink(link);
+    if (bili && !runner.value.trim()) { say(tr(MSG.runner), "err"); runner.focus(); return; }
+    if (bili && (!date.value || date.value > date.max)) { say(tr(MSG.date), "err"); date.focus(); return; }
     const pick = heroSeg.querySelector('button[aria-pressed="true"]');
     if (!pick) { heroSeg.classList.add("miss"); say(tr(submitIsBeta() || submitIsOld() ? "Please select a category." : "Please select Heroics or No Heroics."), "err"); return; }
     if (!document.getElementById("sStyleF").hidden && !document.getElementById("sStyle").value) { markSubmitStyle(true); say(tr("Please select the hunter style."), "err"); return; }
@@ -10584,13 +10630,14 @@ function fillSubmitMonster(sel) {
     const data = { game: document.getElementById("sGame").value, quest: document.getElementById("sQuest").value,
       weapon: document.getElementById("sWeapon").value, heroics: hero, bomb, rule: old && !hero ? (pick.dataset.h === "free" ? "freestyle" : "ta") : "", time, link,
       note: mark + document.getElementById("sNote").value.trim(), website: document.getElementById("sHp").value, lang: LANG };
+    if (bili) { data.runner = runner.value.trim(); data.date = date.value; }
     send.disabled = true; say(tr("Sending…"));
     try {
       const res = await fetch(SUBMIT_URL, { method: "POST", body: JSON.stringify(data) });   // text/plain: no CORS preflight
       const out = await res.json();
       if (out.ok) {
         say(tr("Thank you! Your run was submitted and will be checked soon."), "ok");
-        document.getElementById("sTime").value = ""; document.getElementById("sLink").value = ""; document.getElementById("sNote").value = "";
+        document.getElementById("sTime").value = ""; document.getElementById("sLink").value = ""; document.getElementById("sNote").value = ""; date.value = ""; syncSubmitBili();
         gcEvent("submit-run", "Run submitted");
       } else if (out.code === "blocked") {
         // video was blocked by the site (e.g. several weapons used) – show the reason
